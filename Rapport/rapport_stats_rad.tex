@@ -1,457 +1,1332 @@
-% test-article.tex — sanity check for the Spack TeX Live 2026 setup
-% Compiles with pdfLaTeX, LuaLaTeX and XeLaTeX:
-%   latexmk -pdf      test-article.tex
-%   latexmk -lualatex test-article.tex
-%   latexmk -xelatex  test-article.tex
+% rapport_stats_rad.tex -- Analyse statistique de lots de composants irradiés
+% Version « polish » : mise en forme et rédaction du texte autour du contenu initial.
+% Compilation : latexmk -pdf rapport_stats_rad.tex   (pdfLaTeX, LuaLaTeX ou XeLaTeX)
+%
+% Les commentaires « TODO-AUTEUR » signalent les points à confirmer par l'auteur.
 \documentclass[11pt,a4paper]{article}
 
-% --- Engine-dependent font setup -------------------------------------------
+% --- Polices selon le moteur -------------------------------------------------
 \usepackage{iftex}
 \ifPDFTeX
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
 \else
-\usepackage{fontspec}            % LuaLaTeX / XeLaTeX: OpenType fonts
+  \usepackage{fontspec}            % LuaLaTeX / XeLaTeX : polices OpenType
 \fi
 
-% --- Basic packages ---------------------------------------------------------
-\usepackage[french,english]{babel}
+% --- Paquets de base ---------------------------------------------------------
+% Le français doit être la langue principale : c'est la DERNIÈRE langue de la liste.
+\usepackage[english,french]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{siunitx}
-\usepackage[dvipsnames]{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage[locale=FR]{siunitx}
+\usepackage[dvipsnames,table]{xcolor}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{listings}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[skip=6pt,font=small,labelfont=bf]{caption}
+% Empêche les flottants (figures, tables) de déborder sur la section suivante.
+\usepackage[section]{placeins}
+\usepackage[most]{tcolorbox}
 \usepackage[hidelinks]{hyperref}
 
+% --- Réglages de mise en page ------------------------------------------------
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+% Un flottant peut occuper jusqu'à 85 % d'une page, et une page peut être
+% entièrement composée de flottants : moins de grands blancs.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.7}
+
+% --- Notations et abréviations -----------------------------------------------
+\newcommand{\Vcesat}{V_{\mathrm{cesat}}}
+\newcommand{\Ic}{I_{c}}
+\newcommand{\thenv}{\theta_{\mathrm{env}}}
+\newcommand{\vlim}{v_{\mathrm{lim}}}
+\newcommand{\vmax}{v_{\mathrm{max}}}
+\newcommand{\volts}[1]{\qty{#1}{\volt}}
+\newcommand{\mamp}[1]{\qty{#1}{\milli\ampere}}
+\newcommand{\degc}[1]{\qty{#1}{\celsius}}
+% Cellules de table : valeur au-delà de la limite (fond coloré), valeur en gras
+\newcommand{\hi}[1]{{\cellcolor{red!15}\num{#1}}}
+\newcommand{\bx}[1]{{\bfseries\num{#1}}}
+% Boîte de synthèse « À retenir »
+\newtcolorbox{retenir}[1][À retenir]{colback=blue!4,colframe=blue!45!black,
+  fonttitle=\bfseries,title=#1,left=6pt,right=6pt,top=4pt,bottom=4pt}
 
 \title{Analyse statistique de lots de composants irradiés}
-\author{W. Fauriat - BSI}
+\author{W. Fauriat -- BSI}
 \date{\today}
 
 \begin{document}
-	\maketitle
-	
-	\begin{abstract}
-		Ce document synthétise les conclusions de l'analyse de deux lots de composants soumis à un essai d'irradiation.
-	\end{abstract}
-	
-	\tableofcontents
-	
-	\section{Cadre de l'analyse}
-
-	L'analyse présentée dans ce rapport porte sur l'étude de deux jeux de composants ayant subi un essai d'irradiation. 
-	
-	Plusieurs spécifications techniques doivent être respectées par les composants à l'issue de l'essai d'irradiation. Elles conditionnent le bon fonctionnement de l'objet -- qui contient ces composants -- dont la capacité à supporter cet environnent d'irradiation est impérative. Les spécifications prennent la forme suivante. Dans des conditions environnementales données $\theta_{env}$ et pour une situation d'usage spécifié, par exemple, pour un courant imposé $I_c$, le composant ne doit pas présenter une tension de saturation $V_{cesat}$, supérieure à une valeur limite $v_{lim}$, c'est-à-dire : 
-	
-	\begin{equation}
-		V_{cesat}(I_c, \theta_{env}) < v_{lim}
-	\end{equation}
-
-	Les lots de composants testés (ou \textit{specimens}), sont de petite taille, à savoir, moins d'une vingtaine d'individus. L'information extraite du lot testé, \textit{représentatif} de pièces extraites (\textit{au harsard}) d'un processus de fabrication en série -- on reviendra sur ce point plus en détail -- a pour vocation d'aider à se prononcer sur le respect de la spécification du composant, avec un niveau de \textit{risque} maîtrisé, par exemple 1 pour 1000. Dit autrement, on cherche à s'assurer par le biais de cet échantillon, de la faible probabilité qu'un composant intégré dans un objet réel soit non-conforme aux spécifications décrites plus haut.
-
-	Notons que les mesures sont considérées comme non destructives -- un jeu de mesures réalisées avant irradiation, et un jeu de mesures après irradiation, pour un lot donné -- ce qui signifie que l'on peut tester plusieurs valeurs de paramètres d'environnement, c'est-à-dire différents $\theta_{env}$, et plusieurs conditions d'usage, c'est-à-dire, par exemple, différents $I_c$. 
-
-	Ce rapport décrit les difficultés méthodologiques inhérentes au fait de se prononcer, à partir d'un échantillon de petit taille, sur ce qu'il pourrait se manifester en termes de taux moyen ou de risque de non-conformité, sur une population plus large ou en considérant un objet en situation réelle de fonctionnement.
-
-	Le rapport présente ensuite les résultats des différentes analyses statistiques pouvant être menées, en fonction de différentes hypothèses de travail, ainsi que les conclusions auxquelles chacune de ces hypothèses conduit. Ceci permet au lecteur de mettre en relation, les hypothèses choisies, notamment celle permettant d'\textit{extrapoler} ce qu'on peut attendre d'une population plus large à partir d'un petit échantillon, avec les conclusions qui en découlent logiquement. Une synthèse quantitative de ces comparaisons (hypothèse -- choix de modèle d'extrapolation -- versus conclusions associées), est présenté en Table \ref{tab:all_synth}.
-
-	\section{Outils statistiques et traitements possibles}
-
-	\subsection{Visualisation du jeux de données}
-
-	La première et la plus simple des approches consiste à visualiser la répartition des valeurs -- d'un critère d'intérêt, par exemple, la tension de saturation $V_{cesat}$ -- triées dans l'ordre, de la valeur la plus favorable (ici, la plus basse), à la valeur la plus défavorable (ici, la plus élevée).
-
-	\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/pop_all_specimens.png}
-    \caption{Visualisation de la répartition des valeurs sur le critère $V_{cesat}$ du lot 1 (à titre d'exemple).}
-    \label{fig:pop_all_specimens}
-	\end{figure}
-
-	Sur la Figure \ref{fig:pop_all_specimens}, on affiche, avec plusieurs couleurs différentes, les individus mesurés dans différentes conditions environnementales $\theta_{env} \in \left\{ 5^{\circ}C, 25^{\circ}C, 50^{\circ}C, 70^{\circ}C\right\}$. Pour les valeurs les plus élevées, on note l'indice de l'individu concerné, ici les indices 8, 9, 11 et 17 notamment. On affiche également une valeur de spécification limite $v_{lim}=1.5V$ à $I_c=50mA$.
-
-	La Figure \ref{fig:Spec_Vcesat_Ic} permet de visualiser, les mesures de caractérisation dont les valeurs en Figure \ref{fig:pop_all_specimens} sont extraites, c'est-à-dire une "coupe verticale" de la Figure \ref{fig:Spec_Vcesat_Ic} à $I_c=50mA$. Les courbes en partie basse de la figure correspondent aux individus non-encore exposés, les courbes en trait plein et les bandes colorées (en partie haute) correspondent respectivement à la moyenne des mesures des individus après irradiation et à l'intervalle délimité par le minimum et le maximum, sur l'ensemble des individus --irradiés -- mesurés.
-
-	\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\textwidth]{figures/Spec_Vcesat_Ic.png}
-    \caption{Visualisation de la mesure de caractérisation des individus $V_{cesat}=f(I_c,\theta_{env})$ et premier critère de spécification à respecter : $V_{cesat}=f(I_c,\theta_{env})<1.5V$.}
-    \label{fig:Spec_Vcesat_Ic}
-	\end{figure}
-
-	\subsection{Hypothèse de normalité et valeur KTL}
-
-	Dans l'hypothèse où l'échantillon est bien décrit par un modèle de loi normale $X \sim \mathcal{N}(\mu, \sigma)$, on rappelle la dérivation du facteur dit KTL (\textit{(K-factor Tolerance Limit)}), qui permet de couvrir un quantile $x_p$ de la distribution avec une confiance $\gamma=0.95$.
-
-	\smallskip
-
-	Soit $X_1,\dots,X_n$ un échantillon indépendant issu d'une loi normale
-	$\mathcal{N}(\mu,\sigma^2)$, où $\mu$ et $\sigma$ sont inconnus. On les estime par
-	\begin{equation}
-	\bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i,
-	\qquad
-	S^2 = \frac{1}{n-1}\sum_{i=1}^{n} \left(X_i-\bar{X}\right)^2 
-	\end{equation}
-
-	On cherche une limite supérieure de la forme $U = \bar{X} + k\,S$ telle que,
-	avec un niveau de confiance $\gamma$, au moins une proportion $p$ de la
-	population se situe en dessous de $U$ :
-
-	\begin{equation}
-	\Pr\Big[\, \Pr\left(X \le U \mid U\right) \ge p \,\Big] = \gamma .
-	\label{eq:tol-def}
-	\end{equation}
-
-	La probabilité intérieure (la couverture de $U$) est aléatoire, puisque $U$ est calculée à partir de l'échantillon ; la probabilité extérieure $\gamma$ porte sur l'échantillonnage répété.
-
-	On note $\Phi$ la fonction de répartition de la loi normale centrée réduite et $z_p = \Phi^{-1}(p)$. Le quantile d'ordre $p$ de la population est
-	$x_p = \mu + z_p\,\sigma$. Comme $\Phi$ est croissante, 
-
-	\begin{equation}
-		\Pr\left(X \le U \mid U\right) = \Phi\!\left(\frac{U-\mu}{\sigma}\right) \ge p
-	\quad\Longleftrightarrow\quad
-	U \ge x_p
-	\end{equation}
-
-	La condition~\eqref{eq:tol-def} s'écrit donc $\Pr(U \ge x_p) = \gamma$ : la
-	limite de tolérance $U$ n'est rien d'autre qu'une borne supérieure de confiance unilatérale, de niveau $\gamma$, pour le quantile $x_p$.
-
-
-	En remplaçant $U$ par $\bar{X} + kS$ et en réarrangeant, on obtient
-
-	\begin{equation}
-		\bar{X} + kS \ge \mu + z_p\sigma
-		\quad\Longleftrightarrow\quad
-		\frac{\sqrt{n}\,(\mu-\bar{X})/\sigma \;+\; z_p\sqrt{n}}{S/\sigma} \le k\sqrt{n}
-	\end{equation}
-
-	Sous l'hypothèse de normalité,
-
-	\begin{equation}
-			Z = \frac{\sqrt{n}\,(\mu-\bar{X})}{\sigma} \sim \mathcal{N}(0,1),
-	\qquad
-	V = \frac{(n-1)\,S^2}{\sigma^2} \sim \chi^2_{n-1}
-	\end{equation}
-
-	et $Z$ et $V$ sont indépendantes. Le membre de gauche s'écrit donc
-	\begin{equation}
-			T = \frac{Z + \delta}{\sqrt{V/(n-1)}},
-	\qquad \delta = z_p\sqrt{n},
-	\end{equation}
-
-	qui suit, par définition, une loi de Student non centrée $t'_{n-1}(\delta)$ à $n-1$ degrés de liberté et de paramètre de non-centralité $\delta$. Cette loi ne dépend ni de $\mu$ ni de $\sigma$.
-
-	\subsubsection*{Facteur de tolérance KTL \textit{(K-factor Tolerance Limit)}}
-
-	La condition devient \mbox{$\Pr\left(T \le k\sqrt{n}\right) = \gamma$}, d'où
-	\begin{equation}
-	k = \frac{1}{\sqrt{n}}\; t'_{n-1,\,\gamma}\!\left(z_p\sqrt{n}\right),
-	\label{eq:k-factor}
-	\end{equation}
-	où $t'_{\nu,\gamma}(\delta)$ désigne le quantile d'ordre $\gamma$ de la loi de
-	Student non centrée. Par symétrie, la limite inférieure $L = \bar{X} - kS$
-	utilise le même facteur $k$.
-
-	\paragraph{Cas particuliers.}
-	\begin{itemize}
-	\item Pour $p = 0{,}5$, on a $z_p = 0$ et \eqref{eq:k-factor} se réduit à
-			$k = t_{n-1,\gamma}/\sqrt{n}$ : on retrouve la borne de confiance
-			unilatérale usuelle sur la moyenne (qui est aussi la médiane).
-	\item Lorsque $n \to \infty$, $\bar{X} \to \mu$ et $S \to \sigma$, donc
-			$k \to z_p$ : la limite tend vers le vrai quantile $\mu + z_p\sigma$.
-	\item Pour $n$ fini, $k > z_p$ ; cette marge supplémentaire traduit
-			l'incertitude d'estimation sur $\bar{X}$ et sur $S$, et elle croît
-			rapidement lorsque $n$ est petit ou que $p$ est proche de $1$.
-	\end{itemize}
-
-	\paragraph{Remarque.}
-	La démonstration repose entièrement sur l'hypothèse de normalité (quantile
-	normal, loi du $\chi^2$ pour $S^2$, indépendance de $\bar{X}$ et $S$).
-
-	\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/k_factor_plot.png}
-    \caption{Evolution de la valeur du facteur $k$ avec la taille d'échantillon et le quantile $x_p$ à couvrir avec une confiance $\gamma=0.95$. Ici, par exemple, pour $n=16$ points et une couverture souhaité de $p=0.999$, on a $k=4.54$.}
-    \label{fig:k_factor_plot}
-	\end{figure}
-
-	\subsection{Ajustement de distribution statistique}
-
-	\paragraph{Loi normale.}
-	Pour un échantillon indépendant $x_1,\dots,x_n$ de loi $\mathcal{N}(\mu,\sigma^2)$, la log-vraisemblance s'écrit
-	\begin{equation}
-			\ell(\mu,\sigma) = -\frac{n}{2}\log\!\left(2\pi\sigma^2\right)
-	- \frac{1}{2\sigma^2}\sum_{i=1}^{n}\left(x_i-\mu\right)^2 	
-	\end{equation}
-
-	En annulant ses dérivées partielles par rapport à $\mu$ et $\sigma$, on obtient les estimateurs du maximum de vraisemblance :
-
-	\begin{equation}
-			\hat{\mu} = \frac{1}{n}\sum_{i=1}^{n} x_i,
-	\qquad
-	\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n}\left(x_i-\hat{\mu}\right)^2 		
-	\end{equation}
-
-	\paragraph{Loi log-normale.}
-	$X$ suit une loi log-normale de paramètres $(\mu,\sigma)$ si $Y = \log X \sim \mathcal{N}(\mu,\sigma^2)$, avec $X > 0$. La densité de $X$ vaut
-
-	\begin{equation}
-			f(x) = \frac{1}{x\,\sigma\sqrt{2\pi}}
-	\exp\!\left(-\frac{(\log x-\mu)^2}{2\sigma^2}\right),
-	\qquad x > 0 
-	\end{equation}
-
-	Le facteur $1/x$ ne dépend pas des paramètres : maximiser la vraisemblance
-	revient donc à ajuster une loi normale sur $y_i = \log x_i$, d'où 
-	\begin{equation}
-			\hat{\mu} = \frac{1}{n}\sum_{i=1}^{n} \log x_i,
-	\qquad
-	\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n}\left(\log x_i-\hat{\mu}\right)^2 
-	\end{equation}
-
-	La médiane estimée de $X$ est $e^{\hat{\mu}}$ et sa moyenne estimée
-	$e^{\hat{\mu}+\hat{\sigma}^2/2}$.
-
-
-	\section{Traitement du lot 1}
-
-	\subsection{Lot 1, avec l'ensemble des échantillon "exploitables"}
-
-	La Figure \ref{fig:fit_all_spec_lot1} montre l'ajustement de distributions à partir de l'échantillon de $n=16$ individus, pour différentes valeur du paramètre d'environnement -- ici, la température. L'ensemble des valeurs numériques est donné dans la Table \ref{tab:Lot1_values}. On affiche également sur la Figure \ref{fig:fit_all_spec_lot1} les quantiles estimés -- respectivement à $p=0.99$ (en noir) et $p=0.999$ (en magenta) de la population -- pour les deux types de distribution ajustées -- normale (ligne pleine) et log-normale (ligne pointillée pas toujours visible, car parfois loin sur l'axe horizontal).
-
-	Remarquons que les quantiles estimés à partir des distributions ajustées vont parfois au delà de la valeur considérée comme la valeur seuil du dispositif de mesure, c'est-à-dire $v_{max}=2V$.
-
-	\begin{table}[htbp]
-	\caption{Valeurs de $V_{cesat}(I_c=50mA)$ pour les différents individus considérés et pour différentes valeurs du paramètre environnemental $\theta_{env}$}
-	\label{tab:Lot1_values}
-	\begin{tabular}{lrrrr}
-	\toprule
-	Specimen & Vcesat @ 5°C & Vcesat @ 25°C & Vcesat @ 50°C & Vcesat @ 70°C \\
-	\midrule
-	N5 & 0.282 & 0.270 & 0.281 & 0.281 \\
-	N6 & 0.249 & 0.231 & 0.264 & 0.267 \\
-	N7 & 0.321 & 0.265 & 0.305 & 0.301 \\
-	N8 & 2.000 & 2.000 & 1.090 & 0.460 \\
-	N9 & 2.000 & 1.555 & 1.542 & 0.485 \\
-	N10 & 0.347 & 0.272 & 0.312 & 0.307 \\
-	N11 & 2.000 & 0.340 & 0.401 & 0.358 \\
-	N12 & 0.292 & 0.253 & 0.291 & 0.290 \\
-	N13 & 0.255 & 0.232 & 0.265 & 0.267 \\
-	N14 & 0.234 & 0.222 & 0.252 & 0.256 \\
-	N15 & 0.322 & 0.266 & 0.304 & 0.301 \\
-	N16 & 1.187 & 0.315 & 0.362 & 0.343 \\
-	N17 & 2.000 & 0.655 & 0.629 & 0.428 \\
-	N18 & 0.262 & 0.240 & 0.274 & 0.276 \\
-	N19 & 0.235 & 0.224 & 0.254 & 0.258 \\
-	N20 & 0.294 & 0.257 & 0.293 & 0.293 \\
-	\bottomrule
-	\end{tabular}
-	\end{table}
-
-
-	\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/fits_all_specimens.png}
-    \caption{Distribution du critère $V_{cesat}$ pour les quatre températures et l'ensemble des individus du lot 1.}
-    \label{fig:fit_all_spec_lot1}
-	\end{figure}
-
-	\subsection{Lot 1, en retirant "certains échantillons"}
-	
-	On réitère le même exercice en retirant certains échantillons que l'on estime "problématique" ou dont l'on peut faire l'hypothèse qu'il ne sont pas conforme (\textit{a priori}) à ce que l'on s'attend à observer à l'issu de l'essai d'irradiation. Sur la Figure \ref{fig:pop_all_specimens}, leur comportement semble s'écarter du "reste" de la population.
-
-	\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/pop_11_specimens.png}
-    \caption{Visualisation de la répartition des valeurs sur le critère $V_{cesat}$ du lot 1, en retirant les individus 8, 9, 11, 16, 17.}
-    \label{fig:pop_11_specimens}
-	\end{figure}
-
-
-	\begin{table}[htbp]
-	\caption{Valeurs de $V_{cesat}(I_c=50mA)$ pour les différents individus (11 restants) considérés et pour différentes valeurs du paramètre environnemental $\theta_{env}$}
-	\label{tab:Lot1_values_11}
-	\begin{tabular}{lrrrr}
-	\toprule
-	Specimen & Vcesat @ 5°C & Vcesat @ 25°C & Vcesat @ 50°C & Vcesat @ 70°C \\
-	\midrule
-	N5 & 0.282 & 0.270 & 0.281 & 0.281 \\
-	N6 & 0.249 & 0.231 & 0.264 & 0.267 \\
-	N7 & 0.321 & 0.265 & 0.305 & 0.301 \\
-	N10 & 0.347 & 0.272 & 0.312 & 0.307 \\
-	N12 & 0.292 & 0.253 & 0.291 & 0.290 \\
-	N13 & 0.255 & 0.232 & 0.265 & 0.267 \\
-	N14 & 0.234 & 0.222 & 0.252 & 0.256 \\
-	N15 & 0.322 & 0.266 & 0.304 & 0.301 \\
-	N18 & 0.262 & 0.240 & 0.274 & 0.276 \\
-	N19 & 0.235 & 0.224 & 0.254 & 0.258 \\
-	N20 & 0.294 & 0.257 & 0.293 & 0.293 \\
-	\bottomrule
-	\end{tabular}
-	\end{table}
-
-	Sur la Figure \ref{fig:fit_11_spec_lot1}, où l'on a gardé que 11 individus, en retirant les individus jugés "non conformes" du point de vue de la mesure, on a des populations beaucoup moins dispersés et des ajustements beaucoup plus stable avec les lois normale ou log-normale.
-
-	\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/fits_11_specimens.png}
-    \caption{Distribution du critère $V_{cesat}$ pour les quatre températures et les 11 individus du lot 1.}
-    \label{fig:fit_11_spec_lot1}
-	\end{figure}
-
-	\subsection{Lot 1, à spécification à 145mA, plutôt que 50mA}
-
-		\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/pop_all_specimens_145mA.png}
-    \caption{Visualisation de la répartition des valeurs sur le critère $V_{cesat}$ du lot 1, à $I_c=145mA$.}
-    \label{fig:pop_all_specimens_145mA}
-	\end{figure}
-
-		\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/fits_all_specimens_145mA.png}
-	    \caption{Distribution du critère $V_{cesat}$ pour les quatre températures et tous les individus du lot 1, à $I_c=145mA$.}
-    \label{fig:fits_all_specimens_145mA}
-	\end{figure}
-
-	\section{Traitement du lot 2}
-
-	Afin de participer à la réflexion sur l'acceptabilité
-	des différents individus dont la conformité de la mesure est, tout au moins, soumise à caution, on présente des analyse et des visualisations équivalente relatives en à second échantillon. Pour ce dernier, on ne constate pas ce qui pourrait être interprété dans le cas du premier jeu, comme "deux sous-population".
-
-	\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/pop_lot2_all_specimens.png}
-    \caption{Visualisation de la répartition des valeurs sur le critère $V_{cesat}$ du lot 2.}
-    \label{fig:pop_lot2_all_specimens}
-	\end{figure}
-
-		\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/fits_lot2_all_specimens.png}
-	    \caption{Distribution du critère $V_{cesat}$ pour les quatre températures et tous les individus du lot 2.}
-    \label{fig:fits_lot2_all_specimens}
-	\end{figure}
-
-	\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\textwidth]{figures/Spec_Vcesat_Ic_lot2.png}
-    \caption{Visualisation de la mesure de caractérisation des individus $V_{cesat}=f(I_c,\theta_{env})$. Premier critère de spécification à respecter : $V_{cesat}=f(I_c,\theta_{env})<1.5V$.}
-    \label{fig:Spec_Vcesat_Ic_lot2}
-	\end{figure}
-
-	Ci-dessous les valeurs pour les individus (15) du lot 2.
-
-	\begin{table}[htbp]
-	\caption{Valeurs de $V_{cesat}(I_c=50mA)$ pour les différents individus considérés du lot 2 et pour différentes valeurs du paramètre environnemental $\theta_{env}$}
-	\label{tab:Lot2_values}
-	\begin{tabular}{lrrrr}
-	\toprule
-	Specimen & Vcesat @ 5°C & Vcesat @ 25°C & Vcesat @ 50°C & Vcesat @ 70°C \\
-	\midrule
-	N5 & 0.410 & 0.429 & 0.443 & 0.449 \\
-	N6 & 0.432 & 0.448 & 0.459 & 0.463 \\
-	N7 & 0.289 & 0.299 & 0.339 & 0.352 \\
-	N8 & 0.337 & 0.341 & 0.385 & 0.396 \\
-	N9 & 0.316 & 0.342 & 0.383 & 0.386 \\
-	N10 & 0.241 & 0.262 & 0.296 & 0.306 \\
-	N11 & 0.247 & 0.265 & 0.304 & 0.312 \\
-	N12 & 0.211 & 0.228 & 0.260 & 0.269 \\
-	N13 & 0.233 & 0.253 & 0.287 & 0.296 \\
-	N14 & 0.245 & 0.264 & 0.302 & 0.311 \\
-	N15 & 0.244 & 0.263 & 0.301 & 0.310 \\
-	N16 & 0.265 & 0.286 & 0.326 & 0.334 \\
-	N17 & 0.283 & 0.304 & 0.347 & 0.354 \\
-	N18 & 0.288 & 0.307 & 0.353 & 0.361 \\
-	N19 & 0.288 & 0.306 & 0.352 & 0.360 \\
-	\bottomrule
-	\end{tabular}
-	\end{table}
-
+\maketitle
+
+\begin{abstract}
+  Ce rapport analyse deux lots de composants soumis à un essai d'irradiation, au
+  regard de quatre spécifications électriques à respecter à l'issue de l'essai.
+  Une seule de ces spécifications, la tension de saturation $\Vcesat$ à
+  \mamp{50}, est notablement dépassée par le lot~1 : cinq des seize individus
+  s'écartent nettement du reste du lot, et quatre d'entre eux saturent le
+  dispositif de mesure (\volts{2}) à \degc{5}. On s'interroge donc sur la
+  validité de la mesure elle-même pour ces individus. Le lot~1 est comparé à un
+  lot~2, jugé plus sain, qui correspond à un composant de même type, mais pas
+  nécessairement de même génération ni de même conception.
+
+  Avec des échantillons de moins de vingt individus, la conclusion dépend de
+  choix d'hypothèses que les seules données ne permettent pas de trancher :
+  conserver ou écarter les individus atypiques (censure à droite), extrapoler
+  selon un modèle normal ou log-normal, ajouter ou non une marge de confiance
+  (facteur de tolérance KTL). Le rapport déroule les conclusions associées à
+  chaque hypothèse, explicite l'impact et le risque qui en découlent, et les
+  soumet à l'expert du domaine, à qui il revient de valider les hypothèses
+  retenues et d'accepter, ou non, les risques afférents.
+\end{abstract}
+
+\tableofcontents
+
+\section{Cadre de l'analyse}
+
+\subsection{Contexte et spécifications}
+
+L'analyse présentée dans ce rapport porte sur deux jeux de composants ayant
+subi un essai d'irradiation. Plusieurs spécifications techniques doivent être
+respectées par les composants à l'issue de cet essai. Elles conditionnent le bon
+fonctionnement de l'objet qui les contient, dont la capacité à supporter cet
+environnement d'irradiation est impérative.
+
+Chaque spécification prend la forme suivante : dans des conditions
+environnementales données $\thenv$ et pour une situation d'usage spécifiée --
+par exemple un courant imposé $\Ic$ -- le composant ne doit pas présenter une
+tension de saturation $\Vcesat$ supérieure à une valeur limite $\vlim$, c'est-à-dire
+\begin{equation}
+  \Vcesat(\Ic, \thenv) < \vlim .
+\end{equation}
+
+Quatre critères sont à respecter ; ils sont rappelés dans la Table~\ref{tab:specs}.
+Le premier, sur la tension de saturation $\Vcesat$, est celui qui concentre
+l'analyse : c'est le seul que le lot~1 dépasse notablement. Les trois autres
+sont présentés plus brièvement en Section~\ref{sec:autres}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Les quatre spécifications à respecter à l'issue de l'essai d'irradiation,
+  et constat qualitatif en l'état. Les constats sur les critères 2 à 4 sont
+  détaillés en Section~\ref{sec:autres}.}
+  \label{tab:specs}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c l l l X@{}}
+    \toprule
+    N° & Grandeur & Condition d'usage & Limite & Constat en l'état \\
+    \midrule
+    1 & $\Vcesat$ & $\Ic=\mamp{50}$ & $<\volts{1.5}$ &
+      \textbf{Dépassé} par le lot~1 (sections~\ref{sec:lot1} et~\ref{sec:synthese}) ;
+      respecté par le lot~2 \\
+    2 & $h_{fe}$ & $\Ic=\mamp{100}$ & $>10$ &
+      Marge confortable \\
+    3 & $\Ic$ & $V_{be}=\volts{0.8}$ & $>\mamp{50}$ &
+      Marge confortable à partir de \degc{25}, \textbf{très faible à \degc{5}} \\
+    4 & $\Ic$ & $V_{ce}=\volts{1}$ & $>\mamp{50}$ &
+      Marge confortable \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Les lots de composants testés (ou \textit{specimens}) sont de petite taille :
+moins d'une vingtaine d'individus. L'information extraite du lot testé, supposé
+\textit{représentatif} de pièces tirées \textit{au hasard} d'un processus de
+fabrication en série (on reviendra sur ce point), a pour vocation d'aider à se
+prononcer sur le respect de la spécification, avec un niveau de \textit{risque}
+maîtrisé, par exemple $1$ pour $1000$. Dit autrement, on cherche à s'assurer,
+par le biais de cet échantillon, de la faible probabilité qu'un composant
+intégré dans un objet réel soit non conforme aux spécifications ci-dessus.
+
+\subsection{Les données : deux lots}
+\label{sec:donnees}
+
+\paragraph{Lot 1.} Il comprend $n=16$ individus jugés « exploitables », numérotés
+N5 à N20. Chaque individu a été mesuré avant, puis après irradiation.
+% TODO-AUTEUR : préciser pourquoi la numérotation commence à N5 (N1 à N4 : témoins,
+% non exploitables ?) et si les figures Spec_Hfe_Ic, Spec_Ic_Vbe et Spec_Ic_Vce
+% portent bien sur le lot 1.
+
+\paragraph{Lot 2.} Il comprend $n=15$ individus, numérotés N5 à N19. Il s'agit d'un
+composant du \emph{même type} que celui du lot~1, mais pas nécessairement de la
+\emph{même génération}, ni de la \emph{même conception}. Le lot~2 n'est donc pas
+une répétition de l'essai sur le lot~1 : c'est un élément de comparaison, qui
+renseigne sur le comportement que l'on peut attendre d'un composant voisin, sans
+permettre de transposer ses résultats tels quels au lot~1. Les numéros
+d'individus sont propres à chaque lot : l'individu N8 du lot~1 n'a aucun lien
+avec l'individu N8 du lot~2.
+
+\paragraph{Conditions de mesure.} Les mesures sont considérées comme non
+destructives. Pour un lot donné, un jeu de mesures est réalisé avant
+irradiation, un autre après. On peut donc tester plusieurs conditions d'environnement
+-- ici la température, $\thenv\in\{\degc{5},\degc{25},\degc{50},\degc{70}\}$ --
+et plusieurs conditions d'usage, c'est-à-dire plusieurs courants $\Ic$.
+
+\paragraph{Limite du dispositif de mesure.} L'étendue de mesure du dispositif est
+limitée à $\vmax=\volts{2}$ pour $\Vcesat$. Une valeur affichée à \volts{2.000}
+signifie donc que la tension réelle est \emph{supérieure ou égale} à \volts{2},
+sans que l'on sache de combien : la mesure est saturée. Ce point est important
+pour la suite.
+
+\subsection{Problématique}
+
+Pour le lot~1, la spécification $\Vcesat(\Ic=\mamp{50}) < \volts{1.5}$ est
+notablement dépassée. Cependant, le comportement des individus est loin d'être
+homogène : la grande majorité présente des tensions de saturation de l'ordre de
+\volts{0.25} à \volts{0.35}, tandis que cinq individus (N8, N9, N11, N16 et N17)
+s'en écartent fortement, et que plusieurs d'entre eux saturent le dispositif de
+mesure. On ne peut pas écarter l'hypothèse que le lot~1 soit constitué de
+\emph{deux sous-populations}. La question posée est donc double :
+\begin{itemize}
+  \item la mesure de ces cinq individus est-elle valide, ou conforme à ce que
+    l'on attend d'une mesure à l'issue de l'essai ? Si elle ne l'est pas, ils
+    peuvent légitimement être écartés de l'analyse ;
+  \item s'ils sont au contraire représentatifs de ce que peut produire le processus
+    de fabrication, quel niveau de risque de non-conformité doit-on en déduire
+    pour un composant intégré dans un objet réel ?
+\end{itemize}
+Les données seules ne permettent pas de trancher. Ce rapport décrit en outre les
+difficultés méthodologiques inhérentes au fait de se prononcer, à partir d'un
+échantillon de petite taille, sur ce qui pourrait se manifester, en termes de
+taux moyen ou de risque de non-conformité, sur une population plus large ou en
+situation réelle de fonctionnement.
+
+\subsection{Démarche et organisation du rapport}
+
+Plutôt que d'imposer une conclusion unique, le rapport formule plusieurs
+\emph{hypothèses de travail} et en tire, pour chacune, les conclusions qui en
+découlent logiquement. Il s'agit de rendre transparent le lien entre
+l'hypothèse choisie -- notamment celle qui permet d'\textit{extrapoler} ce que
+l'on peut attendre d'une population large à partir d'un petit échantillon -- et
+la conclusion obtenue. Les hypothèses (détaillées en Section~\ref{sec:hyp}) se
+répartissent en deux axes indépendants :
+\begin{itemize}
+  \item le choix de la \textbf{population} retenue pour le lot~1 : tous les
+    individus, ou seulement ceux qui ne sont pas jugés atypiques (censure à
+    droite) ;
+  \item le choix du \textbf{modèle d'extrapolation} : loi normale, loi log-normale,
+    ou loi normale assortie d'une marge de confiance (facteur KTL).
+\end{itemize}
+
+Le rapport s'organise comme suit. La Section~\ref{sec:outils} présente les outils
+statistiques et formule les hypothèses. Les Sections~\ref{sec:lot1}
+et~\ref{sec:lot2} traitent respectivement le lot~1 et le lot~2. La
+Section~\ref{sec:autres} passe en revue les trois autres spécifications. La
+Section~\ref{sec:synthese} rassemble les résultats chiffrés dans une table de
+synthèse. Enfin, la Section~\ref{sec:decision} reformule, pour chaque hypothèse,
+la conclusion, l'impact et le risque associés, et pose les questions à
+trancher par l'expert du domaine.
+
+\section{Outils statistiques et hypothèses de travail}
+\label{sec:outils}
+
+Cette section introduit les outils utilisés dans la suite : la représentation des
+données, la notion de censure, l'ajustement de lois de probabilité et le facteur
+de tolérance KTL. Elle se termine par la liste explicite des hypothèses de travail.
+
+\subsection{Visualisation du jeu de données}
+\label{sec:visu}
+
+La première approche, et la plus simple, consiste à regarder les données.
+La Figure~\ref{fig:Spec_Vcesat_Ic} montre les mesures de caractérisation du
+lot~1 : la tension de saturation $\Vcesat$ en fonction du courant $\Ic$
+(échelles logarithmiques), pour chacune des quatre températures.
+\begin{itemize}
+  \item Les courbes en pointillés, en partie basse, correspondent aux individus
+    \emph{avant} irradiation. Elles sont très resserrées : à \mamp{50}, tous les
+    individus ont une tension de saturation de l'ordre de \volts{0.03}.
+  \item Les courbes en trait plein, en partie haute, correspondent à la
+    \emph{moyenne} des mesures \emph{après} irradiation, pour chaque
+    température. Les bandes colorées correspondent à l'intervalle délimité par
+    le minimum et le maximum observés sur l'ensemble des individus irradiés.
+  \item Le plateau horizontal à \volts{2} traduit la saturation du dispositif
+    de mesure. La ligne horizontale en tirets représente la limite
+    $\vlim=\volts{1.5}$ et la ligne verticale en pointillés fixe la condition
+    d'usage $\Ic=\mamp{50}$.
+\end{itemize}
+L'irradiation multiplie donc la tension de saturation par un facteur de dix ou
+plus. Surtout, à \mamp{50}, la bande min--max est très large : la dispersion entre
+individus est considérable, et le haut de la bande dépasse la limite de
+\volts{1.5} jusqu'à \degc{50} (jusqu'au plateau de saturation à \degc{5} et
+\degc{25}). Aux températures les plus basses, le courant de \mamp{50} se situe en
+outre sur le flanc descendant des courbes moyennes : dans cette zone, la tension
+de saturation varie rapidement avec le courant, ce qui amplifie les écarts entre
+individus.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/Spec_Vcesat_Ic.png}
+  \caption{Mesures de caractérisation du lot~1, $\Vcesat=f(\Ic,\thenv)$, et
+  premier critère de spécification : $\Vcesat<\volts{1.5}$ à $\Ic=\mamp{50}$.
+  Pointillés : individus avant irradiation. Trait plein et bande colorée :
+  moyenne et intervalle min--max des individus après irradiation.}
+  \label{fig:Spec_Vcesat_Ic}
+\end{figure}
+
+La Figure~\ref{fig:pop_all_specimens} en donne une « coupe verticale » à
+$\Ic=\mamp{50}$ : pour chaque température, les valeurs mesurées sur les individus
+sont triées de la plus favorable (la plus basse) à la plus défavorable (la plus
+élevée). L'axe vertical n'a donc pas d'unité : il ne porte que le rang des
+valeurs. Chaque couleur correspond à une température
+$\thenv\in\{\degc{5},\degc{25},\degc{50},\degc{70}\}$. Pour les valeurs les plus
+élevées, on indique le numéro de l'individu concerné (ici N8, N9, N11 et N17
+notamment). La ligne verticale en tirets est la limite $\vlim=\volts{1.5}$.
+
+Deux lectures s'imposent. D'une part, la grande majorité des individus forme un
+amas compact entre \volts{0.2} et \volts{0.35}. D'autre part, quelques individus
+se détachent nettement, surtout à basse température : à \degc{5}, quatre
+individus sont à la limite du dispositif de mesure (\volts{2}), un cinquième
+(N16) est à environ \volts{1.2}. Ce sont ces individus qui posent question.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/pop_all_specimens.png}
+  \caption{Répartition ordonnée des valeurs de $\Vcesat$ à $\Ic=\mamp{50}$ pour les
+  16 individus du lot~1 (à titre d'exemple de représentation), pour quatre
+  températures. Les numéros d'individus sont indiqués pour les valeurs les plus
+  élevées. Tirets verticaux : limite $\vlim=\volts{1.5}$.}
+  \label{fig:pop_all_specimens}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Censure et sous-populations}
+\label{sec:censure}
+
+Deux notions de censure interviennent dans ce rapport ; il importe de ne pas les
+confondre.
+
+\paragraph{Censure par le dispositif de mesure.} Le dispositif de mesure ne
+permet pas d'afficher une valeur supérieure à $\vmax=\volts{2}$. Toute valeur
+affichée à \volts{2.000} est donc en réalité une borne inférieure de la valeur
+vraie. Dans les analyses de ce rapport, ces valeurs saturées sont utilisées
+\emph{telles qu'affichées} : il n'est pas tenu compte de la borne supérieure de la
+mesure dans les calculs. Cette simplification tend à \emph{sous-estimer} la queue
+haute de la distribution estimée, puisque les valeurs vraies sont au moins égales
+à \volts{2}.
+
+\paragraph{Censure à droite de l'échantillon.} Lorsqu'on écarte de l'analyse les
+individus qui présentent les valeurs les plus élevées, on supprime la queue haute
+de l'échantillon : on parle ici de lot \emph{censuré à droite}. Sur un plan
+technique, il s'agit plutôt d'une sélection de l'échantillon par l'analyste ; on
+retient toutefois le terme de censure par souci de brièveté. La conséquence est
+directe : les quantiles estimés sur le lot censuré décrivent la sous-population
+conservée, et non plus la production tout entière. Si les individus écartés sont
+en réalité représentatifs de la production, la censure conduit à une estimation
+\emph{optimiste} du risque.
+
+\subsection{Ajustement d'une distribution statistique}
+\label{sec:fit}
+
+Pour extrapoler à partir d'un petit échantillon, on ajuste une loi de probabilité
+sur les mesures, puis on en déduit un quantile élevé de la population. Deux lois
+sont considérées : la loi normale et la loi log-normale. Dans les deux cas, les
+paramètres sont estimés par maximum de vraisemblance.
+
+\paragraph{Loi normale.}
+Pour un échantillon indépendant $x_1,\dots,x_n$ de loi $\mathcal{N}(\mu,\sigma^2)$,
+la log-vraisemblance s'écrit
+\begin{equation}
+  \ell(\mu,\sigma) = -\frac{n}{2}\log\!\left(2\pi\sigma^2\right)
+  - \frac{1}{2\sigma^2}\sum_{i=1}^{n}\left(x_i-\mu\right)^2 .
+\end{equation}
+En annulant ses dérivées partielles par rapport à $\mu$ et $\sigma$, on obtient
+les estimateurs du maximum de vraisemblance
+\begin{equation}
+  \hat{\mu} = \frac{1}{n}\sum_{i=1}^{n} x_i,
+  \qquad
+  \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n}\left(x_i-\hat{\mu}\right)^2 .
+\end{equation}
+
+\paragraph{Loi log-normale.}
+$X$ suit une loi log-normale de paramètres $(\mu,\sigma)$ si
+$Y = \log X \sim \mathcal{N}(\mu,\sigma^2)$, avec $X > 0$. La densité de $X$ vaut
+\begin{equation}
+  f(x) = \frac{1}{x\,\sigma\sqrt{2\pi}}
+  \exp\!\left(-\frac{(\log x-\mu)^2}{2\sigma^2}\right),
+  \qquad x > 0 .
+\end{equation}
+Le facteur $1/x$ ne dépend pas des paramètres : maximiser la vraisemblance revient
+donc à ajuster une loi normale sur $y_i = \log x_i$, d'où
+\begin{equation}
+  \hat{\mu} = \frac{1}{n}\sum_{i=1}^{n} \log x_i,
+  \qquad
+  \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n}\left(\log x_i-\hat{\mu}\right)^2 .
+\end{equation}
+La médiane estimée de $X$ est $e^{\hat{\mu}}$ et sa moyenne estimée
+$e^{\hat{\mu}+\hat{\sigma}^2/2}$.
+
+\paragraph{Quantiles estimés.}
+Soit $z_p=\Phi^{-1}(p)$ le quantile d'ordre $p$ de la loi normale centrée réduite.
+Une fois les paramètres estimés, le quantile d'ordre $p$ de la population vaut
+\begin{align}
+  \hat{x}_p^{\,\text{norm}} &= \hat{\mu}+z_p\,\hat{\sigma}
+  && \text{(loi normale),}\\
+  \hat{x}_p^{\,\text{logn}} &= \exp\!\left(\hat{\mu}+z_p\,\hat{\sigma}\right)
+  && \text{(loi log-normale, paramètres estimés sur le logarithme).}
+\end{align}
+Dans la suite, on utilise $p=0.99$ (une pièce sur 100) et $p=0.999$ (une pièce
+sur 1000, qui correspond au niveau de risque visé), notés $q_{99}$ et $q_{999}$.
+
+Ces quantiles sont des estimations « au mieux » : ils ne tiennent pas compte de
+l'incertitude liée à la petite taille de l'échantillon. Le facteur de tolérance
+de la section suivante répond à cette limite.
+
+Une remarque qualitative aide à lire les figures qui suivent. Pour un échantillon
+resserré et symétrique, les deux lois sont quasiment indiscernables. Pour un
+échantillon dispersé et asymétrique à droite, la loi log-normale (strictement
+positive, à queue haute plus épaisse) fournit en général des quantiles élevés plus
+grands que la loi normale ; c'est également elle qui reproduit le mieux un amas
+de valeurs faibles accompagné de quelques valeurs très élevées.
+
+\subsection{Hypothèse de normalité et facteur de tolérance KTL}
+\label{sec:ktl}
+
+Dans l'hypothèse où l'échantillon est bien décrit par un modèle de loi normale
+$X \sim \mathcal{N}(\mu, \sigma)$, on rappelle la dérivation du facteur dit KTL
+(\textit{K-factor Tolerance Limit}). Ce facteur permet de couvrir un quantile
+$x_p$ de la distribution avec une confiance $\gamma=0.95$. Dans ce rapport, la
+valeur KTL est la limite supérieure ainsi obtenue pour $p=0.999$ : avec un niveau
+de confiance de 95~\%, au plus un composant sur 1000 de la population dépasse
+cette valeur.
+
+\smallskip
+
+Soit $X_1,\dots,X_n$ un échantillon indépendant issu d'une loi normale
+$\mathcal{N}(\mu,\sigma^2)$, où $\mu$ et $\sigma$ sont inconnus. On les estime par
+\begin{equation}
+  \bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i,
+  \qquad
+  S^2 = \frac{1}{n-1}\sum_{i=1}^{n} \left(X_i-\bar{X}\right)^2 .
+\end{equation}
+On cherche une limite supérieure de la forme $U = \bar{X} + k\,S$ telle que, avec un
+niveau de confiance $\gamma$, au moins une proportion $p$ de la population se situe
+en dessous de $U$ :
+\begin{equation}
+  \Pr\Big[\, \Pr\left(X \le U \mid U\right) \ge p \,\Big] = \gamma .
+  \label{eq:tol-def}
+\end{equation}
+La probabilité intérieure (la couverture de $U$) est aléatoire, puisque $U$ est
+calculée à partir de l'échantillon ; la probabilité extérieure $\gamma$ porte sur
+l'échantillonnage répété.
+
+On note $\Phi$ la fonction de répartition de la loi normale centrée réduite et
+$z_p = \Phi^{-1}(p)$. Le quantile d'ordre $p$ de la population est
+$x_p = \mu + z_p\,\sigma$. Comme $\Phi$ est croissante,
+\begin{equation}
+  \Pr\left(X \le U \mid U\right) = \Phi\!\left(\frac{U-\mu}{\sigma}\right) \ge p
+  \quad\Longleftrightarrow\quad
+  U \ge x_p .
+\end{equation}
+La condition~\eqref{eq:tol-def} s'écrit donc $\Pr(U \ge x_p) = \gamma$ : la limite
+de tolérance $U$ n'est rien d'autre qu'une borne supérieure de confiance
+unilatérale, de niveau $\gamma$, pour le quantile $x_p$.
+
+En remplaçant $U$ par $\bar{X} + kS$ et en réarrangeant, on obtient
+\begin{equation}
+  \bar{X} + kS \ge \mu + z_p\sigma
+  \quad\Longleftrightarrow\quad
+  \frac{\sqrt{n}\,(\mu-\bar{X})/\sigma \;+\; z_p\sqrt{n}}{S/\sigma} \le k\sqrt{n} .
+\end{equation}
+Sous l'hypothèse de normalité,
+\begin{equation}
+  Z = \frac{\sqrt{n}\,(\mu-\bar{X})}{\sigma} \sim \mathcal{N}(0,1),
+  \qquad
+  V = \frac{(n-1)\,S^2}{\sigma^2} \sim \chi^2_{n-1},
+\end{equation}
+et $Z$ et $V$ sont indépendantes. Le membre de gauche s'écrit donc
+\begin{equation}
+  T = \frac{Z + \delta}{\sqrt{V/(n-1)}},
+  \qquad \delta = z_p\sqrt{n},
+\end{equation}
+qui suit, par définition, une loi de Student non centrée $t'_{n-1}(\delta)$ à $n-1$
+degrés de liberté et de paramètre de non-centralité $\delta$. Cette loi ne dépend
+ni de $\mu$ ni de $\sigma$.
+
+\subsubsection*{Facteur de tolérance KTL \textit{(K-factor Tolerance Limit)}}
+
+La condition devient \mbox{$\Pr\left(T \le k\sqrt{n}\right) = \gamma$}, d'où
+\begin{equation}
+  k = \frac{1}{\sqrt{n}}\; t'_{n-1,\,\gamma}\!\left(z_p\sqrt{n}\right),
+  \label{eq:k-factor}
+\end{equation}
+où $t'_{\nu,\gamma}(\delta)$ désigne le quantile d'ordre $\gamma$ de la loi de
+Student non centrée. Par symétrie, la limite inférieure $L = \bar{X} - kS$ utilise
+le même facteur $k$.
+% TODO-AUTEUR : les valeurs KTL des tables 6 et suivantes semblent obtenues avec
+% l'écart-type « 1/n » (celui de l'ajustement) au lieu de S (« 1/(n-1) ») utilisé
+% ici. Écart de l'ordre de 3 % (4,14 au lieu de ~4,26 à 5 °C pour le lot 1).
+% À vérifier / harmoniser dans le code de calcul. Voir NOTES_POLISH.md.
+
+\paragraph{Cas particuliers.}
+\begin{itemize}
+  \item Pour $p = 0{,}5$, on a $z_p = 0$ et \eqref{eq:k-factor} se réduit à
+    $k = t_{n-1,\gamma}/\sqrt{n}$ : on retrouve la borne de confiance unilatérale
+    usuelle sur la moyenne (qui est aussi la médiane).
+  \item Lorsque $n \to \infty$, $\bar{X} \to \mu$ et $S \to \sigma$, donc
+    $k \to z_p$ : la limite tend vers le vrai quantile $\mu + z_p\sigma$.
+  \item Pour $n$ fini, $k > z_p$ ; cette marge supplémentaire traduit l'incertitude
+    d'estimation sur $\bar{X}$ et sur $S$, et elle croît rapidement lorsque $n$ est
+    petit ou que $p$ est proche de $1$.
+\end{itemize}
+
+\paragraph{Remarque.}
+La démonstration repose entièrement sur l'hypothèse de normalité (quantile normal,
+loi du $\chi^2$ pour $S^2$, indépendance de $\bar{X}$ et $S$). Le facteur KTL
+n'a donc de sens que si la loi normale décrit correctement l'échantillon ; il
+n'existe pas ici d'équivalent pour la loi log-normale.
+
+La Figure~\ref{fig:k_factor_plot} illustre l'évolution du facteur $k$ avec la taille
+d'échantillon $n$ et la proportion $p$ à couvrir. Elle montre quantitativement le
+coût de la petite taille d'échantillon : pour couvrir $p=0.999$, il faut
+s'éloigner de la moyenne de $k=4.54$ écarts-types pour $n=16$, contre
+$3.09$ écarts-types seulement avec une connaissance parfaite des paramètres
+($n=\infty$). L'axe horizontal est gradué sur les seules valeurs de $p$
+représentées : il n'est pas à l'échelle.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/k_factor_plot.png}
+  \caption{Évolution du facteur $k$ avec la taille d'échantillon $n$ et le quantile
+  $x_p$ à couvrir, avec une confiance $\gamma=0.95$. Par exemple, pour $n=16$
+  points et une couverture souhaitée de $p=0.999$, on a $k=4.54$. L'axe
+  horizontal n'est pas à l'échelle.}
+  \label{fig:k_factor_plot}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Hypothèses de travail}
+\label{sec:hyp}
+
+Les hypothèses à expliciter sont les suivantes.
+
+\paragraph{Hypothèse commune : échantillonnage.} Les individus sont indépendants,
+et tirés au hasard d'un processus de fabrication en série dont ils sont
+représentatifs. Cette hypothèse est le socle de toute extrapolation, y compris
+pour les hypothèses ci-dessous ; elle n'est pas discutée davantage ici.
+
+\paragraph{Axe A : population retenue pour le lot 1.}
+\begin{description}[leftmargin=2.2em,style=sameline]
+  \item[P1] \textbf{Population complète.} Les 16 individus sont retenus. Les cinq
+    individus atypiques (N8, N9, N11, N16, N17) sont considérés comme
+    représentatifs de la production et leurs mesures comme valides.
+  \item[P2] \textbf{Population censurée à droite.} Les cinq individus atypiques
+    sont écartés (11 individus restants), car leur mesure est jugée non valide
+    ou non représentative de la production. Les conclusions ne valent alors que
+    pour la sous-population conservée.
+\end{description}
+
+\paragraph{Axe B : modèle d'extrapolation.}
+\begin{description}[leftmargin=2.2em,style=sameline]
+  \item[M1] \textbf{Loi normale.} Quantiles estimés $q_{99}$ et $q_{999}$ par
+    maximum de vraisemblance.
+  \item[M2] \textbf{Loi log-normale.} Mêmes quantiles, estimés sur le logarithme.
+  \item[M3] \textbf{Loi normale avec marge de confiance (KTL).} Limite de tolérance
+    couvrant $p=0.999$ avec une confiance de $95\,\%$.
+\end{description}
+
+\paragraph{Traitement des valeurs saturées.} Dans toutes les analyses, les valeurs
+saturées à \volts{2.000} sont utilisées telles quelles (Section~\ref{sec:censure}).
+Cette hypothèse transverse est également à valider.
+
+\paragraph{Cas du lot 2 et du courant 145 mA.} Le lot~2 est traité de la même
+façon, en tant que référence de comparaison. Par ailleurs, le lot~1 est
+traité à un second point de fonctionnement, $\Ic=\mamp{145}$, en
+Section~\ref{sec:145}.
+
+\section{Traitement du lot 1}
+\label{sec:lot1}
+
+Cette section applique les outils précédents au lot~1, à $\Ic=\mamp{50}$, en
+considérant successivement la population complète (hypothèse P1) puis la
+population censurée à droite (hypothèse P2). Elle présente enfin une variante
+à $\Ic=\mamp{145}$.
+
+\subsection{Lot 1, avec l'ensemble des échantillons « exploitables » (P1)}
+\label{sec:lot1-all}
+
+La Table~\ref{tab:Lot1_values} donne les valeurs de $\Vcesat$ à $\Ic=\mamp{50}$ pour
+les 16 individus et les quatre températures. Les valeurs au-delà de la limite de
+\volts{1.5} sont en gras ; les cinq individus atypiques sont grisés. On y lit
+directement que :
+\begin{itemize}
+  \item cinq valeurs sont à la limite du dispositif de mesure (\volts{2.000}) : quatre à
+    \degc{5} (N8, N9, N11, N17) et une à \degc{25} (N8) ;
+  \item sept valeurs sur 64 dépassent \volts{1.5} : quatre à \degc{5}, deux à
+    \degc{25}, une à \degc{50}, aucune à \degc{70} ;
+  \item pour les cinq individus atypiques, $\Vcesat$ \emph{décroît} fortement quand la
+    température augmente (N8 : plus de \volts{2} à \degc{5}, \volts{0.46} à \degc{70}),
+    alors que pour les onze autres il varie très peu avec la température.
+\end{itemize}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Valeurs de $\Vcesat$ (V) à $\Ic=\mamp{50}$ pour les 16 individus du lot~1
+  et pour les quatre températures $\thenv$. Gras : valeur supérieure à la limite
+  $\vlim=\volts{1.5}$ ; \volts{2.000} : mesure saturée (valeur vraie $\ge\volts{2}$).
+  Lignes grisées : individus atypiques, écartés dans l'hypothèse P2.}
+  \label{tab:Lot1_values}
+  \small
+  \begin{tabular}{l S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]}
+    \toprule
+    & \multicolumn{4}{c}{$\Vcesat$ (V) à $\Ic=\mamp{50}$, pour $\thenv=$} \\
+    \cmidrule(lr){2-5}
+    Individu & {\degc{5}} & {\degc{25}} & {\degc{50}} & {\degc{70}} \\
+    \midrule
+    N5  & 0.282 & 0.270 & 0.281 & 0.281 \\
+    N6  & 0.249 & 0.231 & 0.264 & 0.267 \\
+    N7  & 0.321 & 0.265 & 0.305 & 0.301 \\
+    \rowcolor{black!10}
+    N8  & \bx{2.000} & \bx{2.000} & 1.090 & 0.460 \\
+    \rowcolor{black!10}
+    N9  & \bx{2.000} & \bx{1.555} & \bx{1.542} & 0.485 \\
+    N10 & 0.347 & 0.272 & 0.312 & 0.307 \\
+    \rowcolor{black!10}
+    N11 & \bx{2.000} & 0.340 & 0.401 & 0.358 \\
+    N12 & 0.292 & 0.253 & 0.291 & 0.290 \\
+    N13 & 0.255 & 0.232 & 0.265 & 0.267 \\
+    N14 & 0.234 & 0.222 & 0.252 & 0.256 \\
+    N15 & 0.322 & 0.266 & 0.304 & 0.301 \\
+    \rowcolor{black!10}
+    N16 & 1.187 & 0.315 & 0.362 & 0.343 \\
+    \rowcolor{black!10}
+    N17 & \bx{2.000} & 0.655 & 0.629 & 0.428 \\
+    N18 & 0.262 & 0.240 & 0.274 & 0.276 \\
+    N19 & 0.235 & 0.224 & 0.254 & 0.258 \\
+    N20 & 0.294 & 0.257 & 0.293 & 0.293 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La Figure~\ref{fig:fit_all_spec_lot1} montre l'ajustement des deux lois (normale
+en trait plein, log-normale en tirets) sur l'échantillon de $n=16$ individus, pour
+chaque température. Chaque croix en bas de graphique est la valeur mesurée sur un
+individu. Les traits verticaux donnent les quantiles estimés de la population :
+$q_{99}$ (en noir), $q_{999}$ (en magenta), et la valeur KTL (en rouge). Les
+traits pleins correspondent à la loi normale, les traits en tirets à la loi
+log-normale (ils sont parfois invisibles, car situés plus loin sur l'axe
+horizontal). L'ensemble des valeurs chiffrées est repris dans la
+Table~\ref{tab:all_synth}.
+
+À \degc{5}, l'ajustement illustre bien la difficulté du jeu de données. La loi
+normale est centrée à \volts{0.77} avec un écart-type du même ordre : elle est très
+étalée, attribue de la probabilité à des valeurs négatives, et ne reproduit pas
+l'amas des valeurs faibles. La loi log-normale épouse mieux cet amas, mais au prix
+d'une queue très épaisse. Les quantiles estimés sont très élevés : $q_{99}$ de
+\volts{2.50} (normale) à \volts{3.86} (log-normale), $q_{999}$ de \volts{3.07} à
+\volts{7.56}, et KTL de \volts{4.14}. À \degc{70}, au contraire, la dispersion est
+faible et tous les quantiles restent inférieurs à \volts{0.65}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[height=0.62\textheight,keepaspectratio]{figures/fits_all_specimens.png}
+  \caption{Ajustement des lois normale (trait plein) et log-normale (tirets) sur
+  $\Vcesat$ à $\Ic=\mamp{50}$ pour les quatre températures et l'ensemble des 16
+  individus du lot~1. Croix : valeurs mesurées. Traits verticaux : $q_{99}$
+  (noir), $q_{999}$ (magenta) et valeur KTL (rouge).}
+  \label{fig:fit_all_spec_lot1}
+\end{figure}
+
+\paragraph{Conclusion sous l'hypothèse P1.} Sur la population complète, la
+spécification $\volts{1.5}$ n'est pas tenue à \degc{5} ni à \degc{25}, quel que soit
+le modèle (M1, M2 ou M3). À \degc{50}, les quantiles $q_{99}$ restent
+inférieurs à la limite, mais le niveau de risque visé ($p=0.999$) est
+dépassé de justesse en loi normale (\volts{1.53}) et plus nettement en loi
+log-normale (\volts{1.87}) et avec la valeur KTL (\volts{2.03}). À \degc{70}, la
+spécification est tenue avec une marge confortable (valeurs inférieures à
+\volts{0.65}).
+
+Trois précisions s'imposent. Premièrement, ce constat ne dépend d'aucun modèle de
+distribution : à \degc{5}, 4 individus sur 16 (soit $25\,\%$) dépassent déjà la
+limite, et même la borne basse de l'intervalle de confiance à 95~\% de cette
+proportion ($\approx 7\,\%$) est très supérieure au niveau de risque visé
+($0.1\,\%$). Deuxièmement, de nombreuses valeurs estimées sont supérieures à
+$\vmax=\volts{2}$, voire à \volts{7} : elles n'ont pas de sens physique
+comme prédiction de mesure, et sont à lire comme l'indication que la
+loi ajustée est mal adaptée à un échantillon formé de deux groupes. Troisièmement,
+la saturation à \volts{2} étant ignorée, ces quantiles sont probablement
+sous-estimés.
+
+\FloatBarrier
+
+\subsection{Lot 1, en écartant certains échantillons (P2)}
+\label{sec:lot1-11}
+
+On répète l'exercice en écartant les individus que l'on estime « problématiques »
+ou dont on peut faire l'hypothèse qu'ils ne sont pas conformes
+(\textit{a priori}) à ce que l'on attend à l'issue de l'essai d'irradiation. Sur la
+Figure~\ref{fig:pop_all_specimens}, le comportement de ces individus (N8, N9, N11,
+N16 et N17) semble s'écarter du « reste » de la population.
+
+\paragraph{Éléments en faveur d'une sous-population distincte.} Plusieurs
+observations vont dans ce sens :
+\begin{itemize}
+  \item ces cinq individus se détachent des autres dans la Figure~\ref{fig:pop_all_specimens} ;
+  \item ce sont aussi les cinq individus les plus défavorables à $\Ic=\mamp{145}$
+    (Figure~\ref{fig:pop_all_specimens_145mA}) : le classement est donc cohérent d'un
+    point de courant à l'autre ;
+  \item avant irradiation, tous les individus se comportent de façon quasiment
+    identique (Figure~\ref{fig:Spec_Vcesat_Ic}) : ce comportement n'apparaît qu'à
+    l'issue de l'essai ;
+  \item leur évolution avec la température est différente de celle des autres
+    individus (Section~\ref{sec:lot1-all}).
+\end{itemize}
+
+\paragraph{Ce que ces éléments ne permettent pas de trancher.} Ces
+éléments montrent que ces individus forment un groupe distinct. Ils ne disent pas
+\emph{pourquoi}. Deux lectures sont possibles : (i) un problème sur la mesure
+elle-même, propre à ces individus ou à leur mise en œuvre, auquel cas les écarter
+est légitime ; (ii) une vraie sous-population, par exemple un individu plus
+sensible à l'irradiation, auquel cas ils sont représentatifs d'une fraction de la
+production, et les écarter est optimiste. C'est précisément la question soumise à
+l'expert en Section~\ref{sec:decision}. On note que N16, non saturé et inférieur à la
+limite, est le moins atypique des cinq ; son exclusion est la plus discutable.
+
+La Table~\ref{tab:Lot1_values_11} donne les valeurs des 11 individus restants.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Valeurs de $\Vcesat$ (V) à $\Ic=\mamp{50}$ pour les 11 individus du lot~1
+  conservés dans l'hypothèse P2, pour les quatre températures $\thenv$.}
+  \label{tab:Lot1_values_11}
+  \small
+  \begin{tabular}{l S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]}
+    \toprule
+    & \multicolumn{4}{c}{$\Vcesat$ (V) à $\Ic=\mamp{50}$, pour $\thenv=$} \\
+    \cmidrule(lr){2-5}
+    Individu & {\degc{5}} & {\degc{25}} & {\degc{50}} & {\degc{70}} \\
+    \midrule
+    N5  & 0.282 & 0.270 & 0.281 & 0.281 \\
+    N6  & 0.249 & 0.231 & 0.264 & 0.267 \\
+    N7  & 0.321 & 0.265 & 0.305 & 0.301 \\
+    N10 & 0.347 & 0.272 & 0.312 & 0.307 \\
+    N12 & 0.292 & 0.253 & 0.291 & 0.290 \\
+    N13 & 0.255 & 0.232 & 0.265 & 0.267 \\
+    N14 & 0.234 & 0.222 & 0.252 & 0.256 \\
+    N15 & 0.322 & 0.266 & 0.304 & 0.301 \\
+    N18 & 0.262 & 0.240 & 0.274 & 0.276 \\
+    N19 & 0.235 & 0.224 & 0.254 & 0.258 \\
+    N20 & 0.294 & 0.257 & 0.293 & 0.293 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La Figure~\ref{fig:pop_11_specimens} reprend la représentation ordonnée sans les
+cinq individus : les valeurs forment un seul amas compact, bien en deçà de la
+limite de \volts{1.5}. La Figure~\ref{fig:fit_11_spec_lot1} montre les ajustements
+correspondants. Avec ces 11 individus, la population est beaucoup moins dispersée
+(écarts-types de \volts{0.02} à \volts{0.04}) et les ajustements sont beaucoup
+plus stables : les lois normale et log-normale sont presque superposées, et les
+quantiles sont très proches quel que soit le modèle.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/pop_11_specimens.png}
+  \caption{Répartition ordonnée des valeurs de $\Vcesat$ à $\Ic=\mamp{50}$ pour le
+  lot~1 privé des individus N8, N9, N11, N16 et N17 (11 individus restants).
+  Tirets verticaux : limite $\vlim=\volts{1.5}$.}
+  \label{fig:pop_11_specimens}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[height=0.62\textheight,keepaspectratio]{figures/fits_11_specimens.png}
+  \caption{Ajustement des lois normale (trait plein) et log-normale (tirets) sur
+  $\Vcesat$ à $\Ic=\mamp{50}$ pour les quatre températures et les 11 individus
+  conservés du lot~1. Mêmes conventions que la
+  Figure~\ref{fig:fit_all_spec_lot1} ; l'échelle horizontale est plus resserrée.}
+  \label{fig:fit_11_spec_lot1}
+\end{figure}
+
+\paragraph{Conclusion sous l'hypothèse P2.} Sur la population censurée, tous les
+quantiles estimés restent inférieurs ou égaux à \volts{0.41} (M1 et M2) et la valeur
+KTL ne dépasse pas \volts{0.46}, soit une marge d'au moins un facteur $3$ par
+rapport à la limite de \volts{1.5}. Cette stabilité doit cependant être
+interprétée avec prudence : elle résulte en partie de la sélection, qui retire
+par construction la queue haute de l'échantillon. Si les cinq individus écartés sont
+représentatifs de la production, la proportion de pièces hors limite à \degc{5} est
+de l'ordre de $4/16$ et non de $1/1000$ : l'hypothèse P2 aurait alors fortement
+sous-estimé le risque.
+
+\FloatBarrier
+
+\subsection{Lot 1, à $\Ic=\mamp{145}$ plutôt qu'à $\mamp{50}$}
+\label{sec:145}
+
+Une variante consiste à évaluer la même spécification de $\volts{1.5}$ à un autre
+point de fonctionnement, $\Ic=\mamp{145}$. Ce point est pertinent si l'usage réel
+de l'objet correspond plutôt à ce courant.
+% TODO-AUTEUR : préciser pourquoi 145 mA (point de fonctionnement réel de
+% l'application ? autre exigence ?) et si la limite de 1,5 V s'applique bien à ce
+% courant.
+À ce courant, on se situe plus près du minimum des courbes $\Vcesat(\Ic)$ de la
+Figure~\ref{fig:Spec_Vcesat_Ic}, c'est-à-dire dans une zone où la tension de
+saturation est moins sensible au courant. Surtout, \emph{aucune mesure n'est
+saturée} : la valeur maximale observée est voisine de \volts{1.5} (individu N9 à
+\degc{5}). Le jeu de données est donc complet, et la question de la censure par le
+dispositif de mesure ne se pose plus.
+
+La Figure~\ref{fig:pop_all_specimens_145mA} montre la répartition ordonnée des
+valeurs à \mamp{145} pour les 16 individus. On y retrouve le même groupe de cinq
+individus parmi les plus défavorables, mais l'écart avec le reste de la population
+est nettement moins marqué qu'à \mamp{50}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/pop_all_specimens_145mA.png}
+  \caption{Répartition ordonnée des valeurs de $\Vcesat$ à $\Ic=\mamp{145}$ pour les
+  16 individus du lot~1, pour quatre températures. Tirets verticaux : limite
+  $\vlim=\volts{1.5}$.}
+  \label{fig:pop_all_specimens_145mA}
+\end{figure}
+
+La Figure~\ref{fig:fits_all_specimens_145mA} donne les ajustements des lois
+normale et log-normale. À \degc{25}, \degc{50} et \degc{70}, tous les quantiles
+estimés restent inférieurs à \volts{1.31} : la limite est respectée dans
+tous les cas, y compris avec la valeur KTL. Seule la température de \degc{5} reste
+critique : $q_{99}$ est inférieur à la limite (\volts{1.33} en loi normale,
+\volts{1.44} en loi log-normale), mais $q_{999}$ la dépasse
+(\volts{1.57} en loi normale, \volts{2.00} en loi log-normale) ainsi que la valeur
+KTL (\volts{2.03}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[height=0.62\textheight,keepaspectratio]{figures/fits_all_specimens_145mA.png}
+  \caption{Ajustement des lois normale (trait plein) et log-normale (tirets) sur
+  $\Vcesat$ à $\Ic=\mamp{145}$ pour les quatre températures et tous les individus du
+  lot~1. Mêmes conventions que la Figure~\ref{fig:fit_all_spec_lot1}.}
+  \label{fig:fits_all_specimens_145mA}
+\end{figure}
+
+En résumé, la variante à \mamp{145} atténue fortement le problème, sans le
+supprimer à \degc{5}, et l'absence de saturation rend les chiffres directement
+exploitables.
+
+\section{Traitement du lot 2}
+\label{sec:lot2}
+
+Afin de nourrir la réflexion sur l'acceptabilité des individus dont la conformité
+de la mesure est, tout au moins, soumise à caution, on présente des analyses et
+des visualisations équivalentes sur un second échantillon, le lot~2 ($n=15$
+individus). Rappelons qu'il s'agit d'un composant de même type que celui du lot~1,
+mais pas nécessairement de même génération ni de même conception (Section~\ref{sec:donnees}).
+Pour ce lot, on ne constate pas ce qui pourrait être interprété, dans le cas du
+premier jeu, comme « deux sous-populations ».
+
+La Figure~\ref{fig:Spec_Vcesat_Ic_lot2} présente les mesures de caractérisation du
+lot~2, avec les mêmes conventions que la Figure~\ref{fig:Spec_Vcesat_Ic}. La
+dispersion entre individus après irradiation est beaucoup plus faible : à
+\mamp{50}, la bande min--max reste nettement en dessous de la limite de
+\volts{1.5}, et ne touche pas le plateau de saturation. On remarque également
+que le courant de \mamp{50} se situe au voisinage du minimum des courbes moyennes,
+et non sur leur flanc descendant comme pour le lot~1 aux basses températures.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/Spec_Vcesat_Ic_lot2.png}
+  \caption{Mesures de caractérisation du lot~2, $\Vcesat=f(\Ic,\thenv)$. Premier
+  critère de spécification : $\Vcesat<\volts{1.5}$ à $\Ic=\mamp{50}$. Mêmes
+  conventions que la Figure~\ref{fig:Spec_Vcesat_Ic}.}
+  \label{fig:Spec_Vcesat_Ic_lot2}
+\end{figure}
+
+La Figure~\ref{fig:pop_lot2_all_specimens} montre la répartition ordonnée des
+valeurs à \mamp{50}. Elles forment une distribution continue, sans rupture, entre
+\volts{0.2} et \volts{0.5} environ, bien en dessous de la limite. La
+Table~\ref{tab:Lot2_values} donne les valeurs pour les 15 individus du lot~2.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/pop_lot2_all_specimens.png}
+  \caption{Répartition ordonnée des valeurs de $\Vcesat$ à $\Ic=\mamp{50}$ pour les
+  15 individus du lot~2, pour quatre températures. Tirets verticaux : limite
+  $\vlim=\volts{1.5}$.}
+  \label{fig:pop_lot2_all_specimens}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Valeurs de $\Vcesat$ (V) à $\Ic=\mamp{50}$ pour les 15 individus du lot~2
+  et pour les quatre températures $\thenv$.}
+  \label{tab:Lot2_values}
+  \small
+  \begin{tabular}{l S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]}
+    \toprule
+    & \multicolumn{4}{c}{$\Vcesat$ (V) à $\Ic=\mamp{50}$, pour $\thenv=$} \\
+    \cmidrule(lr){2-5}
+    Individu & {\degc{5}} & {\degc{25}} & {\degc{50}} & {\degc{70}} \\
+    \midrule
+    N5  & 0.410 & 0.429 & 0.443 & 0.449 \\
+    N6  & 0.432 & 0.448 & 0.459 & 0.463 \\
+    N7  & 0.289 & 0.299 & 0.339 & 0.352 \\
+    N8  & 0.337 & 0.341 & 0.385 & 0.396 \\
+    N9  & 0.316 & 0.342 & 0.383 & 0.386 \\
+    N10 & 0.241 & 0.262 & 0.296 & 0.306 \\
+    N11 & 0.247 & 0.265 & 0.304 & 0.312 \\
+    N12 & 0.211 & 0.228 & 0.260 & 0.269 \\
+    N13 & 0.233 & 0.253 & 0.287 & 0.296 \\
+    N14 & 0.245 & 0.264 & 0.302 & 0.311 \\
+    N15 & 0.244 & 0.263 & 0.301 & 0.310 \\
+    N16 & 0.265 & 0.286 & 0.326 & 0.334 \\
+    N17 & 0.283 & 0.304 & 0.347 & 0.354 \\
+    N18 & 0.288 & 0.307 & 0.353 & 0.361 \\
+    N19 & 0.288 & 0.306 & 0.352 & 0.360 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La Figure~\ref{fig:fits_lot2_all_specimens} donne les ajustements. Les lois
+normale et log-normale sont très proches l'une de l'autre, et les quantiles
+estimés restent compris entre \volts{0.43} et \volts{0.55}, la valeur KTL entre
+\volts{0.57} et \volts{0.60} : la spécification est respectée avec une marge d'un
+facteur $2.5$ au moins, quel que soit le modèle.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[height=0.62\textheight,keepaspectratio]{figures/fits_lot2_all_specimens.png}
+  \caption{Ajustement des lois normale (trait plein) et log-normale (tirets) sur
+  $\Vcesat$ à $\Ic=\mamp{50}$ pour les quatre températures et tous les individus du
+  lot~2. Mêmes conventions que la Figure~\ref{fig:fit_all_spec_lot1}.}
+  \label{fig:fits_lot2_all_specimens}
+\end{figure}
+
+\subsection{Comparaison des lots}
+\label{sec:comparaison}
+
+La Table~\ref{tab:desc} compare les statistiques descriptives de $\Vcesat$ à
+\mamp{50} pour le lot~1 complet, le lot~1 censuré (11 individus) et le lot~2.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Moyenne et écart-type empirique ($n-1$) de $\Vcesat$ (V) à $\Ic=\mamp{50}$,
+  pour le lot~1 complet (P1), le lot~1 censuré (P2) et le lot~2. Calculs
+  effectués à partir des valeurs des Tables~\ref{tab:Lot1_values},
+  \ref{tab:Lot1_values_11} et~\ref{tab:Lot2_values} ; les valeurs
+  saturées du lot~1 sont prises à \volts{2}.}
+  \label{tab:desc}
+  \small
+  \begin{tabular}{l S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]}
+    \toprule
+    & \multicolumn{4}{c}{Moyenne (V)} & \multicolumn{4}{c}{Écart-type (V)} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+    $\thenv$ & {\degc{5}} & {\degc{25}} & {\degc{50}} & {\degc{70}} &
+      {\degc{5}} & {\degc{25}} & {\degc{50}} & {\degc{70}} \\
+    \midrule
+    Lot 1, complet (16)  & 0.767 & 0.475 & 0.445 & 0.323 & 0.769 & 0.525 & 0.362 & 0.073 \\
+    Lot 1, censuré (11)  & 0.281 & 0.248 & 0.281 & 0.282 & 0.038 & 0.019 & 0.021 & 0.018 \\
+    Lot 2 (15)           & 0.289 & 0.306 & 0.342 & 0.351 & 0.063 & 0.062 & 0.056 & 0.055 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Plusieurs enseignements s'en dégagent.
+\begin{itemize}
+  \item Les 11 individus conservés du lot~1 ne sont pas plus dispersés que le lot~2
+    (ils le sont même moins). Ce n'est donc pas la dispersion de ce sous-groupe qui
+    est en cause : ce sont les cinq autres individus qui se distinguent.
+  \item Les deux lots n'ont pas la même évolution avec la température : pour le
+    lot~2, $\Vcesat$ augmente avec la température, alors que pour les 11
+    individus conservés du lot~1 il varie peu. Les cinq individus atypiques,
+    pour lesquels $\Vcesat$ diminue fortement avec la température, ont un
+    comportement qui ne ressemble à aucun des deux.
+  \item Le lot~2 montre qu'un composant voisin, soumis à un essai comparable, peut
+    sortir de l'irradiation avec une distribution compacte et sans queue haute.
+    Ce constat est un élément de plausibilité en faveur de l'hypothèse P2.
+    Il ne la démontre toutefois pas : le lot~2 pouvant différer par sa génération
+    et sa conception, l'absence d'individus atypiques dans ce lot ne prouve pas
+    qu'il n'y en ait pas dans la production du lot~1.
+\end{itemize}
+
+\FloatBarrier
+
+\section{Autres critères spécifiés}
+\label{sec:autres}
+
+On présente ici la visualisation associée aux trois autres spécifications.
+Pour ces critères, aucune analyse statistique d'extrapolation n'est conduite à
+ce stade : on constate directement sur les courbes une marge par rapport à la
+limite, nettement plus grande que pour $\Vcesat$ (sauf cas signalé ci-dessous). Les
+lectures indiquées sont graphiques et approximatives.
+
+\paragraph{Second critère : $h_{fe}(\Ic=\mamp{100})>10$.}
+La Figure~\ref{fig:Spec_Hfe_Ic} montre le gain en courant $h_{fe}$ en fonction de $\Ic$
+(échelles logarithmiques). Avant irradiation, $h_{fe}$ est de l'ordre de plusieurs
+centaines ; après irradiation, il est fortement réduit. À $\Ic=\mamp{100}$, les
+courbes de tous les individus irradiés restent comprises entre $20$ et $35$
+environ, soit au moins deux fois la limite de $10$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/Spec_Hfe_Ic.png}
+  \caption{Second critère de spécification : $h_{fe}(\Ic=\mamp{100})>10$. Individus
+  irradiés en bas, non irradiés en haut. Ligne horizontale en tirets : limite $10$ ;
+  ligne verticale en pointillés : $\Ic=\mamp{100}$.}
+  \label{fig:Spec_Hfe_Ic}
+\end{figure}
+
+\paragraph{Troisième critère : $\Ic(V_{be}=\volts{0.8})>\mamp{50}$.}
+La Figure~\ref{fig:Spec_Ic_Vbe} montre le courant $\Ic$ en fonction de la tension
+$V_{be}$. Après irradiation, les courbes se décalent vers la droite : pour obtenir
+un même courant, il faut une tension $V_{be}$ plus élevée, et ce décalage est
+d'autant plus fort que la température est basse. À \degc{25} et au-delà, la
+courbe moyenne passe nettement au-dessus de la limite de \mamp{50} à
+$V_{be}=\volts{0.8}$. En revanche, \textbf{à \degc{5}, la courbe moyenne
+croise la limite pratiquement à $V_{be}=\volts{0.8}$ : la marge est quasi nulle}. Ce
+critère est donc moins confortable que les deux autres à basse température, et
+mériterait une analyse individu par individu à \degc{5}.
+% TODO-AUTEUR : lecture graphique à confirmer. La courbe moyenne à 5 °C semble
+% croiser les 50 mA à Vbe ~ 0,8 V : l'affirmation initiale « marge plus grande »
+% ne semble pas valable pour ce critère à cette température.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/Spec_Ic_Vbe.png}
+  \caption{Troisième critère de spécification : $\Ic(V_{be}=\volts{0.8})>\mamp{50}$.
+  Individus non irradiés : lignes en pointillés, à gauche. Individus irradiés :
+  à droite, moyenne en trait plein et intervalle min--max en bande colorée.
+  Ligne horizontale en tirets : limite de \mamp{50} ; ligne verticale en
+  pointillés : $V_{be}=\volts{0.8}$.}
+  \label{fig:Spec_Ic_Vbe}
+\end{figure}
+
+\paragraph{Quatrième critère : $\Ic(V_{ce}=\volts{1})>\mamp{50}$.}
+La Figure~\ref{fig:Spec_Ic_Vce} montre le courant $\Ic$ en fonction de la tension
+$V_{ce}$. Après irradiation, le courant à $V_{ce}=\volts{1}$ est fortement réduit par
+rapport aux individus non irradiés (environ \mamp{600} avant, entre \mamp{90} et
+\mamp{160} après, selon les individus et la température), mais reste de l'ordre
+de deux fois la limite de \mamp{50} ou plus.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/Spec_Ic_Vce.png}
+  \caption{Quatrième critère de spécification : $\Ic(V_{ce}=\volts{1})>\mamp{50}$.
+  Individus non irradiés : lignes en pointillés, en haut. Individus irradiés : en
+  bas, moyenne en trait plein et intervalle min--max en bande colorée.
+  Ligne horizontale en tirets : limite de \mamp{50} ; ligne verticale en
+  pointillés : $V_{ce}=\volts{1}$.}
+  \label{fig:Spec_Ic_Vce}
+\end{figure}
+
+\FloatBarrier
 
 \section{Synthèse quantitative : lots et hypothèses}
+\label{sec:synthese}
 
+La Table~\ref{tab:all_synth} rassemble les résultats chiffrés de toutes les
+analyses de $\Vcesat$ : lot~1 complet à \mamp{50} (P1), lot~1 censuré à \mamp{50} (P2),
+lot~1 complet à \mamp{145} et lot~2 à \mamp{50}. Pour chaque température, elle
+donne :
+\begin{itemize}
+  \item les quantiles $q_{99}$ et $q_{999}$ estimés par ajustement d'une loi
+    normale (M1) puis log-normale (M2) ;
+  \item la valeur KTL (M3), limite de tolérance couvrant $p=0.999$ avec une
+    confiance de $95\,\%$.
+\end{itemize}
+Les cellules en couleur sont celles qui dépassent la limite $\vlim=\volts{1.5}$.
+Au cours du traitement statistique, il n'est pas tenu compte de la borne
+supérieure de la mesure $\vmax=\volts{2}$ ; la spécification initiale reste
+$\Vcesat(\Ic)<\vlim=\volts{1.5}$.
 
-	\begin{table}[htbp]
-	\caption{Table de synthèse pour les différents lots et regroupant les différentes hypothèses de traitement (condition spécifiée $I_c$, censure, quantiles et valeur KTL). Notons qu'au cours du traitement statistique des données disponibles, il n'est pas tenu compte de la borne supérieure de la mesure $v_{max}=2V$. Rappelons que la spécification initiale est $V_{cesat}(I_c)<v_{lim}=1.5V$.}
-	\label{tab:all_synth}
-	\begin{tabular}{p{2cm}p{2cm}p{2cm}p{2cm}p{2cm}p{2cm}}
-	\toprule
-	\multicolumn{6}{c}{Lot 1 à $I_c=50mA$ (16 individus)} \\
-	\hline
-	$\theta_{env}$ & $q_{99,\text{norm}}$ & $q_{999,\text{norm}}$ &
-	 $q_{99,\text{logn}}$ & $q_{999,\text{logn}}$ & KTL \\
-	\hline
-	5°C & 2.500 & 3.070 & 3.860 & 7.560 & 4.140 \\
-	25°C & 1.660 & 2.050 & 1.630 & 2.710 & 2.780 \\
-	50°C & 1.260 & 1.530 & 1.260 & 1.870 & 2.030 \\
-	70°C & 0.490 & 0.540 & 0.500 & 0.580 & 0.640 \\
-	\hline
-	\multicolumn{6}{c}{Lot 1 à $I_c=50mA$ (11 individus, \textbf{! lot censuré à droite !})} \\
-	\hline
-	$\theta_{env}$ & $q_{99,\text{norm}}$ & $q_{999,\text{norm}}$ &
-	 $q_{99,\text{logn}}$ & $q_{999,\text{logn}}$ & KTL \\
-	\hline
-	5°C & 0.370 & 0.390 & 0.370 & 0.410 & 0.460 \\
-	25°C & 0.290 & 0.300 & 0.290 & 0.310 & 0.340 \\
-	50°C & 0.330 & 0.340 & 0.330 & 0.350 & 0.380 \\
-	70°C & 0.320 & 0.330 & 0.320 & 0.340 & 0.370 \\
-	\hline
-	\multicolumn{6}{c}{Lot 1 à \textbf{$I_c=145mA$} (16 individus)} \\
-	\hline
-	$\theta_{env}$ & $q_{99,\text{norm}}$ & $q_{999,\text{norm}}$ &
-	 $q_{99,\text{logn}}$ & $q_{999,\text{logn}}$ & KTL \\
-	\hline
-	5°C & 1.330 & 1.570 & 1.440 & 2.000 & 2.030 \\
-	25°C & 0.880 & 1.010 & 0.930 & 1.170 & 1.250 \\
-	50°C & 0.950 & 1.070 & 1.010 & 1.230 & 1.310 \\
-	70°C & 0.890 & 1.000 & 0.940 & 1.110 & 1.200 \\
-	\hline
-	\multicolumn{6}{c}{\textbf{Lot 2} à $I_c=50mA$ (15 individus)} \\
-	\hline
-	$\theta_{env}$ & $q_{99,\text{norm}}$ & $q_{999,\text{norm}}$ &
-	 $q_{99,\text{logn}}$ & $q_{999,\text{logn}}$ & KTL \\
-	\hline
-	5°C & 0.430 & 0.480 & 0.450 & 0.520 & 0.570 \\
-	25°C & 0.450 & 0.490 & 0.460 & 0.530 & 0.580 \\
-	50°C & 0.470 & 0.510 & 0.480 & 0.540 & 0.590 \\
-	70°C & 0.470 & 0.510 & 0.490 & 0.550 & 0.600 \\
-	\bottomrule
-	\end{tabular}
-	\end{table}
+\begin{table}[!htbp]
+  \centering
+  \caption{Table de synthèse pour les différents lots et regroupant les
+  différentes hypothèses de traitement (condition d'usage $\Ic$, censure,
+  quantiles et valeur KTL), en volts. Fond coloré : valeur supérieure à la limite
+  $\vlim=\volts{1.5}$. Le lot~1 censuré à \mamp{50} (11 individus) décrit uniquement
+  la sous-population conservée.}
+  \label{tab:all_synth}
+  \small
+  \begin{tabular}{@{}l S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]@{}}
+    \toprule
+    & \multicolumn{2}{c}{Loi normale (M1)} & \multicolumn{2}{c}{Loi log-normale (M2)} & {KTL (M3)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+    $\thenv$ & {$q_{99}$} & {$q_{999}$} & {$q_{99}$} & {$q_{999}$} & {$p=0.999$} \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textbf{Lot 1 à $\Ic=\mamp{50}$ (16 individus, P1)}} \\
+    \degc{5}  & \hi{2.500} & \hi{3.070} & \hi{3.860} & \hi{7.560} & \hi{4.140} \\
+    \degc{25} & \hi{1.660} & \hi{2.050} & \hi{1.630} & \hi{2.710} & \hi{2.780} \\
+    \degc{50} & 1.260 & \hi{1.530} & 1.260 & \hi{1.870} & \hi{2.030} \\
+    \degc{70} & 0.490 & 0.540 & 0.500 & 0.580 & 0.640 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textbf{Lot 1 à $\Ic=\mamp{50}$ (11 individus, lot censuré à droite, P2)}} \\
+    \degc{5}  & 0.370 & 0.390 & 0.370 & 0.410 & 0.460 \\
+    \degc{25} & 0.290 & 0.300 & 0.290 & 0.310 & 0.340 \\
+    \degc{50} & 0.330 & 0.340 & 0.330 & 0.350 & 0.380 \\
+    \degc{70} & 0.320 & 0.330 & 0.320 & 0.340 & 0.370 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textbf{Lot 1 à $\Ic=\mamp{145}$ (16 individus)}} \\
+    \degc{5}  & 1.330 & \hi{1.570} & 1.440 & \hi{2.000} & \hi{2.030} \\
+    \degc{25} & 0.880 & 1.010 & 0.930 & 1.170 & 1.250 \\
+    \degc{50} & 0.950 & 1.070 & 1.010 & 1.230 & 1.310 \\
+    \degc{70} & 0.890 & 1.000 & 0.940 & 1.110 & 1.200 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textbf{Lot 2 à $\Ic=\mamp{50}$ (15 individus)}} \\
+    \degc{5}  & 0.430 & 0.480 & 0.450 & 0.520 & 0.570 \\
+    \degc{25} & 0.450 & 0.490 & 0.460 & 0.530 & 0.580 \\
+    \degc{50} & 0.470 & 0.510 & 0.480 & 0.540 & 0.590 \\
+    \degc{70} & 0.470 & 0.510 & 0.490 & 0.550 & 0.600 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-\section{Visualisation des autres critères spécifiés}
+\paragraph{Lecture de la table.} Quatre enseignements se dégagent.
+\begin{enumerate}
+  \item \textbf{La conclusion dépend avant tout du choix de population (P1 ou P2),
+    très peu du modèle d'extrapolation.} Avec P1, le dépassement a lieu à \degc{5}
+    et \degc{25}, et pour le niveau $p=0.999$ à \degc{50}, quel que soit le modèle.
+    Avec P2, il n'y a aucun dépassement quel que soit le modèle.
+  \item \textbf{Le choix du modèle (M1, M2, M3) n'a d'influence que sur l'ampleur de
+    l'écart à la limite}, très forte sur la population complète (le $q_{999}$ de
+    \degc{5} va de \volts{3.07} à \volts{7.56}), et modérée sur les populations
+    compactes (moins de \volts{0.1} d'écart entre M1 et M2 pour P2 et pour le lot~2).
+  \item \textbf{La marge de confiance (M3) a un coût différent selon la population.}
+    Sur les populations compactes (P2, lot~2), elle ajoute de l'ordre de
+    \volts{0.04} à \volts{0.09} aux quantiles $q_{999}$ ; elle y est sans
+    conséquence sur la conclusion.
+  \item \textbf{La population complète à \mamp{145} ne dépasse la limite qu'à \degc{5}},
+    et uniquement pour le niveau $p=0.999$.
+\end{enumerate}
+% TODO-AUTEUR : si le calcul KTL est corrigé (écart-type 1/(n-1), voir
+% NOTES_POLISH.md), les valeurs KTL de cette table sont à mettre à jour.
 
-Ci-dessous, on retrouve la visualisation associée à deux autres spécifications jugées "moins critiques" en l'état, car on y constate une marge plus grande par rapport au risque de non-conformité.
+\FloatBarrier
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.7\textwidth]{figures/Spec_Hfe_Ic.png}
-\caption{Second critère de spécification : $H_{fe}(I_c=100mA)>10$. Echantillons irradiés en bas, non-irradiés en haut.}
-\label{fig:Spec_Hfe_Ic}
-\end{figure}
+\section{Hypothèses, risques et décisions attendues}
+\label{sec:decision}
 
+Cette dernière section reformule les résultats en termes de décision. Pour chaque
+hypothèse de travail, elle indique la conclusion qui en découle et le risque
+associé à la retenir : ce qu'on perd si elle est fausse. Elle se termine par les
+points sur lesquels l'avis de l'expert du domaine est nécessaire, car les données
+seules ne permettent pas de les trancher.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.7\textwidth]{figures/Spec_Ic_Vbe.png}
-\caption{Troisième critère de spécification : $I_c(V_{be}=0.8V)>50mA$. Echantillons non-irradiés en ligne pointillée à gauche, échantillons irradiés à droite en ligne solide (moyenne) et intervalle min-max. }
-\label{fig:Spec_Ic_Vbe}
-\end{figure}
+\subsection{Conclusions associées à chaque hypothèse}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.7\textwidth]{figures/Spec_Ic_Vce.png}
-\caption{Quatrième critère de spécification : $I_c(V_{ce}=1V)>50mA$. Echantillons non-irradiés en ligne pointillée en haut, échantillons irradiés à droite en ligne solide (moyenne) et intervalle min-max.}
-\label{fig:Spec_Ic_Vce}
-\end{figure}
+La Table~\ref{tab:concl} reprend, pour $\Ic=\mamp{50}$, le quantile au niveau de
+risque visé ($p=0.999$) pour chaque combinaison de population et de modèle. C'est
+ce chiffre qui est à comparer à la limite de \volts{1.5}.
 
+\begin{table}[!htbp]
+  \centering
+  \caption{Conclusions, à $\Ic=\mamp{50}$, selon la population retenue (axe A) et le
+  modèle d'extrapolation (axe B). Valeurs en volts au niveau $p=0.999$ ($q_{999}$ pour
+  M1 et M2, valeur KTL pour M3) ; fond coloré : supérieur à $\vlim=\volts{1.5}$.}
+  \label{tab:concl}
+  \small\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}l l S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] l@{}}
+    \toprule
+    Population & Modèle & {\degc{5}} & {\degc{25}} & {\degc{50}} & {\degc{70}} & Spécification \\
+    \midrule
+    P1 (16) & M1 normale     & \hi{3.070} & \hi{2.050} & \hi{1.530} & 0.540 & non tenue à 5, 25 et \qty{50}{\celsius} \\
+    P1 (16) & M2 log-normale & \hi{7.560} & \hi{2.710} & \hi{1.870} & 0.580 & non tenue à 5, 25 et \qty{50}{\celsius} \\
+    P1 (16) & M3 KTL         & \hi{4.140} & \hi{2.780} & \hi{2.030} & 0.640 & non tenue à 5, 25 et \qty{50}{\celsius} \\
+    \midrule
+    P2 (11) & M1 normale     & 0.390 & 0.300 & 0.340 & 0.330 & tenue ($\ge 3.8\times$) \\
+    P2 (11) & M2 log-normale & 0.410 & 0.310 & 0.350 & 0.340 & tenue ($\ge 3.6\times$) \\
+    P2 (11) & M3 KTL         & 0.460 & 0.340 & 0.380 & 0.370 & tenue ($\ge 3.2\times$) \\
+    \midrule
+    Lot 2 (15), à titre de référence & M3 KTL & 0.570 & 0.580 & 0.590 & 0.600 & tenue ($\ge 2.5\times$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+En l'état des données, il y a donc deux familles de conclusions : sous P2, la
+spécification est tenue avec une marge d'au moins un facteur $3$, quel que soit le
+modèle ; sous P1, elle est non tenue aux basses températures, quel que soit le
+modèle.
+
+\subsection{Impact et risque associés à chaque hypothèse}
+
+La Table~\ref{tab:risques} indique, pour chaque hypothèse, ce que l'on conclut si
+on la retient, et le risque que l'on prend si elle se révèle fausse. Ce risque est
+à comprendre comme une aide à la décision : c'est à l'expert qu'il revient de
+l'apprécier.
+
+\begingroup
+\small
+\setlength{\LTpre}{6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.7cm}
+    >{\raggedright\arraybackslash}p{4.6cm}
+    >{\raggedright\arraybackslash}p{7.4cm}@{}}
+  \caption{Impact et risque associés à chaque hypothèse de travail.}
+  \label{tab:risques} \\
+  \toprule
+  Hypothèse retenue & Conclusion qui en découle & Risque si l'hypothèse est fausse \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Hypothèse retenue & Conclusion qui en découle & Risque si l'hypothèse est fausse \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{P1} -- population complète : les cinq individus atypiques sont
+  représentatifs et leurs mesures valides.
+  &
+  Spécification $\Vcesat<\volts{1.5}$ non tenue à $\mamp{50}$ pour $\degc{5}$ et
+  $\degc{25}$ (et à $\degc{50}$ au niveau $p=0.999$). Un traitement s'impose
+  (voir Section~\ref{sec:pistes}).
+  &
+  \emph{Rejet à tort} : si ces mesures sont en réalité invalides (problème de
+  mesure), on conclut à une non-conformité inexistante. Coûts possibles : actions
+  correctives, révision de la conception ou du choix du composant, délais,
+  marge excessive.
+  \\[6pt]
+  \textbf{P2} -- population censurée à droite : les cinq individus sont écartés,
+  car leur mesure est non valide ou non représentative.
+  &
+  Spécification tenue avec une marge d'au moins un facteur $3$ ($q_{999}\le0.41$,
+  KTL~$\le0.46$) ; valable \emph{uniquement} pour la sous-population conservée.
+  &
+  \emph{Acceptation à tort} : si ces individus sont représentatifs, une fraction
+  de la production sera hors spécification. À \degc{5}, on observe 4 individus sur 16
+  hors limite ($25\,\%$ ; intervalle de confiance à 95~\% d'environ 7~\% à
+  52~\%), à comparer au risque visé de $0.1\,\%$ : l'écart est d'environ
+  deux ordres de grandeur. C'est le risque le plus lourd de conséquences
+  (non-conformité non détectée en fonctionnement), car il n'est pas visible dans
+  les chiffres de P2.
+  \\[6pt]
+  \textbf{M1} -- loi normale.
+  &
+  Quantiles les plus bas des trois modèles sur P1 ; sur P2, quasiment identiques
+  à M2.
+  &
+  Sur P1, la loi normale est inadaptée (échantillon à deux groupes, attribue de la
+  probabilité à des valeurs négatives) : le quantile n'a pas de valeur
+  prédictive. Sur P2, risque faible.
+  \\[6pt]
+  \textbf{M2} -- loi log-normale.
+  &
+  Quantiles plus élevés que M1 sur P1, à queue plus épaisse (jusqu'à
+  \volts{7.56} à \degc{5}). Sur P2, écart avec M1 de moins de \volts{0.03}.
+  &
+  Sur P1, la queue très épaisse conduit à des valeurs qui n'ont pas de sens
+  physique (au-delà de $\vmax$) : elle ne doit pas être lue comme une
+  prédiction, mais comme un scénario enveloppe. Sur P2, risque faible.
+  \\[6pt]
+  \textbf{M3} -- KTL (normale avec confiance $95\,\%$).
+  &
+  Quantile le plus élevé des trois sur P2 et, sauf à \degc{5}, sur P1 ; ajoute
+  de l'ordre de \volts{0.04} à \volts{0.09} sur les populations compactes.
+  &
+  Hypothèse de normalité de l'échantillon. Plus conservatrice, elle n'améliore pas
+  la validité du modèle sur P1. Elle ne protège que de l'incertitude liée à la
+  taille de l'échantillon, pas d'une mauvaise population.
+  \\[6pt]
+  \textbf{Valeurs saturées} utilisées telles quelles (\volts{2.000}).
+  &
+  Les quantiles sur P1 sont des estimations.
+  &
+  Les valeurs vraies étant $\ge\volts{2}$, la queue haute est sous-estimée :
+  le dépassement sous P1 est donc, si l'on s'en tient à ce biais, plutôt
+  \emph{sous-évalué}. Sans effet sur P2 (aucune valeur saturée).
+  \\[6pt]
+  \textbf{Lot 2 comme référence} : composant voisin sans queue haute.
+  &
+  Élément de plausibilité en faveur de P2.
+  &
+  Le lot~2 pouvant différer en génération et en conception, il ne prouve rien sur
+  la production du lot~1. S'appuyer dessus pour justifier P2 sans autre élément
+  serait un risque d'argumentation.
+  \\
+\end{longtable}
+\endgroup
+
+\subsection{Points à trancher par l'expert du domaine}
+
+L'expert du domaine est invité à se prononcer sur les points suivants. Pour
+chacun, l'avis donné détermine laquelle des conclusions précédentes est retenue.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Fiche de validation des hypothèses, à renseigner par l'expert du domaine.}
+  \label{tab:fiche}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c X X@{}}
+    \toprule
+    N° & Question et choix possibles & Avis et commentaire \\
+    \midrule
+    Q1 & Les mesures des individus N8, N9, N11, N16 et N17 sont-elles valides et
+      représentatives de la production ? \newline
+      $\square$~Oui : on retient tous les individus (P1) \quad
+      $\square$~Non : on les écarte (P2) & \\
+    Q2 & Peut-on utiliser le lot~2, de génération ou de conception possiblement
+      différentes, comme référence de comparaison ? \newline
+      $\square$~Oui \quad $\square$~Non & \\
+    Q3 & Quel modèle d'extrapolation est retenu ? \newline
+      $\square$~M1 (normale) \quad $\square$~M2 (log-normale) \quad $\square$~M3 (KTL) & \\
+    Q4 & Accepte-t-on le niveau de risque visé ($p=0.999$, soit $1$ sur $1000$),
+      avec une confiance de $95\,\%$ ? \newline
+      $\square$~Oui \quad $\square$~Non & \\
+    Q5 & Accepte-t-on d'utiliser les valeurs saturées à \volts{2.000} telles
+      quelles, c'est-à-dire de sous-estimer la queue haute ? \newline
+      $\square$~Oui \quad $\square$~Non & \\
+    Q6 & La spécification doit-elle être appréciée à \mamp{50} (cas de référence)
+      ou à \mamp{145} ? \newline
+      $\square$~\mamp{50} \quad $\square$~\mamp{145} & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Pistes pour réduire l'incertitude}
+\label{sec:pistes}
+
+Les propositions suivantes sont données à titre indicatif, pour discussion avec
+l'expert ; leur faisabilité est à apprécier.
+\begin{itemize}
+  \item \textbf{Vérifier la mesure des cinq individus atypiques} : reprise des
+    mesures avec une étendue de mesure plus large que \volts{2}, afin de lever la
+    saturation, et contrôle de la chaîne de mesure.
+  \item \textbf{Rechercher un facteur commun} aux cinq individus (lot de fabrication,
+    séquence d'essai, manipulation, position pendant l'irradiation) qui expliquerait
+    leur comportement, et faciliterait le choix entre P1 et P2.
+  \item \textbf{Prendre en compte la saturation dans l'estimation} par une
+    vraisemblance tenant compte des valeurs censurées, plutôt que de les utiliser
+    telles quelles.
+  \item \textbf{Modéliser le mélange} de deux sous-populations plutôt que
+    d'ajuster une loi unique, sous réserve de disposer de suffisamment d'individus
+    dans chaque groupe.
+  \item \textbf{Augmenter la taille de l'échantillon}, qui réduit la marge KTL et
+    permettrait d'estimer la proportion de sous-population atypique.
+\end{itemize}
+
+\subsection{En résumé}
+
+\begin{retenir}
+  \begin{itemize}
+    \item La spécification sur $\Vcesat$ à \mamp{50} est dépassée par le lot~1 aux
+      basses températures \emph{uniquement lorsque} les cinq individus atypiques
+      sont retenus (hypothèse P1) ; sinon (P2), elle est tenue avec une marge d'au
+      moins un facteur $3$.
+    \item Cette conclusion est peu sensible au modèle d'extrapolation (normal,
+      log-normal, KTL) et très sensible au choix de population.
+    \item Les données seules ne permettent pas de choisir entre P1 et P2 : ce choix
+      engage la validité des mesures et relève de l'expert. Retenir P1 à tort
+      expose à un rejet injustifié ; retenir P2 à tort expose à accepter une
+      fraction de composants non conformes.
+    \item À \mamp{145}, la spécification est tenue sauf à \degc{5} au niveau de
+      risque $p=0.999$.
+    \item Les trois autres spécifications présentent une marge, sauf le courant
+      $\Ic(V_{be}=\volts{0.8})$ à \degc{5}, où elle est quasi nulle.
+  \end{itemize}
+\end{retenir}
 
 \end{document}
 
