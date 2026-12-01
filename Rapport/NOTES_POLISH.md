@@ -27,16 +27,23 @@ marqués `TODO-AUTEUR` dans `rapport_stats_rad.tex`.
   anglais avec point décimal ; le texte et les tables sont en français avec
   virgule (siunitx, `locale=FR`).
 
-## 2. Questions de fond posées par la rédaction
+## 2. Précisions de l'auteur intégrées (2e passe)
 
-- Pourquoi la numérotation commence-t-elle à N5 (N1–N4 : témoins, rebuts) ?
-- **145 mA** : s'agit-il d'un point de fonctionnement réel, d'une variante de
-  spécification ? La limite 1,5 V s'applique-t-elle à ce courant ?
-- N16 est le moins atypique des cinq individus écartés (non saturé, sous la limite).
-  Une variante « 4 individus écartés » (sans N16) serait un test de sensibilité
-  utile ; elle n'a pas été calculée (nécessite le code d'analyse).
-- Dans le rapport, « censuré à droite » désigne à la fois la saturation à 2 V
-  et l'exclusion des cinq individus ; j'ai distingué les deux en Section 2.2.
+- **Censure** = retrait d'individus (passage de P1 à P2). La saturation à 2 V est
+  désormais traitée à part, sous le nom de « saturation de la mesure ».
+- **Critères 2 à 4** : portent sur le lot 1, présentés à titre indicatif ; le
+  focus reste le critère 1. Marge faible du critère 3 à 5 °C conservée en
+  remarque secondaire.
+- **145 mA** : spécification 1 alternative (même limite de 1,5 V). Interprétation
+  retenue dans le texte : elle s'éloigne de la limite mais reste risquée si les
+  cinq individus sont retenus (P1) ; l'analyse à 145 mA n'existe que sur les
+  16 individus. À relire.
+- **N1 à N4** : références de mesure non irradiées, hors rapport.
+- **KTL** : écart 1/n vs 1/(n-1) laissé en `TODO-AUTEUR` dans le `.tex` (les
+  chiffres KTL n'ont pas été modifiés).
+
+Reste ouvert : N16 est le moins atypique des cinq écartés ; une variante « sans
+N16 » serait un test de sensibilité utile (nécessite le code d'analyse).
 
 ## 3. Ce qui a été fait
 
@@ -55,6 +62,6 @@ marqués `TODO-AUTEUR` dans `rapport_stats_rad.tex`.
   partir des tables de l'auteur), proportion hors limite avec intervalle de
   confiance de Clopper–Pearson (4/16 à 5 °C : ≈ 7 % à 52 %).
 - Corrections de typographie et de langue (« harsard », « environnent », etc.).
-- Le PDF a été recompilé avec pdfLaTeX (26 pages, sans overfull ni référence
+- Le PDF a été recompilé avec pdfLaTeX (27 pages, sans overfull ni référence
   manquante). Les fichiers `.aux`, `.log`, `.fls`, `.fdb_latexmk` n'ont pas
   été régénérés.

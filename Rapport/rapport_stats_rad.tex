@@ -116,14 +116,16 @@ tension de saturation $\Vcesat$ supérieure à une valeur limite $\vlim$, c'est-
 
 Quatre critères sont à respecter ; ils sont rappelés dans la Table~\ref{tab:specs}.
 Le premier, sur la tension de saturation $\Vcesat$, est celui qui concentre
-l'analyse : c'est le seul que le lot~1 dépasse notablement. Les trois autres
-sont présentés plus brièvement en Section~\ref{sec:autres}.
+l'analyse : c'est le seul que le lot~1 dépasse notablement. Une
+variante de ce premier critère, évaluée à un autre courant ($\Ic=\mamp{145}$), est
+également considérée. Les trois autres critères, jugés moins critiques en l'état,
+sont présentés à titre indicatif et plus brièvement en Section~\ref{sec:autres}.
 
 \begin{table}[!htbp]
   \centering
   \caption{Les quatre spécifications à respecter à l'issue de l'essai d'irradiation,
-  et constat qualitatif en l'état. Les constats sur les critères 2 à 4 sont
-  détaillés en Section~\ref{sec:autres}.}
+  et constat qualitatif en l'état. Les constats sur les critères 2 à 4, indicatifs,
+  sont détaillés en Section~\ref{sec:autres}.}
   \label{tab:specs}
   \small
   \begin{tabularx}{\textwidth}{@{}c l l l X@{}}
@@ -133,6 +135,9 @@ sont présentés plus brièvement en Section~\ref{sec:autres}.
     1 & $\Vcesat$ & $\Ic=\mamp{50}$ & $<\volts{1.5}$ &
       \textbf{Dépassé} par le lot~1 (sections~\ref{sec:lot1} et~\ref{sec:synthese}) ;
       respecté par le lot~2 \\
+    1' & $\Vcesat$ & $\Ic=\mamp{145}$ & $<\volts{1.5}$ &
+      Spécification~1 \emph{alternative} (Section~\ref{sec:145}) : s'éloigne de la
+      limite, mais reste risquée si les cinq individus atypiques sont retenus \\
     2 & $h_{fe}$ & $\Ic=\mamp{100}$ & $>10$ &
       Marge confortable \\
     3 & $\Ic$ & $V_{be}=\volts{0.8}$ & $>\mamp{50}$ &
@@ -156,10 +161,11 @@ intégré dans un objet réel soit non conforme aux spécifications ci-dessus.
 \label{sec:donnees}
 
 \paragraph{Lot 1.} Il comprend $n=16$ individus jugés « exploitables », numérotés
-N5 à N20. Chaque individu a été mesuré avant, puis après irradiation.
-% TODO-AUTEUR : préciser pourquoi la numérotation commence à N5 (N1 à N4 : témoins,
-% non exploitables ?) et si les figures Spec_Hfe_Ic, Spec_Ic_Vbe et Spec_Ic_Vce
-% portent bien sur le lot 1.
+N5 à N20. Chaque individu a été mesuré avant, puis après irradiation. Les
+individus N1 à N4 sont des références de mesure, non irradiées : ils n'apportent
+aucune information sur l'effet de l'irradiation et ne sont pas pris en compte dans
+ce rapport. Les figures relatives aux trois autres critères
+(Section~\ref{sec:autres}) portent également sur le lot~1.
 
 \paragraph{Lot 2.} Il comprend $n=15$ individus, numérotés N5 à N19. Il s'agit d'un
 composant du \emph{même type} que celui du lot~1, mais pas nécessairement de la
@@ -235,7 +241,7 @@ trancher par l'expert du domaine.
 \label{sec:outils}
 
 Cette section introduit les outils utilisés dans la suite : la représentation des
-données, la notion de censure, l'ajustement de lois de probabilité et le facteur
+données, la notion de censure à droite, l'ajustement de lois de probabilité et le facteur
 de tolérance KTL. Elle se termine par la liste explicite des hypothèses de travail.
 
 \subsection{Visualisation du jeu de données}
@@ -304,30 +310,31 @@ individus sont à la limite du dispositif de mesure (\volts{2}), un cinquième
 
 \FloatBarrier
 
-\subsection{Censure et sous-populations}
+\subsection{Censure à droite et saturation de la mesure}
 \label{sec:censure}
 
-Deux notions de censure interviennent dans ce rapport ; il importe de ne pas les
-confondre.
+Ce rapport distingue deux notions qu'il importe de ne pas confondre.
 
-\paragraph{Censure par le dispositif de mesure.} Le dispositif de mesure ne
-permet pas d'afficher une valeur supérieure à $\vmax=\volts{2}$. Toute valeur
-affichée à \volts{2.000} est donc en réalité une borne inférieure de la valeur
-vraie. Dans les analyses de ce rapport, ces valeurs saturées sont utilisées
-\emph{telles qu'affichées} : il n'est pas tenu compte de la borne supérieure de la
-mesure dans les calculs. Cette simplification tend à \emph{sous-estimer} la queue
-haute de la distribution estimée, puisque les valeurs vraies sont au moins égales
-à \volts{2}.
-
-\paragraph{Censure à droite de l'échantillon.} Lorsqu'on écarte de l'analyse les
-individus qui présentent les valeurs les plus élevées, on supprime la queue haute
-de l'échantillon : on parle ici de lot \emph{censuré à droite}. Sur un plan
+\paragraph{Censure à droite : retrait d'individus.} Lorsqu'on écarte de l'analyse
+les individus qui présentent les valeurs les plus élevées, on supprime la queue
+haute de l'échantillon : on parle ici de lot \emph{censuré à droite}. C'est le
+passage de la population complète (P1) à la population censurée (P2). Sur un plan
 technique, il s'agit plutôt d'une sélection de l'échantillon par l'analyste ; on
 retient toutefois le terme de censure par souci de brièveté. La conséquence est
 directe : les quantiles estimés sur le lot censuré décrivent la sous-population
 conservée, et non plus la production tout entière. Si les individus écartés sont
 en réalité représentatifs de la production, la censure conduit à une estimation
 \emph{optimiste} du risque.
+
+\paragraph{Saturation du dispositif de mesure.} Il s'agit d'une notion distincte,
+qui n'est pas ici appelée censure. Le dispositif de mesure ne permet pas
+d'afficher une valeur supérieure à $\vmax=\volts{2}$. Toute valeur affichée à
+\volts{2.000} est donc en réalité une borne inférieure de la valeur vraie. Dans
+les analyses de ce rapport, ces valeurs saturées sont utilisées \emph{telles
+qu'affichées} : il n'est pas tenu compte de la borne supérieure de la mesure dans
+les calculs. Cette simplification tend à \emph{sous-estimer} la queue haute de la
+distribution estimée, puisque les valeurs vraies sont au moins égales à
+\volts{2}.
 
 \subsection{Ajustement d'une distribution statistique}
 \label{sec:fit}
@@ -544,9 +551,9 @@ pour les hypothèses ci-dessous ; elle n'est pas discutée davantage ici.
 saturées à \volts{2.000} sont utilisées telles quelles (Section~\ref{sec:censure}).
 Cette hypothèse transverse est également à valider.
 
-\paragraph{Cas du lot 2 et du courant 145 mA.} Le lot~2 est traité de la même
-façon, en tant que référence de comparaison. Par ailleurs, le lot~1 est
-traité à un second point de fonctionnement, $\Ic=\mamp{145}$, en
+\paragraph{Cas du lot 2 et de la spécification alternative à 145 mA.} Le lot~2 est
+traité de la même façon, en tant que référence de comparaison. Par ailleurs, le
+lot~1 est traité pour une spécification~1 alternative, $\Ic=\mamp{145}$, en
 Section~\ref{sec:145}.
 
 \section{Traitement du lot 1}
@@ -765,21 +772,22 @@ sous-estimé le risque.
 
 \FloatBarrier
 
-\subsection{Lot 1, à $\Ic=\mamp{145}$ plutôt qu'à $\mamp{50}$}
+\subsection{Lot 1, avec la spécification alternative à $\Ic=\mamp{145}$}
 \label{sec:145}
 
-Une variante consiste à évaluer la même spécification de $\volts{1.5}$ à un autre
-point de fonctionnement, $\Ic=\mamp{145}$. Ce point est pertinent si l'usage réel
-de l'objet correspond plutôt à ce courant.
-% TODO-AUTEUR : préciser pourquoi 145 mA (point de fonctionnement réel de
-% l'application ? autre exigence ?) et si la limite de 1,5 V s'applique bien à ce
-% courant.
+On considère ici une spécification~1 \emph{alternative} : la même limite de
+\volts{1.5} sur $\Vcesat$, mais évaluée à $\Ic=\mamp{145}$ au lieu de $\mamp{50}$.
 À ce courant, on se situe plus près du minimum des courbes $\Vcesat(\Ic)$ de la
 Figure~\ref{fig:Spec_Vcesat_Ic}, c'est-à-dire dans une zone où la tension de
-saturation est moins sensible au courant. Surtout, \emph{aucune mesure n'est
-saturée} : la valeur maximale observée est voisine de \volts{1.5} (individu N9 à
-\degc{5}). Le jeu de données est donc complet, et la question de la censure par le
-dispositif de mesure ne se pose plus.
+saturation est moins sensible au courant. Cette variante éloigne un peu de la
+limite de \volts{1.5}, mais, comme on le voit ci-dessous, elle reste sensiblement
+risquée si les cinq individus atypiques sont retenus (hypothèse P1). Elle n'est
+traitée que sur les 16 individus.
+
+Par ailleurs, \emph{aucune mesure n'est saturée} à ce courant : la valeur maximale
+observée est voisine de \volts{1.5} (individu N9 à \degc{5}). Le jeu de données est
+donc complet, et la question de la saturation du dispositif de mesure ne se pose
+plus.
 
 La Figure~\ref{fig:pop_all_specimens_145mA} montre la répartition ordonnée des
 valeurs à \mamp{145} pour les 16 individus. On y retrouve le même groupe de cinq
@@ -813,9 +821,10 @@ KTL (\volts{2.03}).
   \label{fig:fits_all_specimens_145mA}
 \end{figure}
 
-En résumé, la variante à \mamp{145} atténue fortement le problème, sans le
-supprimer à \degc{5}, et l'absence de saturation rend les chiffres directement
-exploitables.
+En résumé, la spécification alternative à \mamp{145} atténue le problème, sans le
+supprimer à \degc{5} si les cinq individus atypiques sont retenus (P1) : la marge
+reste faible, voire nulle, au niveau de risque $p=0.999$. L'absence de saturation
+rend en revanche les chiffres directement exploitables.
 
 \section{Traitement du lot 2}
 \label{sec:lot2}
@@ -957,11 +966,13 @@ Plusieurs enseignements s'en dégagent.
 \section{Autres critères spécifiés}
 \label{sec:autres}
 
-On présente ici la visualisation associée aux trois autres spécifications.
-Pour ces critères, aucune analyse statistique d'extrapolation n'est conduite à
-ce stade : on constate directement sur les courbes une marge par rapport à la
-limite, nettement plus grande que pour $\Vcesat$ (sauf cas signalé ci-dessous). Les
-lectures indiquées sont graphiques et approximatives.
+On présente ici la visualisation associée aux trois autres spécifications. Ces
+critères sont jugés moins critiques que le premier en l'état : l'analyse se
+concentre sur $\Vcesat$, et ces visualisations sont données à titre indicatif.
+Aucune analyse statistique d'extrapolation n'est conduite pour ces critères à ce
+stade ; on y constate directement une marge par rapport à la limite, variable
+selon le critère et la température. Les lectures indiquées sont graphiques et
+approximatives.
 
 \paragraph{Second critère : $h_{fe}(\Ic=\mamp{100})>10$.}
 La Figure~\ref{fig:Spec_Hfe_Ic} montre le gain en courant $h_{fe}$ en fonction de $\Ic$
@@ -987,11 +998,8 @@ d'autant plus fort que la température est basse. À \degc{25} et au-delà, la
 courbe moyenne passe nettement au-dessus de la limite de \mamp{50} à
 $V_{be}=\volts{0.8}$. En revanche, \textbf{à \degc{5}, la courbe moyenne
 croise la limite pratiquement à $V_{be}=\volts{0.8}$ : la marge est quasi nulle}. Ce
-critère est donc moins confortable que les deux autres à basse température, et
-mériterait une analyse individu par individu à \degc{5}.
-% TODO-AUTEUR : lecture graphique à confirmer. La courbe moyenne à 5 °C semble
-% croiser les 50 mA à Vbe ~ 0,8 V : l'affirmation initiale « marge plus grande »
-% ne semble pas valable pour ce critère à cette température.
+critère est donc moins confortable que les deux autres à basse température ; il
+reste secondaire par rapport au critère~1, mais mérite d'être suivi à \degc{5}.
 
 \begin{figure}[!htbp]
   \centering
@@ -1278,8 +1286,8 @@ chacun, l'avis donné détermine laquelle des conclusions précédentes est rete
     Q5 & Accepte-t-on d'utiliser les valeurs saturées à \volts{2.000} telles
       quelles, c'est-à-dire de sous-estimer la queue haute ? \newline
       $\square$~Oui \quad $\square$~Non & \\
-    Q6 & La spécification doit-elle être appréciée à \mamp{50} (cas de référence)
-      ou à \mamp{145} ? \newline
+    Q6 & La spécification~1 doit-elle être appréciée à \mamp{50} (cas de référence)
+      ou à \mamp{145} (spécification alternative) ? \newline
       $\square$~\mamp{50} \quad $\square$~\mamp{145} & \\
     \bottomrule
   \end{tabularx}
@@ -1298,7 +1306,7 @@ l'expert ; leur faisabilité est à apprécier.
     séquence d'essai, manipulation, position pendant l'irradiation) qui expliquerait
     leur comportement, et faciliterait le choix entre P1 et P2.
   \item \textbf{Prendre en compte la saturation dans l'estimation} par une
-    vraisemblance tenant compte des valeurs censurées, plutôt que de les utiliser
+    vraisemblance tenant compte du caractère saturé de ces valeurs, plutôt que de les utiliser
     telles quelles.
   \item \textbf{Modéliser le mélange} de deux sous-populations plutôt que
     d'ajuster une loi unique, sous réserve de disposer de suffisamment d'individus
@@ -1321,10 +1329,11 @@ l'expert ; leur faisabilité est à apprécier.
       engage la validité des mesures et relève de l'expert. Retenir P1 à tort
       expose à un rejet injustifié ; retenir P2 à tort expose à accepter une
       fraction de composants non conformes.
-    \item À \mamp{145}, la spécification est tenue sauf à \degc{5} au niveau de
-      risque $p=0.999$.
-    \item Les trois autres spécifications présentent une marge, sauf le courant
-      $\Ic(V_{be}=\volts{0.8})$ à \degc{5}, où elle est quasi nulle.
+    \item Pour la spécification~1 alternative à \mamp{145}, on s'éloigne de la
+      limite, mais le risque reste sensible si les cinq individus sont retenus
+      (P1) : la limite est dépassée à \degc{5} au niveau $p=0.999$.
+    \item Les trois autres spécifications, secondaires en l'état, présentent une
+      marge, plus faible pour $\Ic(V_{be}=\volts{0.8})$ à \degc{5}.
   \end{itemize}
 \end{retenir}
 
