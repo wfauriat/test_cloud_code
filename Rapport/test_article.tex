@@ -1,0 +1,393 @@
+% test-article.tex — sanity check for the Spack TeX Live 2026 setup
+% Compiles with pdfLaTeX, LuaLaTeX and XeLaTeX:
+%   latexmk -pdf      test-article.tex
+%   latexmk -lualatex test-article.tex
+%   latexmk -xelatex  test-article.tex
+\documentclass[11pt,a4paper]{article}
+
+% --- Engine-dependent font setup -------------------------------------------
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\else
+\usepackage{fontspec}            % LuaLaTeX / XeLaTeX: OpenType fonts
+\fi
+
+% --- Basic packages ---------------------------------------------------------
+\usepackage[french,english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+
+\title{Analyse statistique de lots de composants irradiés}
+\author{W. Fauriat - DESC/BSI}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	\begin{abstract}
+		Ce document synthétise les conclusions de l'analyse de deux lots de composants soumis à un essai d'irradiation.
+	\end{abstract}
+	
+	\tableofcontents
+	
+	\section{Cadre de l'analyse}
+
+	L'analyse présentée dans ce rapport porte sur l'étude de deux jeux de composants ayant subi un essai d'irradiation. 
+	
+	Plusieurs spécifications techniques doivent être respectées par les composants à l'issue de l'essai d'irradiation. Elles conditionnent le bon fonctionnement de l'objet -- qui contient ces composants -- dont la capacité à supporter cet environnent d'irradiation est impérative. Les spécifications prennent la forme suivante. Dans des conditions environnementales données $\theta_{env}$ et pour une situation d'usage spécifié, par exemple, pour un courant imposé $I_c$, le composant ne doit pas présenter une tension de saturation $V_{cesat}$, supérieure à une valeur limite $v_{lim}$, c'est-à-dire : 
+	
+	\begin{equation}
+		V_{cesat}(I_c, \theta_{env}) < v_{lim}
+	\end{equation}
+
+	Les lots de composants testés (ou \textit{specimens}), sont de petite taille, à savoir, moins d'une vingtaine d'individus. L'information extraite du lot testé, \textit{représentatif} de pièces extraites (\textit{au harsard}) d'un processus de fabrication en série -- on reviendra sur ce point plus en détail -- a pour vocation d'aider à se prononcer sur le respect de la spécification du composant, avec un niveau de \textit{risque} maîtrisé, par exemple 1 pour 1000. Dit autrement, on cherche à s'assurer par le biais de cet échantillon, de la faible probabilité qu'un composant intégré dans un objet réel soit non-conforme aux spécifications décrites plus haut.
+
+	Notons que les mesures sont considérées comme non destructives -- un jeu de mesures réalisées avant irradiation, et un jeu de mesures après irradiation, pour un lot donné -- ce qui signifie que l'on peut tester plusieurs valeurs de paramètres d'environnement, c'est-à-dire différents $\theta_{env}$, et plusieurs conditions d'usage, c'est-à-dire, par exemple, différents $I_c$. 
+
+	Ce rapport décrit les difficultés méthodologiques inhérentes au fait de se prononcer, à partir d'un échantillon de petit taille, sur ce qu'il pourrait se manifester en termes de taux moyen ou de risque de non-conformité, sur une population plus large ou en considérant un objet en situation réelle de fonctionnement.
+
+	Le rapport présente ensuite les résultats des différentes analyses statistiques pouvant être menées, en fonction de différentes hypothèses de travail, ainsi que les conclusions auxquelles chacune de ces hypothèses conduit. Ceci permet au lecteur de mettre en relation, les hypothèses choisies, notamment celle permettant d'\textit{extrapoler} ce qu'on peut attendre d'une population plus large à partir d'un petit échantillon, avec les conclusions qui en découlent logiquement.
+
+	\section{Outils statistiques et traitements possibles}
+
+	\subsection{Visualisation du jeux de données}
+
+	La première et la plus simple des approches consiste à visualiser la répartition des valeurs -- d'un critère d'intérêt, par exemple, la tension de saturation $V_{cesat}$ -- triées dans l'ordre, de la valeur la plus favorable (ici, la plus basse), à la valeur la plus défavorable (ici, la plus élevée).
+
+	\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/pop_all_specimens.png}
+    \caption{Visualisation de la répartition des valeurs sur le critère $V_{cesat}$ du lot 1 (à titre d'exemple).}
+    \label{fig:pop_all_specimens}
+	\end{figure}
+
+	Sur la Figure \ref{fig:pop_all_specimens}, on affiche, avec plusieurs couleurs différentes, les individus mesurés dans différentes conditions environnementales $\theta_{env} \in \left\{ 5^{\circ}C, 25^{\circ}C, 50^{\circ}C, 70^{\circ}C\right\}$. Pour les valeurs les plus élevées, on note l'indice de l'individu concerné, ici les indices 8, 9, 11 et 17 notamment. On affiche également une valeur de spécification limite $v_{lim}=1.5V$ à $I_c=50mA$.
+
+	La Figure \ref{fig:Spec_Vcesat_Ic} permet de visualiser, les mesures de caractérisation dont les valeurs en Figure \ref{fig:pop_all_specimens} sont extraites, c'est-à-dire une "coupe verticale" de la Figure \ref{fig:Spec_Vcesat_Ic} à $I_c=50mA$. Les courbes en partie basse de la figure correspondent aux individus non-encore exposés, les courbes en trait plein et les bandes colorées (en partie haute) correspondent respectivement à la moyenne des mesures des individus après irradiation et à l'intervalle délimité par le minimum et le maximum, sur l'ensemble des individus --irradiés -- mesurés.
+
+	\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Spec_Vcesat_Ic.png}
+    \caption{Visualisation de la mesure de caractérisation des individus $V_{cesat}=f(I_c,\theta_{env})$.}
+    \label{fig:Spec_Vcesat_Ic}
+	\end{figure}
+
+	\subsection{Hypothèse de normalité et valeur KTL}
+
+	Dans l'hypothèse où l'échantillon est bien décrit par un modèle de loi normale $X \sim \mathcal{N}(\mu, \sigma)$, on rappelle la dérivation du facteur dit KTL (\textit{(K-factor Tolerance Limit)}), qui permet de couvrir un quantile $x_p$ de la distribution avec une confiance $\gamma=0.95$.
+
+	\smallskip
+
+	Soit $X_1,\dots,X_n$ un échantillon indépendant issu d'une loi normale
+	$\mathcal{N}(\mu,\sigma^2)$, où $\mu$ et $\sigma$ sont inconnus. On les estime par
+	\begin{equation}
+	\bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i,
+	\qquad
+	S^2 = \frac{1}{n-1}\sum_{i=1}^{n} \left(X_i-\bar{X}\right)^2 
+	\end{equation}
+
+	On cherche une limite supérieure de la forme $U = \bar{X} + k\,S$ telle que,
+	avec un niveau de confiance $\gamma$, au moins une proportion $p$ de la
+	population se situe en dessous de $U$ :
+
+	\begin{equation}
+	\Pr\Big[\, \Pr\left(X \le U \mid U\right) \ge p \,\Big] = \gamma .
+	\label{eq:tol-def}
+	\end{equation}
+
+	La probabilité intérieure (la couverture de $U$) est aléatoire, puisque $U$ est calculée à partir de l'échantillon ; la probabilité extérieure $\gamma$ porte sur l'échantillonnage répété.
+
+	On note $\Phi$ la fonction de répartition de la loi normale centrée réduite et $z_p = \Phi^{-1}(p)$. Le quantile d'ordre $p$ de la population est
+	$x_p = \mu + z_p\,\sigma$. Comme $\Phi$ est croissante, 
+
+	\begin{equation}
+		\Pr\left(X \le U \mid U\right) = \Phi\!\left(\frac{U-\mu}{\sigma}\right) \ge p
+	\quad\Longleftrightarrow\quad
+	U \ge x_p
+	\end{equation}
+
+	La condition~\eqref{eq:tol-def} s'écrit donc $\Pr(U \ge x_p) = \gamma$ : la
+	limite de tolérance $U$ n'est rien d'autre qu'une borne supérieure de confiance unilatérale, de niveau $\gamma$, pour le quantile $x_p$.
+
+
+	En remplaçant $U$ par $\bar{X} + kS$ et en réarrangeant, on obtient
+
+	\begin{equation}
+		\bar{X} + kS \ge \mu + z_p\sigma
+		\quad\Longleftrightarrow\quad
+		\frac{\sqrt{n}\,(\mu-\bar{X})/\sigma \;+\; z_p\sqrt{n}}{S/\sigma} \le k\sqrt{n}
+	\end{equation}
+
+	Sous l'hypothèse de normalité,
+
+	\begin{equation}
+			Z = \frac{\sqrt{n}\,(\mu-\bar{X})}{\sigma} \sim \mathcal{N}(0,1),
+	\qquad
+	V = \frac{(n-1)\,S^2}{\sigma^2} \sim \chi^2_{n-1}
+	\end{equation}
+
+	et $Z$ et $V$ sont indépendantes. Le membre de gauche s'écrit donc
+	\begin{equation}
+			T = \frac{Z + \delta}{\sqrt{V/(n-1)}},
+	\qquad \delta = z_p\sqrt{n},
+	\end{equation}
+
+	qui suit, par définition, une loi de Student non centrée $t'_{n-1}(\delta)$ à $n-1$ degrés de liberté et de paramètre de non-centralité $\delta$. Cette loi ne dépend ni de $\mu$ ni de $\sigma$.
+
+	\subsubsection*{Facteur de tolérance KTL \textit{(K-factor Tolerance Limit)}}
+
+	La condition devient \mbox{$\Pr\left(T \le k\sqrt{n}\right) = \gamma$}, d'où
+	\begin{equation}
+	k = \frac{1}{\sqrt{n}}\; t'_{n-1,\,\gamma}\!\left(z_p\sqrt{n}\right),
+	\label{eq:k-factor}
+	\end{equation}
+	où $t'_{\nu,\gamma}(\delta)$ désigne le quantile d'ordre $\gamma$ de la loi de
+	Student non centrée. Par symétrie, la limite inférieure $L = \bar{X} - kS$
+	utilise le même facteur $k$.
+
+	\paragraph{Cas particuliers.}
+	\begin{itemize}
+	\item Pour $p = 0{,}5$, on a $z_p = 0$ et \eqref{eq:k-factor} se réduit à
+			$k = t_{n-1,\gamma}/\sqrt{n}$ : on retrouve la borne de confiance
+			unilatérale usuelle sur la moyenne (qui est aussi la médiane).
+	\item Lorsque $n \to \infty$, $\bar{X} \to \mu$ et $S \to \sigma$, donc
+			$k \to z_p$ : la limite tend vers le vrai quantile $\mu + z_p\sigma$.
+	\item Pour $n$ fini, $k > z_p$ ; cette marge supplémentaire traduit
+			l'incertitude d'estimation sur $\bar{X}$ et sur $S$, et elle croît
+			rapidement lorsque $n$ est petit ou que $p$ est proche de $1$.
+	\end{itemize}
+
+	\paragraph{Remarque.}
+	La démonstration repose entièrement sur l'hypothèse de normalité (quantile
+	normal, loi du $\chi^2$ pour $S^2$, indépendance de $\bar{X}$ et $S$).
+
+	\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/k_factor_plot.png}
+    \caption{Evolution de la valeur du facteur KTL avec la taille d'échantillon et le quantile $x_p$ à couvrir avec une confiance $\gamma=0.95$. Ici, par exemple, pour $n=16$ points, on a $k=4.54$.}
+    \label{fig:k_factor_plot}
+	\end{figure}
+
+	\subsection{Ajustement de distribution statistique}
+
+	\paragraph{Loi normale.}
+	Pour un échantillon indépendant $x_1,\dots,x_n$ de loi $\mathcal{N}(\mu,\sigma^2)$, la log-vraisemblance s'écrit
+	\begin{equation}
+			\ell(\mu,\sigma) = -\frac{n}{2}\log\!\left(2\pi\sigma^2\right)
+	- \frac{1}{2\sigma^2}\sum_{i=1}^{n}\left(x_i-\mu\right)^2 	
+	\end{equation}
+
+	En annulant ses dérivées partielles par rapport à $\mu$ et $\sigma$, on obtient les estimateurs du maximum de vraisemblance :
+
+	\begin{equation}
+			\hat{\mu} = \frac{1}{n}\sum_{i=1}^{n} x_i,
+	\qquad
+	\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n}\left(x_i-\hat{\mu}\right)^2 		
+	\end{equation}
+
+	\paragraph{Loi log-normale.}
+	$X$ suit une loi log-normale de paramètres $(\mu,\sigma)$ si $Y = \log X \sim \mathcal{N}(\mu,\sigma^2)$, avec $X > 0$. La densité de $X$ vaut
+
+	\begin{equation}
+			f(x) = \frac{1}{x\,\sigma\sqrt{2\pi}}
+	\exp\!\left(-\frac{(\log x-\mu)^2}{2\sigma^2}\right),
+	\qquad x > 0 
+	\end{equation}
+
+	Le facteur $1/x$ ne dépend pas des paramètres : maximiser la vraisemblance
+	revient donc à ajuster une loi normale sur $y_i = \log x_i$, d'où 
+	\begin{equation}
+			\hat{\mu} = \frac{1}{n}\sum_{i=1}^{n} \log x_i,
+	\qquad
+	\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n}\left(\log x_i-\hat{\mu}\right)^2 
+	\end{equation}
+
+	La médiane estimée de $X$ est $e^{\hat{\mu}}$ et sa moyenne estimée
+	$e^{\hat{\mu}+\hat{\sigma}^2/2}$.
+
+
+	\section{Traitement du lot 1}
+
+	\subsection{Lot 1, avec l'ensemble des échantillon "exploitables"}
+
+	La Figure \ref{fig:fit_all_spec_lot1} montre l'ajustement de distributions à partir de l'échantillon de $n=16$ individus, pour différentes valeur du paramètre d'environnement -- ici, la température. L'ensemble des valeurs numériques est donné dans la Table \ref{tab:Lot1_values}. On affiche également sur la Figure \ref{fig:fit_all_spec_lot1} les quantiles estimés -- respectivement à $p=0.99$ (en noir) et $p=0.999$ (en magenta) de la population -- pour les deux types de distribution ajustées -- normale (ligne pleine) et log-normale (ligne pointillée pas toujours visible, car parfois loin sur l'axe horizontal).
+
+	Remarquons que les quantiles estimés à partir des distributions ajustées vont parfois au delà de la valeur considérée comme la valeur seuil du dispositif de mesure, c'est-à-dire $v_{max}=2V$.
+
+	\begin{table}[htbp]
+	\caption{Valeurs de $V_{cesat}(I_c=50mA)$ pour les différents individus considérés et pour différentes valeurs du paramètre environnemental $\theta_{env}$}
+	\label{tab:Lot1_values}
+	\begin{tabular}{lrrrr}
+	\toprule
+	Specimen & Vcesat @ 5°C & Vcesat @ 25°C & Vcesat @ 50°C & Vcesat @ 70°C \\
+	\midrule
+	N5 & 0.282 & 0.270 & 0.281 & 0.281 \\
+	N6 & 0.249 & 0.231 & 0.264 & 0.267 \\
+	N7 & 0.321 & 0.265 & 0.305 & 0.301 \\
+	N8 & 2.000 & 2.000 & 1.090 & 0.460 \\
+	N9 & 2.000 & 1.555 & 1.542 & 0.485 \\
+	N10 & 0.347 & 0.272 & 0.312 & 0.307 \\
+	N11 & 2.000 & 0.340 & 0.401 & 0.358 \\
+	N12 & 0.292 & 0.253 & 0.291 & 0.290 \\
+	N13 & 0.255 & 0.232 & 0.265 & 0.267 \\
+	N14 & 0.234 & 0.222 & 0.252 & 0.256 \\
+	N15 & 0.322 & 0.266 & 0.304 & 0.301 \\
+	N16 & 1.187 & 0.315 & 0.362 & 0.343 \\
+	N17 & 2.000 & 0.655 & 0.629 & 0.428 \\
+	N18 & 0.262 & 0.240 & 0.274 & 0.276 \\
+	N19 & 0.235 & 0.224 & 0.254 & 0.258 \\
+	N20 & 0.294 & 0.257 & 0.293 & 0.293 \\
+	\bottomrule
+	\end{tabular}
+	\end{table}
+
+
+	\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/fits_all_specimens.png}
+    \caption{Distribution du critère $V_{cesat}$ pour les quatre températures et l'ensemble des individus du lot 1.}
+    \label{fig:fit_all_spec_lot1}
+	\end{figure}
+
+	\subsection{Lot 1, en retirant "certains échantillons"}
+	
+	On réitère le même exercice en retirant certains échantillons que l'on estime "problématique" ou dont l'on peut faire l'hypothèse qu'il ne sont pas conforme (\textit{a priori}) à ce que l'on s'attend à observer à l'issu de l'essai d'irradiation. Sur la Figure \ref{fig:pop_all_specimens}, leur comportement semble s'écarter du "reste" de la population.
+
+	\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/pop_11_specimens.png}
+    \caption{Visualisation de la répartition des valeurs sur le critère $V_{cesat}$ du lot 1, en retirant les individus 8, 9, 11, 16, 17.}
+    \label{fig:pop_11_specimens}
+	\end{figure}
+
+
+	\begin{table}[htbp]
+	\caption{Valeurs de $V_{cesat}(I_c=50mA)$ pour les différents individus (11 restants) considérés et pour différentes valeurs du paramètre environnemental $\theta_{env}$}
+	\label{tab:Lot1_values_11}
+	\begin{tabular}{lrrrr}
+	\toprule
+	Specimen & Vcesat @ 5°C & Vcesat @ 25°C & Vcesat @ 50°C & Vcesat @ 70°C \\
+	\midrule
+	N5 & 0.282 & 0.270 & 0.281 & 0.281 \\
+	N6 & 0.249 & 0.231 & 0.264 & 0.267 \\
+	N7 & 0.321 & 0.265 & 0.305 & 0.301 \\
+	N10 & 0.347 & 0.272 & 0.312 & 0.307 \\
+	N12 & 0.292 & 0.253 & 0.291 & 0.290 \\
+	N13 & 0.255 & 0.232 & 0.265 & 0.267 \\
+	N14 & 0.234 & 0.222 & 0.252 & 0.256 \\
+	N15 & 0.322 & 0.266 & 0.304 & 0.301 \\
+	N18 & 0.262 & 0.240 & 0.274 & 0.276 \\
+	N19 & 0.235 & 0.224 & 0.254 & 0.258 \\
+	N20 & 0.294 & 0.257 & 0.293 & 0.293 \\
+	\bottomrule
+	\end{tabular}
+	\end{table}
+
+	Sur la Figure \ref{fig:fit_11_spec_lot1}, où l'on a gardé que 11 individus, en retirant les individus jugés "non conformes" du point de vue de la mesure, on a des populations beaucoup moins dispersés et des ajustements beaucoup plus stable avec les lois normale ou log-normale.
+
+	\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/fits_11_specimens.png}
+    \caption{Distribution du critère $V_{cesat}$ pour les quatre températures et les 11 individus du lot 1.}
+    \label{fig:fit_11_spec_lot1}
+	\end{figure}
+
+	\subsection{Lot 1, à spécification à 145mA, plutôt que 50mA}
+
+		\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/pop_all_specimens_145mA.png}
+    \caption{Visualisation de la répartition des valeurs sur le critère $V_{cesat}$ du lot 1, à $I_c=145mA$.}
+    \label{fig:pop_all_specimens_145mA}
+	\end{figure}
+
+		\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/fits_all_specimens_145mA.png}
+	    \caption{Distribution du critère $V_{cesat}$ pour les quatre températures et tous les individus du lot 1, à $I_c=145mA$.}
+    \label{fig:fits_all_specimens_145mA}
+	\end{figure}
+
+	\section{Traitement du lot 2}
+
+		\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/pop_lot2_all_specimens.png}
+    \caption{Visualisation de la répartition des valeurs sur le critère $V_{cesat}$ du lot 2.}
+    \label{fig:pop_lot2_all_specimens}
+	\end{figure}
+
+		\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/fits_lot2_all_specimens.png}
+	    \caption{Distribution du critère $V_{cesat}$ pour les quatre températures et tous les individus du lot 2.}
+    \label{fig:fits_lot2_all_specimens}
+	\end{figure}
+
+	\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Spec_Vcesat_Ic_lot2.png}
+    \caption{Visualisation de la mesure de caractérisation des individus $V_{cesat}=f(I_c,\theta_{env})$.}
+    \label{fig:Spec_Vcesat_Ic_lot2}
+	\end{figure}
+
+	Ci-dessous les valeurs pour les individus (15) du lot 2.
+
+	\begin{table}[htbp]
+	\caption{Valeurs de $V_{cesat}(I_c=50mA)$ pour les différents individus considérés du lot 2 et pour différentes valeurs du paramètre environnemental $\theta_{env}$}
+	\label{tab:Lot2_values}
+	\begin{tabular}{lrrrr}
+	\toprule
+	Specimen & Vcesat @ 5°C & Vcesat @ 25°C & Vcesat @ 50°C & Vcesat @ 70°C \\
+	\midrule
+	N5 & 0.410 & 0.429 & 0.443 & 0.449 \\
+	N6 & 0.432 & 0.448 & 0.459 & 0.463 \\
+	N7 & 0.289 & 0.299 & 0.339 & 0.352 \\
+	N8 & 0.337 & 0.341 & 0.385 & 0.396 \\
+	N9 & 0.316 & 0.342 & 0.383 & 0.386 \\
+	N10 & 0.241 & 0.262 & 0.296 & 0.306 \\
+	N11 & 0.247 & 0.265 & 0.304 & 0.312 \\
+	N12 & 0.211 & 0.228 & 0.260 & 0.269 \\
+	N13 & 0.233 & 0.253 & 0.287 & 0.296 \\
+	N14 & 0.245 & 0.264 & 0.302 & 0.311 \\
+	N15 & 0.244 & 0.263 & 0.301 & 0.310 \\
+	N16 & 0.265 & 0.286 & 0.326 & 0.334 \\
+	N17 & 0.283 & 0.304 & 0.347 & 0.354 \\
+	N18 & 0.288 & 0.307 & 0.353 & 0.361 \\
+	N19 & 0.288 & 0.306 & 0.352 & 0.360 \\
+	\bottomrule
+	\end{tabular}
+	\end{table}
+
+\end{document}
+
+
+
+% % --- Small bibliography, written on the fly (uses BibTeX, no biber needed) --
+% \begin{filecontents}[overwrite]{test-article.bib}
+% 	@book{knuth1984,
+% 		author    = {Donald E. Knuth},
+% 		title     = {The {\TeX}book},
+% 		publisher = {Addison-Wesley},
+% 		year      = {1984}
+% 	}
+% 	@book{lamport1994,
+% 		author    = {Leslie Lamport},
+% 		title     = {{\LaTeX}: A Document Preparation System},
+% 		publisher = {Addison-Wesley},
+% 		edition   = {2},
+% 		year      = {1994}
+% 	}
+% \end{filecontents}
