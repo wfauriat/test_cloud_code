@@ -188,6 +188,11 @@ signifie donc que la tension réelle est \emph{supérieure ou égale} à \volts{
 sans que l'on sache de combien : la mesure est saturée. Ce point est important
 pour la suite.
 
+\paragraph{Important.} Notons qu'au delà des interprétations et des ajustements
+produits dans le cadre de ce rapport, seules les données dans les Tables
+\ref{tab:Lot1_values}, \ref{tab:Lot1_values_11} et \ref{tab:Lot2_values}, font 
+autorité. La table de synthèse (Table \ref{tab:all_synth}) extrait les conclusions des modèles ajustés sur la base de ces données. 
+
 \subsection{Problématique}
 
 Pour le lot~1, la spécification $\Vcesat(\Ic=\mamp{50}) < \volts{1.5}$ est
@@ -264,14 +269,7 @@ lot~1 : la tension de saturation $\Vcesat$ en fonction du courant $\Ic$
     $\vlim=\volts{1.5}$ et la ligne verticale en pointillés fixe la condition
     d'usage $\Ic=\mamp{50}$.
 \end{itemize}
-L'irradiation multiplie donc la tension de saturation par un facteur de dix ou
-plus. Surtout, à \mamp{50}, la bande min--max est très large : la dispersion entre
-individus est considérable, et le haut de la bande dépasse la limite de
-\volts{1.5} jusqu'à \degc{50} (jusqu'au plateau de saturation à \degc{5} et
-\degc{25}). Aux températures les plus basses, le courant de \mamp{50} se situe en
-outre sur le flanc descendant des courbes moyennes : dans cette zone, la tension
-de saturation varie rapidement avec le courant, ce qui amplifie les écarts entre
-individus.
+
 
 \begin{figure}[!htbp]
   \centering
@@ -568,8 +566,7 @@ population censurée à droite (hypothèse P2). Elle présente enfin une variant
 \label{sec:lot1-all}
 
 La Table~\ref{tab:Lot1_values} donne les valeurs de $\Vcesat$ à $\Ic=\mamp{50}$ pour
-les 16 individus et les quatre températures. Les valeurs au-delà de la limite de
-\volts{1.5} sont en gras ; les cinq individus atypiques sont grisés. On y lit
+les 16 individus et les quatre températures. Les cinq individus atypiques sont grisés. On y lit
 directement que :
 \begin{itemize}
   \item cinq valeurs sont à la limite du dispositif de mesure (\volts{2.000}) : quatre à
@@ -584,8 +581,7 @@ directement que :
 \begin{table}[!htbp]
   \centering
   \caption{Valeurs de $\Vcesat$ (V) à $\Ic=\mamp{50}$ pour les 16 individus du lot~1
-  et pour les quatre températures $\thenv$. Gras : valeur supérieure à la limite
-  $\vlim=\volts{1.5}$ ; \volts{2.000} : mesure saturée (valeur vraie $\ge\volts{2}$).
+  et pour les quatre températures $\thenv$. \volts{2.000} : mesure saturée (valeur vraie $\ge\volts{2}$).
   Lignes grisées : individus atypiques, écartés dans l'hypothèse P2.}
   \label{tab:Lot1_values}
   \small
@@ -658,16 +654,6 @@ log-normale (\volts{1.87}) et avec la valeur KTL (\volts{2.03}). À \degc{70}, l
 spécification est tenue avec une marge confortable (valeurs inférieures à
 \volts{0.65}).
 
-Trois précisions s'imposent. Premièrement, ce constat ne dépend d'aucun modèle de
-distribution : à \degc{5}, 4 individus sur 16 (soit $25\,\%$) dépassent déjà la
-limite, et même la borne basse de l'intervalle de confiance à 95~\% de cette
-proportion ($\approx 7\,\%$) est très supérieure au niveau de risque visé
-($0.1\,\%$). Deuxièmement, de nombreuses valeurs estimées sont supérieures à
-$\vmax=\volts{2}$, voire à \volts{7} : elles n'ont pas de sens physique
-comme prédiction de mesure, et sont à lire comme l'indication que la
-loi ajustée est mal adaptée à un échantillon formé de deux groupes. Troisièmement,
-la saturation à \volts{2} étant ignorée, ces quantiles sont probablement
-sous-estimés.
 
 \FloatBarrier
 
@@ -953,7 +939,7 @@ Plusieurs enseignements s'en dégagent.
     individus conservés du lot~1 il varie peu. Les cinq individus atypiques,
     pour lesquels $\Vcesat$ diminue fortement avec la température, ont un
     comportement qui ne ressemble à aucun des deux.
-  \item Le lot~2 montre qu'un composant voisin, soumis à un essai comparable, peut
+  \item Le lot~2 montre qu'un composant "comparable", soumis à un essai comparable, peut
     sortir de l'irradiation avec une distribution compacte et sans queue haute.
     Ce constat est un élément de plausibilité en faveur de l'hypothèse P2.
     Il ne la démontre toutefois pas : le lot~2 pouvant différer par sa génération
@@ -1259,7 +1245,7 @@ l'apprécier.
 
 \subsection{Points à trancher par l'expert du domaine}
 
-L'expert du domaine est invité à se prononcer sur les points suivants. Pour
+L'expert du domaine est invité à se prononcer sur les points suivants, en Table \ref{tab:fiche}. Pour
 chacun, l'avis donné détermine laquelle des conclusions précédentes est retenue.
 
 \begin{table}[!htbp]
@@ -1333,7 +1319,7 @@ l'expert ; leur faisabilité est à apprécier.
       limite, mais le risque reste sensible si les cinq individus sont retenus
       (P1) : la limite est dépassée à \degc{5} au niveau $p=0.999$.
     \item Les trois autres spécifications, secondaires en l'état, présentent une
-      marge, plus faible pour $\Ic(V_{be}=\volts{0.8})$ à \degc{5}.
+      marge significative. Elle est néanmoins plus faible pour $\Ic(V_{be}=\volts{0.8})$ à \degc{5}.
   \end{itemize}
 \end{retenir}
 
