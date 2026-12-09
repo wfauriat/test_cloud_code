@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=teal!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Theory and Software Architecture of UQ-FE},
+  pdfauthor={UQ-FE Engineering}
+]{hyperref}
+
+\definecolor{accent}{RGB}{30,64,175}
+\definecolor{subtle}{RGB}{100,116,139}
+\definecolor{codebg}{RGB}{248,250,252}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.2em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.2em,topsep=0.25em}
+
+\newcommand{\pkg}[1]{\texttt{#1}}
+\newcommand{\sym}[1]{\texttt{#1}}
+\newcommand{\ReN}{\mathrm{Re}}
+\newcommand{\StN}{\mathrm{St}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+
+\title{
+  \vspace{-1.0cm}
+  {\color{accent}\rule{\linewidth}{1.5pt}}\\[0.5em]
+  {\LARGE\bfseries Mathematical Theory \& Software Architecture of \pkg{uqfe}}\\[0.35em]
+  {\large Owned 2D $P_2/P_1$ Finite-Element Navier--Stokes Solver (\pkg{ufe}) and\\
+  Solver-Independent Uncertainty Quantification Library (\pkg{uqkit})}
+  \\[-0.2em]
+  {\color{accent}\rule{\linewidth}{0.8pt}}
+}
+\author{Technical Companion Document --- Version 0.1.0}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+This companion document presents the mathematical formulation, numerical discretization, uncertainty quantification (UQ) methodology, and software architecture of the \pkg{uqfe} platform. Designed around a strict zero-cross-import boundary between an owned 2D Taylor--Hood ($P_2/P_1$) isoparametric finite-element Navier--Stokes solver (\pkg{ufe}) and a solver-independent UQ library (\pkg{uqkit}), the stack supports end-to-end verification, forward propagation, mass-matrix-weighted Proper Orthogonal Decomposition (POD), Gaussian Process and Polynomial Chaos surrogates, global sensitivity analysis, no-inverse-crime Bayesian calibration, and robust/Bayesian optimization across both steady (DFG 2D-1) and periodic vortex-shedding (DFG 2D-2) flow regimes.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{0.5em}
+
+%======================================================================
+\part{Mathematical \& Numerical Theory}
+%======================================================================
+
+\section{The DFG Flow-Around-a-Cylinder Benchmark}
+\label{sec:dfg}
+
+The physical testbed is the canonical 2D laminar channel flow past a circular or elliptical cylinder introduced by Sch\"afer and Turek (1996).
+
+\subsection{Computational Domain and Boundary Conditions}
+The fluid domain is $\Omega = [0, L] \times [0, H] \setminus \mathcal{O}$ with channel length $L = 2.2\text{ m}$ and height $H = 0.41\text{ m}$. In the nominal benchmark configuration, the obstacle $\mathcal{O}$ is a circular cylinder of diameter $D = 0.1\text{ m}$ ($r_x = r_y = 0.05\text{ m}$) centered at $(c_x, c_y) = (0.20, 0.20)\text{ m}$---deliberately offset from the channel centerline $y = 0.205\text{ m}$ to trigger asymmetric lift and vortex shedding. Under geometric parameterization, $\mathcal{O}$ generalizes to an ellipse with semi-axes $(r_x, r_y)$ and rotation angle $\alpha$ centered at $(c_x, c_y)$.
+
+Boundary conditions on $\partial\Omega = \Gamma_{\text{in}} \cup \Gamma_{\text{wall}} \cup \Gamma_{\text{obs}} \cup \Gamma_{\text{out}}$ are:
+\begin{itemize}
+  \item \textbf{Parabolic inflow ($\Gamma_{\text{in}}$, $x = 0$):}
+  \begin{equation}
+    u(0, y) = \frac{4 U_{\max} y (H - y)}{H^2}, \qquad v(0, y) = 0,
+  \end{equation}
+  yielding a cross-sectional mean velocity $\bar{U} = \frac{1}{H}\int_0^H u(0,y)\dd y = \frac{2}{3} U_{\max}$.
+  \item \textbf{No-slip walls and obstacle ($\Gamma_{\text{wall}} \cup \Gamma_{\text{obs}}$):} $\vect{u} = (0, 0)^T$ on $y \in \{0, H\}$ and $\partial\mathcal{O}$.
+  \item \textbf{Do-nothing outflow ($\Gamma_{\text{out}}$, $x = L$):} $\big(-p I + \nu (\nabla \vect{u} + \nabla \vect{u}^T)\big)\vect{n} = \vect{0}$ (or $\nu\nabla\vect{u}\cdot\vect{n} - p\vect{n} = \vect{0}$ in convective weak form), paired with an optional pressure pin or zero-mean gauge when required.
+\end{itemize}
+
+\subsection{Dimensionless Numbers, QoIs, and Flow Regimes}
+With fluid density $\rho = 1\text{ kg/m}^3$ and kinematic viscosity $\nu$, the Reynolds number is
+\begin{equation}
+  \ReN = \frac{\bar{U} D}{\nu} = \frac{2 U_{\max} D}{3 \nu}.
+\end{equation}
+Primary quantities of interest (QoIs) are the drag and lift coefficients, pressure drop between front and rear stagnation points $\vect{x}_{\text{front}} = (c_x - r_x, c_y)$ and $\vect{x}_{\text{rear}} = (c_x + r_x, c_y)$, recirculation bubble length $L_a$ (steady), and Strouhal number $\StN$ (unsteady):
+\begin{equation}
+  C_D = \frac{2 F_D}{\rho \bar{U}^2 D}, \qquad
+  C_L = \frac{2 F_L}{\rho \bar{U}^2 D}, \qquad
+  \Delta p = p(\vect{x}_{\text{front}}) - p(\vect{x}_{\text{rear}}), \qquad
+  \StN = \frac{f D}{\bar{U}},
+\end{equation}
+where $f = 1/T$ is the vortex-shedding frequency. Two standard regimes are studied:
+\begin{itemize}
+  \item \textbf{DFG 2D-1 (Steady, $\ReN = 20$):} $U_{\max} = 0.3\text{ m/s}$, $\nu = 10^{-3}\text{ m}^2/\text{s}$ ($\bar{U} = 0.2\text{ m/s}$). Flow converges to a unique steady symmetric-wake state with a closed recirculation zone of length $L_a \approx 0.0846\text{ m}$.
+  \item \textbf{DFG 2D-2 (Unsteady periodic, $\ReN = 100$):} $U_{\max} = 1.5\text{ m/s}$, $\nu = 10^{-3}\text{ m}^2/\text{s}$ ($\bar{U} = 1.0\text{ m/s}$). Above the Hopf bifurcation $\ReN_c \approx 51.17$, the wake destabilizes into a periodic K\'arm\'an vortex street with $\StN \approx 0.300$.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Incompressible Navier--Stokes \& Mixed Finite Elements (\pkg{ufe})}
+\label{sec:ufe}
+
+\subsection{Strong and Weak Saddle-Point Formulation}
+The incompressible Navier--Stokes equations on $\Omega$ seek velocity $\vect{u} = (u, v)^T$ and kinematic pressure $p$ satisfying:
+\begin{equation}
+  \partial_t \vect{u} + (\vect{u} \cdot \nabla)\vect{u} - \nu \Delta \vect{u} + \nabla p = \vect{f}, \qquad
+  \nabla \cdot \vect{u} = 0 \quad \text{in } \Omega.
+\end{equation}
+Let $V_D = \{\vect{w} \in [H^1(\Omega)]^2 : \vect{w}|_{\Gamma_D} = \vect{g}_D\}$, $V_0 = \{\vect{w} \in [H^1(\Omega)]^2 : \vect{w}|_{\Gamma_D} = \vect{0}\}$, and $Q = L^2(\Omega)$ (with $\int_\Omega p\dd x = 0$ if $\Gamma_{\text{out}} = \emptyset$). Multiplying by $(\vect{w}, q) \in V_0 \times Q$ and integrating by parts gives the weak saddle-point problem: find $(\vect{u}, p) \in V_D \times Q$ such that
+\begin{align}
+  (\partial_t \vect{u}, \vect{w})_\Omega + c(\vect{u}; \vect{u}, \vect{w}) + \nu (\nabla \vect{u}, \nabla \vect{w})_\Omega - (p, \nabla \cdot \vect{w})_\Omega &= (\vect{f}, \vect{w})_\Omega \quad \forall \vect{w} \in V_0, \\
+  (\nabla \cdot \vect{u}, q)_\Omega &= 0 \quad \forall q \in Q,
+\end{align}
+where $c(\vect{a}; \vect{u}, \vect{w}) = \int_\Omega [(\vect{a} \cdot \nabla)\vect{u}] \cdot \vect{w}\dd\Omega$. In discrete matrix form with velocity basis $\{\phi_i\}_{i=1}^{n_{P_2}}$ and pressure basis $\{\psi_k\}_{k=1}^{n_{P_1}}$, this yields the block system
+\begin{equation}
+  \begin{bmatrix}
+    M & 0 & 0 \\
+    0 & M & 0 \\
+    0 & 0 & 0
+  \end{bmatrix}
+  \begin{bmatrix} \dot{u} \\ \dot{v} \\ \dot{p} \end{bmatrix}
+  +
+  \begin{bmatrix}
+    \nu K + N(u, v) & 0 & B_x^T \\
+    0 & \nu K + N(u, v) & B_y^T \\
+    B_x & B_y & 0
+  \end{bmatrix}
+  \begin{bmatrix} u \\ v \\ p \end{bmatrix}
+  =
+  \begin{bmatrix} F_x \\ F_y \\ 0 \end{bmatrix}.
+\end{equation}
+
+\subsection{Isoparametric Taylor--Hood $P_2/P_1$ Elements}
+We discretize $(V_h, Q_h)$ using conforming Taylor--Hood $P_2/P_1$ triangular elements: continuous piecewise quadratics for $(u_h, v_h)$ and continuous piecewise linears for $p_h$. This pair satisfies the Ladyzhenskaya--Babu\v{s}ka--Brezzi (LBB) inf--sup condition
+\begin{equation}
+  \inf_{q_h \in Q_h} \sup_{\vect{w}_h \in V_{0,h}} \frac{(\nabla \cdot \vect{w}_h, q_h)_\Omega}{\|\vect{w}_h\|_{H^1(\Omega)} \|q_h\|_{L^2(\Omega)}} \ge \beta > 0,
+\end{equation}
+eliminating spurious checkerboard pressure modes without stabilization parameters.
+
+\textbf{Curved Boundary Mapping (\sym{curved\_triangles}):} On curved boundaries such as $\Gamma_{\text{obs}}$, straight-sided $P_1$ triangle geometry introduces an $O(h^2)$ domain-approximation error that caps $P_2$ velocity convergence at $O(h^2)$ in $L^2$ and $O(h^{1.5})$ in $H^1$. In \pkg{ufe}, boundary edge midpoints on $\Gamma_{\text{obs}}$ are projected onto the exact cylinder/ellipse surface, and the geometry map $\vect{x}(\xi, \eta) = \sum_{a=1}^6 \vect{x}_a \phi_a(\xi, \eta)$ is evaluated isoparametrically using Dunavant quadrature (degree 5--6) on elements listed in \sym{curved\_triangles}, while straight interior triangles use an $O(1)$-Jacobian affine shortcut. Table~\ref{tab:mms} summarizes our Method-of-Manufactured-Solutions (MMS) verification (\pkg{tests/test\_fem\_mms.py}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{MMS and benchmark verification of the \pkg{ufe} $P_2/P_1$ discretization.}
+  \label{tab:mms}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Test Case & Discretization / Mesh & Measured Order / Accuracy & Expected \\
+    \midrule
+    Poisson $P_2$ MMS & $[0,1]^2$, $n \in \{4,8,16,32\}$ & $L^2 = 2.999$, $H^1 = 1.997$ & $O(h^3)$ / $O(h^2)$ \\
+    Stokes $P_2/P_1$ MMS & $[0,1]^2$, $n \in \{4,8,16,32\}$ & $\vect{u}\ L^2 = 2.997$, $\vect{u}\ H^1 = 1.997$, $p\ L^2 = 2.011$ & $O(h^3)$ / $O(h^2)$ / $O(h^2)$ \\
+    Annulus (Straight $P_1$ geom.) & $r \in [0.5, 1.0]$ & $L^2 = 2.022$, $H^1 < 1.7$ & Degraded \\
+    Annulus (Curved $P_2$ geom.) & $r \in [0.5, 1.0]$ & $\mathbf{L^2 = 3.023}$, $\mathbf{H^1 > 1.95}$ & Restored $O(h^3)$ / $O(h^2)$ \\
+    Kovasznay Steady NS ($\ReN=20$) & $[0,1]^2$, $n \in \{4,8,16\}$ & $\vect{u}\ L^2 = 3.053$, $H^1 = 1.997$, $p\ L^2 = 2.050$ & $O(h^3)$ / $O(h^2)$ / $O(h^2)$ \\
+    Taylor--Green Unsteady ($\nu=0.05$) & BDF2--AB2, $16\times 16$ & Temporal order $\ge 1.85$ & $O(\Delta t^2)$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Topology-Preserving O-Grid + $3\times 3$ Multi-Block Mesh}
+Unstructured remeshing under geometric perturbations $(c_x, c_y, r_x, r_y, \alpha)$ alters triangle connectivity and node count, injecting non-smooth interpolation noise into UQ surrogates and breaking field-POD compatibility. \pkg{ufe.mesh.generate\_dfg\_mesh} instead constructs a structured $3\times 3$ multi-block channel surrounding a body-fitted O-grid around $\mathcal{O}$, smoothly blending coordinates via transfinite interpolation. Across all 108 tested combinations within \sym{VALID\_GEOMETRY\_BOUNDS}, \sym{topology\_hash} (a SHA-256 digest of connectivity and boundary tags) is \textbf{100\% identical} (e.g., \sym{8d5e5401696c} on \sym{campaign}: 1,856 triangles, 3,876 $P_2$ nodes, 1,010 $P_1$ nodes) and $\min(\det J) \ge 2.80\times 10^{-5}$. Invalid wall-colliding geometries are caught cleanly by \sym{build\_validated\_mesh} and mapped to \sym{RunStatus.MESH\_ERROR}.
+
+\subsection{Steady Solver, Implicit Derivatives, and Linear Stability}
+\textbf{Hybrid Newton--Raphson Solver (\pkg{ufe.steady}):} Starting from a Stokes solve, the steady solver runs 3 Picard iterations to enter the quadratic basin of attraction, then switches to exact Newton--Raphson using the analytical convection Jacobian (\sym{assemble\_convection\_jacobian}):
+\begin{equation}
+  J(\vect{u}) =
+  \begin{bmatrix}
+    \nu K + C_{uu}(\vect{u}) & C_{uv}(\vect{u}) & B_x^T \\
+    C_{vu}(\vect{u}) & \nu K + C_{vv}(\vect{u}) & B_y^T \\
+    B_x & B_y & 0
+  \end{bmatrix},
+  \quad
+  \begin{aligned}
+    (C_{uu}\delta u)_i &= c(\vect{u}; \delta u, \phi_i) + c((\delta u, 0); u, \phi_i), \\
+    (C_{uv}\delta v)_i &= c((0, \delta v); u, \phi_i),
+  \end{aligned}
+\end{equation}
+converging to $\|\vect{r}\|_2 \le 10^{-10}$ in $\le 8$ total iterations ($\sim 1.61\text{ s/run}$ on \sym{campaign}). Optional $\ReN$-continuation handles higher Reynolds numbers.
+
+\textbf{Exact Implicit Parametric Derivatives (\pkg{ufe.derivatives}):} Differentiating the steady residual $R(z(\mu); \mu) = 0$ with $z = (u, v, p)^T$ gives
+\begin{equation}
+  J(z) \frac{\partial z}{\partial \mu} = -\frac{\partial R}{\partial \mu}, \qquad \mu \in \{\nu, U_{\max}\}.
+\end{equation}
+Using a single sparse LU factorization of $J$, we obtain $\partial z / \partial \nu$ (with $-\partial R/\partial \nu = [-Ku, -Kv, 0]^T$) and $\partial z / \partial U_{\max}$ (via the inlet Dirichlet derivative), verified against finite differences to $\le 10^{-6}$, from which exact QoI sensitivities $\partial C_D / \partial \mu$, $\partial C_L / \partial \mu$, and $\partial \Delta p / \partial \mu$ follow by chain rule.
+
+\textbf{Linear Stability \& Hopf Bifurcation (\pkg{ufe.stability}):} Linearizing $\partial_t \vect{u} + \dots = 0$ around a steady base flow $\vect{u}_0$ with perturbation $\delta\vect{z} e^{\lambda t}$ yields the generalized saddle-point eigenvalue problem
+\begin{equation}
+  -J_{\text{bc}}(\vect{u}_0) \vect{\phi} = \lambda M_{\text{gen}} \vect{\phi},
+\end{equation}
+where $M_{\text{gen}} = \mathrm{diag}(M_{P_2}, M_{P_2}, 0_{P_1})$ with zeroed rows/columns on Dirichlet DOFs and identity rows in $J_{\text{bc}}$ to avoid spurious finite modes. Solving via ARPACK shift-invert (\sym{scipy.sparse.linalg.eigs} around target $\sigma$) and applying Brent root-finding (\sym{brentq}) to $\max_k \mathrm{Re}(\lambda_k(\ReN)) = 0$ locates the Hopf bifurcation on the \sym{campaign} mesh at $\ReN_c = 51.17$ ($\StN_c = 0.2629$, $\omega_c = 1.269$), matching unsteady shedding probes ($\ReN \in \{45, 55\}$).
+
+\subsection{Unsteady Solver, Weak-Residual Forces, and Periodic Outputs}
+\textbf{Pre-Factored BDF2--AB2 (\pkg{ufe.unsteady}):} Treating viscous and pressure terms implicitly with 2nd-order Backward Differentiation (BDF2) and convection explicitly with 2nd-order Adams--Bashforth (AB2) yields, for step $n \ge 1$:
+\begin{equation}
+  \begin{bmatrix}
+    \frac{3}{2\Delta t} M + \nu K & 0 & B_x^T \\
+    0 & \frac{3}{2\Delta t} M + \nu K & B_y^T \\
+    B_x & B_y & 0
+  \end{bmatrix}
+  \begin{bmatrix} u^{n+1} \\ v^{n+1} \\ p^{n+1} \end{bmatrix}
+  =
+  \begin{bmatrix}
+    \frac{2}{\Delta t} M u^n - \frac{1}{2\Delta t} M u^{n-1} - (2 \vect{c}^n - \vect{c}^{n-1})_x \\
+    \frac{2}{\Delta t} M v^n - \frac{1}{2\Delta t} M v^{n-1} - (2 \vect{c}^n - \vect{c}^{n-1})_y \\
+    0
+  \end{bmatrix},
+\end{equation}
+where $\vect{c}^n = N(\vect{u}^n)\vect{u}^n$ is evaluated matrix-free (\sym{compute\_convection\_vector}). Crucially, the left-hand side matrix is \textbf{constant in time}, so after symmetric Dirichlet lifting (\sym{\_prepare\_bc\_operator}), it is factored \textbf{once} at $t=0$ via \sym{splu}; each subsequent time step requires only triangular solves. Step 1 uses BDF1 startup; exact checkpoints storing $(u^n, v^n, p^n, u^{n-1}, v^{n-1})$ reproduce uninterrupted runs to $< 10^{-12}$. Because AB2 convection is explicit, CFL blow-ups (e.g., $\Delta t = 0.02\text{ s}$) are detected via a velocity-norm guard and recorded as \sym{RunStatus.DIVERGED}.
+
+\textbf{Consistent Weak-Residual Force Extraction (\pkg{ufe.qoi}):} Rather than integrating discontinuous boundary stress $\sigma(\vect{u},p)\vect{n}$ along $\Gamma_{\text{obs}}$, \sym{compute\_obstacle\_forces} dots the discrete momentum residual with the obstacle indicator vector $\chi_{\text{obs}}$:
+\begin{equation}
+  F_D = -\chi_{\text{obs}}^T \big((\nu K + N(\vect{u}))u + B_x^T p - F_x\big), \qquad
+  F_L = -\chi_{\text{obs}}^T \big((\nu K + N(\vect{u}))v + B_y^T p - F_y\big).
+\end{equation}
+This variational evaluation achieves full $O(h^3)$ accuracy: on DFG 2D-1 \sym{fine} (7,168 triangles, 33,056 NS DOFs), it hits \textbf{all 4 Sch\"afer \& Turek (1996) reference intervals} (Table~\ref{tab:dfg_bench}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{DFG 2D-1 ($\ReN=20$) and DFG 2D-2 ($\ReN=100$) benchmark results across mesh levels.}
+  \label{tab:dfg_bench}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    Regime & Mesh (Tris / DOFs) & Runtime & $C_D$ / $C_{D,\max}$ & $C_L$ / $C_{L,\max}$ & $L_a$ / $\StN$ & $\Delta p$ \\
+    \midrule
+    2D-1 & \sym{coarse} (464 / 2,293) & 0.39 s & 5.6860 & 0.01030 & 0.07804 & 0.11608 \\
+    2D-1 & \sym{campaign} (1,856 / 8,762) & 1.61 s & 5.5876 & 0.01062 & 0.08438 & 0.11680 \\
+    2D-1 & \sym{fine} (7,168 / 33,056) & 11.8 s & \textbf{5.5800} & \textbf{0.01061} & \textbf{0.08457} & \textbf{0.11734} \\
+    2D-1 & S\&T (1996) Bounds & --- & $[5.57, 5.59]$ & $[0.0104, 0.0110]$ & $[0.0842, 0.0852]$ & $[0.1172, 0.1176]$ \\
+    \midrule
+    2D-2 & \sym{fine} ($\Delta t = 6.25\times 10^{-4}$) & 331.5 s & \textbf{3.2213} & 0.9708 & \textbf{0.3004} & \textbf{2.4791} \\
+    2D-2 & S\&T (1996) Bounds & --- & $[3.22, 3.24]$ & $[0.99, 1.01]$ & $[0.295, 0.305]$ & $[2.46, 2.50]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Phase-Independent Periodic Outputs (\pkg{ufe.periodic\_stats}):} Because the shedding frequency $f(\vect{\theta})$ varies across parameter space, raw instantaneous snapshots $\vect{u}(\vect{x}, t_{\text{end}}; \vect{\theta})$ suffer severe phase-aliasing across samples. Detecting upward zero-crossings of $C_L(t)$ over integer shedding periods in $[t_{\text{stats\_start}}, t_{\text{end}}]$, \sym{compute\_phase\_independent\_outputs} extracts cycle-averaged scalars (\sym{cd\_mean}, \sym{cd\_max}, \sym{cl\_rms}, \sym{strouhal}, \sym{delta\_p\_mean}) and phase-invariant spatial fields: time-mean $(\bar{u}, \bar{v})$, 2D turbulent kinetic energy $\mathrm{TKE} = \frac{1}{2}(\overline{u'^2} + \overline{v'^2})$, 1st-harmonic Fourier amplitudes, and phase-locked snapshots $(\vect{u}_{\phi=0}, p_{\phi=0})$. In our $N=28$ unsteady study, \sym{u\_mean} achieves 5-fold CV $Q^2 = 0.9972$ ($\text{NRMSE} = 5.28\%$), whereas raw \sym{u\_final} degrades to $Q^2 = 0.9227$ ($5.4\times$ larger RMSE).
+
+%----------------------------------------------------------------------
+\section{Uncertainty Quantification Methods (\pkg{uqkit})}
+\label{sec:uqkit}
+
+\subsection{Parameter Space \& Canonical Coordinate Transforms}
+\pkg{uqkit.space.ParameterSpace} supports \sym{uniform}, \sym{normal}, \sym{lognormal}, and \sym{truncnormal} marginals with roles (\sym{uncertain}, \sym{design}, \sym{calibrated}, \sym{fixed}). Three canonical coordinate representations are maintained via exact inverse-CDF / affine maps:
+\begin{equation}
+  \vect{\theta}_{\text{phys}} \;\longleftrightarrow\; \vect{u} \in [0, 1]^d \text{ (unit hypercube)} \;\longleftrightarrow\; \vect{\xi} \in \Xi^d \text{ (reference)},
+\end{equation}
+where $\Xi = [-1, 1]$ for Legendre polynomials and $\Xi = \mathbb{R}$ for standard normal Hermite polynomials. Exact \sym{log\_pdf} evaluations are verified against \pkg{scipy.stats} to $< 10^{-12}$.
+
+\subsection{FE Mass-Matrix-Weighted POD (\sym{WeightedPOD})}
+Unstructured or O-grid meshes cluster nodes densely near the cylinder wall; unweighted Euclidean PCA over-weights boundary-layer nodes relative to the wake. \pkg{uqkit.pod.WeightedPOD} minimizes the continuous $L^2(\Omega)$ projection error using the symmetric positive-definite FE mass matrix $W$ ($M_{P_2}$ for velocity, $M_{P_1}$ for pressure, $\mathrm{diag}(M_{P_2}, M_{P_2})$ for joint $(u, v)$):
+\begin{equation}
+  \langle \vect{a}, \vect{b} \rangle_W = \vect{a}^T W \vect{b}, \qquad \Phi^T W \Phi = I_r.
+\end{equation}
+Given centered snapshot rows $X_c \in \mathbb{R}^{n_{\text{snap}} \times n_{\text{dof}}}$ (corresponding to $S = X_c^T$), we form the $n_{\text{snap}} \times n_{\text{snap}}$ Gram matrix $G = X_c W X_c^T = S^T W S$ and compute its eigendecomposition $G V = V \Lambda$, yielding $W$-orthonormal modes $\Phi = X_c^T V \Lambda^{-1/2}$ in $O(n_{\text{snap}}^2 n_{\text{dof}})$ time, independent of $n_{\text{dof}}^2$.
+
+\subsection{Surrogates: ARD GP, PCE, and \sym{FieldSurrogate}}
+\begin{itemize}
+  \item \textbf{Anisotropic ARD Mat\'ern-5/2 GP (\sym{GaussianProcessSurrogate}):} Models $f(\vect{\theta}) \sim \mathcal{GP}(m, k(\vect{\theta}, \vect{\theta}'))$ with Automatic Relevance Determination (ARD) Mat\'ern-5/2 kernel $k_{\nu=5/2}(r) = \sigma_f^2 (1 + \sqrt{5}r + \frac{5}{3}r^2)e^{-\sqrt{5}r}$, $r^2 = \sum_{j=1}^d (\theta_j - \theta_j')^2 / \ell_j^2$, hyperparameters $(\sigma_f, \vect{\ell}, \sigma_n)$ optimized via Cholesky-based log marginal likelihood (LML), providing calibrated predictive variance $\sigma^2_{\text{surr}}(\vect{\theta})$.
+  \item \textbf{Polynomial Chaos Expansion (\sym{PCESurrogate}):} Expands $f(\vect{\xi}) \approx \sum_{|\vect{\alpha}| \le p} c_{\vect{\alpha}} \Psi_{\vect{\alpha}}(\vect{\xi})$ in orthonormal multivariate Legendre/Hermite polynomials via ridge regression or Orthogonal Matching Pursuit (OMP). Exact mean $\mu = c_{\vect{0}}$, variance $\sigma^2 = \sum_{\vect{\alpha}\neq \vect{0}} c_{\vect{\alpha}}^2$, and analytic Sobol indices follow directly from the coefficients.
+  \item \textbf{Field Surrogate (\sym{FieldSurrogate}):} Combines \sym{WeightedPOD} compression with independent per-mode GP or PCE surrogates, reconstructing both predictive mean $\hat{\vect{y}}(\vect{\theta}) = \bar{\vect{y}} + \sum_{k=1}^r \hat{a}_k(\vect{\theta})\vect{\phi}_k$ and per-node predictive variance $\sigma^2(\vect{\theta}) = \sum_{k=1}^r \sigma_k^2(\vect{\theta}) \phi_{k}^2 + \sigma^2_{\text{trunc}}$.
+\end{itemize}
+In the $N=80$ steady DFG 2D-1 study, 5-fold CV achieves $Q^2 \ge 0.9904$ across all scalars ($C_D$: $0.99997$, $\Delta p$: $0.999997$) and $Q^2 \ge 0.99989$ across $(u, v, p)$ fields.
+
+\subsection{Global Sensitivity Analysis}
+\pkg{uqkit.sensitivity} implements:
+\begin{itemize}
+  \item \textbf{Saltelli / Jansen Sobol Indices (\sym{sobol\_indices}):} Using $N(d+2)$ quasi-Monte Carlo evaluations ($A, B, A_B^{(i)}$ matrices), first-order $S_{1,i} = \mathrm{Var}_{\theta_i}(\mathbb{E}[Y|\theta_i])/\mathrm{Var}(Y)$ and total-order $S_{T,i} = \mathbb{E}[\mathrm{Var}(Y|\vect{\theta}_{-i})]/\mathrm{Var}(Y)$ indices are estimated via Jansen (1999) / Saltelli (2010) formulas with bootstrap confidence intervals and \sym{nan\_policy="omit"}.
+  \item \textbf{Morris Screening (\sym{morris\_screening}):} Computes elementary effects across $r$ trajectories, reporting $\mu^*$ (overall influence) and $\sigma$ (nonlinearity/interaction).
+  \item \textbf{Per-Node Field Sobol Maps (\sym{field\_sobol\_maps}):} Evaluates Sobol indices at every spatial DOF using \sym{FieldSurrogate}, revealing localized wake and shear-layer parameter sensitivities.
+\end{itemize}
+
+\subsection{Bayesian Calibration \& No-Inverse-Crime Validation}
+\pkg{uqkit.calibration.GaussianLikelihood} models observations $\vect{y}_{\text{obs}} \in \mathbb{R}^m$ with explicit surrogate uncertainty propagation:
+\begin{equation}
+  \vect{y}_{\text{obs}} \mid \vect{\theta} \sim \mathcal{N}\!\big(\hat{\vect{f}}(\vect{\theta}),\, \Sigma_{\text{obs}} + \Sigma_{\text{surr}}(\vect{\theta})\big),
+\end{equation}
+preventing overconfident posteriors in sparsely sampled regions. \sym{CalibrationProblem} supports:
+\begin{enumerate}
+  \item \textbf{Laplace Approximation:} Multi-start L-BFGS-B MAP optimization with finite-difference Hessian $\mathcal{N}(\vect{\theta}_{\text{MAP}}, H^{-1})$.
+  \item \textbf{MCMC Sampling:} Adaptive Metropolis--Hastings (\sym{adaptive\_mh}) and Goodman--Weare affine-invariant Ensemble MCMC (\sym{ensemble}), diagnosed via split-$\hat{R}$ and Effective Sample Size (ESS).
+\end{enumerate}
+\textbf{Key Study Findings:} Observing only dimensionless $(C_D, C_L, L_a)$ leaves $(U_{\max}, \nu)$ collinear ($\rho = 0.9995$); adding dimensional $\Delta p \propto U_{\max}^2$ reduces $\sigma(U_{\max})$ by $17.6\times$. Generating synthetic truths on the \sym{fine} mesh while calibrating with \sym{campaign}-mesh GP surrogates (no inverse crime), Adaptive-MH achieves \textbf{94.4\%} empirical 95\%-CI coverage ($N=12$ steady truths, $\max\hat{R}=1.028$) and \textbf{83.3\%} ($N=4$ unsteady truths after excluding lift due to its $-30\%$ coarse-wake bias), outperforming Laplace (72.2\% steady, 50.0\% unsteady).
+
+\subsection{Robust \& Bayesian Optimization}
+\pkg{uqkit.optimization} provides:
+\begin{itemize}
+  \item \textbf{Sample-Average Approximation (\sym{saa\_robust\_optimize}):} Minimizes risk measures $\rho(Y(\vect{x}, \vect{\xi}))$ over design variables $\vect{x}$ and Common-Random-Numbers (CRN) Sobol scenarios $\vect{\xi}$, supporting Mean--Std ($\mu + \lambda\sigma$), Value-at-Risk ($\mathrm{VaR}_\alpha$), and Conditional Value-at-Risk ($\mathrm{CVaR}_\alpha$, Rockafellar--Uryasev).
+  \item \textbf{GP Bayesian Optimization (\sym{bayesian\_optimize}):} Sequential optimization of expensive black-box objectives with Expected Improvement (EI), Lower/Upper Confidence Bound (LCB/UCB), and Probability of Improvement (PI) acquisitions.
+\end{itemize}
+
+%======================================================================
+\part{Software Architecture \& Technical Stack}
+%======================================================================
+
+\section{Package Layout \& Strict Isolation Contract}
+\label{sec:arch}
+
+The repository is structured as four decoupled Python packages under \sym{src/} (Figure~\ref{fig:arch}):
+\begin{enumerate}
+  \item \pkg{ufe}: Owned 2D $P_2/P_1$ FEM Navier--Stokes solver (\sym{mesh}, \sym{geometry}, \sym{elements}, \sym{assembly}, \sym{bc}, \sym{steady}, \sym{unsteady}, \sym{derivatives}, \sym{stability}, \sym{qoi}, \sym{periodic\_stats}, \sym{parametric}, \sym{io}).
+  \item \pkg{uqkit}: Owned solver-independent UQ library (\sym{space}, \sym{doe}, \sym{dataset}, \sym{pod}, \sym{surrogates/\{gp,pce,field,metrics\}}, \sym{sensitivity}, \sym{calibration}, \sym{optimization}).
+  \item \pkg{uqfe\_adapter}: Thin picklable bridge exposing \sym{SteadyCylinderModel}, \sym{UnsteadyCylinderModel}, \sym{get\_fe\_mass\_matrix}, and \sym{get\_fe\_uv\_mass\_matrix}.
+  \item \pkg{uqfe\_gui}: Optional PySide6 / Qt 6 Workbench (\sym{UQFEWorkbench}, \sym{WorkbenchState}, \sym{TaskManager}, and 6 interactive tabs: Case Studio, Flow Visualizer, DOE, Surrogate/SA, Calibration, Optimization).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{docs/figures/arch_stack_diagram.png}
+  \caption{Four-package architecture and AST-enforced isolation boundary between \pkg{ufe} and \pkg{uqkit}.}
+  \label{fig:arch}
+\end{figure}
+
+\textbf{AST-Enforced Isolation (\pkg{tests/test\_smoke.py}):} Every \sym{.py} file under \sym{src/} is parsed via Python's \sym{ast} module during CI to guarantee: (i) \pkg{ufe} has zero imports of \pkg{uqkit}; (ii) \pkg{uqkit} has zero imports of \pkg{ufe}; and (iii) neither \pkg{ufe}, \pkg{uqkit}, nor \pkg{uqfe\_adapter} imports forbidden external FEM, meshing, or UQ libraries (\sym{fenics}, \sym{dolfinx}, \sym{skfem}, \sym{gmsh}, \sym{triangle}, \sym{salib}, \sym{emcee}, \sym{gpytorch}, \sym{sklearn}, etc.).
+
+\section{Core Data Contracts \& Reproducibility}
+\label{sec:contracts}
+
+\begin{itemize}
+  \item \textbf{\sym{Mesh} Vertex-First $P_2/P_1$ Layout:} \sym{nodes} has shape $(n_{P_2}, 2)$ where \sym{nodes[:n\_p1\_nodes]} are $P_1$ triangle vertices and \sym{nodes[n\_p1\_nodes:]} are edge midpoints. \sym{triangles} has shape $(n_{\text{tri}}, 6)$ with CCW vertices in columns \sym{0..2} and midpoints in \sym{3..5}. \sym{metadata["topology\_hash"]} hashes connectivity and \sym{curved\_triangles} deterministically.
+  \item \textbf{\sym{EvalResult} \& \sym{RunStatus} (``Failures Are Data''):} \sym{RunStatus} (\sym{OK}, \sym{FAILED}, \sym{DIVERGED}, \sym{NON\_CONVERGED}, \sym{MESH\_ERROR}, \sym{TIMEOUT}) records solver failures without aborting campaigns; \sym{StudyDataset} automatically downgrades any non-finite scalar/field output to \sym{FAILED}.
+  \item \textbf{Canonical \sym{config\_hash} \& Checkpointing:} \sym{compute\_config\_hash} computes a deterministic 16-hex SHA-256 prefix of sorted JSON parameters for resumable \sym{StudyRunner} campaigns (skipping completed hashes on restart). Unsteady restarts store $(u, v, p, u_{\text{prev}}, v_{\text{prev}})$ and solver \sym{config\_hash} in \sym{.npz} + JSON metadata.
+  \item \textbf{Parallel Execution:} \sym{StudyRunner} dispatches picklable adapter models across \sym{ProcessPoolExecutor} workers with \sym{OPENBLAS\_NUM\_THREADS=1} and \sym{OMP\_NUM\_THREADS=1} to prevent BLAS oversubscription. On a 14-core / 16 GB workstation (75\% efficiency, $\sim 150\text{ MB/worker}$), throughput extrapolates to $\sim 23{,}282$ steady \sym{campaign} runs/hour and $\sim 1{,}512$ unsteady \sym{campaign} runs/hour.
+\end{itemize}
+
+\section{Dependencies, Testing Pyramid \& Packaging}
+\label{sec:stack}
+
+\begin{itemize}
+  \item \textbf{Lean Dependency Policy (\pkg{pyproject.toml} + \pkg{uv}):} Core runtime depends only on \sym{numpy>=1.26}, \sym{scipy>=1.13}, \sym{numba>=0.60}, and \sym{matplotlib>=3.9}. The GUI is an optional extra (\sym{PySide6>=6.7}); dev dependencies (\sym{pytest}, \sym{ruff}, and oracle-only \sym{scikit-learn}) are isolated in \sym{[dependency-groups].dev}.
+  \item \textbf{Testing Pyramid:} A fast default suite (58 core tests + 6 headless Qt tests using \sym{QT\_QPA\_PLATFORM=offscreen}) runs in $< 2\text{ min}$ on every change, covering AST isolation, MMS orders, DFG 2D-1/2D-2 \sym{campaign} physics, POD/GP/PCE/Sobol/MCMC/BO known-answer tests, and GUI smoke workflows. Heavy \sym{fine}-mesh benchmarks are gated behind \sym{@pytest.mark.slow}.
+  \item \textbf{Unix Local Packaging (\pkg{scripts/build\_gui\_bundle.sh}):} Supports \sym{--mode venv} (installing \sym{\textasciitilde/.local/bin/uqfe-gui} and a Linux \sym{.desktop} entry) and \sym{--mode pyinstaller} (producing a standalone \sym{dist/uqfe-gui} executable).
+\end{itemize}
+
+\end{document}
