@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-12-09T10:37:46.554336Z", "phase": "G0-env", "agent": "coordinator", "model": "coordinator", "event": "env_setup_complete", "wall_seconds": 42.0, "cpu_seconds": 0.0, "notes": "uv sync (Python 3.12.16), package skeletons, isolation tests, ruff+pytest green"}
