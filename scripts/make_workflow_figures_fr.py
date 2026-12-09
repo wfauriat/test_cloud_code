@@ -2,14 +2,13 @@
 """Figures de la version française du compagnon méthodologique (docs/fr/).
 
 Génère, dans docs/fr/figures/ :
-  - fr_accroche_sillage.png      : visuel d'accroche (vitesse + tourbillons, Re = 100)
   - fr_agent_et_essaim.png       : boucle d'un agent + organisation en essaim
   - fr_architecture.png          : les quatre briques livrées, en langage courant
   - fr_chronologie_vagues.png    : temps agent / calcul machine / volume livré par vague
   - fr_volume_par_domaine.png    : volume de code livré par grand domaine
 
-Le visuel d'accroche est découpé dans une capture produite par l'interface
-graphique du projet (docs/fr/figures/sillage_re100_source.png).
+Le visuel d'accroche (fr_accroche_sillage.png) est calculé à partir du
+simulateur du dépôt par scripts/make_wake_snapshot.py.
 """
 
 from __future__ import annotations
@@ -23,12 +22,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
-from PIL import Image  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "docs" / "fr" / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-SOURCE_HOOK = OUT_DIR / "sillage_re100_source.png"
 
 plt.rcParams.update(
     {
@@ -55,63 +52,6 @@ virgule = FuncFormatter(lambda v, _pos: f"{v:g}".replace(".", ","))
 
 def _fr(x: float, nd: int = 1) -> str:
     return f"{x:.{nd}f}".replace(".", ",")
-
-
-# ---------------------------------------------------------------------------
-# 1. Visuel d'accroche
-# ---------------------------------------------------------------------------
-def make_hook() -> None:
-    img = np.asarray(Image.open(SOURCE_HOOK).convert("RGB"))
-    # Zones de tracé (pixels) repérées dans la capture d'origine : x 73-1362.
-    vitesse = img[63:304, 73:1363]
-    tourbillons = img[411:651, 73:1363]
-
-    fig, axes = plt.subplots(2, 1, figsize=(10.5, 4.55), dpi=200, facecolor="white")
-    panels = [
-        (
-            vitesse,
-            "Vitesse de l'écoulement",
-            "bleu foncé : fluide rapide · blanc : fluide presque immobile",
-        ),
-        (
-            tourbillons,
-            "Tourbillons détachés en alternance : l'« allée de von Kármán »",
-            "orange : rotation dans le sens antihoraire · bleu : sens horaire",
-        ),
-    ]
-    for ax, (data, titre, legende) in zip(axes, panels, strict=True):
-        ax.imshow(data, extent=(0, 2.2, 0, 0.41), interpolation="lanczos")
-        ax.set_xticks([])
-        ax.set_yticks([])
-        for s in ax.spines.values():
-            s.set_color("#cbd5e1")
-        ax.set_title(titre, loc="left", fontsize=10.5, color=INK, pad=4)
-        ax.text(2.2, 0.425, legende, ha="right", va="bottom", fontsize=7.8, color=MUTED)
-
-    # Échelle et sens de l'écoulement sous le second panneau
-    ax = axes[1]
-    ax.annotate(
-        "",
-        xy=(0.42, -0.055),
-        xytext=(0.02, -0.055),
-        xycoords="data",
-        arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2),
-        annotation_clip=False,
-    )
-    ax.text(0.45, -0.055, "sens de l'écoulement", va="center", fontsize=7.8, color=INK)
-    ax.text(
-        2.2,
-        -0.055,
-        "canal de 2,2 m × 0,41 m · cylindre de 10 cm · Re = 100 · instant t = 8 s",
-        ha="right",
-        va="center",
-        fontsize=7.8,
-        color=MUTED,
-    )
-    fig.tight_layout(h_pad=1.4)
-    fig.subplots_adjust(bottom=0.08)
-    fig.savefig(OUT_DIR / "fr_accroche_sillage.png", dpi=200, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
@@ -353,7 +293,6 @@ def make_footprint() -> None:
 
 
 if __name__ == "__main__":
-    make_hook()
     make_agent_swarm()
     make_architecture()
     make_waves()

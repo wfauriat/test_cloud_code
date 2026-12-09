@@ -6,7 +6,7 @@
 
 <figure class="accroche">
 <img src="figures/fr_accroche_sillage.png" alt="Sillage tourbillonnaire derrière un cylindre">
-<figcaption>Un fluide s'écoule de gauche à droite dans un canal et contourne un petit cylindre. Au-delà d'une certaine vitesse, le sillage se met à osciller et libère des tourbillons alternés, tantôt au-dessus, tantôt au-dessous : c'est l'« allée de von Kármán », le même phénomène qui fait chanter les câbles sous le vent. Ce champ a été calculé par le simulateur écrit pendant l'exercice décrit ici, sans recourir à aucun logiciel de simulation existant.</figcaption>
+<figcaption>Un fluide s'écoule de gauche à droite dans un canal et contourne un petit cylindre. Au-delà d'une certaine vitesse, le sillage se met à osciller et libère des tourbillons alternés, tantôt au-dessus, tantôt au-dessous : c'est l'« allée de von Kármán », le même phénomène qui fait chanter les câbles sous le vent. Ce champ a été calculé par le simulateur écrit pendant l'exercice décrit ici, sans recourir à aucun logiciel de simulation existant : cas DFG 2D-2 sur le maillage fin, 12 800 pas de temps jusqu'à t = 8 s, soit environ 5 minutes sur la petite machine de l'exercice. Seul le calcul de la vorticité, qui mesure la rotation locale du fluide, a été ajouté après coup pour produire cette image (<code>scripts/make_wake_snapshot.py</code>).</figcaption>
 </figure>
 
 <div class="encadre" markdown="1">

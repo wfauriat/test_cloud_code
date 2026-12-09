@@ -20,6 +20,7 @@ src/
 │   ├── unsteady.py      # Pre-factored BDF2-AB2 unsteady solver with blow-up detection
 │   ├── qoi.py           # Consistent weak-residual drag/lift, Delta_p, and recirculation L_a
 │   ├── periodic_stats.py# Phase-independent periodic statistics & harmonic/phase0 fields
+│   ├── postprocess.py   # Vorticity (L2-projected curl) & P2 sub-triangulation for plotting
 │   ├── parametric.py    # ParametricCase, VALID_GEOMETRY_BOUNDS, min(detJ) validation
 │   └── io.py            # config_hash, RunStatus, and exact-restart NPZ/JSON checkpoints
 ├── uqkit/           # Solver-independent UQ library (NO imports from ufe)
@@ -75,7 +76,17 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run python scripts/run_steady_study.
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run python scripts/benchmark_scaling.py
 ```
 
-### 5. Lint Check
+### 5. Render an Instantaneous Wake Snapshot (DFG 2D-2, $t = 8$ s, ~5 min on `fine`)
+
+Runs the unsteady solver, then plots speed, vorticity (`ufe.postprocess.compute_vorticity`, an $L^2$ projection of $\partial_x v - \partial_y u$ onto $P_2$) and pressure:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run python scripts/make_wake_snapshot.py all --level fine
+```
+
+![DFG 2D-2 wake snapshot](docs/figures/wake_re100_snapshot.png)
+
+### 6. Lint Check
 
 ```bash
 uv run ruff check src tests scripts
