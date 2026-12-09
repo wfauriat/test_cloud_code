@@ -1,1 +1,1 @@
-Void repo for work in claude cloud
+Work here for automated build, report compute / time on all sub-agents and agregated numbers.
