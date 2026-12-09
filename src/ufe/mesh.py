@@ -237,6 +237,15 @@ _DFG_LEVEL_PARAMS: dict[str, dict[str, int]] = {
         "n_top": 8,
         "n_rad": 12,
     },
+    "verify": {
+        "n_up": 14,
+        "n_bx": 20,
+        "n_wake": 92,
+        "n_bot": 10,
+        "n_by": 20,
+        "n_top": 10,
+        "n_rad": 16,
+    },
 }
 
 
@@ -249,8 +258,8 @@ def generate_dfg_mesh(
     Parameters
     ----------
     level:
-        One of ``"coarse"`` (~400 tris), ``"campaign"`` (~1,600 tris), or
-        ``"fine"`` (~6,400 tris).
+        One of ``"coarse"`` (~400 tris), ``"campaign"`` (~1,600 tris),
+        ``"fine"`` (~6,400 tris), or ``"verify"`` (~11,840 tris).
     geometry:
         Optional ``DFGGeometry``, ``ObstacleGeometry``, or dict of geometry
         parameters. Defaults to the standard Schäfer & Turek 2D-1/2D-2 domain.
