@@ -95,7 +95,7 @@ class FlowVisualizerTab(QWidget):
         root = QVBoxLayout(self)
 
         # Top control bar
-        ctrl_group = QGroupBox("Field & Rendering Controls")
+        ctrl_group = QGroupBox("Field && Rendering Controls")
         ctrl_layout = QHBoxLayout(ctrl_group)
 
         ctrl_layout.addWidget(QLabel("Field:"))

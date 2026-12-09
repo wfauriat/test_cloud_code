@@ -119,7 +119,7 @@ class SurrogateSensitivityTab(QWidget):
         self.plot_tabs = QTabWidget(self)
 
         self.cv_canvas = MplCanvas(self, figsize=(7.5, 4.5))
-        self.plot_tabs.addTab(self.cv_canvas, "CV Parity & Learning Curve")
+        self.plot_tabs.addTab(self.cv_canvas, "CV Parity && Learning Curve")
 
         self.field_canvas = MplCanvas(self, figsize=(7.5, 4.5))
         self.plot_tabs.addTab(self.field_canvas, "Real-Time 2D Field Explorer")
@@ -147,7 +147,7 @@ class SurrogateSensitivityTab(QWidget):
         main_splitter.setStretchFactor(1, 3)
 
     def _build_surrogate_group(self) -> QGroupBox:
-        box = QGroupBox("Surrogate Modeling & Cross-Validation", self)
+        box = QGroupBox("Surrogate Modeling && Cross-Validation", self)
         layout = QVBoxLayout(box)
         form = QFormLayout()
 
@@ -183,7 +183,7 @@ class SurrogateSensitivityTab(QWidget):
 
         layout.addLayout(form)
 
-        self.btn_fit_cv = QPushButton("Fit & Cross-Validate", box)
+        self.btn_fit_cv = QPushButton("Fit && Cross-Validate", box)
         self.btn_fit_cv.setStyleSheet("font-weight: bold;")
         self.btn_fit_cv.clicked.connect(self._launch_fit_cv)
         layout.addWidget(self.btn_fit_cv)
@@ -229,7 +229,7 @@ class SurrogateSensitivityTab(QWidget):
         return box
 
     def _build_sa_controls_group(self) -> QGroupBox:
-        box = QGroupBox("Sensitivity Analysis (Sobol & Morris)", self)
+        box = QGroupBox("Sensitivity Analysis (Sobol && Morris)", self)
         layout = QVBoxLayout(box)
         form = QFormLayout()
 
@@ -247,7 +247,7 @@ class SurrogateSensitivityTab(QWidget):
 
         layout.addLayout(form)
 
-        self.btn_run_sa = QPushButton("Run Sobol & Morris", box)
+        self.btn_run_sa = QPushButton("Run Sobol && Morris", box)
         self.btn_run_sa.setStyleSheet("font-weight: bold;")
         self.btn_run_sa.clicked.connect(self._launch_sa)
         layout.addWidget(self.btn_run_sa)

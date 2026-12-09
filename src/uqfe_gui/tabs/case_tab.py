@@ -357,7 +357,7 @@ class CaseStudioTab(QWidget):
         left_widget = QWidget()
         left_layout = QVBoxLayout(left_widget)
 
-        flow_group = QGroupBox("Flow & Regime Parameters")
+        flow_group = QGroupBox("Flow && Regime Parameters")
         flow_form = QFormLayout(flow_group)
 
         self.u_max_spin = QDoubleSpinBox()
@@ -499,7 +499,7 @@ class CaseStudioTab(QWidget):
         right_widget = QWidget()
         right_layout = QVBoxLayout(right_widget)
 
-        preview_group = QGroupBox("Live Geometry Validity & Coarse Mesh Preview")
+        preview_group = QGroupBox("Live Geometry Validity && Coarse Mesh Preview")
         preview_layout = QVBoxLayout(preview_group)
         self.mesh_status_label = QLabel("Validating geometry...")
         self.mesh_status_label.setWordWrap(True)
@@ -508,7 +508,7 @@ class CaseStudioTab(QWidget):
         preview_layout.addWidget(self.preview_canvas, stretch=1)
         right_layout.addWidget(preview_group, stretch=3)
 
-        results_group = QGroupBox("Solver Readout & Sensitivity / Stability Results")
+        results_group = QGroupBox("Solver Readout && Sensitivity / Stability Results")
         results_layout = QVBoxLayout(results_group)
         self.results_text = QPlainTextEdit()
         self.results_text.setReadOnly(True)

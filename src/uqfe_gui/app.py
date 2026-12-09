@@ -371,8 +371,8 @@ class WorkbenchWindow(QMainWindow):
 
         self.tabs.addTab(self.case_tab, "1. Case Studio")
         self.tabs.addTab(self.viz_tab, "2. Flow Visualizer")
-        self.tabs.addTab(self.doe_tab, "3. DoE & Dataset")
-        self.tabs.addTab(self.surrogate_tab, "4. Surrogate & SA")
+        self.tabs.addTab(self.doe_tab, "3. DoE && Dataset")
+        self.tabs.addTab(self.surrogate_tab, "4. Surrogate && SA")
         self.tabs.addTab(self.calibration_tab, "5. Calibration")
         self.tabs.addTab(self.optimization_tab, "6. Optimization")
         self.setCentralWidget(self.tabs)

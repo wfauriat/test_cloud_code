@@ -155,7 +155,7 @@ class DoEDatasetTab(QWidget):
         layout.setSpacing(8)
 
         # --- DoE & Campaign Runner ---
-        run_box = QGroupBox("DoE & Campaign Runner", container)
+        run_box = QGroupBox("DoE && Campaign Runner", container)
         run_layout = QVBoxLayout(run_box)
         form = QFormLayout()
 

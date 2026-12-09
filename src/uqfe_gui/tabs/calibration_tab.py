@@ -112,7 +112,7 @@ class CalibrationTab(QWidget):
         left_layout = QVBoxLayout(left_widget)
 
         # 1. Observables & observations
-        obs_group = QGroupBox("Observables & Data")
+        obs_group = QGroupBox("Observables && Data")
         obs_layout = QVBoxLayout(obs_group)
 
         self.obs_table = QTableWidget(0, 4)

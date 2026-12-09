@@ -141,7 +141,7 @@ class OptimizationTab(QWidget):
         left_layout = QVBoxLayout(left_widget)
 
         # 1. Objective & Parameter Roles
-        obj_group = QGroupBox("Objective & Parameter Roles")
+        obj_group = QGroupBox("Objective && Parameter Roles")
         obj_layout = QVBoxLayout(obj_group)
 
         obj_form = QFormLayout()
@@ -163,7 +163,7 @@ class OptimizationTab(QWidget):
         left_layout.addWidget(obj_group)
 
         # 2. Risk & Solver Settings
-        cfg_group = QGroupBox("Risk Measure & Solver")
+        cfg_group = QGroupBox("Risk Measure && Solver")
         cfg_form = QFormLayout(cfg_group)
 
         self.risk_combo = QComboBox()

@@ -157,7 +157,16 @@ Leur qualité se mesure par validation croisée, à l'aide d'un coefficient not�
 
 **Une règle volontairement contraignante : tout est fait maison.** Le cahier des charges interdisait l'usage des grandes bibliothèques existantes de simulation par éléments finis (FEniCS, par exemple), de maillage (gmsh) et de statistiques (PyMC, SALib, scikit-learn). Seules les briques mathématiques de base étaient permises : calcul matriciel, algèbre linéaire creuse, graphiques. Ce n'est pas une recommandation pour un projet réel, où l'on réutiliserait au contraire ces outils éprouvés. **C'est une règle d'exercice**, destinée à mesurer l'étendue de ce que les agents savent construire par eux-mêmes. Un test automatique inspecte le code source à chaque exécution et échoue si une bibliothèque interdite apparaît, ou si le simulateur et la boîte à outils se mettent à dépendre l'un de l'autre.
 
-### 4.2 Quelques chiffres
+### 4.2 Le produit final : l'atelier graphique
+
+L'atelier graphique rassemble toute la chaîne dans une seule application de bureau. On y décrit un cas (vitesse, viscosité, forme et position de l'obstacle, finesse du maillage), on lance le calcul, puis on explore les résultats. Six onglets suivent l'ordre naturel d'une étude : définir un cas, visualiser l'écoulement, préparer et lancer une campagne de simulations, construire les métamodèles et mesurer les sensibilités, caler les paramètres sur des mesures, et enfin optimiser sous incertitude.
+
+<figure>
+<img src="figures/fr_atelier_graphique.png" alt="Capture de l'atelier graphique UQ-FE">
+<figcaption><b>Figure 4.</b> L'atelier graphique en cours d'utilisation, onglet de visualisation de l'écoulement. Le cas simulé est le cas DFG 2D-2 (Re = 100) : 8 secondes d'écoulement, calculées en 28 secondes sur 2 processeurs. En haut, le choix de la grandeur affichée, ici la vorticité, c'est-à-dire la rotation locale du fluide, et sa plage de couleurs. En dessous, le curseur de lecture permet de faire défiler ou d'animer les instantanés : on voit les tourbillons se détacher puis partir vers l'aval. Au centre, l'allée de tourbillons à l'instant t = 7,56 s. En bas, l'évolution de la traînée, de la portance et de la perte de charge au cours du temps : le trait rouge pointillé marque l'instant affiché, et l'on voit l'oscillation de portance s'installer progressivement entre 1 et 3 s. L'interface est en anglais. <i>La vorticité et sa lecture animée ont été ajoutées après l'exercice, sur le même code.</i></figcaption>
+</figure>
+
+### 4.3 Quelques chiffres
 
 | Élément | Valeur |
 |---|---|
@@ -176,7 +185,7 @@ En **2 h 32 min** de temps écoulé, pauses de validation humaine comprises, un 
 
 <figure>
 <img src="figures/fr_chronologie_vagues.png" alt="Chronologie par vague">
-<figcaption><b>Figure 4.</b> À gauche, la durée d'activité cumulée des agents (bleu) et le temps de calcul consommé par la machine (orange), vague par vague. À droite, le volume de lignes ajoutées et le nombre d'agents mobilisés. La vague 4 se distingue : elle est dominée par les simulations d'écoulement, pas par l'écriture de code.</figcaption>
+<figcaption><b>Figure 5.</b> À gauche, la durée d'activité cumulée des agents (bleu) et le temps de calcul consommé par la machine (orange), vague par vague. À droite, le volume de lignes ajoutées et le nombre d'agents mobilisés. La vague 4 se distingue : elle est dominée par les simulations d'écoulement, pas par l'écriture de code.</figcaption>
 </figure>
 
 | Vague | Contenu | Agents | Durée agents | Calcul machine | Résultat au point de contrôle |
@@ -236,7 +245,7 @@ Un tel projet mobiliserait d'ordinaire plusieurs profils : un spécialiste de m�
 
 <figure>
 <img src="figures/fr_volume_par_domaine.png" alt="Volume de code par domaine">
-<figcaption><b>Figure 5.</b> Répartition approximative du code et des tests livrés par grand domaine. L'interface graphique, discipline la moins « scientifique », est la plus volumineuse, ce qui est fréquent en pratique.</figcaption>
+<figcaption><b>Figure 6.</b> Répartition approximative du code et des tests livrés par grand domaine. L'interface graphique, discipline la moins « scientifique », est la plus volumineuse, ce qui est fréquent en pratique.</figcaption>
 </figure>
 
 | Domaine | Ce qui a été couvert | Comment on sait que c'est juste |
