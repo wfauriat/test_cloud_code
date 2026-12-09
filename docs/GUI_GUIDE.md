@@ -64,7 +64,14 @@ In the **DoE & Dataset** tab:
 
 ### 1. Case & Flow Explorer
 - Configure DFG benchmark geometry and flow parameters (`U_max`, `nu`, `cy`, `rx`, `inflow_asymmetry`), regime (`steady` / `unsteady`), and mesh level (`coarse` / `campaign` / `fine`).
-- Run a single FE simulation non-blockingly and inspect 2D velocity magnitude, pressure, vorticity/streamlines, and time-history plots (`C_D(t)`, `C_L(t)` for unsteady).
+- Run a single FE simulation non-blockingly and inspect 2D velocity magnitude, pressure, vorticity, and time-history plots (`C_D(t)`, `C_L(t)` for unsteady).
+
+**Watching the vortex street evolve (Flow Visualizer tab).**
+1. In Case Studio, run an `unsteady` case, e.g. `U_max = 1.5`, `nu = 1e-3` (Re = 100), `campaign` mesh, `dt = 0.001`, `t_end = 8`, statistics from `t = 7`, `snapshot_stride = 50` (≈ 20 frames, ~25 s on 2 cores).
+2. In the Flow Visualizer, pick **Field: vorticity** (ω = ∂v/∂x − ∂u/∂y, computed per snapshot by `ufe.postprocess.VorticityProjector`, an L² projection onto P2 that respects curved cylinder edges; each frame is computed once, then cached).
+3. Use **Play** or the time slider; the red cursor on the `C_D` / `C_L` / `Δp` strip charts follows the frame.
+4. **ω range ±** sets a symmetric color range kept fixed across frames, so vortices can be compared over time. `auto` uses the 95th percentile of |ω| on the last frame (≈ 45–50 for the DFG 2D-2 case); very high values near the cylinder and the walls are clipped.
+5. Vorticity is also available for steady runs and for runs reloaded from `.npz`. All P2 fields (speed, u, v, vorticity, phase-independent velocity fields) are drawn at full P2 resolution (vertices + edge midpoints).
 
 ### 2. DoE & Dataset
 - Edit the `ParameterSpace` table (distributions, bounds, and parameter roles: `uncertain`, `design`, `calibrated`, `fixed`).

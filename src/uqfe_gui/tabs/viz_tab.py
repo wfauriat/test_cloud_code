@@ -6,11 +6,14 @@ import math
 from typing import Any
 
 import numpy as np
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Polygon
+from matplotlib.ticker import MaxNLocator
 from matplotlib.tri import Triangulation
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QComboBox,
+    QDoubleSpinBox,
     QFileDialog,
     QGroupBox,
     QHBoxLayout,
@@ -24,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from ufe.geometry import ObstacleGeometry
+from ufe.postprocess import VorticityProjector, p2_subtriangles
 from uqfe_gui.canvas import MplCanvas
 from uqfe_gui.state import (
     DEFAULT_SINGLE_RUNS_DIR,
@@ -48,7 +52,14 @@ _PHASE_INDEPENDENT_FIELDS = (
     "p_phase0",
 )
 
-_INSTANTANEOUS_FIELDS = ("speed", "u", "v", "p")
+_INSTANTANEOUS_FIELDS = ("speed", "u", "v", "p", "vorticity")
+
+# Diverging map for vorticity: blue = clockwise (omega < 0), orange = counter-clockwise.
+_VORTICITY_CMAP = LinearSegmentedColormap.from_list(
+    "vorticity", ["#08306b", "#2171b5", "#9ecae1", "#f1f1f1", "#fdae6b", "#e6550d", "#7f2704"]
+)
+# Default color range: this percentile of |omega| on the last frame, held fixed during playback.
+_VORTICITY_AUTO_PERCENTILE = 95.0
 
 
 class FlowVisualizerTab(QWidget):
@@ -65,6 +76,10 @@ class FlowVisualizerTab(QWidget):
         self.tasks = tasks
         self._bundle: FlowSnapshotBundle | None = None
         self._tri: Triangulation | None = None
+        self._tri_p2: Triangulation | None = None
+        self._vort_proj: VorticityProjector | None = None
+        self._vort_cache: dict[int, np.ndarray] = {}
+        self._vort_auto_clip: float | None = None
         self._cursor_lines: list[Any] = []
         self._timer = QTimer(self)
         self._timer.setInterval(90)
@@ -92,6 +107,20 @@ class FlowVisualizerTab(QWidget):
         self.render_combo = QComboBox()
         self.render_combo.addItems(["tripcolor", "tricontourf"])
         ctrl_layout.addWidget(self.render_combo)
+
+        ctrl_layout.addWidget(QLabel("ω range ±"))
+        self.vort_clip_spin = QDoubleSpinBox()
+        self.vort_clip_spin.setRange(0.0, 1.0e5)
+        self.vort_clip_spin.setDecimals(1)
+        self.vort_clip_spin.setSingleStep(5.0)
+        self.vort_clip_spin.setSpecialValueText("auto")
+        self.vort_clip_spin.setValue(0.0)
+        self.vort_clip_spin.setToolTip(
+            "Symmetric color range for vorticity, kept fixed across frames.\n"
+            f"'auto' = {_VORTICITY_AUTO_PERCENTILE:g}th percentile of |ω| on the last frame."
+        )
+        self.vort_clip_spin.setEnabled(False)
+        ctrl_layout.addWidget(self.vort_clip_spin)
 
         self.inst_radio = QRadioButton("Instantaneous (t)")
         self.phase_radio = QRadioButton("Phase-Independent")
@@ -142,6 +171,7 @@ class FlowVisualizerTab(QWidget):
         self.state.flow_updated.connect(self._on_flow_updated)
         self.field_combo.currentTextChanged.connect(self._on_field_changed)
         self.render_combo.currentTextChanged.connect(lambda _: self._render_field())
+        self.vort_clip_spin.valueChanged.connect(lambda _: self._render_field())
         self.inst_radio.toggled.connect(self._on_mode_toggled)
         self.time_slider.valueChanged.connect(self._on_slider_changed)
         self.play_btn.clicked.connect(self._on_play_pause)
@@ -174,6 +204,11 @@ class FlowVisualizerTab(QWidget):
         self._tri = Triangulation(
             mesh.nodes[:n_p1, 0], mesh.nodes[:n_p1, 1], mesh.triangles[:, :3]
         )
+        # Full P2 resolution (vertices + edge midpoints) for P2 fields.
+        self._tri_p2 = Triangulation(mesh.nodes[:, 0], mesh.nodes[:, 1], p2_subtriangles(mesh))
+        self._vort_proj = None
+        self._vort_cache = {}
+        self._vort_auto_clip = None
 
         # Populate field selector
         self.field_combo.blockSignals(True)
@@ -184,9 +219,10 @@ class FlowVisualizerTab(QWidget):
             and len(bundle.snapshots_t) > 0
         )
         available: list[str] = []
+        has_velocity = "u" in bundle.fields and "v" in bundle.fields
         if has_snaps or bundle.regime == "steady":
             for fname in _INSTANTANEOUS_FIELDS:
-                if fname in bundle.fields or has_snaps:
+                if fname in bundle.fields or has_snaps or (fname == "vorticity" and has_velocity):
                     available.append(fname)
         for fname in _PHASE_INDEPENDENT_FIELDS:
             if fname in bundle.fields and fname not in available:
@@ -232,6 +268,7 @@ class FlowVisualizerTab(QWidget):
             self.inst_radio.blockSignals(True)
             self.inst_radio.setChecked(True)
             self.inst_radio.blockSignals(False)
+        self.vort_clip_spin.setEnabled(field_name == "vorticity")
         self._render_field()
 
     def _on_mode_toggled(self, checked: bool) -> None:
@@ -295,7 +332,6 @@ class FlowVisualizerTab(QWidget):
             return None, ""
         b = self._bundle
         fname = self.field_combo.currentText()
-        n_p1 = b.mesh.n_p1_nodes
 
         use_snap = (
             self.inst_radio.isChecked()
@@ -318,14 +354,51 @@ class FlowVisualizerTab(QWidget):
                 arr = b.snapshots_v[idx]
             elif fname == "p":
                 arr = b.snapshots_p[idx]
+            elif fname == "vorticity":
+                arr = self._vorticity_for_frame(idx)
             else:
                 arr = np.hypot(b.snapshots_u[idx], b.snapshots_v[idx])
-            return arr[:n_p1], f"{fname} (t = {t_cur:.3f} s)"
+            return arr, f"{fname} (t = {t_cur:.3f} s)"
 
+        if fname == "vorticity" and "u" in b.fields and "v" in b.fields:
+            return self._vorticity_for_frame(-1), f"vorticity ({b.regime})"
         if fname in b.fields:
             arr = b.fields[fname]
-            return arr[:n_p1], f"{fname} ({b.regime})"
+            return arr, f"{fname} ({b.regime})"
         return None, fname
+
+    def _vorticity_for_frame(self, idx: int) -> np.ndarray:
+        """P2 vorticity of snapshot ``idx`` (``-1``: the bundle's static u/v fields), cached."""
+        assert self._bundle is not None
+        b = self._bundle
+        if idx in self._vort_cache:
+            return self._vort_cache[idx]
+        if self._vort_proj is None:
+            self._vort_proj = VorticityProjector(b.mesh)
+        if idx >= 0 and b.snapshots_u is not None and b.snapshots_v is not None:
+            u, v = b.snapshots_u[idx], b.snapshots_v[idx]
+        else:
+            u, v = b.fields["u"], b.fields["v"]
+        omega = self._vort_proj(u, v)
+        self._vort_cache[idx] = omega
+        return omega
+
+    def _vorticity_clip(self) -> float:
+        """Symmetric color limit for vorticity: user value, else auto from the last frame."""
+        user = float(self.vort_clip_spin.value())
+        if user > 0.0:
+            return user
+        if self._vort_auto_clip is None:
+            b = self._bundle
+            assert b is not None
+            n_snap = len(b.snapshots_t) if b.snapshots_t is not None and b.snapshots_u is not None else 0
+            last = self._vorticity_for_frame(n_snap - 1 if n_snap > 0 else -1)
+            clip = float(np.percentile(np.abs(last), _VORTICITY_AUTO_PERCENTILE))
+            if clip > 0.0:
+                mag = 10.0 ** np.floor(np.log10(clip))
+                clip = float(np.round(clip / mag, 1) * mag)  # 2 significant digits
+            self._vort_auto_clip = clip if clip > 0.0 else 1.0
+        return self._vort_auto_clip
 
     def _render_field(self) -> None:
         if self._bundle is None or self._tri is None:
@@ -341,11 +414,33 @@ class FlowVisualizerTab(QWidget):
         self.field_canvas.clear()
         ax = self.field_canvas.figure.add_subplot(111)
 
-        if self.render_combo.currentText() == "tricontourf":
-            tcf = ax.tricontourf(self._tri, vals, levels=24, cmap="viridis")
+        # P2 fields use the full sub-triangulation; P1 fields (pressure) the vertices only.
+        n_p1 = b.mesh.n_p1_nodes
+        if self._tri_p2 is not None and vals.shape[0] == b.mesh.nodes.shape[0]:
+            tri = self._tri_p2
         else:
-            tcf = ax.tripcolor(self._tri, vals, shading="gouraud", cmap="viridis")
-        self.field_canvas.figure.colorbar(tcf, ax=ax, pad=0.02, shrink=0.92)
+            tri, vals = self._tri, vals[:n_p1]
+
+        is_vort = self.field_combo.currentText() == "vorticity"
+        if is_vort:
+            clip = self._vorticity_clip()
+            vals = np.clip(vals, -clip, clip)
+            cmap, norm_kw = _VORTICITY_CMAP, {"vmin": -clip, "vmax": clip}
+            levels: Any = np.linspace(-clip, clip, 25)
+            subtitle = f"{subtitle}, ±{clip:g}"
+        else:
+            cmap, norm_kw, levels = "viridis", {}, 24
+
+        if self.render_combo.currentText() == "tricontourf":
+            extend = "both" if is_vort else "neither"
+            tcf = ax.tricontourf(tri, vals, levels=levels, cmap=cmap, extend=extend)
+        else:
+            tcf = ax.tripcolor(tri, vals, shading="gouraud", cmap=cmap, **norm_kw)
+        cbar = self.field_canvas.figure.colorbar(tcf, ax=ax, pad=0.02, shrink=0.92)
+        if is_vort:
+            ticks = MaxNLocator(nbins=6, symmetric=True).tick_values(-clip, clip)
+            cbar.set_ticks(ticks[np.abs(ticks) <= clip * (1.0 + 1e-9)])
+            cbar.set_label("ω = ∂v/∂x − ∂u/∂y (1/s)")
 
         # Draw obstacle patch
         p = b.params
