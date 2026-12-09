@@ -14,7 +14,7 @@ from ufe.assembly import assemble_mass_p2
 from ufe.geometry import DFGGeometry, ObstacleGeometry
 from ufe.mesh import generate_dfg_mesh
 from ufe.parametric import ParametricCase, build_validated_mesh
-from ufe.periodic_stats import run_periodic_case
+from ufe.periodic_stats import DEFAULT_CFL_SAFETY, run_periodic_case
 from ufe.steady import SteadyConfig, solve_steady_ns
 from uqkit.dataset import EvalResult, RunStatus, compute_config_hash
 
@@ -168,7 +168,7 @@ class UnsteadyCylinderModel:
     snapshot_stride: int | None = None
     quad_degree: int = 5
     cl_rms_threshold: float = 1e-3
-    cfl_safety: float = 0.5
+    cfl_safety: float = DEFAULT_CFL_SAFETY
     include_fields: bool = True
     fixed_params: dict[str, float] = field(default_factory=dict)
 

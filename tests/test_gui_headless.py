@@ -263,3 +263,21 @@ def test_flow_visualizer_vorticity_snapshots(qapp: QApplication, tmp_path: Path)
     vals, _ = tab._resolve_field_values()
     assert vals is not None
     np.testing.assert_allclose(vals, 2.0, atol=1e-8)
+
+
+def test_case_studio_unsteady_auto_dt_does_not_blow_up(qapp: QApplication) -> None:
+    """Case Studio default ('auto (CFL)' dt) at Re = 100 used to hit 'Velocity exceeded limit'."""
+    from ufe.parametric import ParametricCase
+    from uqfe_gui.tabs.case_tab import _run_unsteady_with_snapshots
+
+    bundle = _run_unsteady_with_snapshots(
+        ParametricCase(U_max=1.5, nu=1e-3),
+        level="campaign",
+        dt=None,
+        t_end=0.6,
+        t_stats_start=0.4,
+        snapshot_stride=None,
+    )
+    assert bundle.status == "OK"
+    assert max(bundle.history["max_vel"]) < 3.0 * 1.5
+    assert bundle.snapshots_t is not None and len(bundle.snapshots_t) > 1

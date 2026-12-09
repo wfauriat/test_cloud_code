@@ -356,13 +356,25 @@ def compute_phase_independent_outputs(
     )
 
 
+# Automatic time step for the BDF2-AB2 scheme (explicit AB2 convection):
+#   dt = DEFAULT_CFL_SAFETY * h_min / (PEAK_VELOCITY_FACTOR * U_max)
+# The peak speed around the cylinder is ~1.45 U_max in the DFG channel. Calibrated on
+# DFG 2D-2: runs survived with dt * U_max / h_min <= 0.175-0.28 (coarse to fine, Re 100-129)
+# and blew up from 0.21 (Re 129) / 0.32 (Re 100); 0.25 / 1.5 gives ~0.17.
+DEFAULT_CFL_SAFETY = 0.25
+PEAK_VELOCITY_FACTOR = 1.5
+
+
 def _estimate_cfl_safe_dt(
     mesh: MeshLike,
     u_max: float,
-    cfl_safety: float = 0.5,
+    cfl_safety: float = DEFAULT_CFL_SAFETY,
     dt_max: float = 0.005,
 ) -> float:
-    """Estimate a conservative CFL-safe time step from minimum triangle edge length."""
+    """Estimate a conservative time step from the minimum P1 edge length and peak flow speed.
+
+    ``dt = cfl_safety * h_min / (PEAK_VELOCITY_FACTOR * u_max)``, clipped to ``[1e-5, dt_max]``.
+    """
     tris = mesh.triangles[:, :3]
     p0 = mesh.nodes[tris[:, 0]]
     p1 = mesh.nodes[tris[:, 1]]
@@ -371,7 +383,8 @@ def _estimate_cfl_safe_dt(
     e12 = np.hypot(p2[:, 0] - p1[:, 0], p2[:, 1] - p1[:, 1])
     e20 = np.hypot(p0[:, 0] - p2[:, 0], p0[:, 1] - p2[:, 1])
     h_min = float(min(np.min(e01), np.min(e12), np.min(e20)))
-    dt_cfl = cfl_safety * h_min / max(float(u_max), 1e-6)
+    u_peak = PEAK_VELOCITY_FACTOR * max(float(u_max), 1e-6)
+    dt_cfl = cfl_safety * h_min / u_peak
     return float(min(dt_max, max(1e-5, dt_cfl)))
 
 
@@ -386,7 +399,7 @@ def run_periodic_case(
     snapshot_stride: int | None = None,
     quad_degree: int = 5,
     cl_rms_threshold: float = 1e-3,
-    cfl_safety: float = 0.5,
+    cfl_safety: float = DEFAULT_CFL_SAFETY,
     max_vel_limit: float | None = None,
 ) -> PeriodicCaseResult:
     """Run an unsteady BDF2-AB2 simulation and extract phase-independent periodic outputs."""

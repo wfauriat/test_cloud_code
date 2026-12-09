@@ -41,6 +41,7 @@ from ufe.derivatives import DerivativeResult, compute_parametric_derivatives
 from ufe.geometry import ObstacleGeometry
 from ufe.parametric import ParametricCase, build_validated_mesh, validate_geometry
 from ufe.periodic_stats import (
+    DEFAULT_CFL_SAFETY,
     _estimate_cfl_safe_dt,
     compute_phase_independent_outputs,
 )
@@ -79,7 +80,7 @@ def _run_unsteady_with_snapshots(
     t0 = time.perf_counter()
     quad_degree = 5
     t_ramp = 0.2
-    cfl_safety = 0.5
+    cfl_safety = DEFAULT_CFL_SAFETY
     cl_rms_threshold = 1e-3
 
     mres = build_validated_mesh(case, level=level, quad_degree=quad_degree)

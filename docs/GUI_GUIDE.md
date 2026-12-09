@@ -67,7 +67,7 @@ In the **DoE & Dataset** tab:
 - Run a single FE simulation non-blockingly and inspect 2D velocity magnitude, pressure, vorticity, and time-history plots (`C_D(t)`, `C_L(t)` for unsteady).
 
 **Watching the vortex street evolve (Flow Visualizer tab).**
-1. In Case Studio, run an `unsteady` case, e.g. `U_max = 1.5`, `nu = 1e-3` (Re = 100), `campaign` mesh, `dt = 0.001`, `t_end = 8`, statistics from `t = 7`, `snapshot_stride = 50` (≈ 20 frames, ~25 s on 2 cores).
+1. In Case Studio, run an `unsteady` case, e.g. `U_max = 1.5`, `nu = 1e-3` (Re = 100), `campaign` mesh, `dt` left on **auto (CFL)**, `t_end = 8`, statistics from `t = 7`, `snapshot_stride = 60` (≈ 20 frames, ~30 s on 2 cores). The automatic step is `0.25 · h_min / (1.5 · U_max)` (≈ 0.0008 on `campaign`, 0.00037 on `fine` at Re = 100); a larger manual `dt` may end with *Velocity exceeded limit*. Use `campaign` or finer: the `coarse` mesh is too dissipative to shed vortices at Re = 100, and shedding needs Re ≈ 66.7 · `U_max` above ~52 with `nu = 1e-3`.
 2. In the Flow Visualizer, pick **Field: vorticity** (ω = ∂v/∂x − ∂u/∂y, computed per snapshot by `ufe.postprocess.VorticityProjector`, an L² projection onto P2 that respects curved cylinder edges; each frame is computed once, then cached).
 3. Use **Play** or the time slider; the red cursor on the `C_D` / `C_L` / `Δp` strip charts follows the frame.
 4. **ω range ±** sets a symmetric color range kept fixed across frames, so vortices can be compared over time. `auto` uses the 95th percentile of |ω| on the last frame (≈ 45–50 for the DFG 2D-2 case); very high values near the cylinder and the walls are clipped.
