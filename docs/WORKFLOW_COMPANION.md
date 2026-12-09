@@ -125,3 +125,41 @@ The automated workflow spanned six distinct scientific and software-engineering 
 - **DFG 2D-2 $C_{L,\max}$ on `fine`**: Reached `0.9708` (~1.9% below `[0.99, 1.01]`); the `"verify"` mesh level (`11,840` tris) is wired and ready to run on a multi-core workstation to close that last 1.9%.
 - **GUI Refinement**: The 6-tab Qt workbench provides a complete, dark-mode-ready interactive foundation with single-run `.npz` save/load and campaign import, ready for iterative UX polish based on hands-on desktop use.
 - **Unbilled Token Visibility**: Exact billed LLM tokens remain platform-side; our JSONL telemetry captures all directly observable compute, wall-clock, tool-call, and code-output proxies.
+
+---
+
+## 7. Workload and AI Compression
+
+At the close of the build, the supervisor asked for a candid back-of-the-envelope estimate of both LLM token consumption and equivalent human engineering effort:
+
+### 7.1 Supervisor's Question (Verbatim)
+
+> last thing. Two rough estimates. What would be your estimate on token use overall (orchestrator + agents), tokens in and tokens out, wild guess if any ? How much time do you think it would take a hardened professionnal to build something of this reach / breadth (professional in dev, or in stats or in physics, not all three at the same time, or could be ?) another wild guess ? How about a young PhD student ? Try to give your best guess, even if it is necessarily imprecise.
+
+### 7.2 Rough Token Consumption Estimate (Coordinator + 16 Workers)
+
+Anchored to our measured telemetry (16 ephemeral workers + 1 coordinator, ~400 total tool calls, ~20k lines / ~760 KB written to disk):
+
+| Bucket | Rough Range | Best Guess | Basis / Notes |
+|---|---:|---:|---|
+| **Tokens Out** *(code + docs + reasoning + tool calls)* | **500k – 900k** | **~700k** | ~190k output-token floor on disk (`760 KB / 4`), multiplied by ~3–4× for `medium`-effort reasoning tokens, tool-call payloads, board messages, and edits. |
+| **Tokens In (gross, across all turns)** | **6M – 12M** | **~8.5M** | 16 workers (~20–25 turns each, avg ~20k context → ~6.5M) + coordinator (~60 turns, growing context → ~2.0M). |
+| **Tokens In (uncached / net new)** | **1.0M – 1.8M** | **~1.3M** | Typically 80–90% of multi-turn input is prompt-cache hits; short-lived ephemeral workers kept per-turn context compact and prevented quadratic context growth. |
+
+*(During the ~80 minutes of heavy unsteady CFD compute in Wave 4, the worker sat parked at **0 tokens**.)*
+
+### 7.3 Equivalent Human Build Time (Same Reach, From Scratch)
+
+Building ~20k lines of owned, verified code across 4 distinct stacks (curved $P_2/P_1$ FEM + O-grid mesher + ARPACK stability; owned GP/PCE/POD/Sobol/MCMC/CVaR/BO; two cross-fidelity UQ studies; 6-tab Qt 6 GUI + docs/PDFs) without external FE or UQ libraries:
+
+| Profile (Solo, Full-Time ~40 h/wk) | Rough Calendar Estimate | Effort (Hours) | Why |
+|---|---:|---:|---|
+| **Hardened "unicorn" generalist** *(fluent in FEM/CFD, UQ/Bayes, and Python/Qt)* | **6 – 10 weeks** | ~250 – 400 h | Knows every algorithm cold, so zero literature ramp-up—purely bounded by writing, debugging, testing, running studies, and wiring Qt. |
+| **Hardened specialist in 1 of the 3 pillars** *(senior CFD dev, OR UQ statistician, OR software/GUI engineer)* | **3 – 6 months** | ~450 – 900 h | Fast in their home pillar (~2–3 weeks), while the other two pillars require real ramp-up and subtle debugging (isoparametric Jacobians, weak-residual unsteady forces, ARD GP Cholesky stability, MCMC tuning, PySide6 threading/QSS). |
+| **3-person specialist team** *(1 CFD + 1 UQ + 1 Software/GUI)* | **3 – 5 weeks** | ~350 – 600 person-h | Parallelized like our swarm, with normal human interface and integration overhead. |
+| **Young PhD student** *(solid math, still learning production FEM, UQ software, and GUI engineering)* | **6 – 12 months** | ~800 – 1,500+ h | Essentially a full first-year/mid-PhD software artifact—especially if encountering curved-boundary, phase-shift, or inverse-crime traps without a pre-curated hazard list. |
+
+### 7.4 Compression Perspective & Practitioner Sanity Check
+
+That ~50–100× wall-clock compression applies specifically to **well-posed, literature-grounded scientific software construction** backed by a cleanly curated specification and objective verification tests. A human specialist or PhD student also builds deep intuition, invents methods beyond textbook literature, and owns long-term production edge cases—whereas here the swarm turned a crisp brief into a verified, interactive workbench in a single afternoon (~2.5 hours). The supervisor—a Senior UQ practitioner with mid-level software design experience and general scientific (non-CFD) training—noted that these order-of-magnitude estimates align closely with practical experience.
+
