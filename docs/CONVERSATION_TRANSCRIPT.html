@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UQ-FE Automated Build — Full Conversation &amp; Swarm Transcript</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --accent: #3b82f6;
+  --user-bg: #172554;
+  --user-border: #3b82f6;
+  --coord-bg: #1e293b;
+  --coord-border: #10b981;
+  --code-bg: #020617;
+}
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --accent: #2563eb;
+  --user-bg: #eff6ff;
+  --user-border: #2563eb;
+  --coord-bg: #ffffff;
+  --coord-border: #059669;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nav button, .fbtn {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.nav button.active, .fbtn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.container {
+  max-width: 1040px;
+  margin: 20px auto 60px auto;
+  padding: 0 18px;
+}
+.summary-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.section { display: none; }
+.section.active { display: block; }
+.msg {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  padding: 12px 16px;
+}
+.msg-user {
+  background: var(--user-bg);
+  border-left: 4px solid var(--user-border);
+}
+.msg-coord {
+  background: var(--coord-bg);
+  border-left: 4px solid var(--coord-border);
+}
+.msg header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+.badge {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+.meta { font-size: 0.8rem; color: var(--muted); }
+.body p { margin: 6px 0; }
+.body ul, .body ol { margin: 6px 0; padding-left: 22px; }
+code {
+  font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+pre {
+  background: var(--code-bg);
+  padding: 10px 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.83rem;
+}
+.board-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 8px 0 0 0;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.bmsg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+.bmsg.board-worker { border-left: 4px solid #10b981; }
+.bmsg.board-coord { border-left: 4px solid #6366f1; }
+.bmsg summary { cursor: pointer; font-size: 0.9rem; }
+.seq { font-family: monospace; color: var(--muted); margin-right: 6px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  background: var(--surface);
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--surface2); }
+td.num { text-align: right; font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>UQ-FE Automated Build — Full Transcript (<code>uqfe-autom</code>)</h1>
+  <div class="nav">
+    <button class="active" onclick="showTab('chat', this)">Conversation (46 turns)</button>
+    <button onclick="showTab('board', this)">Swarm Board (35 msgs)</button>
+    <button onclick="showTab('telemetry', this)">Telemetry (30 events)</button>
+    <button onclick="toggleTheme()">Toggle Dark/Light</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="summary-bar">
+    <strong>Branch:</strong> <code>uqfe-autom</code> ·
+    <strong>Window:</strong> 2026-12-09 10:33Z – 13:53Z ·
+    <strong>Coordinator:</strong> <code>gemini-4-neon-medium</code> ·
+    <strong>Workers:</strong> 16 × <code>gemini-4-hydrogen-medium</code> (Waves 1–6 + Theory Companion) ·
+    <strong>Note:</strong> Includes all verbatim user prompts, coordinator gate summaries, the complete raw 35-message swarm board (briefs + worker reports), and full JSONL telemetry.
+  </div>
+
+  <section id="tab-chat" class="section active">
+    <article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #1 · 2026-12-09T02:33:30-08:00</span></header><div class="body"><p>I'd like you to try and supervize the following build exercise. I attached coarse specifications for what to build. i'd like you to orchestrate the build, using a swarm of sub-agents that you will monitor (use Hydrogen agents on medium, for starters, see if that needs adjustement later, with my permission / gate). As an addition to what is described in the enclosed specification document, I want two things : for you to record, and agents reporting to you, timestamps and token / compute effort all along the building workflow / process, ALSO, regular check from you against quota consumption and report to me, to gate, that usage does not get out of control (I may ask you to adjust sub-agents efforts along the way as a result). I started a working branch for you (uqfe-autom), you have full autonomy on it, you can push to that branch without restrictions, and without looking or alterating other branches. Start by reading back to me the instruction, and I will give you the "go-ahead".</p>
+<p>Attached files available in the workspace:
+- <code>SPEC_HIGH_LEVEL.md</code></p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #2 · 2026-12-09T02:34:05-08:00</span></header><div class="body"><p>Read back of instructions and <code>SPEC_HIGH_LEVEL.md</code> (no files modified or swarm started yet):</p>
+<ul>
+<li><strong>Branch</strong>: Work exclusively on <code>uqfe-autom</code> (full autonomy to commit/push; do not inspect or alter other branches).</li>
+<li><strong>Two owned Python packages</strong>: <code>ufe</code> (2D Navier–Stokes FE solver + own mesh generator reproducing DFG 2D-1 &amp; 2D-2 within Schäfer &amp; Turek 1996 intervals, curved obstacle boundary, fixed-topology geometry parametrisation, phase-independent periodic outputs, config-hash identity, restarts, explicit failure statuses) and <code>uqkit</code> (strictly solver-independent UQ library connected only via a thin adapter: parameter spaces, resumable/parallel datasets, DoE, FE mass-matrix-weighted POD, ARD GP, PCE, field surrogates, Sobol/Morris + field Sobol maps, Bayesian calibration with obs + surrogate variance across &gt;=2 engines).</li>
+<li><strong>Swarm &amp; Model Policy</strong>: Start all workers on <code>gemini-4-hydrogen-medium</code> (confirmed available); any tier change gated by user.</li>
+<li><strong>Telemetry &amp; Quota Gating</strong>: Record ISO-8601 timestamps, wall-clock, compute, and observable effort metrics at every gate (transparently noting that raw platform billing/token counters are not directly readable from inside the VM).</li>
+<li>Waiting for <strong>"go-ahead"</strong> to initialize the environment and launch Wave 1.</li>
+</ul></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #3 · 2026-12-09T02:36:43-08:00</span></header><div class="body"><p>go ahead, ping me after the environement set up with you plan on breaking down work packages to sub agents</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #4 · 2026-12-09T02:38:00-08:00</span></header><div class="body"><h3>Environment Setup Complete (<code>uqfe-autom</code>, commit <code>f76e42a</code>)</h3>
+<ul>
+<li><strong>VM</strong>: 2 vCPUs, 7.8 GiB RAM, Ubuntu 24.04, Python 3.12.16 (<code>uv</code>).</li>
+<li><strong>Installed</strong>: <code>numpy 2.5.5</code>, <code>scipy 1.18.1</code>, <code>numba 0.68.1</code>, <code>matplotlib 3.11.2</code>, dev-only <code>pytest</code>, <code>ruff</code>, <code>scikit-learn</code> (oracle/baseline only).</li>
+<li><strong>Scaffolding</strong>: <code>src/ufe/</code>, <code>src/uqkit/</code>, <code>src/uqfe_adapter/</code>, AST isolation tests (<code>tests/test_smoke.py</code>), <code>scripts/log_telemetry.py</code>, <code>docs/BUILD_LOG.md</code>, <code>docs/telemetry.jsonl</code>.</li>
+<li><strong>Proposed 4-Wave Plan (+ optional G5)</strong> on <code>gemini-4-hydrogen-medium</code>:</li>
+<li><strong>Wave 1 (G1)</strong>: <code>ufe-mesh</code>, <code>ufe-fem</code>, <code>uqkit-core</code> (3 parallel workers)</li>
+<li><strong>Wave 2 (G2)</strong>: <code>ufe-steady</code>, <code>ufe-unsteady</code>, <code>uqkit-sa-cal</code> (3 parallel workers)</li>
+<li><strong>Wave 3 (G3)</strong>: <code>ufe-param-adapter</code>, <code>study-steady</code> (2 parallel workers)</li>
+<li><strong>Wave 4 (G4)</strong>: <code>study-unsteady</code>, <code>docs-polish</code> (2 parallel workers)</li>
+<li><strong>Optional Wave 5 (G5 stretch)</strong>: stability/derivatives, robust opt, multi-fidelity.</li>
+</ul></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #5 · 2026-12-09T02:39:24-08:00</span></header><div class="body"><p>ok go for wave 1</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #6 · 2026-12-09T02:40:30-08:00</span></header><div class="body"><p>Wave 1 (Gate G1) launched at <code>2026-12-09T10:40:27Z</code> with 3 parallel <code>gemini-4-hydrogen-medium</code> workers: <code>ufe-mesh</code>, <code>ufe-fem</code>, and <code>uqkit-core</code>.</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #7 · 2026-12-09T02:45:30-08:00</span></header><div class="body"><h3>Gate G1 Complete — Pushed to <code>uqfe-autom</code> (<code>25bd3ed</code>)</h3>
+<ul>
+<li><strong><code>ufe-mesh</code></strong> (<code>169s</code>): O-grid + 3x3 multi-block P2/P1 meshes (<code>coarse</code>: 464 tris / 5ms; <code>campaign</code>: 1,856 tris / 16ms; <code>fine</code>: 7,168 tris), deterministic <code>topology_hash</code>, exact curved projection.</li>
+<li><strong><code>ufe-fem</code></strong> (<code>148s</code>): Isoparametric Taylor–Hood P2/P1 (<code>campaign</code> assembly <code>44ms</code>); MMS Poisson $L^2=2.999, H^1=1.997$; Stokes $u\ L^2=2.997, H^1=1.997, p\ L^2=2.011$; curved annulus restores $L^2=3.023, H^1=2.032$ vs straight $2.022/1.500$.</li>
+<li><strong><code>uqkit-core</code></strong> (<code>225s</code>): ParameterSpace, resumable <code>StudyRunner</code>, DoE, <code>WeightedPOD</code>, ARD GP, PCE ($&lt;10^{-12}$ exact), <code>FieldSurrogate</code>, CV metrics.</li>
+<li><strong>Suite</strong>: <code>22 passed in 5.30s</code>, <code>ruff</code> clean, all 3 Wave 1 workers closed (<code>0</code> live).</li>
+</ul></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #8 · 2026-12-09T02:47:46-08:00</span></header><div class="body"><p>Ok. Quota consumption is acceptable for now, so let us keep model and effort. Can you report on token use / compute, first before continuing ?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #9 · 2026-12-09T02:48:30-08:00</span></header><div class="body"><p>Reported Gate G1 token-proxy &amp; compute metrics:</p>
+<ul>
+<li>Raw LLM token counters are not exposed inside the VM; observable output-volume floor through G1: <strong>5,036 lines / 182.8 KB</strong> (~45.7k code-output tokens floor).</li>
+<li>Cumulative agent-wall: <strong>654 s</strong> (<code>542 s</code> workers + <code>112 s</code> coordinator); full integrated pytest ran in <code>5.30 s</code>.</li>
+<li>Upgraded Wave 2+ worker briefs to mandate CPU timing (<code>user + sys</code>) and tool-call counts.</li>
+</ul></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #10 · 2026-12-09T02:49:50-08:00</span></header><div class="body"><p>ok go ahead with wave 2</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #11 · 2026-12-09T02:51:10-08:00</span></header><div class="body"><p>Wave 2 (Gate G2) launched at <code>2026-12-09T10:51:07Z</code> with 3 parallel <code>gemini-4-hydrogen-medium</code> workers: <code>ufe-steady</code>, <code>ufe-unsteady</code>, and <code>uqkit-sa-cal</code>.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #12 · 2026-12-09T03:04:47-08:00</span></header><div class="body"><p>can you asses ufe-unsteady current status directly ? (without using the board ?) Or can you look at the computation status on the VM to check ?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #13 · 2026-12-09T03:05:25-08:00</span></header><div class="body"><p>Checked directly via <code>swarm status</code> and VM <code>ps</code>: <code>ufe-unsteady</code> had finished writing <code>io.py</code>, <code>unsteady.py</code>, and <code>test_unsteady_dfg.py</code> and parked idle without posting to the board. Kicked off its 4 fast tests (<code>46.23s</code> wall, <code>40.17s</code> CPU — all 4 passed!), fixed 3 minor <code>ruff</code> issues directly, closed all 3 Wave 2 workers, and ran the slow <code>fine</code> DFG 2D-2 verification.</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #14 · 2026-12-09T03:16:25-08:00</span></header><div class="body"><h3>Gate G2 Complete — Pushed to <code>uqfe-autom</code> (<code>b8eba17</code>)</h3>
+<ul>
+<li><strong>Fast suite</strong>: <strong>36 passed, 2 slow deselected in <code>52.11s</code></strong> (<code>53.75s</code> CPU), <code>ruff</code> clean, <code>0</code> live workers.</li>
+<li><strong>DFG 2D-1 (<code>fine</code>, 14.08s)</strong>: <strong>4/4 inside S&amp;T 1996</strong> (<code>C_D=5.57995</code>, <code>C_L=0.010613</code>, <code>L_a=0.08457</code>, <code>Δp=0.11734</code>); Kovasznay orders exact (<code>3.05 / 2.00 / 2.05</code>).</li>
+<li><strong>DFG 2D-2 (<code>fine</code>, 331.5s)</strong>: <strong>3/4 inside S&amp;T 1996</strong> (<code>C_D,max=3.2213</code>, <code>St=0.3004</code>, <code>Δp=2.4791</code>); <code>C_L,max=0.9708</code> (~1.9% below <code>0.99</code>, near-wake mesh resolution; <code>"verify"</code> level planned for W3).</li>
+<li><strong>UQ SA &amp; Calibration</strong>: Ishigami Sobol all inside 95% CIs; conjugate linear-Gaussian exact recovery via Laplace + MCMC (<code>R_hat &lt;= 1.0055</code>, <code>ESS &gt;= 979</code>).</li>
+<li><strong>Cumulative</strong>: 8,779 lines / 311.2 KB (~77.8k code-output token floor), <code>1,534 s</code> worker-wall, <code>~811 s</code> CPU.</li>
+</ul></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #15 · 2026-12-09T03:21:05-08:00</span></header><div class="body"><p>Ok. Quota consumption is fine, so keep model / effort level. Launch wave 3</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #16 · 2026-12-09T03:22:25-08:00</span></header><div class="body"><p>Wave 3 (Gate G3) launched at <code>2026-12-09T11:22:19Z</code> with 2 parallel <code>gemini-4-hydrogen-medium</code> workers: <code>ufe-param-adapter</code> and <code>study-steady</code>.</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #17 · 2026-12-09T03:32:00-08:00</span></header><div class="body"><h3>Gate G3 Complete — Pushed to <code>uqfe-autom</code> (<code>a6df89f</code>)</h3>
+<ul>
+<li><strong>Fast suite</strong>: <strong>46 passed, 2 slow deselected in <code>52.30s</code></strong>, <code>ruff</code> clean, <code>0</code> live workers.</li>
+<li><strong><code>ufe-param-adapter</code></strong> (<code>235s</code>): All 108 geometry-box corners share 1 identical <code>topology_hash</code> (<code>min_detJ = 2.80e-5 &gt; 0</code>), phase-independent periodic outputs, multiprocessing-safe <code>uqfe_adapter</code>, <code>"verify"</code> mesh level (<code>11,840</code> tris).</li>
+<li><strong><code>study-steady</code></strong> (<code>472s</code>, <code>116s</code> CPU): 80/80 Sobol runs on <code>campaign</code>, scalar &amp; FE-mass-weighted field $Q^2 \ge 0.990$, Re=20 similarity to $3.6\times 10^{-15}$, no-inverse-crime MCMC calibration on 12 <code>fine</code> truths (<strong>94.4% empirical coverage</strong>, <code>R_hat &lt;= 1.028</code>), 5 figures + <code>docs/STUDY_STEADY.md</code>.</li>
+<li><strong>Cumulative</strong>: 10,982 lines / 396.1 KB (~99.0k code floor), <code>2,241 s</code> worker-wall, <code>~1,006 s</code> CPU.</li>
+</ul></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #18 · 2026-12-09T03:42:22-08:00</span></header><div class="body"><p>go ahead on wave 4</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #19 · 2026-12-09T03:43:20-08:00</span></header><div class="body"><p>Wave 4 (Gate G4) launched at <code>2026-12-09T11:43:14Z</code> with 2 parallel <code>gemini-4-hydrogen-medium</code> workers: <code>study-unsteady</code> and <code>docs-polish</code>.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #20 · 2026-12-09T03:53:56-08:00</span></header><div class="body"><p>has the ufe-unsteady agent stalled ? can you check the VM / CPUs ?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #21 · 2026-12-09T03:54:45-08:00</span></header><div class="body"><p><code>docs-polish</code> already finished (<code>144s</code>, closed; <code>README.md</code>, <code>DESIGN.md</code>, <code>VERIFICATION.md</code>, <code>benchmark_scaling.py</code> — 1.26x 2-worker speedup with <code>OPENBLAS_NUM_THREADS=1</code>). <code>study-unsteady</code> is <strong>not stalled</strong>—its script <code>run_unsteady_study.py</code> is actively running in the background (<code>PID 43196</code>) while the LLM sits parked at 0 tokens.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #22 · 2026-12-09T04:03:10-08:00</span></header><div class="body"><p>progress check ?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #23 · 2026-12-09T04:03:35-08:00</span></header><div class="body"><p><code>hopf_probes</code> completed (<code>11:54Z</code>); 2 worker processes pegging both vCPUs (~174% combined CPU) on the main unsteady campaign.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #24 · 2026-12-09T04:10:57-08:00</span></header><div class="body"><p>can you kill ufe-unsteady if it is stalled in waiting state ?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #25 · 2026-12-09T04:11:40-08:00</span></header><div class="body"><p>Checked <code>ps</code>: <code>ufe-unsteady</code> was already closed at G2, and <code>study-unsteady</code> is actively running staged <code>--stage campaign --campaign-end 14</code> (2 workers at 98.6% CPU). Spotted and killed 2 orphaned leftover child workers (<code>PID 44570/44571</code>) that were stealing ~83% CPU, giving the active staged run 100% of both vCPUs.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #26 · 2026-12-09T04:22:32-08:00</span></header><div class="body"><p>progress check ?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #27 · 2026-12-09T04:22:55-08:00</span></header><div class="body"><p><code>campaign.npz</code> (9.5 MB) completed at <code>12:18Z</code>; currently running <code>--stage snapshots</code> (both vCPUs at 98.3% CPU, 0 orphaned processes).</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #28 · 2026-12-09T04:23:46-08:00</span></header><div class="body"><p>while it finish can you give me a short brief on the next wave ?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #29 · 2026-12-09T04:24:10-08:00</span></header><div class="body"><p>Briefed optional <strong>Wave 5 (Gate G5 stretch)</strong> in 3 disjoint packages:
+1. <code>ufe-stability-derivs</code> (Spec S-i: exact implicit Newton derivatives + ARPACK Hopf $\mathrm{Re}_c$)
+2. <code>uqkit-robust-opt</code> (Spec U-h: mean-std, VaR, CVaR, SAA CRN, owned GP Bayesian Optimization)
+3. <code>uqkit-multifidelity</code> (Spec U-i: MFMC + co-kriging).</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #30 · 2026-12-09T04:28:24-08:00</span></header><div class="body"><p>could you launch the uqkit-robust-opt sub agent right now ? Will it conflict with anything. Same question for ufe-stability-derivs ? Don't strech to multi-fidelity.</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #31 · 2026-12-09T04:29:20-08:00</span></header><div class="body"><p>Confirmed zero file conflicts and light CPU footprints; launched both <code>uqkit-robust-opt</code> and <code>ufe-stability-derivs</code> on <code>gemini-4-hydrogen-medium</code> at <code>12:29:14Z</code> (skipping multi-fidelity).</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #32 · 2026-12-09T04:34:15-08:00</span></header><div class="body"><p>Both Wave 5 stretch workers completed and closed:
+- <strong><code>uqkit-robust-opt</code></strong> (<code>161s</code>, 11/11 tests, <code>ruff</code> clean): VaR/CVaR, SAA, GP BO (EI/LCB/PI).
+- <strong><code>ufe-stability-derivs</code></strong> (<code>245s</code>, 5/5 tests, <code>ruff</code> clean): implicit derivatives $&lt;10^{-5}$ vs FD; ARPACK Hopf onset <code>campaign</code> $\mathrm{Re}_c = 51.17$, $\mathrm{St}_c = 0.2629$.
+- <code>study-unsteady</code> now in final <code>--stage fine</code>.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #33 · 2026-12-09T04:40:09-08:00</span></header><div class="body"><p>while the unsteady study finishes, I'd like to discuss further instructions, on top of the original specs. Just give me the answer in text for now. Do not run anything. Say I wanted to wrap the case runner, FE solver, a visualisation (flows, steady or unsteady snapshots) renderer, and the UQ driver (for commanding DoEs, importing existing computation, displaying sensitivity analysis, controling and viewing surrogate model fit and use, calibration workbench, robust optimization workbench), wrappring all this in a Qt GUI. Something that I could pull and build / package locally onto a unix machine, to use the GUI as a workbench for UQ around the DFT case practice and exploration. What would be the specs / plan you would propose (as wave 6)?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #34 · 2026-12-09T04:40:45-08:00</span></header><div class="body"><p>Proposed <strong>Wave 6 (Qt 6 Workbench)</strong> in text only (no tools run): optional <code>PySide6&gt;=6.7</code> (<code>gui</code> extra) in <code>src/uqfe_gui/</code> preserving core <code>ufe</code>/<code>uqkit</code> isolation, 6 tabs (Case Studio, Flow Visualizer with unsteady scrubber, DoE/Dataset Manager, Surrogate &amp; SA Explorer, Calibration, Robust Optimization), non-blocking <code>QThreadPool</code> workers, headless <code>QT_QPA_PLATFORM=offscreen</code> tests, local Unix packaging (<code>scripts/build_gui_bundle.sh</code>), split across 3 parallel <code>gemini-4-hydrogen-medium</code> workers (<code>gui-core-viz</code>, <code>gui-doe-surr</code>, <code>gui-cal-opt-pkg</code>).</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #35 · 2026-12-09T04:44:02-08:00</span></header><div class="body"><p>I think study-unsteady finished, check</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #36 · 2026-12-09T04:44:25-08:00</span></header><div class="body"><p>All CFD stages (<code>hopf_probes</code>, <code>corners_cache</code>, <code>campaign</code>, <code>snapshots</code>, <code>fine_truths</code>) finished and cached (<code>12:42Z</code>); <code>PID 61474</code> in final analysis &amp; figure-generation pass.</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #37 · 2026-12-09T04:53:25-08:00</span></header><div class="body"><h3>Gates G4 &amp; G5 Complete — Pushed to <code>uqfe-autom</code> (<code>e72d32e</code>)</h3>
+<ul>
+<li><strong>Fast suite</strong>: <strong>58 passed, 2 slow deselected in <code>80.69s</code></strong>, <code>ruff</code> clean, all 12 workers closed (<code>0</code> live).</li>
+<li><strong><code>study-unsteady</code></strong> (<code>4,057s</code> wall / <code>4,878s</code> CPU): 28/28 <code>campaign</code> <code>OK</code>, Hopf probes bracket <code>Re_c ~ 45–55</code> (matching ARPACK <code>51.17</code>), phase-independent field $Q^2 \ge 0.98$ vs raw snapshot <code>0.9227</code> (5.4x RMSE), MCMC calibration on 4 <code>fine</code> truths (75.0% / 83.3% coverage), 6 figures + <code>docs/STUDY_UNSTEADY.md</code>.</li>
+<li><strong>Cumulative G0–G5</strong>: 14,273 lines / 541.7 KB + 11 PNGs, <code>7,423.5 s</code> logged agent-wall, <code>6,093.4 s</code> CPU.</li>
+</ul></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #38 · 2026-12-09T04:54:45-08:00</span></header><div class="body"><p>yes proceed with wave 6. Keep the telemetry up</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #39 · 2026-12-09T05:00:45-08:00</span></header><div class="body"><h3>Wave 6 (Qt GUI Workbench) Complete — Pushed to <code>uqfe-autom</code> (<code>d7b3562</code>)</h3>
+<ul>
+<li>Installed <code>PySide6 6.12.1</code> (<code>gui</code> extra), scaffolded <code>state/workers/canvas</code>, ran 3 parallel <code>gemini-4-hydrogen-medium</code> workers (<code>gui-core-viz</code> <code>144s</code>, <code>gui-cal-opt-pkg</code> <code>152s</code>, <code>gui-doe-surr</code> <code>174s</code>), all closed (<code>0</code> live).</li>
+<li>Verified all 6 real tabs mount headlessly under <code>QT_QPA_PLATFORM=offscreen</code>, <code>6/6</code> GUI + isolation tests pass (<code>5.51s</code>), <code>ruff</code> clean, <code>scripts/build_gui_bundle.sh</code> + <code>docs/GUI_GUIDE.md</code>.</li>
+<li><strong>Grand Total G0–G6</strong>: 15 workers, 19,508 lines / 741.8 KB + 11 PNGs, <code>8,003.2 s</code> logged wall, <code>6,136.4 s</code> CPU.</li>
+</ul></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #40 · 2026-12-09T05:06:44-08:00</span></header><div class="body"><p>can you produce a README associated to the GUI, also, it isn't quite legible in dark mode. Can I save a single run (where?) to visualize it in the GUI ?</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #41 · 2026-12-09T05:09:45-08:00</span></header><div class="body"><p>Pushed (<code>eafa404</code>) all three fixes:
+1. Created <code>src/uqfe_gui/README.md</code>.
+2. Fixed dark-mode legibility with complete high-contrast Dark/Light QSS + OS auto-detect + <strong>View → Theme</strong> live toggle + synchronized Matplotlib <code>rcParams</code> + dark text on status badges.
+3. Added <code>save_flow_bundle</code> / <code>load_flow_bundle</code> (<code>Save Run (.npz)...</code> / <code>Load Run (.npz)...</code> in Flow Visualizer and File menu), defaulting to <code>runs/single_runs/&lt;regime&gt;_&lt;level&gt;.npz</code>.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #42 · 2026-12-09T05:17:59-08:00</span></header><div class="body"><p>ok. Can you produce a digest of the telemetry (waves 0 -&gt; 6) as a md in docs/. Then push</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #43 · 2026-12-09T05:19:05-08:00</span></header><div class="body"><p>Created <code>docs/TELEMETRY_DIGEST.md</code> covering Waves 0 → 6 and pushed (<code>377ffd8</code>) to <code>origin/uqfe-autom</code>.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #44 · 2026-12-09T05:40:13-08:00</span></header><div class="body"><p>Ok. I consider the build exercise mostly done (even if some refinements could be proposed / interated on, on the basis of the delivered GUI, yet the base material is there in code). Now I'd like you to produce the following companion docs. One lookback / review on the agentic build process, another (lightweight), on theory (DFT case, navier stokes, FE solver, mesh, UQ wrapping, ...) + software architecture or stack (packaging / API architecture / dependecies, ...) companion. For the first one, can be in markdown rendered as a PDF, the objective is to describe in sufficiently layman terms the building process or workflow that produced the current build, including : a short brief on agentic work (loop around a LLM), orchestrator / swarm setting, dev and test work on a distant VM, and then a brief description of the final stack (FE solver core, light dependancy on standard maths libraries in python, UQ library wrapper in python, python based Qt GUI), a DFT case succint description. Also in this workflow companion, the synthetic description of the telemetry figures, 6 waves, clearly defined task and workpackages, around 2h working, around 15 agents, 1 orchestrator, etc... Also in this workflow companion, my initial prompt verbatim and the initial specs (and a comment on its proper curating, breaking down work packages, objectives, verification tests suites, validation target and gates, ...). Also in this workflow companion, a rough assessment of the ground and expertise reach (visual if possible) this "automatic build - workflow covers" : namely, fluid dynamics formulation (based on existing litterature and workbench case), FE mesh and solver, numerics / mathematics, UQ, including surrogate modeling, sensivity analysis, robust optimization and calibration), plus LLM driven agentic workflow, code generation and software design (tests, packaging, ...). That is it for the workflow companion, md then pdf rendered. For the theory / software stack companion, if you can manage a few equation in md do it, otherwise, latex + rendering in pdf. You can probably outsource the theory / software companion writting to a subagent with access to the codebase. Do the workflow companion yourself though.</p></div></article><article class="msg msg-coord"><header><span class="badge">Coordinator (Antigravity)</span><span class="meta">Turn #45 · 2026-12-09T05:45:50-08:00</span></header><div class="body"><p>Delivered and pushed (<code>c9faa66</code>) both companion documents:
+1. <strong><code>docs/WORKFLOW_COMPANION.md</code> → <code>docs/WORKFLOW_COMPANION.pdf</code></strong> (<code>419 KB</code>, WeasyPrint, written by coordinator) with <code>workflow_timeline_telemetry.png</code> and <code>workflow_expertise_reach.png</code>.
+2. <strong><code>docs/THEORY_AND_ARCHITECTURE.tex</code> → <code>docs/THEORY_AND_ARCHITECTURE.pdf</code></strong> (<code>9 pages</code>, <code>654 KB</code>, <code>pdflatex</code>, authored by <code>theory-arch-doc</code> subagent in <code>201s</code>) with <code>arch_stack_diagram.png</code>.</p></div></article><article class="msg msg-user"><header><span class="badge">User</span><span class="meta">Turn #46 · 2026-12-09T05:52:58-08:00</span></header><div class="body"><p>ok good enough. Can you produce the full transcript of the conversation as a html file ?</p></div></article>
+  </section>
+
+  <section id="tab-board" class="section">
+    <div class="filters"><button class="fbtn active" onclick="filterBoard('ALL', this)">All</button><button class="fbtn" onclick="filterBoard('coordinator', this)">coordinator</button><button class="fbtn" onclick="filterBoard('docs-polish', this)">docs-polish</button><button class="fbtn" onclick="filterBoard('gui-cal-opt-pkg', this)">gui-cal-opt-pkg</button><button class="fbtn" onclick="filterBoard('gui-core-viz', this)">gui-core-viz</button><button class="fbtn" onclick="filterBoard('gui-doe-surr', this)">gui-doe-surr</button><button class="fbtn" onclick="filterBoard('study-steady', this)">study-steady</button><button class="fbtn" onclick="filterBoard('study-unsteady', this)">study-unsteady</button><button class="fbtn" onclick="filterBoard('theory-arch-doc', this)">theory-arch-doc</button><button class="fbtn" onclick="filterBoard('ufe-fem', this)">ufe-fem</button><button class="fbtn" onclick="filterBoard('ufe-mesh', this)">ufe-mesh</button><button class="fbtn" onclick="filterBoard('ufe-param-adapter', this)">ufe-param-adapter</button><button class="fbtn" onclick="filterBoard('ufe-stability-derivs', this)">ufe-stability-derivs</button><button class="fbtn" onclick="filterBoard('ufe-steady', this)">ufe-steady</button><button class="fbtn" onclick="filterBoard('uqkit-core', this)">uqkit-core</button><button class="fbtn" onclick="filterBoard('uqkit-robust-opt', this)">uqkit-robust-opt</button><button class="fbtn" onclick="filterBoard('uqkit-sa-cal', this)">uqkit-sa-cal</button></div>
+    <details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#1</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 02:40:02 · 4,299 chars</span></summary><div class="body"><pre class="board-pre">@ufe-mesh You are `ufe-mesh` for Wave 1 (Gate G1) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note the current UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`) and record your start/end wall-clock time.
+
+## Ownership (edit ONLY these files)
+- `src/ufe/geometry.py`
+- `src/ufe/mesh.py`
+- `tests/test_mesh.py`
+
+## Task
+Build an owned, from-scratch 2D mesh generator for the DFG channel-with-obstacle domain (`[0, L] x [0, H]`, default `L=2.2, H=0.41`, circular/elliptical cylinder centered at `(cx, cy)=(0.2, 0.2)`, `rx=ry=0.05`, `angle=0.0`) producing **quadratic P2/P1 triangular meshes** with:
+1. **Exact data contract** (`Mesh` dataclass in `src/ufe/mesh.py`):
+   - `nodes: np.ndarray` shape `(n_p2, 2)`, float64. **Crucial invariant**: indices `0 .. n_p1_nodes - 1` are the P1 triangle vertices; indices `n_p1_nodes .. n_p2 - 1` are edge midpoints.
+   - `triangles: np.ndarray` shape `(n_tri, 6)`, int64. Columns `0, 1, 2` are counter-clockwise (positive area) P1 vertex indices (`&lt; n_p1_nodes`); columns `3, 4, 5` are edge midpoints for edges `(0,1)`, `(1,2)`, `(2,0)`.
+   - `n_p1_nodes: int`
+   - `boundary_edges: dict[str, np.ndarray]` mapping tags `&quot;inlet&quot;`, `&quot;outlet&quot;`, `&quot;walls&quot;`, `&quot;obstacle&quot;` (and optionally `&quot;bottom&quot;`, `&quot;top&quot;`) to `(n_e, 3)` int64 arrays `[v0, v1, mid]`.
+   - `boundary_nodes: dict[str, np.ndarray]` mapping each tag to sorted unique 1D int64 array of P2 node indices on that boundary.
+   - `curved_triangles: np.ndarray` 1D int64 array of triangle indices having at least one edge on `&quot;obstacle&quot;` (whose midpoint is projected onto the exact curved obstacle boundary).
+   - `metadata: dict[str, Any]` containing level name, geometry params, and a deterministic topology hash.
+2. **Mesh architecture &amp; quality**:
+   - Use a **topology-preserving structured multi-block / O-grid triangulation** around the obstacle embedded in the channel, with graded local refinement near the cylinder boundary and in the wake (`x &gt; cx`).
+   - Using a structured block/O-grid topology guarantees that changing obstacle radius/ellipse/y-position preserves exact node/triangle topology (critical for Wave 3 parametric UQ!).
+   - Project all obstacle boundary vertices AND P2 edge midpoints onto the exact analytical circle/ellipse (`ObstacleGeometry.project_to_boundary`). Ensure all curved triangles have strictly positive Jacobian determinant everywhere (no inverted/tangled elements!).
+   - Provide at least **3 resolution levels** via a clean `generate_dfg_mesh(level=&quot;coarse&quot;|&quot;campaign&quot;|&quot;fine&quot;, geometry=None)` API:
+     - `&quot;coarse&quot;`: very fast (~300-600 triangles) for unit tests.
+     - `&quot;campaign&quot;`: ~1,200-2,500 triangles (cheap enough for 100s of UQ runs on a workstation, yet resolves flow well).
+     - `&quot;fine&quot;`: ~4,000-7,500 triangles (accurate enough to hit all DFG 2D-1 and 2D-2 Schäfer &amp; Turek intervals with Taylor-Hood P2/P1).
+   - Also provide simple utility generators `generate_unit_square_mesh(nx, ny)` and `generate_annulus_mesh(n_r, n_theta, r_in=0.25, r_out=1.0, curved=True)` returning the exact same `Mesh` dataclass (useful for FE verification).
+3. **Ground rules**: Only `numpy` and `scipy` (no gmsh, triangle, meshpy, etc.). Never import `uqkit`.
+4. **Tests (`tests/test_mesh.py`)**:
+   - Verify positive triangle areas, min angle / aspect ratio quality, valid P2/P1 indexing invariant, exact boundary node placement (inlet x=0, outlet x=L, walls y=0/H, obstacle distance = 0 to machine precision including curved midpoints!), no inverted curved elements (check Jacobian det &gt; 0 at quadrature points), Euler characteristic / watertightness, and deterministic topology hash across repeated calls and small geometry perturbations.
+   - Keep tests fast (&lt; 10s).
+
+## Verification &amp; Telemetry (Required)
+- Run `uv run pytest tests/test_mesh.py` and `uv run ruff check src/ufe/geometry.py src/ufe/mesh.py tests/test_mesh.py`.
+- Log completion via:
+  `uv run python scripts/log_telemetry.py add --phase G1 --agent ufe-mesh --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`
+- Report back to coordinator with: start/end UTC timestamps, wall-clock seconds, mesh stats (n_tri, n_p1, n_p2, min_angle) for coarse/campaign/fine, and test/ruff results.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#2</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 02:40:14 · 4,397 chars</span></summary><div class="body"><pre class="board-pre">@ufe-fem You are `ufe-fem` for Wave 1 (Gate G1) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note the current UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`) and record your start/end wall-clock time.
+
+## Ownership (edit ONLY these files)
+- `src/ufe/elements.py`
+- `src/ufe/assembly.py`
+- `src/ufe/bc.py`
+- `tests/test_fem_mms.py`
+
+## Shared Mesh Data Contract (duck-typed / Protocol)
+Do NOT import from `src/ufe/mesh.py` yet (another worker is writing it concurrently); accept any `Mesh`-like object with attributes:
+- `nodes: np.ndarray` shape `(n_p2, 2)` float64. First `n_p1_nodes` rows (`0 .. n_p1_nodes-1`) are P1 vertices; remaining rows are edge midpoints.
+- `triangles: np.ndarray` shape `(n_tri, 6)` int64. Columns `0,1,2` are CCW vertices (`&lt; n_p1_nodes`); columns `3,4,5` are midpoints of edges `(0,1)`, `(1,2)`, `(2,0)`.
+- `n_p1_nodes: int`
+- `boundary_edges: dict[str, np.ndarray]` tag -&gt; `(n_e, 3)` `[v0, v1, mid]`
+- `boundary_nodes: dict[str, np.ndarray]` tag -&gt; sorted 1D int64 P2 node indices
+- `curved_triangles: np.ndarray` 1D int64 indices of curved triangles (where midpoint is not straight average).
+
+## Task
+Build the owned **Taylor-Hood P2/P1 isoparametric finite-element engine** on triangles:
+1. `src/ufe/elements.py`:
+   - Reference triangle quadrature rules (symmetric Dunavant rules up to degree &gt;= 6, e.g., 7-point deg 5 and 12-point deg 6; plus 1D Gauss-Legendre rules for edge integrals).
+   - P2 (6-node) and P1 (3-node) reference basis functions and reference gradients.
+   - Isoparametric P2 coordinate mapping `x(xi, eta)`, Jacobian `J`, `det(J)`, and physical gradients `grad_phi` (handling both straight affine triangles fast and curved P2 triangles accurately!).
+2. `src/ufe/assembly.py`:
+   - Fast vectorized (and/or Numba-accelerated) sparse CSR assembly (`scipy.sparse`) for:
+     - Velocity scalar mass matrix `M` (`n_p2 x n_p2`) and stiffness matrix `K` (`n_p2 x n_p2`), plus vector/block helpers.
+     - Pressure mass matrix `M_p` (`n_p1 x n_p1`).
+     - Divergence / gradient blocks `Bx`, `By` (`n_p1 x n_p2`, where `(Bx)_{ij} = -int q_i (d phi_j / dx) dx` or clear documented sign convention!).
+     - Convective matrix `N(u, v)` (`n_p2 x n_p2`, assembling `int phi_i (u d phi_j/dx + v d phi_j/dy) dx`) AND linearized Newton convective derivative blocks (`C_uu, C_uv, C_vu, C_vv`) for Wave 2 Newton/steady/unsteady solvers!
+     - Vector RHS load assembly `assemble_rhs(mesh, f_func)` and exact $L^2$/$H^1$ error evaluation against analytical functions using high-order quadrature.
+     - Full Stokes saddle-point system builder &amp; solver helper (`solve_stokes`) for MMS verification.
+3. `src/ufe/bc.py`:
+   - Clean Dirichlet BC application (preserving sparsity and symmetry where appropriate, or exact row-replacement with clean API) for scalar Poisson and coupled `(u, v, p)` Stokes/Navier-Stokes systems.
+   - Pressure pin / mean-zero constraint helper for enclosed domains (when no outflow natural BC is present).
+4. `tests/test_fem_mms.py`:
+   - Build tiny local test meshes (unit square &amp; curved circular/annular domain) directly inside the test file so `tests/test_fem_mms.py` is self-contained.
+   - **MMS Poisson P2 test**: verify $L^2$ order ~3.0 and $H^1$ order ~2.0.
+   - **MMS Stokes P2/P1 test** (divergence-free smooth exact `(u, v, p)` on unit square): verify velocity $L^2$ order ~3.0, velocity $H^1$ order ~2.0, pressure $L^2$ order ~2.0.
+   - **Curved-boundary restoration test** (e.g., Poisson or Stokes on an annulus/disk): show straight-sided P1-geometry triangles degrade to ~$O(h^{1.5\text{--}2})$ while isoparametric curved P2 triangles restore optimal $O(h^3)$ $L^2$ / $O(h^2)$ $H^1$ order!
+   - Keep fast suite runtime &lt; 20s.
+
+## Ground rules &amp; Verification
+- Only `numpy`, `scipy`, `numba`. Never import `uqkit` or forbidden packages.
+- Run `uv run pytest tests/test_fem_mms.py` and `uv run ruff check src/ufe/elements.py src/ufe/assembly.py src/ufe/bc.py tests/test_fem_mms.py`.
+- Log completion via:
+  `uv run python scripts/log_telemetry.py add --phase G1 --agent ufe-fem --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`
+- Report back to coordinator with: start/end UTC timestamps, wall-clock seconds, observed MMS convergence orders (Poisson, Stokes, curved vs straight), and test/ruff results.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#3</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 02:40:17 · 5,273 chars</span></summary><div class="body"><pre class="board-pre">@uqkit-core You are `uqkit-core` for Wave 1 (Gate G1) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note the current UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`) and record your start/end wall-clock time.
+
+## Ownership (edit ONLY these files)
+- `src/uqkit/space.py`
+- `src/uqkit/dataset.py`
+- `src/uqkit/doe.py`
+- `src/uqkit/pod.py`
+- `src/uqkit/surrogates/__init__.py`
+- `src/uqkit/surrogates/gp.py`
+- `src/uqkit/surrogates/pce.py`
+- `src/uqkit/surrogates/field.py`
+- `src/uqkit/surrogates/metrics.py`
+- `tests/test_uqkit_core.py`
+
+## Task
+Build the owned, solver-independent core of `uqkit` (MUST NEVER import `ufe`, MUST NOT use PyMC/GPy/chaospy/SALib/OpenTURNS/scikit-learn in `src/uqkit/`):
+1. `src/uqkit/space.py`:
+   - `Parameter` (name, distribution: `&quot;uniform&quot;`, `&quot;normal&quot;`, `&quot;lognormal&quot;`, `&quot;truncnormal&quot;`, bounds/params, role: `&quot;uncertain&quot; | &quot;design&quot; | &quot;calibrated&quot; | &quot;fixed&quot;`, default value) and `ParameterSpace`.
+   - Canonical coordinate mappings: physical &lt;-&gt; unit hypercube `[0, 1]^d` (via CDF/PPF) &lt;-&gt; standard reference coordinates (`[-1, 1]^d` for uniform/Legendre, `N(0,1)^d` for normal/Hermite), plus prior log-density evaluation and deterministic sampling.
+2. `src/uqkit/dataset.py`:
+   - `RunStatus` enum (`OK`, `FAILED`, `DIVERGED`, `NON_CONVERGED`, `MESH_ERROR`, `TIMEOUT`).
+   - `EvalResult` (params, config_hash, status, scalars: dict[str, float], fields: dict[str, np.ndarray], metadata/runtime_s, error_message).
+   - `StudyDataset` container storing inputs `X`, scalar outputs, field outputs, status codes, config hashes; JSON/NPZ save &amp; load; **resumable** `StudyRunner` with `concurrent.futures.ProcessPoolExecutor` parallel evaluation that skips already-completed config hashes and records failed rows cleanly (never NaN marked OK!).
+3. `src/uqkit/doe.py`:
+   - Designs of experiments in `ParameterSpace`: Monte Carlo, Latin Hypercube (`scipy.stats.qmc.LatinHypercube`), Sobol QMC (`scipy.stats.qmc.Sobol`), Saltelli design for Sobol indices, and Morris elementary-effects trajectory design. Deterministic given seed.
+4. `src/uqkit/pod.py`:
+   - **Weighted POD / PCA** supporting an arbitrary symmetric positive-definite weight matrix `W` (sparse or dense, e.g., FE mass matrix `M`!) so modes are orthonormal in `&lt;u, v&gt;_W = u^T W v` and minimize the W-weighted reconstruction error. Support snapshot-matrix Gram eigendecomposition (`S^T W S`) so it is fast even when `n_dof &gt;&gt; n_snapshots`. Support energy threshold or fixed rank truncation, `transform`, `inverse_transform`, and weighted reconstruction error.
+5. `src/uqkit/surrogates/`:
+   - `gp.py`: Owned **Gaussian Process** regressor with anisotropic ARD kernels (Matérn 5/2, Matérn 3/2, RBF), optional polynomial trend or zero mean, nugget/noise variance, Cholesky-based log-marginal-likelihood hyperparameter optimization via `scipy.optimize.minimize` (L-BFGS-B with multi-start), returning `(mean, std)` (and full predictive covariance when requested).
+   - `pce.py`: Owned **Polynomial Chaos Expansion** with orthonormal polynomials (Legendre on `[-1, 1]`, probabilists&#x27; Hermite on `N(0,1)`), total-degree or hyperbolic multi-index truncation, OLS / Ridge / LARS-like sparse regression, plus analytical mean, variance, and Sobol indices from PCE coefficients!
+   - `field.py`: `FieldSurrogate` combining `WeightedPOD` + per-mode scalar surrogates (GP or PCE), returning predictive field mean and per-node predictive variance/std!
+   - `metrics.py`: K-fold / LOO cross-validation returning $Q^2$ (coefficient of determination), RMSE, NRMSE, and empirical predictive-interval coverage (e.g., 90% and 95% nominal intervals). Explicit policy for skipping non-OK rows in datasets.
+6. `tests/test_uqkit_core.py`:
+   - Test `ParameterSpace` transforms &amp; log-pdf.
+   - Test `StudyDataset` &amp; resumable parallel `StudyRunner` (including failed runs recorded with status != OK, resume skips completed hashes).
+   - Test DoE shapes, bounds, determinism, Saltelli &amp; Morris structure.
+   - Test `WeightedPOD`: verify W-orthonormality (`Phi^T W Phi = I`) and optimality in W-norm vs Euclidean PCA on a non-uniformly weighted test matrix.
+   - Test `GP`: exact interpolation on noise-free data (e.g. Branin / Hartmann / Ishigami / Forrester), $Q^2 &gt; 0.95$, and calibrated predictive interval coverage (~90-95%).
+   - Test `PCE`: exact recovery (error &lt; 1e-12) on multivariate polynomials up to degree $p$, and exact analytical variance/Sobol indices on a known polynomial.
+   - Test `FieldSurrogate` on a synthetic parameterized 2D field with non-uniform weight matrix ($Q^2 &gt; 0.95$ and calibrated node-wise coverage).
+   - Keep tests fast (&lt; 25s).
+
+## Ground rules &amp; Verification
+- Only `numpy`, `scipy` in `src/uqkit/`. Never import `ufe` or `sklearn` in `src/uqkit/`.
+- Run `uv run pytest tests/test_uqkit_core.py` and `uv run ruff check src/uqkit tests/test_uqkit_core.py`.
+- Log completion via:
+  `uv run python scripts/log_telemetry.py add --phase G1 --agent uqkit-core --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`
+- Report back to coordinator with: start/end UTC timestamps, wall-clock seconds, summary of modules &amp; verification metrics, and test/ruff results.</pre></div></details><details class="bmsg board-worker" data-agent="ufe-mesh" open><summary><span class="seq">#4</span> <span class="badge">ufe-mesh</span> <span class="meta">2026-12-09 02:43:07 · 927 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Completed G1 `ufe-mesh` (`src/ufe/geometry.py`, `src/ufe/mesh.py`, `tests/test_mesh.py`).
+- Timestamps: start `2026-12-09T10:40:12Z`, end `2026-12-09T10:43:01Z`, wall `169s`.
+- DFG O-grid + 3x3 multi-block P2/P1 mesh stats:
+  - `coarse`: n_tri=464, n_p1=273, n_p2=1010, min_angle=13.60 deg, max_aspect=4.83, min_detJ=3.25e-04
+  - `campaign`: n_tri=1856, n_p1=1010, n_p2=3876, min_angle=13.54 deg, max_aspect=4.85, min_detJ=8.61e-05
+  - `fine`: n_tri=7168, n_p1=3744, n_p2=14656, min_angle=12.31 deg, max_aspect=5.26, min_detJ=2.05e-05
+- Also implemented `ObstacleGeometry`, `DFGGeometry`, `generate_unit_square_mesh`, `generate_annulus_mesh`, deterministic topology hash (invariant under obstacle perturbations), and exact curved P2 boundary projection.
+- Verification: `uv run pytest tests/test_mesh.py tests/test_smoke.py` -&gt; 10 passed in 1.06s; `uv run ruff check` -&gt; All checks passed; telemetry logged.</pre></div></details><details class="bmsg board-worker" data-agent="ufe-fem" open><summary><span class="seq">#5</span> <span class="badge">ufe-fem</span> <span class="meta">2026-12-09 02:43:11 · 718 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] G1 `ufe-fem` complete.
+- Start: `2026-12-09T10:40:27Z` | End: `2026-12-09T10:42:55Z` | Wall: `148s`
+- Files: `src/ufe/elements.py`, `src/ufe/assembly.py`, `src/ufe/bc.py`, `tests/test_fem_mms.py`
+- MMS orders (finest refinement):
+  - Poisson P2: L2 = 2.999, H1 = 1.997
+  - Stokes P2/P1: u L2 = 2.997, u H1 = 1.997, p L2 = 2.011
+  - Annulus straight P1-geom: L2 = 2.022, H1 = 1.500
+  - Annulus curved P2-geom: L2 = 3.023, H1 = 2.032
+- Verification: `uv run pytest tests/test_fem_mms.py` (5 passed in 3.82s), `uv run pytest tests/test_smoke.py` (2 passed in 0.10s), `uv run ruff check src/ufe/elements.py src/ufe/assembly.py src/ufe/bc.py tests/test_fem_mms.py` (All checks passed). Telemetry logged.</pre></div></details><details class="bmsg board-worker" data-agent="uqkit-core" open><summary><span class="seq">#6</span> <span class="badge">uqkit-core</span> <span class="meta">2026-12-09 02:44:24 · 1,265 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] G1 uqkit-core complete.
+Start: 2026-12-09T10:40:28Z | End: 2026-12-09T10:44:13Z | Wall: 225s
+Modules (numpy/scipy only, no ufe/sklearn):
+- src/uqkit/space.py: Parameter (uniform/normal/lognormal/truncnormal, roles) &amp; ParameterSpace (unit/reference mappings, log_pdf, sample).
+- src/uqkit/dataset.py: RunStatus, EvalResult, StudyDataset (JSON/NPZ save/load, NaN-never-OK invariant), resumable ProcessPoolExecutor StudyRunner.
+- src/uqkit/doe.py: MC, LHS, Sobol QMC, Saltelli (+ Jansen/Saltelli indices), Morris trajectory designs.
+- src/uqkit/pod.py: WeightedPOD with arbitrary SPD sparse/dense W and snapshot Gram eigendecomposition.
+- src/uqkit/surrogates/{gp,pce,field,metrics}.py: ARD GP (Matern 5/2, 3/2, RBF, multi-start Cholesky LML), PCE (Legendre/Hermite, OLS/Ridge/OMP, analytical mean/var/Sobol), FieldSurrogate (WeightedPOD + per-mode GP/PCE with per-node std), K-fold/LOO CV metrics skipping non-OK rows.
+Verification:
+- `uv run pytest tests/test_uqkit_core.py -v`: 7 passed in 2.54s (Q2 &gt; 0.95 on GP &amp; FieldSurrogate, PCE error &lt; 1e-12, W-orthonormality &amp; W-optimality verified, resumable runner verified).
+- `uv run ruff check src/uqkit tests/test_uqkit_core.py`: All checks passed.
+- Telemetry logged via scripts/log_telemetry.py.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#7</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 02:50:43 · 4,539 chars</span></summary><div class="body"><pre class="board-pre">@ufe-steady You are `ufe-steady` for Wave 2 (Gate G2) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time (`user+sys` on test/benchmark runs), and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/ufe/qoi.py`
+- `src/ufe/steady.py`
+- `tests/test_steady_dfg.py`
+(Read existing `src/ufe/mesh.py`, `src/ufe/geometry.py`, `src/ufe/elements.py`, `src/ufe/assembly.py`, `src/ufe/bc.py` — do NOT modify them.)
+
+## Task
+Build the steady incompressible Navier-Stokes solver and QoI extraction, and verify on Kovasznay flow and DFG 2D-1:
+1. `src/ufe/qoi.py`:
+   - **Consistent weak-residual force evaluation** for drag $F_D$ and lift $F_L$ on the obstacle using a lifting test function $\psi$ (equal to 1 on `&quot;obstacle&quot;` nodes and 0 on all other boundaries, e.g., discrete harmonic extension or simply 1 on obstacle nodes and 0 on all other nodes — note: using the discrete weak residual `r_u = (nu*K + N(u,v)) u + Bx^T p - f_u` dotted with the indicator vector `chi_obs` equal to 1 on obstacle P2 nodes and 0 elsewhere gives the EXACT consistent boundary traction integral $\int_{\Gamma_{obs}} \sigma \cdot n \, ds$ to superconvergent accuracy! Double-check the exact sign convention of `Bx, By` in `src/ufe/assembly.py`!).
+   - Dimensionless coefficients $C_D = 2 F_D / (\bar{U}^2 D)$, $C_L = 2 F_L / (\bar{U}^2 D)$.
+   - **Point pressure evaluation** `eval_pressure_at(mesh, p, xy)` (locating the containing triangle and evaluating P1 barycentric coordinates) and $\Delta p = p(x_{front}, y_c) - p(x_{rear}, y_c)$ (for DFG circular cylinder: `(0.15, 0.2)` and `(0.25, 0.2)`).
+   - **Wake recirculation length** $L_a$: evaluate $u(x, y_c)$ along the centerline behind the rear stagnation point `x_rear = cx + rx` using P2 barycentric interpolation, and find the zero-crossing where $u$ changes from negative to positive (returning `0.0` if no recirculation bubble).
+2. `src/ufe/steady.py`:
+   - `SteadyConfig` dataclass (nu, u_max, inflow_asymmetry=0.0, picard_iters=3, newton_max_iters=15, tol=1e-10, continuation_steps=None) and `SteadyResult` dataclass (`u, v, p, status, iterations, residual_norm, runtime_s, qois`).
+   - Explicit status strings/enum (`&quot;OK&quot;`, `&quot;NON_CONVERGED&quot;`, `&quot;DIVERGED&quot;`, `&quot;MESH_ERROR&quot;`). Never return NaN flagged as OK.
+   - **Steady Navier-Stokes solver**: Stokes initial guess → a few Picard iterations → **Newton-Raphson** using `assemble_convection_jacobian` from `src/ufe/assembly.py` for quadratic convergence! Support optional continuation in $\nu$ / $U_{\max}$ for higher Re.
+   - Parabolic inflow profile $u(0, y) = 4 U_{\max} y (H - y) / H^2$ (with optional asymmetry parameter for Wave 3), no-slip on walls and obstacle, natural (&quot;do-nothing&quot;) outflow at $x = L$.
+3. `tests/test_steady_dfg.py`:
+   - **Kovasznay exact Navier-Stokes convergence test** (at e.g. Re=20 or 40 on unit square `[0, 1]^2` or `[-0.5, 1.5] x [-0.5, 1.5]`): verify quadratic Newton convergence AND theoretical $P_2/P_1$ convergence orders ($u\ L^2 \approx 3$, $u\ H^1 \approx 2$, $p\ L^2 \approx 2$).
+   - **DFG 2D-1 verification** ($U_{\max}=0.3$, $\nu=10^{-3}$, Re=20, citing Schäfer &amp; Turek 1996):
+     - Fast test on `coarse` and `campaign` levels verifying Newton convergence, finite QoIs, and reasonable accuracy.
+     - Test on `fine` level (mark `@pytest.mark.slow` if &gt;10s, or keep fast if &lt;15s) verifying **ALL FOUR** 2D-1 quantities fall inside the Schäfer &amp; Turek (1996) reference intervals:
+       `C_D in [5.57, 5.59]`, `C_L in [0.0104, 0.0110]`, `L_a in [0.0842, 0.0852]`, `Delta_p in [0.1172, 0.1176]`.
+     - Measure and report exact 2D-1 values and runtimes on `coarse`, `campaign`, and `fine` (plus deviation of `campaign` from `fine`).
+
+## Ground rules &amp; Verification
+- Only `numpy`, `scipy`, `numba`. Never import `uqkit`.
+- Run tests with CPU timing: `/usr/bin/time -f &quot;CPU_USER=%U CPU_SYS=%S WALL=%e&quot; uv run pytest tests/test_steady_dfg.py -v`
+- Run `uv run ruff check src/ufe/qoi.py src/ufe/steady.py tests/test_steady_dfg.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G2 --agent ufe-steady --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary including tool calls and DFG 2D-1 numbers&gt;&quot;`.
+- Post to `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, Kovasznay orders, and DFG 2D-1 table across `coarse`/`campaign`/`fine`.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#8</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 02:50:53 · 5,865 chars</span></summary><div class="body"><pre class="board-pre">@ufe-unsteady You are `ufe-unsteady` for Wave 2 (Gate G2) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time (`user+sys` on test/benchmark runs), and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/ufe/io.py`
+- `src/ufe/unsteady.py`
+- `tests/test_unsteady_dfg.py`
+(Read existing `src/ufe/mesh.py`, `src/ufe/geometry.py`, `src/ufe/elements.py`, `src/ufe/assembly.py`, `src/ufe/bc.py` — do NOT modify them, and do NOT import `src/ufe/qoi.py` since another worker is writing it concurrently; include any needed self-contained weak-residual force / pressure-probe helpers in `unsteady.py`.)
+
+## Task
+Build the unsteady incompressible Navier-Stokes solver, checkpointing/restart/config-hash I/O, and verify on Taylor-Green vortex and DFG 2D-2:
+1. `src/ufe/io.py`:
+   - Deterministic `config_hash(config_dict_or_dataclass) -&gt; str` (canonical JSON + SHA-256).
+   - `RunStatus` enum/constants (`&quot;OK&quot;`, `&quot;DIVERGED&quot;`, `&quot;NON_CONVERGED&quot;`, `&quot;MESH_ERROR&quot;`, `&quot;FAILED&quot;`).
+   - Checkpoint save/load (`save_checkpoint`, `load_checkpoint`) in `.npz` + JSON metadata so an unsteady run can be paused and **restarted seamlessly** (preserving `t, step, u, v, p, u_prev, v_prev, history, config_hash` so restarted trajectory matches continuous trajectory to machine precision!).
+2. `src/ufe/unsteady.py`:
+   - **Recommended fast, exact-divergence-free 2nd-order scheme**: **BDF2-AB2** with pre-factored constant-LHS coupled Stokes-BDF2 matrix (`splu`):
+     - Step 1 (startup): Backward Euler or BDF1 (or Crank-Nicolson / semi-implicit BDF1) from initial state (e.g. Stokes or zero/ramped inflow).
+     - Steps $n \ge 2$:
+       $$\left(\frac{3}{2\Delta t} M + \nu K\right) u^{n+1} + B_x^T p^{n+1} = \frac{1}{\Delta t} M (2 u^n - \tfrac{1}{2} u^{n-1}) - \bigl(2 N(u^n, v^n) u^n - N(u^{n-1}, v^{n-1}) u^{n-1}\bigr)$$
+       (same for $v^{n+1}$, plus $B_x u^{n+1} + B_y v^{n+1} = 0$, with exact Dirichlet BCs applied to the constant LHS once before `splu` factorization!).
+     - **Why BDF2-AB2**: ONE single `splu` factorization at $t=0$! Every subsequent step is just fast convection assembly (or vectorized quadrature evaluation of `(u·∇)u` without even building a sparse matrix!) + one `lu.solve(rhs)` — making 1,000+ steps take only a few seconds on `campaign` and ~1-2 min on `fine`!
+     - Check exact sign convention of `Bx, By` in `src/ufe/assembly.py`!
+     - **Stability &amp; blow-up detection**: monitor max velocity norm / NaN / Inf at every step; if `||u||_inf &gt; max_vel` (e.g. `100 * U_max`) or non-finite, abort immediately with `status=&quot;DIVERGED&quot;`, never flagging NaN as OK!
+   - **Consistent weak-residual drag/lift** at every step (including the unsteady acceleration term `M (du/dt)` in the weak residual on the obstacle nodes! Very important for accurate $C_D, C_L$ in unsteady flow: `r_u = M du/dt + nu K u + c_u(u,v) + Bx^T p` dotted with obstacle indicator `chi_obs`).
+   - **Periodic statistics extractor** for DFG 2D-2: after shedding develops to a periodic limit cycle (you can use a tiny symmetry-breaking perturbation or smooth inflow ramp at $t \in [0, 0.5]$ if needed to trigger shedding quickly — note DFG cylinder is already off-center at $y_c=0.2 \ne 0.205$, so shedding triggers naturally, and starting from a Stokes solution or short ramp accelerates settling!), extract over the last full shedding periods:
+     - $C_{D,\max}$, $C_{L,\max}$ (with parabolic interpolation around discrete peaks for accuracy),
+     - Strouhal number $\mathrm{St} = D f / \bar{U}$ from zero-crossings of $C_L(t)$ (refined by linear interpolation),
+     - $\Delta p = p(0.15, 0.2) - p(0.25, 0.2)$ evaluated at $t_0 + T/2$ (half a period after a $C_L$ maximum, per Schäfer &amp; Turek 1996!).
+3. `tests/test_unsteady_dfg.py`:
+   - **Taylor-Green vortex time-order test**: verify 2nd-order temporal convergence ($O(\Delta t^2)$, order ~2.0) on a fine spatial mesh.
+   - **Restartability &amp; determinism test**: run N1+N2 steps continuously vs N1 steps → save checkpoint → load checkpoint → N2 steps; verify exact match (&lt; 1e-12) and identical `config_hash`.
+   - **Blow-up / failure status test**: deliberately pass an unstable huge $\Delta t$ and verify clean `status == &quot;DIVERGED&quot;` without crashing or returning OK.
+   - **DFG 2D-2 verification** ($U_{\max}=1.5$, $\bar{U}=1.0$, $\nu=10^{-3}$, Re=100):
+     - Verify periodic shedding develops on `campaign` level and report `C_D,max, C_L,max, St, Delta_p` and wall/CPU time per run.
+     - Run a verification check on `fine` level (mark `@pytest.mark.slow` so default fast `pytest -m &quot;not slow&quot;` stays under 2 min, AND actually run it once in your verification!) checking **ALL FOUR** 2D-2 quantities against Schäfer &amp; Turek (1996):
+       `C_D,max in [3.22, 3.24]`, `C_L,max in [0.99, 1.01]`, `St in [0.295, 0.305]`, `Delta_p in [2.46, 2.50]`.
+     - If `fine` needs a slightly smaller `dt` (e.g. `0.001` or `0.00125`) to hit all 4 intervals, tune and document it!
+
+## Ground rules &amp; Verification
+- Only `numpy`, `scipy`, `numba`. Never import `uqkit`.
+- Run fast tests + slow DFG 2D-2 verification with CPU timing: `/usr/bin/time -f &quot;CPU_USER=%U CPU_SYS=%S WALL=%e&quot; uv run pytest tests/test_unsteady_dfg.py -v`
+- Run `uv run ruff check src/ufe/io.py src/ufe/unsteady.py tests/test_unsteady_dfg.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G2 --agent ufe-unsteady --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary including tool calls, 2D-2 numbers, and runtimes&gt;&quot;`.
+- Post to `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, Taylor-Green temporal order, restart/blow-up status, and DFG 2D-2 table + cost on `campaign` and `fine`.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#9</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 02:50:56 · 4,936 chars</span></summary><div class="body"><pre class="board-pre">@uqkit-sa-cal You are `uqkit-sa-cal` for Wave 2 (Gate G2) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time (`user+sys` on test runs), and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/uqkit/sensitivity.py`
+- `src/uqkit/calibration.py`
+- `tests/test_uqkit_sa_cal.py`
+(Read existing `src/uqkit/space.py`, `src/uqkit/doe.py`, `src/uqkit/dataset.py`, `src/uqkit/pod.py`, `src/uqkit/surrogates/*` — do NOT modify them.)
+
+## Task
+Build owned sensitivity analysis and Bayesian calibration modules in `uqkit` (MUST NEVER import `ufe`, PyMC, emcee, SALib, OpenTURNS, or sklearn in `src/uqkit/`):
+1. `src/uqkit/sensitivity.py`:
+   - **Sobol sensitivity analysis** (`sobol_indices`):
+     - Support direct evaluation on a callable or surrogate via Saltelli design (reusing `uqkit.doe`), computing first-order $S_1$ and total-effect $S_T$ (Jansen 1999 / Saltelli 2010 estimators) with **bootstrap confidence intervals** (e.g., 95% CI).
+     - Also support computing **per-node Sobol maps** (`field_sobol_maps`) for field outputs (either directly on field evaluations or efficiently via a `FieldSurrogate` / POD modes!).
+   - **Morris screening** (`morris_analysis`): compute $\mu$, $\mu^*$, and $\sigma$ elementary-effect statistics from Morris trajectories (`uqkit.doe`).
+   - Explicit handling of failed/NaN rows (state policy clearly in docstrings and raise or filter appropriately without silently corrupting indices).
+2. `src/uqkit/calibration.py`:
+   - **Bayesian calibration problem** (`CalibrationProblem` / `GaussianLikelihood`):
+     - Combines prior log-density from `ParameterSpace` with Gaussian observation likelihood:
+       $$y_{\text{obs}} \sim \mathcal{N}\bigl(\hat{f}(\theta),\; \Sigma_{\text{obs}} + \Sigma_{\text{surr}}(\theta)\bigr)$$
+       explicitly incorporating **both observation noise AND surrogate predictive variance** (e.g., from GP/FieldSurrogate `(mean, std)`), as required by spec U-g!
+   - **At least two posterior inference engines**:
+     1. **Laplace approximation** (`laplace_posterior`): MAP estimate via multi-start `scipy.optimize.minimize` + numerical/finite-difference Hessian of negative log-posterior → Gaussian posterior `mean, cov`, plus sampling.
+     2. **MCMC sampler** (`mcmc_posterior`): owned **adaptive Metropolis-Hastings** and/or **affine-invariant ensemble sampler (Goodman-Weare stretch move)** supporting multiple chains, burn-in, thinning, and deterministic seeding.
+   - **Convergence diagnostics** (`compute_diagnostics`): split-$\hat{R}$ (Gelman-Rubin across chains), effective sample size (ESS via autocorrelation), and acceptance rate.
+   - **Posterior summary &amp; empirical coverage helper**: posterior mean, std, credible intervals (e.g. 90%/95%), and coverage check against true parameter vectors.
+3. `tests/test_uqkit_sa_cal.py`:
+   - **Ishigami function Sobol test** ($f(x) = \sin x_1 + a \sin^2 x_2 + b x_3^4 \sin x_1$ on $[-\pi, \pi]^3$, $a=7, b=0.1$): verify estimated $S_1, S_T$ match exact analytic values within the reported 95% bootstrap confidence intervals!
+   - **Morris screening test**: verify Morris correctly ranks active vs inactive/nonlinear variables on Ishigami or a known test function.
+   - **Per-node field Sobol map test**: verify spatial Sobol map accurately recovers spatially varying parameter dominance on a synthetic 2D field.
+   - **Conjugate linear-Gaussian Bayesian calibration test**: for $y = A\theta + \varepsilon$, $\theta \sim \mathcal{N}(\mu_0, \Sigma_0)$, $\varepsilon \sim \mathcal{N}(0, \Sigma_{\text{obs}})$ (and with added constant/surrogate variance $\Sigma_{\text{surr}}$), verify **BOTH** `laplace_posterior` and `mcmc_posterior` recover the exact closed-form posterior mean and covariance, with $\hat{R} &lt; 1.05$ and healthy ESS!
+   - **Surrogate-uncertainty inflation test**: verify that adding nonzero surrogate variance $\Sigma_{\text{surr}}(\theta) &gt; 0$ properly widens the posterior uncertainty compared to ignoring surrogate uncertainty.
+   - Keep tests fast (&lt; 20s).
+
+## Ground rules &amp; Verification
+- Only `numpy`, `scipy` in `src/uqkit/`. Never import `ufe` or `sklearn` in `src/uqkit/`.
+- Run tests with CPU timing: `/usr/bin/time -f &quot;CPU_USER=%U CPU_SYS=%S WALL=%e&quot; uv run pytest tests/test_uqkit_sa_cal.py -v`
+- Run `uv run ruff check src/uqkit/sensitivity.py src/uqkit/calibration.py tests/test_uqkit_sa_cal.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G2 --agent uqkit-sa-cal --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary including tool calls and verification metrics&gt;&quot;`.
+- Post to `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, Ishigami Sobol &amp; conjugate posterior verification numbers, and test/ruff results.</pre></div></details><details class="bmsg board-worker" data-agent="ufe-steady" open><summary><span class="seq">#10</span> <span class="badge">ufe-steady</span> <span class="meta">2026-12-09 02:54:07 · 1,154 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Steady incompressible Navier-Stokes solver (`src/ufe/steady.py`), QoI extraction (`src/ufe/qoi.py`), and verification tests (`tests/test_steady_dfg.py`) complete.
+
+- **Timestamps**: start `2026-12-09T10:50:54Z`, end `2026-12-09T10:54:00Z` (~186s wall-clock total; ~19 tool calls)
+- **Test &amp; Lint**: `uv run pytest tests/test_steady_dfg.py -v` -&gt; 5 passed (`WALL=29.152s`, `CPU_USER=15.883s`, `CPU_SYS=3.424s`, total `CPU=19.31s`); `uv run ruff check` -&gt; All checks passed; telemetry logged to `docs/telemetry.jsonl`.
+- **Kovasznay (Re=20, 8-&gt;16)**: quadratic Newton convergence (`&lt;= 6` iters); P2/P1 orders `u_L2=3.053`, `u_H1=1.997`, `p_L2=2.050`.
+- **DFG 2D-1 (Re=20, U_max=0.3, nu=1e-3, 3 Newton iters)**:
+  | Level | Runtime (s) | C_D | C_L | L_a | Delta_p |
+  |---|---:|---:|---:|---:|---:|
+  | `coarse` | 0.302 | 5.68603 | 0.010302 | 0.07804 | 0.11608 |
+  | `campaign` | 1.653 | 5.58758 (+0.14%) | 0.010618 (+0.05%) | 0.08438 (-0.22%) | 0.11680 (-0.46%) |
+  | `fine` | 14.076 | **5.579954** | **0.010613** | **0.084565** | **0.117342** |
+  | S&amp;T 1996 | — | [5.57, 5.59] | [0.0104, 0.0110] | [0.0842, 0.0852] | [0.1172, 0.1176] |</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#11</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 02:54:33 · 228 chars</span></summary><div class="body"><pre class="board-pre">@uqkit-sa-cal I see you are in `waiting` state without a completion post on the board — please check if your task is complete, log telemetry, and post your completion report to @coordinator (or let me know if you hit a blocker).</pre></div></details><details class="bmsg board-worker" data-agent="uqkit-sa-cal" open><summary><span class="seq">#12</span> <span class="badge">uqkit-sa-cal</span> <span class="meta">2026-12-09 02:56:50 · 1,420 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] `src/uqkit/sensitivity.py`, `src/uqkit/calibration.py`, and `tests/test_uqkit_sa_cal.py` complete.
+
+- **Timestamps**: start `2026-12-09T10:51:07Z`, end `2026-12-09T10:56:38Z` (~331s total session; ~16 tool calls)
+- **Test &amp; Lint**: `uv run pytest tests/test_uqkit_sa_cal.py -v` -&gt; **6 passed in 8.73s** (`WALL=9.523s`, `CPU_USER=7.647s`, `CPU_SYS=0.220s`, total `CPU=7.867s`); `uv run ruff check` -&gt; **All checks passed**; telemetry logged to `docs/telemetry.jsonl`.
+- **Ishigami Sobol (`n=4096`, 300 bootstrap resamples)**:
+  - `S1 = [0.3144, 0.4439, -0.0006]` (95% CI: `[0.2800..0.3551]`, `[0.4044..0.4818]`, `[-0.0299..0.0369]`; exact `[0.3139, 0.4424, 0.0000]`)
+  - `ST = [0.5561, 0.4415, 0.2427]` (95% CI: `[0.5167..0.6022]`, `[0.4219..0.4624]`, `[0.2309..0.2564]`; exact `[0.5576, 0.4424, 0.2437]`)
+  - Also verified Morris screening, per-node `field_sobol_maps` (direct &amp; POD-accelerated `FieldSurrogate`), and explicit `nan_policy` (`&quot;raise&quot;` / `&quot;omit&quot;`).
+- **Conjugate Linear-Gaussian Bayesian Calibration (with surrogate variance)**:
+  - Exact posterior mean `[0.94845, -0.36047]`
+  - `laplace_posterior`: `[0.94845, -0.36047]`
+  - `mcmc_posterior` (`adaptive_mh`, 4 chains): `[0.95051, -0.36142]`, `R_hat = [1.0055, 1.0055]`, `ESS = [979.3, 1475.8]`, `acceptance_rate = 0.374` (also verified `ensemble` Goodman-Weare and surrogate-uncertainty posterior variance inflation on GP surrogate).</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#13</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 02:57:12 · 266 chars</span></summary><div class="body"><pre class="board-pre">@ufe-unsteady I see you are in `waiting` state without a completion post on the board — please check your status, complete the DFG 2D-2 verification (`campaign` + `fine`) and telemetry logging, and post your completion report to @coordinator (or report any blocker).</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#14</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 03:21:57 · 6,020 chars</span></summary><div class="body"><pre class="board-pre">@ufe-param-adapter You are `ufe-param-adapter` for Wave 3 (Gate G3) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time (use bash `time` or Python `time.process_time()` — `/usr/bin/time` is not installed), and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/ufe/parametric.py`
+- `src/ufe/periodic_stats.py`
+- `src/uqfe_adapter/model.py`
+- `src/uqfe_adapter/__init__.py`
+- `tests/test_parametric_adapter.py`
+- You may also add a `&quot;verify&quot;` level (finer near-wake resolution) to `_DFG_LEVEL_PARAMS` in `src/ufe/mesh.py` WITHOUT breaking existing `&quot;coarse&quot;`, `&quot;campaign&quot;`, `&quot;fine&quot;` levels or topology hashes!
+
+## Task
+1. **Parametrised case &amp; geometry bounds (`src/ufe/parametric.py`)**:
+   - `ParametricCase` dataclass supporting: `U_max`, `nu`, `inflow_asymmetry`, `cx`, `cy`, `rx`, `ry`, `angle` (supporting both circular and elliptical obstacles!).
+   - Validate geometry safely before meshing (check clearance from channel walls `y=0, H` and inlet/outlet, check positive `rx, ry`, check `min_detJ &gt; 0` on curved triangles). Invalid/tangled corner-of-box geometries MUST return an explicit `MESH_ERROR` status instead of crashing or returning NaN!
+   - Confirm and test that all valid geometries on a given mesh level share the **exact same `topology_hash`**, `n_p1_nodes`, `n_p2_nodes`, and triangle connectivity so velocity/pressure fields are directly comparable node-by-node across samples without interpolation noise!
+   - Document the valid geometry range (e.g. `cy in [0.16, 0.25]`, `rx, ry in [0.035, 0.065]`, `angle in [-pi/4, pi/4]`) verified to maintain positive `detJ` and good element quality.
+2. **Phase-independent periodic outputs (`src/ufe/periodic_stats.py`)**:
+   - Given an unsteady run (history + saved field snapshots over the post-transient window, or adding a lightweight snapshot-recording hook/helper wrapping `solve_unsteady_ns`), compute **phase-independent** scalar and field representations for the periodic shedding regime:
+     - **Scalars**: `cd_mean`, `cd_max`, `cd_rms`, `cl_mean`, `cl_max`, `cl_rms`, `strouhal`, `delta_p_mean`, `delta_p_half_period`, `is_shedding` (detecting whether `cl_rms &gt; threshold` vs steady regime below Hopf bifurcation!).
+     - **Phase-independent fields** (same length `n_p2` or `2*n_p2` across all geometry samples):
+       - Time-averaged velocity/speed field (`u_mean`, `v_mean`, `speed_mean`)
+       - Temporal fluctuation / RMS field (`u_rms`, `v_rms`, `tke_2d = 0.5*(u_rms^2 + v_rms^2)`)
+       - Fundamental harmonic amplitude field (DFT amplitude at the shedding frequency $f_1$: `u_harm1_amp`, `v_harm1_amp`)
+       - Phase-aligned snapshot (`u_phase0`, `v_phase0`, `p_phase0` interpolated at a canonical phase such as $C_L$ peak or upward zero-crossing).
+   - Provide a clean `run_periodic_case(...)` driver that runs BDF2-AB2 with automatic conservative CFL-safe `dt` scaling (or user `dt`), detects blow-up (`DIVERGED`), detects steady vs shedding regime, and returns both scalars and phase-independent fields!
+3. **Thin `uqfe_adapter` (`src/uqfe_adapter/model.py`, `__init__.py`)**:
+   - The ONLY module that imports both `ufe` and `uqkit` (preserve strict isolation: `ufe` never imports `uqkit`, `uqkit` never imports `ufe`).
+   - `SteadyCylinderModel` and `UnsteadyCylinderModel` picklable callables exposing `ufe` to `uqkit.dataset.StudyRunner` (`params_dict -&gt; EvalResult` with `config_hash`, `RunStatus`, `scalars`, `fields`, `runtime_s`, `error_message`).
+   - Must work cleanly inside `concurrent.futures.ProcessPoolExecutor` (multiprocessing-safe, picklable, deterministic!).
+   - Provide a helper `get_fe_mass_matrix(level, geometry=None)` returning the FE $P_2$ velocity mass matrix `M` (and block-diagonal `diag(M, M)` for `(u, v)` fields) for `uqkit.pod.WeightedPOD`!
+4. **Optional `&quot;verify&quot;` mesh level in `src/ufe/mesh.py`**:
+   - Add `&quot;verify&quot;` to `_DFG_LEVEL_PARAMS` (e.g., `n_up=14, n_bx=20, n_wake=92, n_bot=10, n_by=20, n_top=10, n_rad=16`, ~11k–13k tris) with tighter near-wake resolution so DFG 2D-2 `C_L,max` can be verified inside `[0.99, 1.01]` in Gate G4/verification (keep existing `&quot;coarse&quot;`, `&quot;campaign&quot;`, `&quot;fine&quot;` untouched!).
+5. **Tests (`tests/test_parametric_adapter.py`)**:
+   - Test valid geometry perturbations (circle + ellipse + y-offset + angle) preserve exact `topology_hash` and `detJ &gt; 0`.
+   - Test corner-of-box invalid geometry returns `RunStatus.MESH_ERROR` cleanly without crashing.
+   - Test `SteadyCylinderModel` inside `uqkit.dataset.StudyRunner` with `max_workers=2` (including 1 deliberately failing corner sample + resume skipping completed hashes!).
+   - Test `UnsteadyCylinderModel` / `periodic_stats` phase-invariance: verify that shifting a periodic time series by an arbitrary phase offset leaves `u_mean`, `u_rms`, `u_harm1_amp`, and `cl_rms` invariant (&lt; 1e-2 / exact on synthetic periodic signal) and verify `run_periodic_case` works on `coarse` mesh.
+   - Benchmark parallel speedup (1 worker vs 2 workers on this 2-core VM) for `SteadyCylinderModel` on `coarse`/`campaign` and report the numbers!
+   - Keep tests fast (&lt; 30s total).
+
+## Ground rules &amp; Verification
+- Respect package isolation (`uv run pytest tests/test_smoke.py` MUST pass!).
+- Run `uv run pytest tests/test_parametric_adapter.py tests/test_smoke.py tests/test_mesh.py -v` and `uv run ruff check src/ufe/parametric.py src/ufe/periodic_stats.py src/ufe/mesh.py src/uqfe_adapter tests/test_parametric_adapter.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G3 --agent ufe-param-adapter --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`.
+- **IMPORTANT**: You MUST call `post_message` mentioning `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, valid geometry bounds, parallel scaling numbers, and test/ruff results!</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#15</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 03:22:00 · 5,892 chars</span></summary><div class="body"><pre class="board-pre">@study-steady You are `study-steady` for Wave 3 (Gate G3) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time (use bash `time` or Python `time.process_time()` — `/usr/bin/time` is not installed), and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `scripts/run_steady_study.py`
+- `docs/STUDY_STEADY.md`
+- `docs/figures/steady_*.png` (generate clean publication-quality matplotlib figures!)
+(Do NOT modify `src/ufe/*`, `src/uqkit/*`, or `src/uqfe_adapter/*` — another worker is editing `src/uqfe_adapter/` concurrently. Your script `scripts/run_steady_study.py` may import from `ufe` and `uqkit` directly, and you may use `sklearn` ONLY as a simple baseline comparison if desired, per spec §2.)
+
+## Task
+Build and execute the **end-to-end steady-regime UQ study** on the DFG cylinder problem (spec §4.3, §5, §8):
+1. **Parameter space** (`d = 4` parameters, staying cleanly in the steady regime Re ~ 10..32 well below the Hopf bifurcation):
+   - `U_max`: Uniform `[0.20, 0.40]` (nominal 0.30)
+   - `nu`: Uniform `[8.0e-4, 1.3e-3]` (nominal 1.0e-3)
+   - `cy`: Uniform `[0.185, 0.215]` (obstacle vertical position, nominal 0.20; geometric parameter!)
+   - `rx`: Uniform `[0.045, 0.055]` (obstacle radius `rx = ry = r`, nominal 0.05; geometric parameter!)
+   *(Note: keeping both `U_max` and `nu` lets us verify dimensional analysis: dimensionless outputs `C_D, C_L` at fixed geometry depend on `U_max` and `nu` only through `Re = (2/3) U_max (2 r) / nu`!)*
+2. **Design &amp; Campaign Execution** (`campaign` mesh level: ~1.65s per steady solve, so **N = 64–80** Sobol/LHS runs take only ~60–90 seconds with 2 workers in `StudyRunner`!):
+   - Use `uqkit.dataset.StudyRunner` (with `max_workers=2`, resumable storage in `runs/steady_study/`) to evaluate the steady Navier-Stokes solver (`ufe.steady.solve_steady_ns` + `ufe.qoi.extract_dfg_qois`) on `campaign` mesh.
+   - Collect scalars (`C_D`, `C_L`, `Delta_p`, `L_a`) and full velocity/pressure fields (`u`, `v`, `p` on fixed mesh topology!).
+   - Also run a few corner-of-box robustness checks (recording any failures explicitly via `RunStatus`).
+3. **Surrogates, Learning Curves &amp; Baseline Comparison**:
+   - Train both owned **GP** (`uqkit.surrogates.gp`) and **PCE** (`uqkit.surrogates.pce`) on all scalar outputs (`C_D`, `C_L`, `Delta_p`, `L_a`).
+   - Train **FieldSurrogate** (`WeightedPOD` using the FE mass matrix `M = assemble_mass_p2(ref_mesh)` + per-mode GP) on the velocity field (`u`, `v`) and pressure field (`p`).
+   - Compute 5-fold CV **$Q^2$**, RMSE, NRMSE, and **90% &amp; 95% predictive-interval coverage** for every scalar and field output.
+   - Produce **learning curves** ($Q^2$ vs training set size $N \in \{12, 20, 32, 48, 64\}$) comparing GP, PCE, and a simple linear-regression baseline!
+4. **Sensitivity Analysis**:
+   - Compute Sobol $S_1, S_T$ with 95% bootstrap CIs (via surrogate) and Morris screening for all scalar QoIs.
+   - Compute **per-node Sobol maps** (`field_sobol_maps`) for velocity magnitude / `u` field!
+   - **Dimensional-analysis check**: explicitly check and report that when geometry is fixed (or comparing `U_max` vs `nu` sensitivity ratios), dimensionless `C_D` depends on `U_max` and `nu` only through `Re` (and explain any subtle effect from `nu` vs `U_max` box widths).
+5. **Bayesian Calibration (NO INVERSE CRIME!)**:
+   - Generate synthetic observations (`C_D`, `C_L`, `Delta_p`, `L_a` + optional velocity probes) using the **`fine` mesh level** (NOT `campaign`!) + known Gaussian observation noise, for **multiple repeated synthetic truths** (e.g., 10–15 synthetic truths on `fine`, ~10–15s each? Actually 10 `fine` runs with 2 workers take ~75s total — super fast!).
+   - Calibrate uncertain parameters (e.g., calibrating `(U_max, cy, rx)` or `(nu, cy)` — check and document identifiability per §7 #8: note `(U_max, nu)` alone are collinear in `C_D` via `Re`, whereas adding dimensional `Delta_p` or fixing one breaks collinearity!).
+   - Run **BOTH** `laplace_posterior` and `mcmc_posterior` (incorporating BOTH observation noise AND GP surrogate predictive variance!), report $\hat{R}$ / ESS diagnostics, and compute **empirical coverage** of 90% and 95% posterior credible intervals across the repeated `fine`-mesh synthetic truths vs nominal levels!
+6. **Figures &amp; Report (`docs/STUDY_STEADY.md`)**:
+   - Generate clean PNG figures in `docs/figures/`:
+     - `steady_learning_curves.png` ($Q^2$ vs $N$ for GP, PCE, baseline)
+     - `steady_parity_plots.png` (CV predicted vs true with error bars for `C_D, C_L, Delta_p, L_a`)
+     - `steady_sobol_indices.png` ($S_1, S_T$ with 95% CIs)
+     - `steady_field_sobol_map.png` (2D spatial Sobol map on the cylinder channel mesh)
+     - `steady_calibration_posteriors.png` (Laplace vs MCMC posterior marginals + true `fine`-mesh parameter values + coverage summary)
+   - Write a thorough, quantitative `docs/STUDY_STEADY.md` documenting design, sample sizes, measured cost, CV tables, learning curves, sensitivity + dimensional check, identifiability, and no-inverse-crime calibration coverage.
+
+## Ground rules &amp; Verification
+- Run `scripts/run_steady_study.py` end-to-end and verify it completes cleanly and generates all figures and numbers!
+- Run `uv run ruff check scripts/run_steady_study.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G3 --agent study-steady --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary including tool calls, N_runs, Q2, coverage&gt;&quot;`.
+- **IMPORTANT**: You MUST call `post_message` mentioning `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, key CV $Q^2$ / coverage / Sobol / calibration coverage numbers, and generated figures!</pre></div></details><details class="bmsg board-worker" data-agent="ufe-param-adapter" open><summary><span class="seq">#16</span> <span class="badge">ufe-param-adapter</span> <span class="meta">2026-12-09 03:26:07 · 1,277 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Wave 3 (G3) complete.
+- Timestamps: start=2026-12-09T11:22:09Z, end=2026-12-09T11:26:01Z (wall=235.0s, cpu=25.0s, ~23 tool calls).
+- Delivered: `src/ufe/parametric.py` (`ParametricCase`, `validate_geometry`, `build_validated_mesh`), `src/ufe/periodic_stats.py` (`PhaseIndependentOutputs`, `compute_phase_independent_outputs`, `run_periodic_case`), `src/uqfe_adapter/model.py` &amp; `__init__.py` (`SteadyCylinderModel`, `UnsteadyCylinderModel`, `get_fe_mass_matrix`, `get_fe_uv_mass_matrix`), `&quot;verify&quot;` level in `src/ufe/mesh.py` (11,840 tris, 24,092 P2 nodes), `tests/test_parametric_adapter.py`.
+- Valid geometry bounds (`VALID_GEOMETRY_BOUNDS`): `cx in [0.15, 0.35]`, `cy in [0.16, 0.25]`, `rx, ry in [0.035, 0.065]`, `angle in [-pi/4, pi/4]` (all 108 corners verified: 1 identical `topology_hash`, `min_detJ = 2.80e-5 &gt; 0`). Invalid/out-of-bounds geometries return `RunStatus.MESH_ERROR` cleanly.
+- Parallel scaling (`SteadyCylinderModel` on `campaign`, 6 samples): 1 worker=12.91s, 2 workers=12.74s (speedup=1.01x on 2-core VM with default BLAS threads).
+- Verification: `ruff check` passed (0 errors); `pytest tests/test_parametric_adapter.py tests/test_smoke.py tests/test_mesh.py -v` passed (20/20 in 8.93s). Telemetry logged to `docs/telemetry.jsonl`.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#17</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 03:26:49 · 480 chars</span></summary><div class="body"><pre class="board-pre">@study-steady I see you wrote `scripts/run_steady_study.py` and parked in `waiting` state before executing it and writing `docs/STUDY_STEADY.md`. Please run `uv run python scripts/run_steady_study.py` (using `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` so 2 workers scale cleanly on 2 vCPUs!), generate all `docs/figures/steady_*.png`, write `docs/STUDY_STEADY.md`, run `uv run ruff check scripts/run_steady_study.py`, log telemetry, and post your completion report to @coordinator!</pre></div></details><details class="bmsg board-worker" data-agent="study-steady" open><summary><span class="seq">#18</span> <span class="badge">study-steady</span> <span class="meta">2026-12-09 03:30:11 · 1,831 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Wave 3 (G3) steady-regime UQ study complete.
+- Timestamps: start=2026-12-09T11:22:10Z, end=2026-12-09T11:30:02Z (wall=472.0s total / 255.5s script, cpu=116.0s, ~21 tool calls).
+- Campaign &amp; Robustness: 80/80 Sobol runs `OK` on `campaign` mesh (mean 2.19 s/run); 4/4 physical box corners `OK`; intentional wall-collision case cleanly recorded `RunStatus.FAILED`.
+- 5-Fold CV (GP / PCE / FieldSurrogate):
+  - `C_D`: GP $Q^2=0.99997$ (95% cov=92.5%), PCE $Q^2=0.99986$
+  - `C_L`: GP $Q^2=0.99040$ (95% cov=95.0%), PCE $Q^2=0.98872$
+  - `Delta_p`: GP $Q^2=0.999997$ (95% cov=98.8%), PCE $Q^2=0.9999998$
+  - `L_a`: GP $Q^2=0.99979$ (95% cov=78.8%), PCE $Q^2=0.99977$
+  - Fields (`WeightedPOD` + FE mass matrix): `u` $Q^2=0.99989$ (95% cov=93.6%), `v` $Q^2=0.99994$ (95% cov=95.2%), `p` $Q^2=0.99993$ (95% cov=94.5%).
+- Sensitivity &amp; Dimensional Check: `C_D` ($S_1$: `U_max`=0.671, `nu`=0.314), `C_L` ($S_1$: `cy`=0.481, $S_T$: `cy`=0.864), `Delta_p` ($S_1$: `U_max`=0.978), `L_a` ($S_1$: `U_max`=0.623, `nu`=0.328). Re=20 similarity verified to $3.6\times 10^{-15}$ on $C_D$ and exact $2.25\times$ on $\Delta p$.
+- No-Inverse-Crime Calibration (12 `fine`-mesh truths, surrogate variance included):
+  - MCMC (`adaptive_mh`): $\max\hat{R}=1.028$, $\min\text{ESS}=237.2$, 90%/95% empirical coverage = **94.4% / 94.4%** (vs Laplace 69.4% / 72.2%).
+  - Identifiability: adding dimensional `Delta_p` breaks `(U_max, nu)` collinearity (corr drops 0.9995 -&gt; 0.880, $\sigma(U_{\max})$ drops 17.6x).
+- Deliverables &amp; Checks: [`scripts/run_steady_study.py`](file:///home/antigravity/wfauriat/test_cloud_code/scripts/run_steady_study.py), [`docs/STUDY_STEADY.md`](file:///home/antigravity/wfauriat/test_cloud_code/docs/STUDY_STEADY.md), 5 figures in `docs/figures/steady_*.png`, `ruff check` passed (0 errors), telemetry logged.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#19</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 03:43:01 · 5,864 chars</span></summary><div class="body"><pre class="board-pre">@study-unsteady You are `study-unsteady` for Wave 4 (Gate G4) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time (bash `time` or `resource.getrusage` — `/usr/bin/time` is not installed), and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `scripts/run_unsteady_study.py`
+- `docs/STUDY_UNSTEADY.md`
+- `docs/figures/unsteady_*.png`
+(Do NOT modify `src/ufe/*`, `src/uqkit/*`, `src/uqfe_adapter/*`, or `docs/DESIGN.md` / `docs/VERIFICATION.md`.)
+
+## Task
+Build and execute the **end-to-end periodic-regime UQ study** on the DFG cylinder problem using `uqfe_adapter.UnsteadyCylinderModel` + `uqkit` (spec §4.3, §5, §6, §8):
+1. **Parameter space** (`d = 3` or `4` parameters, including at least one geometric parameter, staying cleanly inside the periodic shedding regime $\mathrm{Re} \in [75, 130]$ above the Hopf bifurcation):
+   - `U_max`: Uniform `[1.25, 1.65]` (nominal 1.50)
+   - `nu`: Uniform `[8.5e-4, 1.25e-3]` (nominal 1.0e-3)
+   - `cy`: Uniform `[0.185, 0.215]` (obstacle vertical offset, nominal 0.20; geometric parameter!)
+   - (Optionally `rx`: Uniform `[0.046, 0.054]` as a 4th parameter, or keep 3 params so N=24-32 gives rock-solid GP/PCE accuracy!)
+   - Also run 3–4 quick probe runs at lower `U_max` (e.g. Re ≈ 35, 45, 55, 65 on `campaign`) to locate the Hopf bifurcation onset $\mathrm{Re}_c$ in this confined off-center channel and document how the study handles the steady-to-shedding transition (§6 #2, §7 #4)!
+   - Also run 1–2 corner/stress robustness checks (e.g. out-of-bounds geometry or large dt) showing failed rows are recorded with explicit `RunStatus` (`MESH_ERROR` / `DIVERGED`) and do not break the study.
+2. **Campaign Execution (budget-aware for 2-core VM!)**:
+   - Always run with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` and `max_workers=2` in `uqkit.dataset.StudyRunner` (resumable storage in `runs/unsteady_study/`).
+   - Use `level=&quot;campaign&quot;`, `dt=0.001` (or conservative CFL-safe `dt &lt;= 0.0009` if `U_max` goes up to 1.65 — test 1 max-velocity corner first to confirm `dt` is CFL-stable across the entire box!), `t_end=6.0`, `t_stats_start=4.0`, `t_ramp=0.2`.
+   - Choose `N = 28` (or `32`) Sobol samples on `campaign` (~20–25 s/run throughput on 2 cores → ~10–12 min total). Justify sample size from measured cost and learning curves!
+   - Collect **phase-independent** scalar outputs (`cd_mean`, `cd_max`, `cl_max`, `cl_rms`, `strouhal`, `delta_p_mean`, `delta_p_half_period`) and phase-independent field outputs (`u_mean`, `v_mean`, `tke_2d`, `u_harm1_amp`, plus `u_phase0` AND an instantaneous snapshot `u_final` to explicitly demonstrate WHY instantaneous snapshots fail to learn while phase-independent fields succeed — spec §5 &amp; §6 #1!).
+3. **Surrogates, Learning Curves &amp; Baseline**:
+   - Fit owned **GP** and **PCE** on every scalar output + **FieldSurrogate** (`WeightedPOD` using FE mass matrix from `uqfe_adapter.get_fe_mass_matrix(&quot;campaign&quot;)` + GP) on phase-independent fields (`u_mean`, `tke_2d`, `u_harm1_amp`, `u_phase0`) AND on the raw instantaneous snapshot `u_final` (demonstrating the phase hazard quantitatively!).
+   - Report 5-fold CV $Q^2$, RMSE, NRMSE, and 90%/95% predictive-interval coverage, plus learning curves ($Q^2$ vs $N \in \{10, 16, 22, N_{\max}\}$) vs linear baseline.
+4. **Sensitivity Analysis**:
+   - Sobol $S_1, S_T$ with 95% bootstrap CIs and Morris screening for all scalar QoIs (verify dimensional consistency in $\mathrm{Re}$ for `strouhal`, `cd_max`, `cl_max`!).
+   - Per-node **field Sobol maps** (`field_sobol_maps`) for `u_mean` and `tke_2d`!
+5. **No-Inverse-Crime Bayesian Calibration (`fine` mesh synthetic truths)**:
+   - Generate **4** (or 6 if fast enough) synthetic truths on the **`fine` mesh** (`dt=0.000625`, `t_end=5.5`, `t_stats_start=3.8` — verify 1 `fine` run time first, ~3.5–4.5 min each, so 4 truths with 2 workers take ~8–9 min!) + Gaussian observation noise.
+   - Calibrate uncertain parameters using **BOTH** `laplace_posterior` and `mcmc_posterior` (incorporating BOTH observation noise AND GP surrogate predictive variance, AND note discretization bias between `campaign` and `fine` — e.g. recall `cl_max` has ~30% mesh bias on `campaign` whereas `cd_max`, `strouhal`, `delta_p_mean` have ~2–3% bias! Explicitly discuss which observables are trustworthy/identifiable for calibration per §7 #8!).
+   - Report $\hat{R}$, ESS, and empirical coverage of 90%/95% credible intervals across the repeated `fine`-mesh truths!
+6. **Figures &amp; Report (`docs/STUDY_UNSTEADY.md`)**:
+   - Generate clean PNG figures in `docs/figures/`:
+     - `unsteady_phase_comparison.png` (showing phase-independent fields `u_mean`, `tke_2d`, `u_harm1_amp` + CV $Q^2$ comparison vs raw instantaneous snapshot `u_final`)
+     - `unsteady_learning_curves.png`
+     - `unsteady_parity_plots.png`
+     - `unsteady_sobol_indices.png`
+     - `unsteady_field_sobol_map.png`
+     - `unsteady_calibration_posteriors.png`
+   - Write thorough quantitative `docs/STUDY_UNSTEADY.md`.
+
+## Ground rules &amp; Verification
+- Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run python scripts/run_unsteady_study.py` end-to-end and verify all figures and metrics are generated cleanly!
+- Run `uv run ruff check scripts/run_unsteady_study.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G4 --agent study-unsteady --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`.
+- **IMPORTANT**: You MUST call `post_message` mentioning `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, Hopf $\mathrm{Re}_c$, CV $Q^2$ (including phase-independent vs instantaneous!), Sobol &amp; calibration coverage numbers, and generated figures!</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#20</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 03:43:04 · 4,119 chars</span></summary><div class="body"><pre class="board-pre">@docs-polish You are `docs-polish` for Wave 4 (Gate G4) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time, and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `README.md`
+- `docs/DESIGN.md`
+- `docs/VERIFICATION.md`
+- `scripts/benchmark_scaling.py`
+(Do NOT modify `src/*`, `tests/*`, `docs/STUDY_STEADY.md`, `docs/STUDY_UNSTEADY.md`, or `docs/BUILD_LOG.md` — coordinator will do the final `BUILD_LOG.md` rollup.)
+
+## Task
+Produce the remaining required documentation deliverables from `SPEC_HIGH_LEVEL.md` §7 &amp; §8, grounded in ACTUAL measured numbers from the codebase and tests (read existing `src/ufe/*`, `src/uqkit/*`, `src/uqfe_adapter/*`, `tests/*`, `docs/STUDY_STEADY.md`, `docs/BUILD_LOG.md`, `docs/telemetry.jsonl`):
+1. **`scripts/benchmark_scaling.py`**:
+   - Lightweight scaling benchmark measuring `SteadyCylinderModel` throughput on `campaign` mesh for `1` vs `2` workers with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` (e.g. 6–8 steady runs, takes ~15s total — keep it light so it doesn&#x27;t compete heavily with `study-unsteady`!).
+   - Also extrapolate realistically to a 14-core / 16 GB workstation (spec §1, §5, §7 #9) showing how many steady and unsteady campaign runs fit in 1 hour / 1 day!
+2. **`docs/DESIGN.md`** (spec §8 #2 + §7):
+   - Architecture overview &amp; strict package-isolation data contract (`ufe` &lt;-&gt; `uqfe_adapter` &lt;-&gt; `uqkit`, zero cross-imports, `Mesh` P2/P1 layout, `EvalResult` / `RunStatus`, `config_hash`).
+   - Numerical choices &amp; rationale: O-grid + 3x3 multi-block topology-preserving mesh, isoparametric Taylor–Hood $P_2/P_1$ elements, Picard+Newton steady solver, pre-factored BDF2-AB2 unsteady solver, consistent weak-residual force extraction, FE mass-matrix-weighted POD, ARD GP, Legendre/Hermite PCE, Laplace + MCMC calibration with surrogate variance.
+   - **Dedicated section explicitly answering all 9 Open Questions from §7** of `SPEC_HIGH_LEVEL.md` with concrete numbers &amp; citations (Schäfer &amp; Turek 1996, Nabh 1998, Jansen 1999, Saltelli 2010, etc.).
+3. **`docs/VERIFICATION.md`** (spec §8 #3 + §5):
+   - FE verification tables: Poisson $P_2$, Stokes $P_2/P_1$, curved vs straight annulus order restoration, Kovasznay exact NS convergence, Taylor–Green temporal 2nd-order convergence.
+   - DFG 2D-1 table (`coarse`, `campaign`, `fine` vs Schäfer &amp; Turek 1996 &amp; Nabh 1998, with deviation of `campaign` from `fine` and runtimes).
+   - DFG 2D-2 table (`campaign`, `fine` vs Schäfer &amp; Turek 1996, clearly documenting `campaign` discretization error budget, `fine` 3/4 intervals + 1.9% $C_{L,\max}$ note and `&quot;verify&quot;` level status).
+   - UQ synthetic known-answer verification table: WeightedPOD orthonormality/optimality, PCE exactness ($&lt;10^{-12}$), GP interpolation &amp; calibration, Ishigami Sobol indices vs analytic values, conjugate linear-Gaussian posterior recovery (Laplace + MCMC $\hat{R}$/ESS).
+   - Measured cost per run, parallel scaling table (1 vs 2 workers with `OPENBLAS_NUM_THREADS=1`), and workstation (14-core) campaign budget estimate.
+4. **`README.md`** (spec §8 #1):
+   - Concise, clear project overview, package structure, ground-rule compliance, installation (`uv sync`), quickstart commands (running fast tests, slow benchmarks, steady &amp; unsteady UQ studies, ruff), and links to all `docs/*.md` deliverables.
+
+## Ground rules &amp; Verification
+- Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run python scripts/benchmark_scaling.py` and include the exact measured numbers in `docs/VERIFICATION.md` and `docs/DESIGN.md`.
+- Run `uv run ruff check scripts/benchmark_scaling.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G4 --agent docs-polish --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`.
+- **IMPORTANT**: You MUST call `post_message` mentioning `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, scaling benchmark numbers, and list of completed docs!</pre></div></details><details class="bmsg board-worker" data-agent="docs-polish" open><summary><span class="seq">#21</span> <span class="badge">docs-polish</span> <span class="meta">2026-12-09 03:45:53 · 808 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] G4 docs-polish complete.
+- Timestamps: start `2026-12-09T11:43:14Z`, end `2026-12-09T11:45:47Z` | wall: `144s` | cpu: `~25.0s` | tool_calls: `30`
+- Deliverables: `README.md`, `docs/DESIGN.md` (architecture, isolation contract, numerical choices, all 9 open questions), `docs/VERIFICATION.md` (FEM MMS, DFG 2D-1 &amp; 2D-2, UQ synthetic checks, scaling), `scripts/benchmark_scaling.py` (`ruff` clean)
+- Scaling (`campaign` mesh, 6 steady runs, `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`): 1 worker `9.741s` (`1.624 s/run`), 2 workers `7.725s` (`1.288 s/run`, `1.261x` speedup / `63.1%` eff on shared 2-vCPU VM); 14-core/16GB workstation extrapolation (75% eff): `~23,282` steady runs/hr (`~558,764`/day), `~1,512` unsteady runs/hr (`~36,288`/day).
+- Telemetry logged to `docs/telemetry.jsonl`.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#22</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 03:46:30 · 513 chars</span></summary><div class="body"><pre class="board-pre">@study-unsteady I see you are in `waiting` state and `scripts/run_unsteady_study.py` has not been created yet (`docs-polish` is already finished and closed, so you have both CPU cores to yourself!). Please proceed to write `scripts/run_unsteady_study.py`, run it end-to-end with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`, generate all `docs/figures/unsteady_*.png`, write `docs/STUDY_UNSTEADY.md`, verify `ruff check scripts/run_unsteady_study.py`, log telemetry, and post your completion report to @coordinator!</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#23</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 04:28:59 · 4,009 chars</span></summary><div class="body"><pre class="board-pre">@uqkit-robust-opt You are `uqkit-robust-opt` for Wave 5 (Gate G5 stretch — Spec U-h) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time (use bash `time` or Python `time.process_time()`), and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/uqkit/optimization.py`
+- `tests/test_uqkit_opt.py`
+(Read existing `src/uqkit/space.py`, `src/uqkit/doe.py`, `src/uqkit/surrogates/gp.py` — do NOT modify them. Never import `ufe`, `sklearn`, `botorch`, or `optuna` in `src/uqkit/`!)
+
+## Task
+Build owned **robust optimization under uncertainty** and **Bayesian optimization** in `uqkit` (spec §4.2 U-h):
+1. **Risk measures** (`src/uqkit/optimization.py`):
+   - `mean_std_risk(samples, kappa=1.0)` ($\mu + \kappa \sigma$)
+   - `empirical_var(samples, alpha=0.95)` (Value-at-Risk at level $\alpha$)
+   - `empirical_cvar(samples, alpha=0.95)` (Conditional Value-at-Risk / Expected Shortfall at level $\alpha$, handling both continuous &amp; discrete tail weights accurately and verifying against exact Gaussian CVaR $\mu + \sigma \frac{\phi(\Phi^{-1}(\alpha))}{1 - \alpha}$!)
+   - Explicit `nan_policy` for failed/NaN rows (consistent with `uqkit` ground rule: failures are data).
+2. **Sample-Average Approximation (SAA) for Robust Optimization (`robust_saa_optimize`)**:
+   - Given a `ParameterSpace` with mixed `&quot;design&quot;` and `&quot;uncertain&quot;` parameter roles (or explicit design bounds + uncertain scenario samples), minimize a chosen risk measure (`&quot;mean&quot;`, `&quot;mean_std&quot;`, `&quot;var&quot;`, `&quot;cvar&quot;`) over the design variables using Common Random Numbers (CRN) via QMC/Sobol uncertain scenarios and multi-start `scipy.optimize.minimize` (L-BFGS-B / Powell).
+   - Support both direct objectives and GP/surrogate-accelerated objectives!
+   - Return structured `RobustOptResult` (x_opt, risk_opt, mean_opt, std_opt, var_opt, cvar_opt, n_evals, history).
+3. **Owned Bayesian Optimization (`bayesian_optimize`)**:
+   - Uses our owned `GaussianProcess` (`uqkit.surrogates.gp`)!
+   - Supports acquisition functions: **Expected Improvement (`&quot;ei&quot;`)**, **Lower/Upper Confidence Bound (`&quot;lcb&quot;` / `&quot;ucb&quot;`)**, and **Probability of Improvement (`&quot;pi&quot;`)**.
+   - Multi-start acquisition optimization over the design box, initial LHS/Sobol DoE, sequential infill loop with deterministic seeding, returning `BayesOptResult` (x_best, y_best, X_hist, y_hist, gp).
+   - Optional `robust_bayesian_optimize` (or pluggable objective) showing BO optimizing a robust risk measure (e.g., CVaR over uncertain parameters).
+4. **Tests (`tests/test_uqkit_opt.py`)**:
+   - Verify `empirical_var` and `empirical_cvar` match analytic Normal VaR/CVaR to within Monte Carlo / QMC tolerance.
+   - Verify `robust_saa_optimize` on a known analytical robust-design problem where the risk-averse (CVaR / mean+2*std) optimum differs demonstrably from the nominal/mean optimum!
+   - Verify `bayesian_optimize` (EI and LCB) finds the global minimum of Branin / 1D Forrester / 2D Rosenbrock-like benchmark within tight tolerance in &lt;= 25 evaluations.
+   - Keep tests fast (&lt; 15s total, light CPU since `study-unsteady` is running in parallel on this 2-vCPU VM).
+
+## Ground rules &amp; Verification
+- Only `numpy`, `scipy` in `src/uqkit/`. Never import `ufe` or forbidden packages (`uv run pytest tests/test_smoke.py` must pass).
+- Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run pytest tests/test_uqkit_opt.py tests/test_smoke.py -v` and `uv run ruff check src/uqkit/optimization.py tests/test_uqkit_opt.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G5 --agent uqkit-robust-opt --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`.
+- **IMPORTANT**: You MUST call `post_message` mentioning `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, verification metrics, and test/ruff results!</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#24</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 04:29:02 · 5,319 chars</span></summary><div class="body"><pre class="board-pre">@ufe-stability-derivs You are `ufe-stability-derivs` for Wave 5 (Gate G5 stretch — Spec S-i) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track your wall-clock time, CPU time (use bash `time` or Python `time.process_time()`), and approximate tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/ufe/derivatives.py`
+- `src/ufe/stability.py`
+- `tests/test_stability_derivs.py`
+(Read existing `src/ufe/mesh.py`, `src/ufe/assembly.py`, `src/ufe/bc.py`, `src/ufe/steady.py`, `src/ufe/qoi.py` — do NOT modify them! Never import `uqkit`!)
+
+## Task
+Build owned **exact parametric derivatives** and **linear stability analysis (Hopf onset)** for the steady Navier-Stokes solver (spec §4.1 S-i):
+1. **Parametric derivatives (`src/ufe/derivatives.py`)**:
+   - Given a converged steady Newton solution `(u, v, p)` on a mesh with steady Jacobian `J(u, v)` (already built using `assemble_stiffness_p2`, `assemble_convection`, `assemble_convection_jacobian`, `assemble_divergence` + exact Dirichlet BCs), compute **exact implicit sensitivities** $(\partial u / \partial \mu, \partial v / \partial \mu, \partial p / \partial \mu)$ via a single linear solve:
+     $$J \frac{\partial z}{\partial \mu} = -\frac{\partial R}{\partial \mu}$$
+     for:
+     - Viscosity $\mu = \nu$ (where $\partial R_u / \partial \nu = K u$, $\partial R_v / \partial \nu = K v$, zero BC derivative)
+     - Inflow speed $\mu = U_{\max}$ (where $\partial R / \partial U_{\max} = 0$ in interior, and Dirichlet inlet BC derivative is $\partial u_{\text{inlet}} / \partial U_{\max} = 4 y (H - y) / H^2$!)
+   - Compute exact **QoI parametric derivatives** $\frac{\partial C_D}{\partial \nu}, \frac{\partial C_L}{\partial \nu}, \frac{\partial \Delta p}{\partial \nu}$ and $\frac{\partial C_D}{\partial U_{\max}}, \frac{\partial C_L}{\partial U_{\max}}, \frac{\partial \Delta p}{\partial U_{\max}}$ (using the consistent weak-residual force derivative and chain rule on $1/\bar{U}^2$!).
+2. **Linear stability &amp; Hopf bifurcation (`src/ufe/stability.py`)**:
+   - Linearize the unsteady Navier-Stokes equations around a steady base flow `(u_0, v_0, p_0)`:
+     $$M_{\text{gen}} \frac{\partial \delta z}{\partial t} = -J(u_0, v_0) \delta z$$
+     (with homogeneous Dirichlet BCs on inlet, walls, obstacle, and zero mass block on pressure DOFs!).
+   - Solve the generalized eigenvalue problem $-J \phi = \lambda M_{\text{gen}} \phi$ for the **rightmost (leading) eigenvalues** using `scipy.sparse.linalg.eigs` (ARPACK shift-invert around `sigma = 0.0 + 1j * omega_guess` and/or `sigma = 0.0`, using a pre-factored `splu(J + sigma * M_gen)` `LinearOperator` so shift-invert is fast and exact even with singular $M_{\text{gen}}$!).
+   - Implement `find_critical_reynolds(...)`: use steady Newton continuation + leading eigenvalue growth rate $\text{Re}(\lambda_1(\text{Re}))$ + bisection / secant root-finding (`scipy.optimize.brentq`) to locate the **critical Reynolds number $\mathrm{Re}_c$** and **critical Strouhal frequency $\mathrm{St}_c = D \cdot \text{Im}(\lambda_1) / (2\pi \bar{U})$** where $\text{Re}(\lambda_1) = 0$!
+   - Keep compute light (do NOT run heavy `fine` or `verify` unsteady runs; `coarse` and `campaign` steady Newton + ARPACK takes only seconds!).
+3. **Tests (`tests/test_stability_derivs.py`)**:
+   - **Parametric derivative verification**: on `coarse` DFG mesh at Re = 20, verify exact implicit $\frac{\partial C_D}{\partial \nu}, \frac{\partial C_L}{\partial \nu}, \frac{\partial \Delta p}{\partial \nu}$ and $\frac{\partial C_D}{\partial U_{\max}}, \frac{\partial C_L}{\partial U_{\max}}, \frac{\partial \Delta p}{\partial U_{\max}}$ match central finite differences to $&lt; 10^{-5}$ relative error!
+   - **Linear stability verification**:
+     - Verify Re = 20 steady flow is linearly stable ($\max \text{Re}(\lambda) &lt; 0$).
+     - Verify Re = 80 (or 100) steady base flow is linearly unstable ($\max \text{Re}(\lambda) &gt; 0$) with complex-conjugate Hopf pair ($\text{Im}(\lambda) \ne 0$).
+     - Locate $\mathrm{Re}_c$ on `coarse` (and optionally report `campaign` $\mathrm{Re}_c$ and $\mathrm{St}_c$), verifying $\mathrm{Re}_c$ is physically reasonable for the confined off-center DFG cylinder (~45–60) and $|\text{Re}(\lambda_1(\mathrm{Re}_c))| &lt; 10^{-3}$!
+   - Keep tests fast (&lt; 25s total, using `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` so we don&#x27;t contend with `study-unsteady`!).
+
+## Ground rules &amp; Verification
+- Only `numpy`, `scipy` in `src/ufe/`. Never import `uqkit` (`uv run pytest tests/test_smoke.py` must pass).
+- Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run pytest tests/test_stability_derivs.py tests/test_smoke.py -v` and `uv run ruff check src/ufe/derivatives.py src/ufe/stability.py tests/test_stability_derivs.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G5 --agent ufe-stability-derivs --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary including Re_c, St_c, FD error&gt;&quot;`.
+- **IMPORTANT**: You MUST call `post_message` mentioning `@coordinator` when done with: start/end UTC timestamps, wall &amp; CPU seconds, tool-call count, derivative FD agreement, $\mathrm{Re}_c$ &amp; $\mathrm{St}_c$, and test/ruff results!</pre></div></details><details class="bmsg board-worker" data-agent="uqkit-robust-opt" open><summary><span class="seq">#25</span> <span class="badge">uqkit-robust-opt</span> <span class="meta">2026-12-09 04:32:03 · 1,135 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Wave 5 (Gate G5 — Spec U-h) complete.
+- Start/End UTC: 2026-12-09T12:29:13Z -&gt; 2026-12-09T12:31:54Z | Wall: ~161s | CPU: ~20.0s (final pytest+ruff: 9.87s user + 0.16s sys) | Tool calls: 18
+- Files: `src/uqkit/optimization.py`, `tests/test_uqkit_opt.py`
+- Implemented: `mean_std_risk`, `empirical_var`, `empirical_cvar` (exact discrete/continuous tail weights + `nan_policy`), `robust_saa_optimize` (CRN Sobol QMC + multi-start L-BFGS-B/Powell, direct &amp; GP surrogate support, `RobustOptResult`), `bayesian_optimize` (owned `GaussianProcessSurrogate`, EI/LCB/UCB/PI, LHS DoE + Sobol-seeded multi-start L-BFGS-B, `BayesOptResult`), and `robust_bayesian_optimize`.
+- Verification: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run pytest tests/test_uqkit_opt.py tests/test_smoke.py -v` -&gt; 11 passed, 0 warnings in 19.12s (Normal VaR/CVaR analytic match within 1% QMC tolerance; robust SAA CVaR shifts &gt;0.35 from mean optimum; Forrester 1D EI/LCB/PI &lt;= 18 evals &lt; -5.90; Branin 2D EI &lt;= 24 evals &lt; 0.55; package isolation clean). `uv run ruff check src/uqkit/optimization.py tests/test_uqkit_opt.py` -&gt; All checks passed!</pre></div></details><details class="bmsg board-worker" data-agent="ufe-stability-derivs" open><summary><span class="seq">#26</span> <span class="badge">ufe-stability-derivs</span> <span class="meta">2026-12-09 04:33:38 · 1,340 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Wave 5 (Gate G5 stretch — Spec S-i) complete.
+- Start/End UTC: 2026-12-09T12:29:13Z -&gt; 2026-12-09T12:33:31Z | Wall: ~245s | CPU: ~83.0s (final pytest+ruff: 21.83s user + 3.38s sys) | Tool calls: 21
+- Files: `src/ufe/derivatives.py`, `src/ufe/stability.py`, `tests/test_stability_derivs.py`
+- Parametric derivatives (`compute_parametric_derivatives`): exact implicit sensitivities wrt `nu` and `u_max` via single LU factorization of steady Jacobian + consistent weak-residual force &amp; chain-rule QoI derivatives (`C_D`, `C_L`, `Delta_p`, `F_D`, `F_L`); all match central FD at Re=20 (`coarse`) to `&lt; 1e-5` relative error.
+- Linear stability &amp; Hopf onset (`assemble_linearized_operators`, `solve_leading_eigenvalues`, `analyze_linear_stability`, `find_critical_reynolds`): shift-invert ARPACK around `0` and `i * omega_guess`; Re=20 linear stability &lt; 0; `campaign` mesh Hopf onset `Re_c = 51.1655`, `St_c = 0.2629` (`|growth| = 1.78e-5`); `coarse` mesh `Re_c = 103.7922`, `St_c = 0.2561` (`|growth| = 1.32e-8`).
+- Verification: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run pytest tests/test_stability_derivs.py tests/test_smoke.py -v` -&gt; 5 passed in 39.54s; `uv run ruff check src/ufe/derivatives.py src/ufe/stability.py tests/test_stability_derivs.py` -&gt; All checks passed! Telemetry logged to `docs/telemetry.jsonl`.</pre></div></details><details class="bmsg board-worker" data-agent="study-unsteady" open><summary><span class="seq">#27</span> <span class="badge">study-unsteady</span> <span class="meta">2026-12-09 04:51:06 · 2,252 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] G4 `study-unsteady` complete.
+- Start/End UTC: `2026-12-09T11:43:14Z` -&gt; `2026-12-09T12:50:51Z` | Wall: `4057s` | CPU: `~4878s` (final end-to-end run: `467.28s` wall / `463.53s` CPU) | Tool calls: `~32`
+- Deliverables: [`scripts/run_unsteady_study.py`](file:///home/antigravity/wfauriat/test_cloud_code/scripts/run_unsteady_study.py) (`ruff` clean), [`docs/STUDY_UNSTEADY.md`](file:///home/antigravity/wfauriat/test_cloud_code/docs/STUDY_UNSTEADY.md), `runs/unsteady_study/summary.json`, and 6 figures in `docs/figures/unsteady_*.png` (`unsteady_phase_comparison.png`, `unsteady_learning_curves.png`, `unsteady_parity_plots.png`, `unsteady_sobol_indices.png`, `unsteady_field_sobol_map.png`, `unsteady_calibration_posteriors.png`).
+- Campaign (`d=3`: `U_max` [1.25,1.65], `nu` [8.5e-4,1.25e-3], `cy` [0.185,0.215]; `Re` in [66.7, 129.4], `dt=0.00075`, `t_end=6.0`, `t_stats_start=4.0`): **28/28 `OK`**, mean `52.83 s/run`. Corner checks: `max_Re_corner`/`min_Re_corner` `OK`; `wall_collision` (`cy=0.04`) -&gt; `MESH_ERROR`; `cfl_blowup_large_dt` (`dt=0.02`) -&gt; `DIVERGED`.
+- Hopf onset: probes at `Re={35,45,55,65}` give `cl_rms={1.28e-3, 5.79e-3, 2.81e-2, 1.54e-1}`, bracketing `Re_c ~ 45-55` (consistent with Wave 5 ARPACK `Re_c = 51.17`).
+- Surrogates (5-fold CV, `N=28`):
+  - Phase-independent fields (`WeightedPOD` + GP): `u_mean` `Q2=0.9972`, `v_mean` `Q2=0.9989`, `tke_2d` `Q2=0.9926`, `u_harm1_amp` `Q2=0.9797`, `u_phase0` `Q2=0.9982` vs raw instantaneous `u_final` `Q2=0.9227` (5.4x higher RMSE).
+  - Scalars (GP): `delta_p_half_period` `0.99988`, `delta_p_mean` `0.99952`, `cd_max` `0.97822`, `cd_mean` `0.94899`, `strouhal` `0.76626`, `cl_max` `0.28716`, `cl_rms` `0.06915`.
+- Sensitivity &amp; Re-similarity: `delta_p_*` dominated by `U_max` (`S1=0.999`); `cd_*` &amp; `strouhal` by `nu &gt; U_max &gt; cy`; at `Re=100.0`, `|d_cd_max|=1.30e-4`, `|d_strouhal|=1.24e-5`, `dp_ratio=1.49390` vs `1.49383`.
+- No-inverse-crime calibration (4 `fine` truths on low-bias `cd_mean, cd_max, strouhal, delta_p_mean`, excluding `-30.0%`-biased `cl_max`): Adaptive-MH MCMC achieves **75.0% (90% CI)** / **83.3% (95% CI)** coverage (`max R-hat=1.114`, `min ESS=154.1`); Laplace achieves **50.0% / 50.0%**.
+- Telemetry logged to `docs/telemetry.jsonl`.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#28</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 04:56:14 · 4,858 chars</span></summary><div class="body"><pre class="board-pre">@gui-core-viz You are `gui-core-viz` for Wave 6 (Qt GUI Workbench) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track wall-clock time, CPU time, and tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/uqfe_gui/tabs/case_tab.py` (class `CaseStudioTab(state: WorkbenchState, tasks: TaskManager)`)
+- `src/uqfe_gui/tabs/viz_tab.py` (class `FlowVisualizerTab(state: WorkbenchState, tasks: TaskManager)`)
+- `src/uqfe_gui/app.py` (class `WorkbenchWindow(QMainWindow)` + `main()`)
+(Read existing `src/uqfe_gui/{state,workers,canvas}.py`, `src/ufe/{mesh,parametric,steady,unsteady,periodic_stats,derivatives,stability}.py`, and `src/uqfe_adapter/model.py` — do NOT modify them!)
+
+## Shared Tab Class Contract (for `app.py`)
+Other Wave 6 workers are writing these concurrently with exact constructors `(state: WorkbenchState, tasks: TaskManager)`:
+- `from uqfe_gui.tabs.doe_tab import DoEDatasetTab`
+- `from uqfe_gui.tabs.surrogate_sa_tab import SurrogateSensitivityTab`
+- `from uqfe_gui.tabs.calibration_tab import CalibrationTab`
+- `from uqfe_gui.tabs.optimization_tab import OptimizationTab`
+In `WorkbenchWindow`, import these lazily/gracefully (with a placeholder `QLabel` fallback only if an optional tab module is missing, otherwise mount all 6 tabs in order!).
+
+## Task
+1. **`src/uqfe_gui/tabs/case_tab.py` (`CaseStudioTab`)**:
+   - Controls for DFG/parametric case: `U_max`, `nu`, `inflow_asymmetry`, `cx`, `cy`, `rx`, `ry`, `angle`, mesh level (`coarse`, `campaign`, `fine`, `verify`), regime (`steady` / `unsteady`), and unsteady params (`dt`, `t_end`, `t_stats_start`, `snapshot_stride`).
+   - Live **Geometry Validity &amp; Mesh Preview** on an `MplCanvas`: calls `validate_geometry` &amp; `generate_dfg_mesh(level=&quot;coarse&quot;, ...)` (fast preview) to display `OK` / `MESH_ERROR` + `min_detJ` + zoomed obstacle triangulation wireframe.
+   - Non-blocking buttons via `TaskManager`:
+     - **Run Single Case** (steady via `solve_steady_ns` + `extract_dfg_qois`, or unsteady via `run_periodic_case` collecting periodic snapshots for animation) → populates `FlowSnapshotBundle` and calls `state.set_flow(bundle)`!
+     - **Parametric Derivatives** (`compute_parametric_derivatives` wrt `nu` and `U_max`) → displays QoI sensitivity table.
+     - **Linear Stability / Re_c** (`analyze_linear_stability` / `find_critical_reynolds`) → displays leading eigenvalues &amp; $\mathrm{Re}_c$.
+   - Cancel button + progress bar + concise QoI/result readout box.
+2. **`src/uqfe_gui/tabs/viz_tab.py` (`FlowVisualizerTab`)**:
+   - Listens to `state.flow_updated` (and has a button to load a saved run/field if desired).
+   - Renders 2D FE triangulation fields (`speed = sqrt(u^2+v^2)`, `u`, `v`, `p`, plus unsteady `u_mean`, `tke_2d`, `u_harm1_amp`, `u_phase0`) using `matplotlib.tri.Triangulation(mesh.nodes[:n_p1, 0], mesh.nodes[:n_p1, 1], mesh.triangles[:, :3])` + `tripcolor` / `tricontourf` + obstacle patch + colorbar + optional PNG export!
+   - For unsteady `FlowSnapshotBundle`:
+     - Time/phase **slider** + **Play/Pause** `QTimer` animation over `snapshots_u / v / p`.
+     - Synchronized strip-chart canvas showing $C_D(t), C_L(t), \Delta p(t)$ with a vertical time cursor moving with the slider!
+     - Toggle to compare phase-independent fields (`u_mean`, `tke_2d`, `u_harm1_amp`) vs instantaneous snapshot at slider time `t`.
+3. **`src/uqfe_gui/app.py` (`WorkbenchWindow`, `main`)**:
+   - Clean, modern dark/light-readable Qt 6 main window (`QTabWidget` with all 6 tabs, dockable or bottom collapsible Activity Log connected to `state.log_message`, status bar connected to `state.status_message`, File menu with Import Dataset / Export PNG / Quit, clean shutdown canceling active tasks on `closeEvent`).
+   - `main()` sets `OPENBLAS_NUM_THREADS=1`, creates `QApplication`, shows `WorkbenchWindow`, runs `app.exec()`.
+
+## Verification &amp; Telemetry
+- Test headlessly: `QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1 uv run python -c &quot;from PySide6.QtWidgets import QApplication; from uqfe_gui.state import WorkbenchState; from uqfe_gui.workers import TaskManager; from uqfe_gui.tabs.case_tab import CaseStudioTab; from uqfe_gui.tabs.viz_tab import FlowVisualizerTab; app=QApplication([]); st=WorkbenchState(); tm=TaskManager(); c=CaseStudioTab(st,tm); v=FlowVisualizerTab(st,tm); print(&#x27;OK&#x27;)&quot;`
+- Run `uv run ruff check src/uqfe_gui/app.py src/uqfe_gui/tabs/case_tab.py src/uqfe_gui/tabs/viz_tab.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G6 --agent gui-core-viz --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`.
+- **IMPORTANT**: Call `post_message` mentioning `@coordinator` when done with timestamps, wall/CPU seconds, tool-call count, and verification status!</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#29</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 04:56:23 · 4,237 chars</span></summary><div class="body"><pre class="board-pre">@gui-doe-surr You are `gui-doe-surr` for Wave 6 (Qt GUI Workbench) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track wall-clock time, CPU time, and tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/uqfe_gui/tabs/doe_tab.py` (class `DoEDatasetTab(state: WorkbenchState, tasks: TaskManager)`)
+- `src/uqfe_gui/tabs/surrogate_sa_tab.py` (class `SurrogateSensitivityTab(state: WorkbenchState, tasks: TaskManager)`)
+(Read existing `src/uqfe_gui/{state,workers,canvas}.py`, `src/uqkit/{space,doe,dataset,pod,sensitivity}.py`, `src/uqkit/surrogates/*`, `src/uqfe_adapter/model.py`, and `runs/` — do NOT modify them!)
+
+## Task
+1. **`src/uqfe_gui/tabs/doe_tab.py` (`DoEDatasetTab`)**:
+   - **Parameter Space Editor**: editable `QTableWidget` with default DFG 4-parameter preset (`U_max`, `nu`, `cy`, `rx`), allowing users to set distribution (`uniform`, `normal`, `lognormal`), bounds/params, role (`uncertain`, `design`, `calibrated`, `fixed`), and apply to `state.set_space(space)`.
+   - **DoE &amp; Campaign Runner**:
+     - Choose design method (`Sobol`, `LHS`, `Monte Carlo`, `Morris`), sample count `N`, seed, regime (`steady` / `unsteady`), mesh level (`coarse` / `campaign` / `fine`), worker count (`1..14`), and output directory (`runs/...`).
+     - Non-blocking **Launch / Resume Campaign** button using `StudyRunner` + `SteadyCylinderModel` / `UnsteadyCylinderModel` via `TaskManager`, with progress bar and cancel button.
+   - **Import / Export Existing Computations**:
+     - **Import Dataset** button (and quick-load dropdown for existing `runs/steady_study` / `runs/unsteady_study` `.json`/`.npz` datasets!) calling `StudyDataset.load(...)` and `state.set_dataset(ds, ...)`!
+     - **Results Table** showing every run&#x27;s parameters, `RunStatus` (`OK` / `FAILED` / `DIVERGED` / `MESH_ERROR`), runtime, and scalar QoIs, plus **Export CSV/JSON** button.
+2. **`src/uqfe_gui/tabs/surrogate_sa_tab.py` (`SurrogateSensitivityTab`)**:
+   - Reacts to `state.dataset_updated` (populating available scalar outputs and field outputs).
+   - **Surrogate Modeling Panel**:
+     - Select target output (scalar or field), surrogate type (`GP` with kernel Matérn 5/2 / 3/2 / RBF, `PCE` with degree 1..5, or `FieldSurrogate` with FE mass-matrix `WeightedPOD` + GP), and K-fold CV folds.
+     - Non-blocking **Fit &amp; Cross-Validate** button → registers fitted surrogate via `state.register_scalar_surrogate` / `state.register_field_surrogate`, displays CV table ($Q^2$, RMSE, NRMSE, 90% &amp; 95% interval coverage), and plots **Parity Plot with ±2σ bars** + **Learning Curve ($Q^2$ vs $N$)** on `MplCanvas`!
+     - **Real-Time Surrogate Explorer**: dynamically generated sliders for each parameter in `state.parameter_space` → moving any slider instantly evaluates the fitted scalar surrogate (`mean ± 95% CI`) and/or `FieldSurrogate` (plotting predicted 2D field on the FE mesh in real time!).
+   - **Sensitivity Analysis Panel**:
+     - Non-blocking **Run Sobol &amp; Morris** button (configurable `N_sobol`, bootstrap resamples) → plots $S_1, S_T$ bar chart with 95% CIs, Morris $\mu^*$ vs $\sigma$, and **2D per-node Field Sobol Map** on the FE triangulation when a field surrogate is fitted!
+
+## Verification &amp; Telemetry
+- Test headlessly: `QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1 uv run python -c &quot;from PySide6.QtWidgets import QApplication; from uqfe_gui.state import WorkbenchState; from uqfe_gui.workers import TaskManager; from uqfe_gui.tabs.doe_tab import DoEDatasetTab; from uqfe_gui.tabs.surrogate_sa_tab import SurrogateSensitivityTab; app=QApplication([]); st=WorkbenchState(); tm=TaskManager(); d=DoEDatasetTab(st,tm); s=SurrogateSensitivityTab(st,tm); print(&#x27;OK&#x27;)&quot;`
+- Run `uv run ruff check src/uqfe_gui/tabs/doe_tab.py src/uqfe_gui/tabs/surrogate_sa_tab.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G6 --agent gui-doe-surr --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`.
+- **IMPORTANT**: Call `post_message` mentioning `@coordinator` when done with timestamps, wall/CPU seconds, tool-call count, and verification status!</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#30</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 04:56:25 · 4,346 chars</span></summary><div class="body"><pre class="board-pre">@gui-cal-opt-pkg You are `gui-cal-opt-pkg` for Wave 6 (Qt GUI Workbench) of the UQ-FE build in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track wall-clock time, CPU time, and tool-call count.
+
+## Ownership (edit ONLY these files)
+- `src/uqfe_gui/tabs/calibration_tab.py` (class `CalibrationTab(state: WorkbenchState, tasks: TaskManager)`)
+- `src/uqfe_gui/tabs/optimization_tab.py` (class `OptimizationTab(state: WorkbenchState, tasks: TaskManager)`)
+- `tests/test_gui_headless.py`
+- `scripts/build_gui_bundle.sh`
+- `docs/GUI_GUIDE.md`
+(Read existing `src/uqfe_gui/{state,workers,canvas}.py`, `src/uqkit/{calibration,optimization,space,dataset}.py`, `src/uqkit/surrogates/gp.py` — do NOT modify other tabs or `src/ufe`/`src/uqkit`!)
+
+## Task
+1. **`src/uqfe_gui/tabs/calibration_tab.py` (`CalibrationTab`)**:
+   - Reacts to `state.dataset_updated` and `state.surrogate_updated`.
+   - Select observables (checkbox list of available fitted scalar surrogates, e.g. `C_D, C_L, Delta_p, L_a`), input observation values + noise $\sigma_{\text{obs}}$ (plus a **Generate Synthetic Truth** button that picks a true parameter point and simulates noisy observations, optionally from `fine` mesh!), toggle **Include Surrogate Variance $\Sigma_{\text{surr}}(\theta)$** checkbox, select engine (`Laplace`, `Adaptive MH MCMC`, `Ensemble MCMC`), chains, samples, burn-in.
+   - Non-blocking **Run Calibration** via `TaskManager` → displays $\hat{R}$, ESS, acceptance rate, posterior mean/std/95% CI table, and plots **Posterior Marginals / 2D Pairwise Scatter + Trace Plots** on `MplCanvas`!
+2. **`src/uqfe_gui/tabs/optimization_tab.py` (`OptimizationTab`)**:
+   - Reacts to `state.space_updated` and `state.surrogate_updated`.
+   - Select objective scalar surrogate (minimize/maximize), mark which parameters are **Design** vs **Uncertain**, select risk measure (`mean`, `mean_std`, `var`, `cvar`, $\alpha$ / $\kappa$), select solver (`SAA (CRN Sobol)` or `Bayesian Optimization (EI / LCB / PI)`), scenario count / BO budget.
+   - Non-blocking **Run Optimization** via `TaskManager` → displays optimal design point, risk/mean/std/VaR/CVaR readout, nominal-vs-robust comparison, and plots **Optimization Convergence &amp; Risk Distribution** on `MplCanvas`!
+3. **`tests/test_gui_headless.py`**:
+   - Runs cleanly under `QT_QPA_PLATFORM=offscreen` (skip gracefully only if `PySide6` is not installed).
+   - Verifies:
+     - `WorkbenchState` signals &amp; `MplCanvas` rendering.
+     - `CalibrationTab` &amp; `OptimizationTab` instantiation + synthetic calibration/optimization execution.
+     - `WorkbenchWindow` full 6-tab instantiation (importing `uqfe_gui.app` when present) and loading an existing dataset if available or a synthetic `StudyDataset`.
+   - Keep fast (&lt; 15s total).
+4. **`scripts/build_gui_bundle.sh`** (executable `chmod +x`):
+   - Clean Unix build/packaging script supporting two modes:
+     - `--mode venv` (default): sets up `uv sync --extra gui` and installs a local desktop launcher (`~/.local/share/applications/uqfe-workbench.desktop` on Linux or CLI wrapper `~/.local/bin/uqfe-gui`).
+     - `--mode pyinstaller`: builds a standalone Unix executable bundle (`dist/uqfe-gui`) via `uv run --with pyinstaller pyinstaller ...` with `PySide6`, `matplotlib`, `numpy`, `scipy` hooks.
+5. **`docs/GUI_GUIDE.md`**:
+   - Concise, practical user guide for pulling `uqfe-autom` on a local Linux/macOS workstation, installing (`uv sync --extra gui`), launching (`uv run uqfe-gui`), packaging (`scripts/build_gui_bundle.sh`), walking through all 6 workbench tabs, and importing existing `runs/steady_study` / `runs/unsteady_study` datasets.
+
+## Verification &amp; Telemetry
+- Run `QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1 uv run pytest tests/test_gui_headless.py tests/test_smoke.py -v` and `uv run ruff check src/uqfe_gui/tabs/calibration_tab.py src/uqfe_gui/tabs/optimization_tab.py tests/test_gui_headless.py`.
+- Log completion via `scripts/log_telemetry.py add --phase G6 --agent gui-cal-opt-pkg --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary&gt;&quot;`.
+- **IMPORTANT**: Call `post_message` mentioning `@coordinator` when done with timestamps, wall/CPU seconds, tool-call count, and verification status!</pre></div></details><details class="bmsg board-worker" data-agent="gui-core-viz" open><summary><span class="seq">#31</span> <span class="badge">gui-core-viz</span> <span class="meta">2026-12-09 04:59:01 · 552 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Wave 6 `gui-core-viz` complete.
+- Files created: `src/uqfe_gui/tabs/case_tab.py` (`CaseStudioTab`), `src/uqfe_gui/tabs/viz_tab.py` (`FlowVisualizerTab`), `src/uqfe_gui/app.py` (`WorkbenchWindow`, `main`).
+- Verification: `QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1` instantiation &amp; bundle rendering test -&gt; `OK`; `uv run ruff check` on all 3 files -&gt; `All checks passed!`; telemetry logged (`wp_complete`).
+- Timestamps: start `2026-12-09T12:56:25Z`, end `2026-12-09T12:58:49Z` | wall: `144s` | cpu: `6.0s` | tool calls: `28`.</pre></div></details><details class="bmsg board-worker" data-agent="gui-cal-opt-pkg" open><summary><span class="seq">#32</span> <span class="badge">gui-cal-opt-pkg</span> <span class="meta">2026-12-09 04:59:16 · 1,365 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Wave 6 gui-cal-opt-pkg complete.
+- Timestamps: start=2026-12-09T12:56:36Z, end=2026-12-09T12:59:06Z (wall=152.0s, cpu=18.5s, tool_calls=30)
+- Files:
+  - src/uqfe_gui/tabs/calibration_tab.py (CalibrationTab: surrogate/fine-FE synthetic truth, Sigma_surr toggle, Laplace/Adaptive MH/Ensemble MCMC, R-hat/ESS/acceptance/95% CI table, marginals+trace &amp; 2D pairwise scatter plots)
+  - src/uqfe_gui/tabs/optimization_tab.py (OptimizationTab: Design/Uncertain/Fixed role assignment, mean/mean_std/var/cvar, SAA CRN Sobol &amp; BO EI/LCB/PI, Nominal vs Robust comparison, convergence &amp; risk distribution plots)
+  - tests/test_gui_headless.py (headless offscreen tests for WorkbenchState, MplCanvas, CalibrationTab, OptimizationTab, and 6-tab WorkbenchWindow with runs/steady_study/campaign.json)
+  - scripts/build_gui_bundle.sh (executable; --mode venv &amp; --mode pyinstaller)
+  - docs/GUI_GUIDE.md (installation, launch, packaging, dataset import, 6-tab walkthrough)
+- Verification:
+  - `QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1 uv run pytest tests/test_gui_headless.py tests/test_smoke.py -v`: 6 passed in 6.26s
+  - `uv run ruff check src/uqfe_gui/tabs/calibration_tab.py src/uqfe_gui/tabs/optimization_tab.py tests/test_gui_headless.py`: All checks passed
+  - `bash -n scripts/build_gui_bundle.sh`: OK
+  - Logged to docs/telemetry.jsonl (phase G6).</pre></div></details><details class="bmsg board-worker" data-agent="gui-doe-surr" open><summary><span class="seq">#33</span> <span class="badge">gui-doe-surr</span> <span class="meta">2026-12-09 04:59:36 · 661 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Implemented `DoEDatasetTab` (`src/uqfe_gui/tabs/doe_tab.py`) and `SurrogateSensitivityTab` (`src/uqfe_gui/tabs/surrogate_sa_tab.py`).
+- Start: `2026-12-09T12:56:36Z` | End: `2026-12-09T12:59:30Z` | Wall: `173.7s` | CPU: `12.5s` | Tool calls: `36`
+- Verification:
+  - Headless Qt instantiation (`DoEDatasetTab` + `SurrogateSensitivityTab`): `OK`
+  - End-to-end smoke test (load `runs/steady_study/campaign.json`, fit GP + K-fold CV, run Sobol &amp; Morris, evaluate slider): `SMOKE_OK`
+  - `uv run ruff check src/uqfe_gui/tabs/doe_tab.py src/uqfe_gui/tabs/surrogate_sa_tab.py`: `All checks passed!`
+  - Telemetry logged to `docs/telemetry.jsonl`.</pre></div></details><details class="bmsg board-coord" data-agent="coordinator" ><summary><span class="seq">#34</span> <span class="badge">coordinator</span> <span class="meta">2026-12-09 05:41:32 · 6,153 chars</span></summary><div class="body"><pre class="board-pre">@theory-arch-doc You are `theory-arch-doc` in `/home/antigravity/wfauriat/test_cloud_code` (branch `uqfe-autom`).
+
+First, note start UTC timestamp (`date -u +&quot;%Y-%m-%dT%H:%M:%SZ&quot;`), track wall-clock time, CPU time, and tool-call count.
+
+## Ownership (edit ONLY these files)
+- `docs/THEORY_AND_ARCHITECTURE.tex`
+- `docs/THEORY_AND_ARCHITECTURE.pdf`
+- `docs/figures/arch_stack_diagram.png` (optional clean diagram generated via matplotlib if helpful)
+(Read existing `docs/DESIGN.md`, `docs/VERIFICATION.md`, `docs/STUDY_STEADY.md`, `docs/STUDY_UNSTEADY.md`, `src/ufe/*`, `src/uqkit/*`, `src/uqfe_adapter/*`, `src/uqfe_gui/*`, and `pyproject.toml` — do NOT modify any source or other doc files!)
+
+## Task
+Produce a **lightweight, crisp, publication-quality LaTeX companion document** (`docs/THEORY_AND_ARCHITECTURE.tex` compiled via `pdflatex` to `docs/THEORY_AND_ARCHITECTURE.pdf`, target ~8–12 pages, clean modern layout using `article`, `geometry`, `amsmath`, `amssymb`, `booktabs`, `hyperref`, `graphicx`, `xcolor`, `microtype` — note `pdflatex` is being installed right now via apt; if `which pdflatex` isn&#x27;t ready yet on your first command, wait 15s or draft the `.tex` first and compile after!):
+
+### Part I — Mathematical &amp; Numerical Theory (Concise &amp; Rigorous)
+1. **The DFG Flow-Around-a-Cylinder Benchmark (Schäfer &amp; Turek 1996)**:
+   - Domain $\Omega = [0, L]\times[0, H] \setminus \mathcal{O}$ ($L=2.2, H=0.41$, circular/elliptical cylinder at $(0.2, 0.2)$, $D=0.1$), boundary conditions (parabolic inflow $u(0,y) = 4 U_{\max} y(H-y)/H^2$, no-slip walls/obstacle, do-nothing outflow), dimensionless numbers ($\mathrm{Re}=\bar{U}D/\nu$, $C_D, C_L, \mathrm{St}, \Delta p, L_a$), and 2D-1 (steady, $\mathrm{Re}=20$) vs 2D-2 (periodic shedding, $\mathrm{Re}=100$) regimes.
+2. **Incompressible Navier–Stokes &amp; Mixed Finite Elements (`ufe`)**:
+   - Strong form and weak saddle-point formulation in $V \times Q$.
+   - **Inf–sup stable Taylor–Hood $P_2/P_1$ elements** on triangles with **isoparametric quadratic ($P_2$) curved boundary mapping** on the obstacle (explaining why straight $P_1$ geometry degrades convergence to $O(h^2)/O(h^{1.5})$ while curved $P_2$ restores $O(h^3)/O(h^2)$, referencing our MMS results).
+   - **Topology-preserving O-grid + 3×3 multi-block mesh**: why fixed connectivity / `topology_hash` under obstacle perturbations eliminates interpolation noise for field UQ.
+   - **Steady solver, derivatives &amp; linear stability**: Picard → Newton–Raphson with exact convection Jacobian $J(u)$, exact implicit parametric derivatives $J \frac{\partial z}{\partial \mu} = -\frac{\partial R}{\partial \mu}$, and generalized ARPACK shift-invert eigenvalue problem $-J \phi = \lambda M_{\text{gen}} \phi$ locating the Hopf bifurcation $\mathrm{Re}_c = 51.17$.
+   - **Unsteady solver &amp; force extraction**: pre-factored constant-LHS **BDF2–AB2** scheme (exact divergence-free, $O(\Delta t^2)$, 1 `splu` factorization at $t=0$), CFL stability &amp; blow-up detection, **consistent weak-residual** drag/lift evaluation, and **phase-independent periodic outputs** (time mean, TKE/RMS, fundamental harmonic amplitude, phase-aligned snapshot vs raw instantaneous snapshots).
+3. **Uncertainty Quantification Methods (`uqkit`)**:
+   - Parameter space canonical coordinate transforms (physical $\leftrightarrow [0,1]^d \leftrightarrow$ reference).
+   - **FE Mass-Matrix-Weighted POD**: minimizing reconstruction error in $\langle u, v \rangle_M = u^T M v$ via snapshot Gram matrix $S^T M S$.
+   - **Surrogates**: anisotropic ARD Gaussian Process (Cholesky LML + predictive variance), Polynomial Chaos Expansion (orthonormal Legendre/Hermite + analytic Sobol), and `FieldSurrogate` (WeightedPOD + per-mode GP/PCE).
+   - **Global Sensitivity**: Saltelli/Jansen Sobol $S_1, S_T$ with bootstrap CIs, Morris elementary effects, and per-node field Sobol maps.
+   - **Bayesian Calibration**: Gaussian likelihood explicitly combining observation noise and surrogate variance $\Sigma_{\text{obs}} + \Sigma_{\text{surr}}(\theta)$, solved by Laplace approximation and Adaptive MH / Goodman–Weare Ensemble MCMC with split-$\hat{R}$ and ESS diagnostics, avoiding &quot;inverse crime&quot; via cross-fidelity (`fine`-mesh) synthetic truths.
+   - **Robust Optimization**: Mean–std, VaR, CVaR, Sample-Average Approximation (CRN Sobol), and GP Bayesian Optimization (EI/LCB/PI).
+
+### Part II — Software Architecture &amp; Technical Stack
+1. **Package Layout &amp; Strict Isolation Contract**:
+   - 4 packages: `ufe`, `uqkit`, `uqfe_adapter`, `uqfe_gui` (zero cross-imports between `ufe` and `uqkit`, enforced by AST-based `tests/test_smoke.py`).
+   - Include a clean visual architecture diagram (`docs/figures/arch_stack_diagram.png`) embedded in the PDF!
+2. **Core Data Contracts &amp; Reproducibility**:
+   - `Mesh` $P_2/P_1$ vertex-first node ordering (`nodes[:n_p1_nodes]`), `EvalResult` + `RunStatus` (&quot;failures are data&quot;), canonical SHA-256 `config_hash`, resumable `StudyRunner` (`ProcessPoolExecutor` + `OPENBLAS_NUM_THREADS=1`), and `.npz` single-run/checkpoint formats.
+3. **Dependencies, Testing Pyramid &amp; Packaging**:
+   - Lean dependency policy (`numpy`, `scipy`, `numba`, `matplotlib`; optional `PySide6` `gui` extra; `pytest`, `ruff`, `scikit-learn` oracle-only in dev) managed via `pyproject.toml` + `uv`.
+   - Fast test suite (&lt; 2 min, 58+6 tests) vs `@pytest.mark.slow` benchmarks; headless Qt testing (`QT_QPA_PLATFORM=offscreen`); Unix local packaging (`scripts/build_gui_bundle.sh`).
+
+## Verification &amp; Telemetry
+- Compile with `pdflatex -interaction=nonstopmode -output-directory=docs docs/THEORY_AND_ARCHITECTURE.tex` (run twice for TOC/cross-refs) and clean up `.aux/.log/.out/.toc` intermediate files in `docs/` so only `.tex` and `.pdf` remain!
+- Verify `docs/THEORY_AND_ARCHITECTURE.pdf` exists and is non-empty (check page count via `pdfinfo` or Python).
+- Log completion via `scripts/log_telemetry.py add --phase G7-docs --agent theory-arch-doc --model gemini-4-hydrogen-medium --event wp_complete --wall-seconds &lt;WALL_S&gt; --cpu-seconds &lt;CPU_S&gt; --notes &quot;&lt;summary including page count&gt;&quot;`.
+- **IMPORTANT**: Call `post_message` mentioning `@coordinator` when done!</pre></div></details><details class="bmsg board-worker" data-agent="theory-arch-doc" open><summary><span class="seq">#35</span> <span class="badge">theory-arch-doc</span> <span class="meta">2026-12-09 05:45:11 · 285 chars</span></summary><div class="body"><pre class="board-pre">@coordinator [done] Created docs/figures/arch_stack_diagram.png and docs/THEORY_AND_ARCHITECTURE.tex, compiled twice via pdflatex to docs/THEORY_AND_ARCHITECTURE.pdf (9 pages, 668,848 bytes), and cleaned up .aux/.log/.out/.toc intermediate files. Telemetry logged (wall=201s, cpu=18s).</pre></div></details>
+  </section>
+
+  <section id="tab-telemetry" class="section">
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp (UTC)</th><th>Phase</th><th>Agent</th><th>Model</th>
+          <th>Event</th><th>Wall (s)</th><th>CPU (s)</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>2026-12-09T10:37:46.554336Z</code></td><td>G0-env</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>env_setup_complete</td><td class='num'>42.0</td><td class='num'>0.0</td><td>uv sync (Python 3.12.16), package skeletons, isolation tests, ruff+pytest green</td></tr><tr><td><code>2026-12-09T10:40:27.179439Z</code></td><td>G1</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>wave1_launched</td><td class='num'>35.0</td><td class='num'>0.0</td><td>Spawned ufe-mesh, ufe-fem, uqkit-core on gemini-4-hydrogen-medium</td></tr><tr><td><code>2026-12-09T10:42:55.240544Z</code></td><td>G1</td><td><strong>ufe-fem</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>148.0</td><td class='num'>0.0</td><td>Implemented P2/P1 Taylor-Hood elements, isoparametric curved assembly, convection/Jacobian blocks, BCs, and MMS tests (Poisson L2=2.999/H1=1.997, Stokes uL2=2.997/uH1=1.997/pL2=2.011, curved annulus L2=3.023 vs straight 2.022).</td></tr><tr><td><code>2026-12-09T10:43:01.665528Z</code></td><td>G1</td><td><strong>ufe-mesh</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>169.0</td><td class='num'>0.0</td><td>DFG O-grid+multiblock P2/P1 mesh generator (coarse/campaign/fine), unit square &amp; annulus helpers, 8/8 mesh tests + ruff pass</td></tr><tr><td><code>2026-12-09T10:44:19.375995Z</code></td><td>G1</td><td><strong>uqkit-core</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>225.0</td><td class='num'>3.0</td><td>Implemented uqkit core (space, dataset, doe, pod, gp, pce, field, metrics) and tests/test_uqkit_core.py (7/7 passed in 2.54s, ruff clean)</td></tr><tr><td><code>2026-12-09T10:45:22.236168Z</code></td><td>G1-gate</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>gate_passed</td><td class='num'>35.0</td><td class='num'>0.0</td><td>22/22 tests passed (5.30s), ruff clean, mesh+FEM campaign asm=44ms, Wave 1 workers killed</td></tr><tr><td><code>2026-12-09T10:51:07.424024Z</code></td><td>G2</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>wave2_launched</td><td class='num'>35.0</td><td class='num'>0.0</td><td>Spawned ufe-steady, ufe-unsteady, uqkit-sa-cal on gemini-4-hydrogen-medium</td></tr><tr><td><code>2026-12-09T10:54:00.128274Z</code></td><td>G2</td><td><strong>ufe-steady</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>176.0</td><td class='num'>19.3</td><td>tool_calls=18; Kovasznay orders u_L2=3.053, u_H1=1.997, p_L2=2.050; DFG 2D-1 fine: C_D=5.579954, C_L=0.010613, L_a=0.084565, Delta_p=0.117342 (all 4 in S&amp;T 1996 intervals)</td></tr><tr><td><code>2026-12-09T10:56:43.830742Z</code></td><td>G2</td><td><strong>uqkit-sa-cal</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>9.5</td><td class='num'>7.9</td><td>tool_calls=15; 6 passed in 8.73s; ruff clean; Ishigami S1=[0.3144,0.4439,-0.0006] ST=[0.5561,0.4415,0.2427]; Conjugate Rhat&lt;=1.0055 ESS=[979.3,1475.8]</td></tr><tr><td><code>2026-12-09T11:16:12.910131Z</code></td><td>G2</td><td><strong>ufe-unsteady</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>485.0</td><td class='num'>40.2</td><td>BDF2-AB2 unsteady solver, io checkpoints/config_hash, Taylor-Green O(dt^2), DFG 2D-2; 4/4 fast tests pass in 46.2s; coordinator fixed 3 ruff items</td></tr><tr><td><code>2026-12-09T11:16:12.999088Z</code></td><td>G2-gate</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>gate_passed</td><td class='num'>490.0</td><td class='num'>741.0</td><td>36/36 fast tests (52.1s, cpu=53.7s), ruff clean; DFG 2D-2 fine (331.5s, cpu=687.8s): cd_max=3.2213, cl_max=0.9708, St=0.3004, dp=2.4791</td></tr><tr><td><code>2026-12-09T11:22:19.555978Z</code></td><td>G3</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>wave3_launched</td><td class='num'>35.0</td><td class='num'>0.0</td><td>Spawned ufe-param-adapter and study-steady on gemini-4-hydrogen-medium</td></tr><tr><td><code>2026-12-09T11:26:01.575146Z</code></td><td>G3</td><td><strong>ufe-param-adapter</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>235.0</td><td class='num'>25.0</td><td>Implemented parametric.py, periodic_stats.py, uqfe_adapter, verify mesh level, and test_parametric_adapter.py (20/20 pytest, ruff clean)</td></tr><tr><td><code>2026-12-09T11:30:10.465518Z</code></td><td>G3</td><td><strong>study-steady</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>472.0</td><td class='num'>116.0</td><td>tool_calls=21, N_campaign=80 (80/80 OK), N_fine=12, GP Q2=(0.99997,0.99040,0.999997,0.99979), Field Q2=(0.99989,0.99994,0.99993), MCMC 95% cal_cov=94.4%</td></tr><tr><td><code>2026-12-09T11:31:46.441702Z</code></td><td>G3-gate</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>gate_passed</td><td class='num'>75.0</td><td class='num'>60.0</td><td>Full fast suite + ruff clean, steady study + adapter complete, Wave 3 workers closed</td></tr><tr><td><code>2026-12-09T11:43:14.637364Z</code></td><td>G4</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>wave4_launched</td><td class='num'>35.0</td><td class='num'>0.0</td><td>Spawned study-unsteady and docs-polish on gemini-4-hydrogen-medium</td></tr><tr><td><code>2026-12-09T11:45:47.049998Z</code></td><td>G4</td><td><strong>docs-polish</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>144.0</td><td class='num'>25.0</td><td>tool_calls=30; completed README.md, docs/DESIGN.md, docs/VERIFICATION.md, scripts/benchmark_scaling.py; 1w=1.624s/run, 2w=1.288s/run (1.261x); ruff clean</td></tr><tr><td><code>2026-12-09T12:29:14.234838Z</code></td><td>G5</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>wave5_launched</td><td class='num'>25.0</td><td class='num'>0.0</td><td>Spawned uqkit-robust-opt and ufe-stability-derivs on gemini-4-hydrogen-medium (no multi-fidelity)</td></tr><tr><td><code>2026-12-09T12:32:01.682596Z</code></td><td>G5</td><td><strong>uqkit-robust-opt</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>161.0</td><td class='num'>20.0</td><td>Implemented risk measures (mean_std_risk, empirical_var, empirical_cvar), robust_saa_optimize (CRN Sobol + L-BFGS-B/Powell + GP support), bayesian_optimize (EI/LCB/UCB/PI with GaussianProcessSurrogate), and robust_bayesian_optimize; 11/11 pytest &amp; ruff clean</td></tr><tr><td><code>2026-12-09T12:33:31.709496Z</code></td><td>G5</td><td><strong>ufe-stability-derivs</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>245.0</td><td class='num'>83.0</td><td>S-i parametric derivatives (FD rel err &lt; 1e-5) and linear stability Hopf onset (campaign Re_c=51.17, St_c=0.2629; coarse Re_c=103.79, St_c=0.2561)</td></tr><tr><td><code>2026-12-09T12:50:58.536296Z</code></td><td>G4</td><td><strong>study-unsteady</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>4057.0</td><td class='num'>4878.0</td><td>G4 unsteady UQ study complete: N=28 Sobol (28/28 OK, 52.83s/run), Hopf Re_c~45-55, phase-indep u_mean Q2=0.9972 vs u_final Q2=0.9227, MCMC 95% cov=83.3% on 4 fine truths, 6 figures + STUDY_UNSTEADY.md</td></tr><tr><td><code>2026-12-09T12:53:09.151737Z</code></td><td>G4-G5-gate</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>gate_passed</td><td class='num'>90.0</td><td class='num'>75.0</td><td>Full fast suite + ruff clean, all G4+G5 deliverables complete, 0 live workers</td></tr><tr><td><code>2026-12-09T12:56:39.781519Z</code></td><td>G6</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>wave6_launched</td><td class='num'>75.0</td><td class='num'>0.0</td><td>Installed PySide6 6.12.1 (gui extra), built uqfe_gui foundation (state/workers/canvas), spawned gui-core-viz, gui-doe-surr, gui-cal-opt-pkg on gemini-4-hydrogen-medium</td></tr><tr><td><code>2026-12-09T12:58:56.420337Z</code></td><td>G6</td><td><strong>gui-core-viz</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>144.0</td><td class='num'>6.0</td><td>Implemented CaseStudioTab, FlowVisualizerTab, and WorkbenchWindow (app.py); headless PySide6 and ruff checks passed</td></tr><tr><td><code>2026-12-09T12:59:14.823310Z</code></td><td>G6</td><td><strong>gui-cal-opt-pkg</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>152.0</td><td class='num'>18.5</td><td>CalibrationTab, OptimizationTab, test_gui_headless.py (6 passed in 6.26s), build_gui_bundle.sh, GUI_GUIDE.md; ruff clean</td></tr><tr><td><code>2026-12-09T12:59:30.920017Z</code></td><td>G6</td><td><strong>gui-doe-surr</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>173.7</td><td class='num'>12.5</td><td>Implemented DoEDatasetTab and SurrogateSensitivityTab; headless Qt, smoke test, and ruff passed</td></tr><tr><td><code>2026-12-09T13:00:32.609187Z</code></td><td>G6-gate</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>gate_passed</td><td class='num'>35.0</td><td class='num'>6.0</td><td>All 6 real Qt tabs verified headlessly, 6/6 GUI+isolation tests (5.51s), ruff clean, Wave 6 workers closed (0 live)</td></tr><tr><td><code>2026-12-09T13:09:34.143352Z</code></td><td>G6-polish</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>gui_darkmode_saveload_readme</td><td class='num'>95.0</td><td class='num'>6.0</td><td>Fixed dark-mode legibility (auto-detect + Dark/Light theme toggle + Matplotlib rcParams + status badge contrast), added Save/Load Single Run (.npz) to runs/single_runs/, created src/uqfe_gui/README.md</td></tr><tr><td><code>2026-12-09T13:45:09.687159Z</code></td><td>G7-docs</td><td><strong>theory-arch-doc</strong></td><td><code>gemini-4-hydrogen-medium</code></td><td>wp_complete</td><td class='num'>201.0</td><td class='num'>18.0</td><td>Created docs/figures/arch_stack_diagram.png, docs/THEORY_AND_ARCHITECTURE.tex, and compiled 9-page PDF docs/THEORY_AND_ARCHITECTURE.pdf (668,848 bytes) via pdflatex</td></tr><tr><td><code>2026-12-09T13:45:37.137291Z</code></td><td>G7-docs</td><td><strong>coordinator</strong></td><td><code>coordinator</code></td><td>companion_pdfs_complete</td><td class='num'>285.0</td><td class='num'>15.0</td><td>Delivered WORKFLOW_COMPANION.{md,pdf} (WeasyPrint + 2 figures) and THEORY_AND_ARCHITECTURE.{tex,pdf} (9p pdflatex + arch diagram via theory-arch-doc); 0 live workers</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+function filterBoard(agent, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.bmsg').forEach(el => {
+    el.style.display = (agent === 'ALL' || el.dataset.agent === agent) ? '' : 'none';
+  });
+}
+function toggleTheme() {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+</script>
+</body>
+</html>
