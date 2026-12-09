@@ -24,9 +24,14 @@ from PySide6.QtWidgets import (
 )
 
 from ufe.geometry import ObstacleGeometry
-from ufe.mesh import generate_dfg_mesh
 from uqfe_gui.canvas import MplCanvas
-from uqfe_gui.state import FlowSnapshotBundle, WorkbenchState
+from uqfe_gui.state import (
+    DEFAULT_SINGLE_RUNS_DIR,
+    FlowSnapshotBundle,
+    WorkbenchState,
+    load_flow_bundle,
+    save_flow_bundle,
+)
 from uqfe_gui.workers import TaskManager
 
 _PHASE_INDEPENDENT_FIELDS = (
@@ -96,8 +101,11 @@ class FlowVisualizerTab(QWidget):
 
         ctrl_layout.addStretch(1)
 
+        self.save_btn = QPushButton("Save Run (.npz)...")
+        self.save_btn.setEnabled(False)
         self.load_btn = QPushButton("Load Run (.npz)...")
         self.export_btn = QPushButton("Export PNG...")
+        ctrl_layout.addWidget(self.save_btn)
         ctrl_layout.addWidget(self.load_btn)
         ctrl_layout.addWidget(self.export_btn)
         root.addWidget(ctrl_group)
@@ -138,6 +146,7 @@ class FlowVisualizerTab(QWidget):
         self.time_slider.valueChanged.connect(self._on_slider_changed)
         self.play_btn.clicked.connect(self._on_play_pause)
         self.export_btn.clicked.connect(self._on_export_clicked)
+        self.save_btn.clicked.connect(self.save_run)
         self.load_btn.clicked.connect(self._on_load_npz)
 
     def _render_empty(self) -> None:
@@ -159,6 +168,7 @@ class FlowVisualizerTab(QWidget):
     def _on_flow_updated(self, bundle: FlowSnapshotBundle) -> None:
         self._stop_timer()
         self._bundle = bundle
+        self.save_btn.setEnabled(True)
         mesh = bundle.mesh
         n_p1 = mesh.n_p1_nodes
         self._tri = Triangulation(
@@ -425,42 +435,45 @@ class FlowVisualizerTab(QWidget):
     def _on_export_clicked(self) -> None:
         self.export_png()
 
+    def save_run(self, path: str | None = None) -> None:
+        """Save the active steady or unsteady run bundle to a portable ``.npz`` archive."""
+        if self._bundle is None:
+            self.state.emit_status("No run loaded to save")
+            return
+        if path is None:
+            DEFAULT_SINGLE_RUNS_DIR.mkdir(parents=True, exist_ok=True)
+            default_name = f"{self._bundle.regime}_{self._bundle.level}.npz"
+            path, _ = QFileDialog.getSaveFileName(
+                self,
+                "Save Single Run (.npz)",
+                str(DEFAULT_SINGLE_RUNS_DIR / default_name),
+                "NumPy Archive (*.npz)",
+            )
+        if not path:
+            return
+        try:
+            saved = save_flow_bundle(path, self._bundle)
+            self.state.emit_log(f"[FlowVisualizer] Saved run to {saved}")
+            self.state.emit_status(f"Saved run: {saved}")
+        except Exception as exc:
+            self.state.emit_log(f"[FlowVisualizer] Failed to save {path}: {exc}")
+            self.state.emit_status(f"Failed to save {path}")
+
     def _on_load_npz(self) -> None:
+        start_dir = str(DEFAULT_SINGLE_RUNS_DIR) if DEFAULT_SINGLE_RUNS_DIR.exists() else ""
         path, _ = QFileDialog.getOpenFileName(
             self,
             "Load Saved Run (.npz)",
-            "",
+            start_dir,
             "NumPy Archive (*.npz)",
         )
         if not path:
             return
         try:
-            data = np.load(path, allow_pickle=True)
-            level = str(data["level"]) if "level" in data else "campaign"
-            regime = str(data["regime"]) if "regime" in data else "steady"
-            params: dict[str, Any] = (
-                data["params"].item() if "params" in data else {"U_max": 0.3, "nu": 1e-3}
-            )
-            mesh = generate_dfg_mesh(level=level)
-            fields = {
-                k: np.asarray(data[k])
-                for k in data.files
-                if k not in ("level", "regime", "params", "scalars", "snapshots_t")
-                and isinstance(data[k], np.ndarray)
-                and data[k].ndim == 1
-            }
-            if "speed" not in fields and "u" in fields and "v" in fields:
-                fields["speed"] = np.hypot(fields["u"], fields["v"])
-            bundle = FlowSnapshotBundle(
-                regime=regime,
-                level=level,
-                params=params,
-                mesh=mesh,
-                fields=fields,
-                status="OK",
-            )
+            bundle = load_flow_bundle(path)
             self.state.set_flow(bundle)
             self.state.emit_log(f"[FlowVisualizer] Loaded run from {path}")
+            self.state.emit_status(f"Loaded run: {path}")
         except Exception as exc:
             self.state.emit_log(f"[FlowVisualizer] Failed to load {path}: {exc}")
             self.state.emit_status(f"Failed to load {path}")

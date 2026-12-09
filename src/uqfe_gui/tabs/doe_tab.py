@@ -702,6 +702,7 @@ class DoEDatasetTab(QWidget):
             bg_hex = _STATUS_COLORS.get(status)
             if bg_hex:
                 status_item.setBackground(QColor(bg_hex))
+                status_item.setForeground(QColor("#0f172a"))
             self.results_table.setItem(i, col_idx, status_item)
             col_idx += 1
 
