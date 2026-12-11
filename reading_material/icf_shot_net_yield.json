@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "name": "ICF Shot Net Yield — Chief Designer Go/No-Go Review",
+    "origin": "Progressive collaborative elicitation with W. Fauriat 2026-04-10. 11-node manual skeleton pitched at basic physics + experimental elements + energy-balance compatibility, then refined in a second pass by the assistant acting as a chief designer / system lead reviewing the upcoming shot for go/no-go. First test of the suggestive-prompting + refinement workflow against a scientific-domain case (conversation-simulated, not full LLM in-loop).",
+    "purpose": "Test the manual-skeleton + chief-designer-refinement workflow. Operating question: should chief designer give go for the upcoming ICF shot? Refinement surfaces seven ASSUMED transferability knobs, three of which (mix envelope n17, LPI envelope n23, as-imploded symmetry n25) are historically the NIF failure modes. Expected frame-dominated sensitivity; burn-propagation and hohlraum legs moderately sensitive to prior-shot evidence removal.",
+    "hand_coded": true
+  },
+
+  "question": "Should the chief designer give go for the upcoming ICF shot, given the current state of engineering evidence, physics-model predictions, recent calibration shots, and pre-shot rehearsals?",
+
+  "nodes": [
+    {
+      "id": "n1",
+      "claim": "Fusion energy detected via neutron counts exceeds input laser energy in the upcoming shot",
+      "combination": "AND",
+      "confidence_rationale": "Root claim — both the physical-shot leg (did fusion happen with sufficient yield) and the diagnostics leg (did we measure it correctly) must jointly hold"
+    },
+    {
+      "id": "n2",
+      "claim": "Neutron diagnostics deliver a reliable measurement of fusion energy from the neutron burst",
+      "combination": "AND",
+      "confidence_rationale": "Measurement-chain umbrella — detection hardware functioning and inference from raw counts both required"
+    },
+    {
+      "id": "n3",
+      "claim": "Neutron detection instrumentation functions correctly for the upcoming shot",
+      "confidence_rationale": "Pure engineering — detector hardware fires when it should, records what it sees, timing synchronized with shot dynamics"
+    },
+    {
+      "id": "n4",
+      "claim": "Calibration and signal exploitation reliably convert neutron count to fusion energy",
+      "confidence_rationale": "Inference chain — calibration, spectrum deconvolution, D-T kinematics, parasitic-reaction correction"
+    },
+    {
+      "id": "n5",
+      "claim": "Capsule implosion produces sufficient fusion yield to exceed input laser energy",
+      "combination": "AND",
+      "confidence_rationale": "Physical-shot leg — requires both ignition onset AND burn propagation to net yield; the ignition-to-yield gap is a real physics distinction"
+    },
+    {
+      "id": "n6",
+      "claim": "D-T hot spot reaches self-sustained ignition conditions with alpha heating exceeding losses",
+      "combination": "AND",
+      "confidence_rationale": "Ignition-onset physics — four physical-chain preconditions (laser energy, pulse shape, hohlraum, capsule compression) must jointly hold"
+    },
+    {
+      "id": "n7",
+      "claim": "Once ignited, burn propagates through the compressed fuel with sufficient burn-up fraction to exceed the input-laser-energy yield threshold",
+      "confidence_rationale": "Burn-propagation claim — the gap between reaching ignition thermodynamics and producing sufficient net yield. Historically where NIF shots have under-yielded despite achieving ignition"
+    },
+    {
+      "id": "n8",
+      "claim": "Laser delivers sufficient total energy to the hohlraum",
+      "confidence_rationale": "Laser-side scalar claim — total delivered beam energy aggregated across beamlines"
+    },
+    {
+      "id": "n9",
+      "claim": "Laser pulse temporal profile drives staged compression on the design foot-ramp-peak schedule",
+      "confidence_rationale": "Laser-side temporal claim — shape must match the design curve, not just total energy"
+    },
+    {
+      "id": "n10",
+      "claim": "Hohlraum converts laser light to X-rays with the intended ray-propagation geometry onto the capsule surface",
+      "confidence_rationale": "Indirect-drive specific — laser-plasma interaction losses (SRS, SBS, CBET) are the historically volatile failure mode"
+    },
+    {
+      "id": "n11",
+      "claim": "Capsule surface and shell thickness impose near-spherical convergent compression",
+      "confidence_rationale": "Capsule-side claim — covers both pre-shot fabrication QA and as-imploded stagnation symmetry"
+    },
+
+    {
+      "id": "n12",
+      "claim": "Neutron detector suite performed to spec on the most recent calibration shot (timing, efficiency, saturation envelope within tolerance)",
+      "grounding": "EVIDENCED",
+      "sources": ["Calibration shot detector performance report, most recent"],
+      "confidence_rationale": "Direct performance data from a recent facility calibration shot"
+    },
+    {
+      "id": "n13",
+      "claim": "Upcoming shot's expected yield stays within the detector suite's validated envelope — no saturation, trigger regime unchanged",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "Transferability assumption — cal-shot results apply only within the validated yield range; high-yield shots may saturate detectors"
+    },
+    {
+      "id": "n14",
+      "claim": "Cross-calibration of nToF, activation, and MRS diagnostics agreed within uncertainty on the most recent shot",
+      "grounding": "EVIDENCED",
+      "sources": ["Multi-diagnostic cross-calibration report, most recent shot"],
+      "confidence_rationale": "Empirical consistency across three independent neutron diagnostics"
+    },
+    {
+      "id": "n15",
+      "claim": "D-T neutron kinematics and spectrum-deconvolution inference model is trusted at the expected yield regime",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "Model trust — standard nuclear physics at chief-designer level, not scrutinized further on this pass"
+    },
+    {
+      "id": "n16",
+      "claim": "Recent similar shot (same capsule family, similar drive envelope) achieved net yield exceeding input laser energy",
+      "grounding": "EVIDENCED",
+      "sources": ["Campaign shot database, most recent similar-configuration shot"],
+      "confidence_rationale": "Empirical base rate from prior shot — inferential, not a direct test of today's shot"
+    },
+    {
+      "id": "n17",
+      "claim": "Mix from hydrodynamic instabilities on today's shot stays within the envelope seen on prior successful shots",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "Transferability assumption for burn propagation — historically one of the dominant NIF failure modes. Volatile."
+    },
+    {
+      "id": "n18",
+      "claim": "Recent shot rehearsal delivered total beam energy within design tolerance",
+      "grounding": "EVIDENCED",
+      "sources": ["Pre-shot rehearsal beam calorimetry"],
+      "confidence_rationale": "Direct laser-delivery measurement from the pre-shot rehearsal"
+    },
+    {
+      "id": "n19",
+      "claim": "Laser system stability holds between rehearsal and shot — no driver drift, optical degradation, or alignment loss",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "Transferability assumption — rehearsal evidence applies only if the system has not drifted in the intervening period"
+    },
+    {
+      "id": "n20",
+      "claim": "Streak-camera measurement on rehearsal confirmed pulse temporal profile within tolerance of the design foot-ramp-peak curve",
+      "grounding": "EVIDENCED",
+      "sources": ["Pre-shot rehearsal streak-camera data"],
+      "confidence_rationale": "Direct temporal-profile measurement from rehearsal"
+    },
+    {
+      "id": "n21",
+      "claim": "Design pulse shape is the correct one for this capsule configuration, per validated hydrodynamic simulation",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "Design-intent trust — simulation-backed assertion, taken for granted at chief-designer level"
+    },
+    {
+      "id": "n22",
+      "claim": "Prior shots using the same hohlraum design achieved X-ray drive symmetry within spec as measured by drive diagnostics",
+      "grounding": "EVIDENCED",
+      "sources": ["Prior-shot drive symmetry diagnostics, same hohlraum design"],
+      "confidence_rationale": "Prior-shot inferential evidence — moderate strength since it is not a direct test of today's specific drive"
+    },
+    {
+      "id": "n23",
+      "claim": "Laser-plasma instability losses (SRS, SBS, CBET) on today's drive remain within the envelope assumed in the hydrodynamic simulation",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "LPI envelope assumption — historically one of the most volatile NIF failure modes. Volatile."
+    },
+    {
+      "id": "n24",
+      "claim": "Pre-shot capsule metrology confirms shell uniformity and DT ice-layer symmetry within specification",
+      "grounding": "EVIDENCED",
+      "sources": ["Pre-shot capsule metrology report"],
+      "confidence_rationale": "Direct pre-shot fabrication QA — strong evidence for the as-fabricated state"
+    },
+    {
+      "id": "n25",
+      "claim": "Implosion symmetry from combined drive and capsule design achieves near-spherical convergence at stagnation",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "As-imploded assumption — covers the as-designed vs as-imploded gap. Historically volatile."
+    },
+    {
+      "id": "n26",
+      "claim": "Analysis conducted within the current shot campaign operating regime: indirect drive at this facility, current capsule design family, currently validated simulation suite",
+      "grounding": "FRAME",
+      "confidence_rationale": "Campaign frame — scopes all prior-shot evidence and simulation-trust assumptions to the current campaign. Changing any commitment invalidates most of the graph's evidence base"
+    }
+  ],
+
+  "edges": [
+    { "from": "n26", "to": "n1", "relation": "SCOPES", "rationale": "Campaign regime scopes the entire analysis" },
+
+    { "from": "n2", "to": "n1", "relation": "SUPPORTS", "strength": "strong", "rationale": "Diagnostics leg is a primary support of the root" },
+    { "from": "n5", "to": "n1", "relation": "SUPPORTS", "strength": "strong", "rationale": "Physical-shot leg is a primary support of the root" },
+
+    { "from": "n3", "to": "n2", "relation": "SUPPORTS", "strength": "strong", "rationale": "Detection hardware is half of the measurement chain" },
+    { "from": "n4", "to": "n2", "relation": "SUPPORTS", "strength": "strong", "rationale": "Inference from raw counts to fusion energy is the other half" },
+
+    { "from": "n6", "to": "n5", "relation": "SUPPORTS", "strength": "strong", "rationale": "Ignition onset is the first physics condition for net yield" },
+    { "from": "n7", "to": "n5", "relation": "SUPPORTS", "strength": "strong", "rationale": "Burn propagation is the second physics condition — jointly necessary with ignition" },
+
+    { "from": "n8",  "to": "n6", "relation": "SUPPORTS", "strength": "strong", "rationale": "Laser total energy is a direct precondition for ignition" },
+    { "from": "n9",  "to": "n6", "relation": "SUPPORTS", "strength": "strong", "rationale": "Laser pulse shape is a direct precondition for staged compression and ignition" },
+    { "from": "n10", "to": "n6", "relation": "SUPPORTS", "strength": "strong", "rationale": "Hohlraum X-ray conversion is a direct precondition for indirect-drive ignition" },
+    { "from": "n11", "to": "n6", "relation": "SUPPORTS", "strength": "strong", "rationale": "Spherical convergent compression is a direct precondition for ignition" },
+
+    { "from": "n12", "to": "n3", "relation": "SUPPORTS", "strength": "strong",   "rationale": "Recent cal shot is direct evidence for detector functioning" },
+    { "from": "n13", "to": "n3", "relation": "ASSUMES",                           "rationale": "Transferability of cal-shot evidence depends on the shot staying within the validated envelope" },
+
+    { "from": "n14", "to": "n4", "relation": "SUPPORTS", "strength": "strong",   "rationale": "Multi-diagnostic cross-calibration is direct consistency evidence" },
+    { "from": "n15", "to": "n4", "relation": "ASSUMES",                           "rationale": "Inference model trust is a standing assumption about D-T kinematics" },
+
+    { "from": "n16", "to": "n7", "relation": "SUPPORTS", "strength": "moderate", "rationale": "Prior similar shot is inferential (not direct) evidence for today's burn propagation" },
+    { "from": "n17", "to": "n7", "relation": "ASSUMES",                           "rationale": "Mix-envelope transferability is the load-bearing assumption for burn propagation" },
+
+    { "from": "n18", "to": "n8", "relation": "SUPPORTS", "strength": "strong",   "rationale": "Rehearsal calorimetry is direct laser-energy measurement" },
+    { "from": "n19", "to": "n8", "relation": "ASSUMES",                           "rationale": "No-drift transferability from rehearsal to shot" },
+
+    { "from": "n20", "to": "n9", "relation": "SUPPORTS", "strength": "strong",   "rationale": "Streak-camera is direct pulse-shape measurement" },
+    { "from": "n21", "to": "n9", "relation": "ASSUMES",                           "rationale": "Design-intent trust — simulation said this shape is correct for the capsule" },
+
+    { "from": "n22", "to": "n10", "relation": "SUPPORTS", "strength": "moderate", "rationale": "Prior hohlraum drive symmetry is inferential (not direct) evidence" },
+    { "from": "n23", "to": "n10", "relation": "ASSUMES",                           "rationale": "LPI envelope transferability — historically volatile" },
+
+    { "from": "n24", "to": "n11", "relation": "SUPPORTS", "strength": "strong",   "rationale": "Pre-shot metrology is direct evidence for the as-fabricated state" },
+    { "from": "n25", "to": "n11", "relation": "ASSUMES",                           "rationale": "As-imploded behavior is the transferability gap for compression" }
+  ],
+
+  "root_node": "n1",
+
+  "frames": {
+    "conservative_review": {
+      "description": "Post-rehearsal anomaly review: the three historically volatile assumptions (mix envelope n17, LPI envelope n23, as-imploded symmetry n25) are actively questioned and promoted from ASSUMED to UNKNOWN. Other framework choices preserved.",
+      "node_overrides": {
+        "n17": { "grounding": "UNKNOWN", "confidence_rationale": "Mix envelope genuinely uncertain after reviewing prior-shot hydro data" },
+        "n23": { "grounding": "UNKNOWN", "confidence_rationale": "LPI envelope genuinely uncertain after reviewing prior-shot drive diagnostics" },
+        "n25": { "grounding": "UNKNOWN", "confidence_rationale": "As-imploded symmetry genuinely uncertain after reviewing prior-shot imaging" }
+      }
+    }
+  },
+
+  "notes": {
+    "what_this_tests": [
+      "Manual-skeleton + LLM-refinement workflow — first attempt at a scientific-domain case built progressively, with the assistant refining the user's 11-node skeleton in a chief-designer role",
+      "Asymmetric tree depth by design — diagnostics branch at level 3, physical-shot branch at level 4 on most preconditions but level 3 on burn propagation (n7). No balancing per author guidance",
+      "Evidence/assumption pattern — each precondition carries one EVIDENCED child (cal shot / rehearsal / prior shot / metrology) and one ASSUMED child (transferability)",
+      "Edge strength variation — direct measurements are strong SUPPORTS; prior-shot inferential evidence (n16, n22) is moderate SUPPORTS",
+      "Single FRAME node n26 scoping the whole analysis to campaign regime — expected to be the highest-leverage perturbation",
+      "Three ASSUMED leaves flagged as historically volatile (n17 mix, n23 LPI, n25 implosion symmetry) — the actual go/no-go scrutiny knobs"
+    ],
+    "expected_sensitivity": [
+      "Frame perturbation on conservative_review: promotes n17/n23/n25 to UNKNOWN. Expected to cascade through n7/n10/n11 and drop the root — the largest discriminator",
+      "Remove n16 (prior similar shot): drops moderate SUPPORTS from n7. n7 loses support, cascades to n5 and n1",
+      "Remove n22 (prior hohlraum): drops moderate SUPPORTS from n10. Similar cascade through n6 and n5",
+      "Remove n17 / n23 / n25: lifts the ASSUMES cap on n7 / n10 / n11. Possibilistic delta likely 0 since n7/n10/n11 are already at ASSUMED; SL delta should discriminate",
+      "Remove n12 / n14 / n18 / n20 / n24: drops direct strong SUPPORTS from diagnostics and ignition preconditions. Should show clear possibilistic and SL drops",
+      "Combination flip at n1 (AND -> OR): root lifts to max over legs",
+      "Edge strength n16 or n22 moderate -> weak: drops the cap on the affected leg"
+    ],
+    "refinement_workflow_notes": [
+      "11-node manual skeleton recorded in experiments/icf_case_trajectory.md (Levels 0-3) — the author's stopping point, pitched at basic physics + experimental elements + energy compatibility",
+      "15-node refinement recorded in the same file as 'LLM refinement pass — chief designer level' — the assistant's second pass in the chief-designer role",
+      "Engine leaf-test bug from nuclear_loca_findings.md Finding 1 drove the decision to use move 1 (decompose) throughout rather than move 3 (close as EVIDENCED leaf with ASSUMES parent) for n3/n4/n8/n9",
+      "Go/no-go scrutiny surface is the seven ASSUMED leaves (n13, n15, n17, n19, n21, n23, n25) plus the FRAME (n26)",
+      "No CONTRADICTS edges on this pass — would require specific historical incident context"
+    ]
+  }
+}

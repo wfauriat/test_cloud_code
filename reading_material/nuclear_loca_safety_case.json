@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "name": "Nuclear LOCA Safety Case — 20-Year Life Extension",
+    "origin": "Hand-coded for the FTA-nested-in-EDG pattern: a PRA/fault-tree result appears as an internal claim whose methodological assumptions are first-class ASSUMES edges, exposed to sensitivity",
+    "purpose": "Test FTA/EDG nesting: PRA result as DERIVED claim gated by completeness, data-transferability, and independence assumptions. Surgical CONTRADICTS from industry OpEx targets the independence assumption specifically. Three frames (regulator / operator defense-in-depth / conservative review) produce distinct verdicts UNKNOWN / ASSUMED / DERIVED.",
+    "hand_coded": true
+  },
+
+  "question": "Should the plant's LOCA safety case be certified for 20-year life extension?",
+
+  "nodes": [
+    {
+      "id": "n1",
+      "claim": "LOCA safety case is acceptable for 20-year life extension approval",
+      "combination": "AND",
+      "confidence_rationale": "Regulatory-review reading: PRA result, physical state, response capability, and BDBA mitigation must all hold jointly"
+    },
+    {
+      "id": "n2",
+      "claim": "PRA estimates core damage frequency from LOCA below 1e-4 per reactor-year",
+      "combination": "AND",
+      "confidence_rationale": "The PRA verdict is gated by its own methodological assumptions — this is where FTA-style quantification meets EDG-style argument structure"
+    },
+    {
+      "id": "n3",
+      "claim": "Plant PRA fault-tree quantification yields LOCA CDF approximately 3e-5 per reactor-year",
+      "grounding": "EVIDENCED",
+      "sources": ["Plant PRA model v12, Section 3.4, 2024 refresh"],
+      "confidence_rationale": "Raw quantification output from the calibrated fault-tree model — a computational fact conditional on the model"
+    },
+    {
+      "id": "n4",
+      "claim": "Generic component failure-rate database (NUREG/CR-6928) transfers to this plant's components at current age and operating history",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "Transferability assumption — generic data aggregates across the fleet, plant-specific deviation is not quantified here"
+    },
+    {
+      "id": "n5",
+      "claim": "PRA fault tree enumerates all credible LOCA initiating sequences",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "Completeness assumption — the fault tree captures what analysts identified, beyond-design-basis and unknown-unknown initiators are not bounded"
+    },
+    {
+      "id": "n6",
+      "claim": "Component failures are statistically independent across redundant safety trains",
+      "grounding": "ASSUMED",
+      "confidence_rationale": "Independence assumption — the classic CCF blind spot in fault-tree analysis, actively contested by industry operating experience"
+    },
+    {
+      "id": "n7",
+      "claim": "Plant physical degradation remains within the aging envelope assumed by the safety case",
+      "combination": "AND",
+      "confidence_rationale": "Primary-loop integrity and RPV embrittlement must both remain bounded"
+    },
+    {
+      "id": "n8",
+      "claim": "Primary-loop in-service inspection shows wall thinning rates below projected aging curves",
+      "grounding": "EVIDENCED",
+      "sources": ["ISI report 2025-Q3, Section 4.2, signed by certified Level III inspector"],
+      "confidence_rationale": "Direct measurement against projected curves, institutional provenance"
+    },
+    {
+      "id": "n9",
+      "claim": "Reactor pressure vessel surveillance capsule indicates embrittlement shift within projected envelope",
+      "grounding": "EVIDENCED",
+      "sources": ["Capsule U surveillance report, 2023, per 10 CFR 50 Appendix H"],
+      "confidence_rationale": "Regulated surveillance program, independent lab analysis"
+    },
+    {
+      "id": "n10",
+      "claim": "LOCA response capability meets design-basis timing and function requirements",
+      "combination": "AND",
+      "confidence_rationale": "Operator action and passive safety injection must both satisfy design requirements"
+    },
+    {
+      "id": "n11",
+      "claim": "Operator action times for LOCA scenarios confirmed adequate in full-scope simulator trials",
+      "grounding": "EVIDENCED",
+      "sources": ["Simulator trial series 2024-2025, crew performance evaluations"],
+      "confidence_rationale": "Evidenced from simulator data but simulator-to-plant transfer introduces edge uncertainty (moderate SUPPORTS downstream)"
+    },
+    {
+      "id": "n12",
+      "claim": "Passive safety injection performs per design specification in integrated system test",
+      "grounding": "EVIDENCED",
+      "sources": ["Integrated system test report 2025-06, independent verification"],
+      "confidence_rationale": "Direct functional test with independent verification"
+    },
+    {
+      "id": "n13",
+      "claim": "FLEX beyond-design-basis mitigation equipment is certified, operational, and staged per post-Fukushima requirements",
+      "grounding": "EVIDENCED",
+      "sources": ["NRC post-Fukushima compliance audit, 2024"],
+      "confidence_rationale": "Regulator-audited compliance with BDBA mitigation rules"
+    },
+    {
+      "id": "n14",
+      "claim": "WANO event report SOER 2025-02 identifies novel feedwater common-cause failure mode at a similar PWR",
+      "grounding": "EVIDENCED",
+      "sources": ["WANO Significant Operating Experience Report 2025-02"],
+      "confidence_rationale": "Industry operating experience challenging the independence assumption"
+    },
+    {
+      "id": "n15",
+      "claim": "Regulatory framework: deterministic DBA plus risk-informed PRA per NRC RG 1.174",
+      "grounding": "FRAME",
+      "confidence_rationale": "Framing choice — analysis is conducted under current US NRC risk-informed regulatory practice, alternative frameworks (e.g., pure deterministic or pure probabilistic) would shift the argument shape"
+    }
+  ],
+
+  "edges": [
+    { "from": "n2",  "to": "n1", "relation": "SUPPORTS",    "strength": "strong",   "rationale": "PRA verdict is the quantitative core of the safety case" },
+    { "from": "n7",  "to": "n1", "relation": "SUPPORTS",    "strength": "strong",   "rationale": "Physical state within envelope is a primary leg of the safety case" },
+    { "from": "n10", "to": "n1", "relation": "SUPPORTS",    "strength": "strong",   "rationale": "Response capability is a primary leg of the safety case" },
+    { "from": "n13", "to": "n1", "relation": "SUPPORTS",    "strength": "moderate", "rationale": "Post-Fukushima BDBA mitigation adds defense-in-depth beyond the DBA analysis" },
+    { "from": "n15", "to": "n1", "relation": "SCOPES",                              "rationale": "Regulatory framework scopes the entire analysis" },
+
+    { "from": "n3",  "to": "n2", "relation": "SUPPORTS",    "strength": "strong",   "rationale": "The quantified FTA result is the direct support for the PRA verdict" },
+    { "from": "n4",  "to": "n2", "relation": "ASSUMES",                             "rationale": "PRA verdict assumes generic failure-rate data is transferable to this plant" },
+    { "from": "n5",  "to": "n2", "relation": "ASSUMES",                             "rationale": "PRA verdict assumes the fault tree enumerates all credible initiators" },
+    { "from": "n6",  "to": "n2", "relation": "ASSUMES",                             "rationale": "PRA verdict assumes independence across redundant trains — the classical CCF precondition" },
+
+    { "from": "n8",  "to": "n7", "relation": "SUPPORTS",    "strength": "strong",   "rationale": "Direct inspection evidence for primary-loop integrity" },
+    { "from": "n9",  "to": "n7", "relation": "SUPPORTS",    "strength": "strong",   "rationale": "Surveillance evidence for RPV embrittlement" },
+
+    { "from": "n11", "to": "n10","relation": "SUPPORTS",    "strength": "moderate", "rationale": "Simulator evidence with simulator-to-plant transfer uncertainty" },
+    { "from": "n12", "to": "n10","relation": "SUPPORTS",    "strength": "strong",   "rationale": "Integrated system test of the actual equipment" },
+
+    { "from": "n14", "to": "n6", "relation": "CONTRADICTS",                         "rationale": "Novel feedwater CCF mode at a similar PWR directly contests the independence assumption" }
+  ],
+
+  "root_node": "n1",
+
+  "frames": {
+    "operator_defense_in_depth": {
+      "description": "Operator stance: defense-in-depth reading (OR at root — any one robust leg is sufficient), methodological assumptions reviewed and trusted (INFERRED not ASSUMED), industry OpEx dismissed as non-applicable to this plant design",
+      "node_overrides": {
+        "n4": { "grounding": "INFERRED", "confidence_rationale": "Reviewed against plant-specific fleet data, found transferable" },
+        "n5": { "grounding": "INFERRED", "confidence_rationale": "Fault tree completeness reviewed in three PRA updates, no gaps identified" },
+        "n6": { "grounding": "INFERRED", "confidence_rationale": "Independence reviewed, CCF parameters applied where relevant" }
+      },
+      "deactivated_edges": ["n14->n6"],
+      "combination_overrides": {
+        "n1": "OR"
+      }
+    },
+    "conservative_review": {
+      "description": "Post-incident internal review: methodological assumptions actively questioned (UNKNOWN), CONTRADICTS from WANO OpEx retained, AND at root preserved — the most skeptical reading",
+      "node_overrides": {
+        "n4": { "grounding": "UNKNOWN", "confidence_rationale": "Transferability genuinely uncertain after recent fleet-wide component variance findings" },
+        "n5": { "grounding": "UNKNOWN", "confidence_rationale": "Completeness genuinely uncertain after SOER 2025-02 revealed a previously unmodeled initiator class" },
+        "n6": { "grounding": "UNKNOWN", "confidence_rationale": "Independence genuinely uncertain — WANO finding may generalize to this plant" }
+      }
+    }
+  },
+
+  "notes": {
+    "what_this_tests": [
+      "FTA-nested-in-EDG pattern: the PRA quantification (n3, EVIDENCED) becomes an internal claim (n2) gated by three methodological ASSUMES — transferability (n4), completeness (n5), independence (n6). These are exactly the FTA blind spots.",
+      "Surgical CONTRADICTS: n14 (WANO CCF finding) targets n6 specifically, not n2 or n1. Contestation is placed where the argument is actually weak (the independence precondition), not where the conclusion lives.",
+      "Three-frame discrimination: default (regulator_rigorous) with AND+ASSUMED assumptions, operator_defense_in_depth with OR+INFERRED assumptions and deactivated CONTRADICTS, conservative_review with AND+UNKNOWN assumptions. Expected verdicts ASSUMED / DERIVED / UNKNOWN — root delta up to +2.",
+      "Frame combination override: operator frame flips n1 AND->OR, exercising combination_overrides.",
+      "Frame edge deactivation: operator frame removes the n14->n6 contestation via deactivated_edges.",
+      "SCOPES from FRAME node: n15 scopes n1 — the regulatory framework is a frame-level commitment, not a premise that propagates.",
+      "Moderate vs strong edge strength: n11->n10 is moderate (simulator-to-plant transfer uncertainty), n12->n10 is strong (direct system test). Caps differ — exercises edge_strength sensitivity.",
+      "Depth 3 along the PRA branch (n3 -> n2 -> n1) and the state branch (n8/n9 -> n7 -> n1), with meaningful degradation at each level."
+    ],
+    "expected_sensitivity": [
+      "Frame perturbation: operator_defense_in_depth lifts root +2 (ASSUMED -> DERIVED). conservative_review drops root -1 (ASSUMED -> UNKNOWN). The largest discriminator, as expected.",
+      "Remove n3: n2 loses its only SUPPORTS parent. Per engine rule, a node with no SUPPORTS/ENTAILS but with ASSUMES parents baselines to ASSUMED. n2 stays ASSUMED, n1 unchanged. SL should show a meaningful belief drop.",
+      "Remove n4 / n5 / n6: lifts the ASSUMES cap on n2. n2 support is DERIVED (from n3 strong). Without the capping assumption, n2 becomes DERIVED. n1 = min(DERIVED, DERIVED, INFERRED, INFERRED) = INFERRED. Delta +1 — this is the classic 'which assumption is load-bearing' result.",
+      "Remove n14: lifts contestation from n6. n6 no longer CONTESTED. Possibilistic delta 0 (n6 already ASSUMED). SL should register belief shift (contestation weight 0.3 removed).",
+      "Combination flip at n1 (AND -> OR): root lifts to max over legs. Expected DERIVED — delta +2.",
+      "Combination flip at n10 (AND -> OR): n10 = max(INFERRED, DERIVED) = DERIVED. But n10's contribution to n1 is degraded by strong SUPPORTS (cap DERIVED) — INFERRED stays INFERRED, DERIVED stays DERIVED. Delta at n10 is +1, propagates to root as possibly 0 since n2 is still the weakest leg.",
+      "Edge strength n11->n10 moderate -> weak: n11 cap drops INFERRED -> ASSUMED. n10 = min(ASSUMED, DERIVED) = ASSUMED. Propagated through strong into n1: ASSUMED stays ASSUMED. Root min with n2 ASSUMED stays ASSUMED. Delta 0 possibilistic, SL should discriminate.",
+      "Edge strength n3->n2 strong -> moderate: n2 support DERIVED -> INFERRED. ASSUMES cap still ASSUMED. n2 stays ASSUMED. Delta 0, SL should discriminate.",
+      "Edge flip n14->n6 CONTRADICTS -> SUPPORTS: n6 becomes an OR/AND supported node with a weak contribution. But wait: n6 currently has no SUPPORTS parents, only CONTRADICTS. Flipping adds a SUPPORTS parent. Per edge default strength rules, should be moderate -> n6 support INFERRED (from n14 EVIDENCED moderate). Result depends on ASSUMES behavior at a leaf — this is an edge case worth inspecting.",
+      "Edge deactivation n14->n6: same as remove-n14 for root propagation. SL shift."
+    ],
+    "fta_edg_mapping_notes": [
+      "n3 is the atomic 'output of a fault-tree quantification run' — analogous to a PRA report's bottom-line CDF number.",
+      "n4, n5, n6 are the three classical FTA blind spots that become first-class EDG citizens: data transferability, model completeness, independence.",
+      "n14 is the 'operating experience that the FTA assumption was wrong' pathway — this is where safety cases fail historically (Davis-Besse head degradation, Fukushima beyond-design-basis tsunami, common-cause events in aging fleets).",
+      "The EDG's contribution vs. a pure FTA: sensitivity ranking surfaces 'which methodological assumption would, if wrong, most change the verdict' rather than 'which component failure dominates the quantified CDF'. Different question, different answer."
+    ]
+  }
+}
