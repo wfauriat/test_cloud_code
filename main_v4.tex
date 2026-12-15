@@ -83,6 +83,8 @@ The particularity of the present study is that it examines an automated build ca
 
 % ===========================================================================
 \section{Study Design}
+Sections III to V describe the first build; the second build is reported separately in \cref{sec:second}.
+
 
 \subsection{Target system and specification}
 The specification (170 lines, version~1.1, written by the supervisor before the study; synthesised in \cref{app:spec}) asked for two purpose-built Python packages: \texttt{ufe}, a 2D incompressible Navier--Stokes finite-element solver with its own mesh generator, and \texttt{uqkit}, a UQ library that must not depend on the solver. They were to be connected only by a thin adapter and exercised in two end-to-end UQ studies on the DFG ``flow around a cylinder'' benchmarks~\cite{schafer1996}: the steady case 2D-1 ($\Rey=20$) and the periodic vortex-shedding case 2D-2 ($\Rey=100$). Graphical user interfaces were explicitly out of its scope: the desktop workbench reported below was requested by the supervisor in chat while the build was under way, and added as a final wave. The specification deliberately left \emph{algorithms} to the builder (``architecture, algorithms and work organisation are left to the builder'') but fixed \emph{constraints} and \emph{acceptance criteria}. \Cref{tab:oracles} maps its main clauses to the executable checks that implemented them.
@@ -346,6 +348,8 @@ The audit also exposed a weakness of the gates themselves, though not a defect o
 
 % ===========================================================================
 \section{Effort Accounting and the Compression Question (RQ3)}\label{sec:accounting}
+Unless stated otherwise, the figures of this section concern the first build.
+
 
 \subsection{Token consumption}
 The coordinator estimated, from observable quantities (about 400 tool calls, \SI{760}{KB} of text written, typical context sizes), $\approx$0.7\,M output tokens (range 0.5--0.9\,M), $\approx$8.5\,M gross input tokens (6--12\,M) and $\approx$1.3\,M uncached input tokens. The written artefact alone gives a floor of $\approx$0.19\,M output tokens. These figures are estimates, not platform-billed counts; a second build, instrumented to measure tokens, gives a cross-check (\cref{sec:second}).
@@ -515,7 +519,7 @@ The target was a \emph{well-posed}, literature-grounded problem with abundant re
 
 % ===========================================================================
 \section{Practical Recommendations}
-\Cref{tab:reco} condenses some possible lessons into a checklist for teams that want to use agentic workflows for scientific code. Its first half concerns the specification, its second half the gates; these are practices suggested by one build, not validated rules. Models and prompts were not varied, so the checklist says nothing about them.
+\Cref{tab:reco} condenses some possible lessons into a checklist for teams that want to use agentic workflows for scientific code. Its first half concerns the specification, its second half the gates; these are practices suggested by one build, not validated rules. Models and prompts were not varied within a build, and the two builds differ in too many factors for the checklist to say anything about them.
 
 \begin{table}[t]
 \centering
@@ -546,7 +550,7 @@ G6 & Budget expert review of the produced code, and record its cost. \\
 \end{table}
 
 \section{Threats to Validity}
-\emph{Construct validity.} ``Compression'' is an order-of-magnitude indication, not a measurement: the human effort $H$ was estimated by the system under study, the review rate is assumed, and token counts are not billed figures. ``Verified'' refers to the checks of \cref{tab:oracles,tab:verif}, run through tests largely written by the agents themselves. Lines of code are an imperfect proxy for value.
+\emph{Construct validity.} ``Compression'' is an order-of-magnitude indication, not a measurement: the human effort $H$ was estimated by the system under study, the review rate is assumed, and the token counts of the first build are estimates, not billed figures. ``Verified'' refers to the checks of \cref{tab:oracles,tab:verif}, run through tests largely written by the agents themselves. Lines of code are an imperfect proxy for value.
 
 \emph{Internal validity.} The supervisor wrote the specification, supervised the build and authored this analysis, which creates a risk of confirmation bias. Furthermore, the specification itself was distilled from a prior $\approx$\SI{20}{h} exploratory human--LLM build of the same problem; although the swarm had no access to that earlier code, this ``second-system'' provenance gave it an unusually sharp hazard list and acceptance contract that a first-attempt build would not enjoy. The post-hoc audit was performed with another LLM agent, which may share blind spots with the builders.
 
@@ -583,7 +587,7 @@ The 170-line brief (\path{docs/SPEC_HIGH_LEVEL.md}, v1.1) fixed \emph{what} to b
 The source code, specification (\path{docs/SPEC_HIGH_LEVEL.md}), telemetry (\path{docs/telemetry.jsonl}), build log, telemetry digest, supervision transcript and figure-generation scripts are available on branch \texttt{autom-build} of \href{https://github.com/wfauriat/uqfe}{github.com/wfauriat/uqfe}. These data concern the primary build only; the second build (\cref{sec:second}) is reported from its telemetry but its repository and logs are not published.
 
 \section*{Use of AI Tools}
-The artefact studied here was built by LLM agents, as described. This manuscript was drafted with the assistance of an LLM (Claude, Anthropic) from the repository's logs and documents, under the author's direction; the author is responsible for its content. The same assistant performed the post-hoc audit and partial fixes of \cref{sec:audit}. The second build of \cref{sec:second} was carried out with Claude models (Anthropic), the same model family as the drafting assistant; the author compiled and checked its figures against the telemetry.
+The artefact studied here was built by LLM agents, as described. This manuscript was drafted with the assistance of an LLM (Claude, Anthropic) from the repository's logs and documents, under the author's direction; the author is responsible for its content. The same assistant performed the post-hoc audit and partial fixes of \cref{sec:audit}. The second build of \cref{sec:second} was carried out with Claude models (Anthropic), the same model family as the drafting assistant, which also drafted that section from the telemetry reports of the build.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
