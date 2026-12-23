@@ -15,6 +15,9 @@ related_to:
 - to: falsificationism
   label: partial analogy
   why: Both put hypotheses at risk of rejection, but tests reject only probabilistically and usually target a null rather than the theory of interest.
+- to: loss-function
+  label: can be read as
+  why: Balancing the two kinds of error is implicitly a decision about their relative costs.
 addresses:
 - to: knowledge-or-luck
   why: It asks whether a pattern in data could easily have arisen by chance.

@@ -13,6 +13,9 @@ related_to:
 - to: tractability
   label: recurring form
   why: Many hard questions are made workable by restating them as optimization problems.
+- to: decision-problem
+  label: shared form
+  why: Choosing the best act becomes optimization once every act has a single score.
 ---
 
 Find the input that makes a function as small or as large as possible, possibly under constraints. Many statistical methods amount to choosing an objective and then optimizing it.

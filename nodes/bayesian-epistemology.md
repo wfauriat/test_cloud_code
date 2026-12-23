@@ -23,6 +23,10 @@ challenges:
 addresses:
 - to: problem-of-induction
   why: It explains rational updating given priors, though critics reply that the problem moves into the choice of priors.
+related_to:
+- to: expected-utility-theory
+  label: companion theory
+  why: One says how strongly to believe, the other how to act on those beliefs.
 ---
 
 Rational belief comes in degrees that should obey the probability axioms and be updated by conditioning on evidence. Evidence confirms a hypothesis when it raises its probability.

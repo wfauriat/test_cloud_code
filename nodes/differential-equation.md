@@ -1,0 +1,17 @@
+---
+id: differential-equation
+type: concept
+title: Differential Equation
+part_of:
+- analysis
+- modelling-and-simulation
+requires:
+- to: derivative
+  strength: essential
+  why: The equation involves derivatives of the unknown function.
+- to: integral
+  strength: helpful
+  why: Solving simple cases amounts to integration.
+---
+
+An equation relating an unknown function to its derivatives. Most physical laws take this form: they say how things change, and solving the equation tells what happens.

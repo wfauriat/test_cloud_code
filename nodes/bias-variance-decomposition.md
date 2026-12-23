@@ -14,6 +14,9 @@ requires:
 addresses:
 - to: generalization
   why: It identifies distinct sources of error on new data.
+embodies:
+- to: trade-off
+  why: Reducing one source of error often raises the other.
 ---
 
 Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture.

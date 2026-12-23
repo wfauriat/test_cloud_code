@@ -11,6 +11,10 @@ requires:
 - to: matrix
   strength: helpful
   why: They are usually computed from a matrix representation.
+related_to:
+- to: stability
+  label: determines
+  why: The eigenvalues of a linear system decide whether its deviations grow or die out.
 ---
 
 Directions that a linear map only stretches: $Av=\lambda v$ with $v\neq 0$. They reveal how the map acts when repeated or decomposed.

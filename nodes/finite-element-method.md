@@ -1,0 +1,30 @@
+---
+id: finite-element-method
+type: method
+title: Finite Element Method
+part_of:
+- modelling-and-simulation
+requires:
+- to: differential-equation
+  strength: essential
+  why: It solves differential equations approximately.
+- to: vector-space
+  strength: essential
+  why: The solution is sought in a finite-dimensional space of functions.
+- to: matrix
+  strength: essential
+  why: Assembly produces a matrix system.
+- to: integral
+  strength: essential
+  why: The equations are usually restated in integral form.
+specializes:
+- to: numerical-simulation
+  why: It is one of the main ways to discretise the equations of a model.
+embodies:
+- to: approximation
+  why: The error can usually be reduced by refining the mesh.
+- to: modularity
+  why: A complicated domain is treated element by element.
+---
+
+Divide a domain into small elements, approximate the solution by simple functions on each, and assemble the pieces into one large system of equations.

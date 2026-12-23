@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Knowledge graph explorer</title>
-<meta name="claude:search" content="Interactive knowledge graph of core concepts in mathematics, statistics and epistemology. Compare what two topics require, unfold fields, core questions or big ideas, and walk from node to node. A node diagram sits beside a reading panel with summaries and suggested next steps. Also a concept map or prerequisite tree.">
+<meta name="claude:search" content="Interactive knowledge graph of core concepts in mathematics, statistics, epistemology, decision theory and engineering. Compare what two topics require, unfold fields, core questions or big ideas, and walk from node to node. A node diagram sits beside a reading panel with summaries and suggested next steps. Also a concept map or prerequisite tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#141517);--panel:light-dark(#f1f2f3,#1d1f22);--ink:light-dark(#141517,#eeeff1);--soft:light-dark(#5a5e64,#a5aab1);--line:light-dark(#cfd2d6,#3b3f45);
---maths:light-dark(#257de0,#338ced);--stats:light-dark(#f47230,#e76624);--epi:light-dark(#00b894,#00a888);--none:light-dark(#6d7279,#92979e);
+--maths:light-dark(#257de0,#338ced);--stats:light-dark(#f47230,#e76624);--epi:light-dark(#00b894,#00a888);--dec:light-dark(#8a2f9e,#a040b0);--eng:light-dark(#8a6a00,#75600a);--none:light-dark(#6d7279,#92979e);
 --a:light-dark(#6a4ce2,#9887ef);--b:light-dark(#f2a600,#d28e05);
 --green:light-dark(#008a17,#0aac23);--red:light-dark(#d93637,#eb6263);--pink:light-dark(#c24a80,#e2709f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -62,7 +62,7 @@ footer{border-top:1px solid var(--line);padding:8px 16px;display:grid;gap:4px;fo
 <main><section id="left" aria-label="Graph"><div id="opts"></div><div id="cy">Loading the graph…</div><div id="msg"></div><div id="tip" hidden></div></section>
 <button id="bar" aria-label="Resize panels with the left and right arrow keys"></button>
 <aside id="side" aria-label="Selected node"></aside></main>
-<footer><div class="row" id="ntypes"><b>Nodes</b></div><div class="row" id="etypes"><b>Connections</b></div><div class="row" id="lay"><b>Layout</b></div></footer>
+<footer><div class="row" id="doms"><b>Domains</b></div><div class="row" id="ntypes"><b>Nodes</b></div><div class="row" id="etypes"><b>Connections</b></div><div class="row" id="lay"><b>Layout</b></div></footer>
 <script src="graph.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js"></script>
@@ -87,12 +87,15 @@ const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['spe
 // Which connections each view starts with.
 const PRESET = {prereq: ['requires'], map: [], near: Object.keys(ET), all: ['requires', 'specializes', 'addresses', 'embodies']};
 
-const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['mathematics', 'statistics'], picked: false, hops: 1, hideN: [], showE: ['requires'], dir: 'TB', trail: ['pca']};
+const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['mathematics', 'engineering'], picked: false, hops: 1, hideN: [], hideD: [], showE: ['requires'], dir: 'TB', trail: ['pca']};
 let cy = null, split = 64;
 
 const parent = id => out[id].find(e => e.primary)?.to;
 const chain = id => { const c = []; for (let p = parent(id); p; p = parent(p)) c.unshift(p); return c; };
-const domain = id => ({mathematics: 'maths', statistics: 'stats', epistemology: 'epi'})[chain(id)[0] || id] || 'none';
+const DOM = {mathematics: 'maths', statistics: 'stats', epistemology: 'epi', 'decision-theory': 'dec', engineering: 'eng'};
+const home = id => chain(id)[0] || id;
+const domain = id => DOM[home(id)] || 'none';
+const hidden = id => S.hideN.includes(N[id].type) || S.hideD.includes(home(id));
 const usable = e => e.type === 'requires' && (S.helpful || e.strength === 'essential');
 function closure(id, up) { // up: what it needs; otherwise what depends on it
   const seen = new Set([id]), todo = [id];
@@ -112,9 +115,9 @@ function visible() {
     roots().forEach(walk);
   } else if (S.view === 'near') {
     let ring = [S.sel]; ids.add(S.sel);
-    for (let i = 0; i < S.hops; i++) { const next = []; for (const x of ring) for (const e of [...out[x], ...inn[x]]) if (S.showE.includes(e.type)) { const y = e.from === x ? e.to : e.from; if (!ids.has(y) && !S.hideN.includes(N[y].type)) { ids.add(y); next.push(y); } } ring = next; }
+    for (let i = 0; i < S.hops; i++) { const next = []; for (const x of ring) for (const e of [...out[x], ...inn[x]]) if (S.showE.includes(e.type)) { const y = e.from === x ? e.to : e.from; if (!ids.has(y) && !hidden(y)) { ids.add(y); next.push(y); } } ring = next; }
   } else GRAPH.nodes.forEach(n => ids.add(n.id));
-  for (const x of [...ids]) if (S.hideN.includes(N[x].type) && !(S.view === 'near' && x === S.sel)) ids.delete(x);
+  for (const x of [...ids]) if (hidden(x) && !(S.view === 'near' && x === S.sel)) ids.delete(x);
   let es = E.filter(e => ids.has(e.from) && ids.has(e.to) && (tree.has(e.id) || S.showE.includes(e.type)) && !(e.type === 'requires' && S.view === 'prereq' && !usable(e)));
   let cut = 0;
   if (S.view === 'prereq' && S.direct) { // drop requires links already implied by a longer chain
@@ -172,7 +175,7 @@ function arrange() {
   const ring = S.view === 'near';
   if (ring) { const d = {[S.sel]: 9}; cy.layout({name: 'concentric', concentric: n => { if (!(n.id() in d)) d[n.id()] = cy.$id(S.sel).closedNeighborhood().contains(n) ? 5 : 1; return d[n.id()]; }, levelWidth: () => 1, minNodeSpacing: 18, avoidOverlap: true, animate: false, padding: 24}).run(); }
   else if (S.view === 'all') { // force layout, seeded by domain so it is the same every time
-    const at = {maths: [-500, 300], stats: [500, 300], epi: [0, -500], none: [0, 0]};
+    const at = {maths: [-700, 0], stats: [-150, 450], epi: [-150, -500], dec: [450, -300], eng: [650, 350], none: [0, 0]};
     cy.nodes().forEach((n, i) => { const [x, y] = at[domain(n.id())], r = 45 * Math.sqrt(i + 1); n.position({x: x + r * Math.cos(i * 2.4), y: y + r * Math.sin(i * 2.4)}); });
     cy.layout({name: 'cose', randomize: false, animate: false, fit: false, nodeRepulsion: () => 90000, idealEdgeLength: () => 90, nodeOverlap: 40, gravity: 1.2, numIter: 1500}).run();
     const bb = cy.nodes().boundingBox(), wide = cy.width() > cy.height();
@@ -194,7 +197,7 @@ function mark() {
 }
 function note() {
   const {ids, es, cut} = shown;
-  $('msg').textContent = !ids.size ? 'Every node type here is hidden. Turn one back on below.' :
+  $('msg').textContent = !ids.size ? 'Every node here is hidden by type or domain. Turn one back on below.' :
     S.view === 'prereq' ? `Arrows run from a prerequisite to what builds on it.${cut ? ` ${cut} shortcut ${cut === 1 ? 'link' : 'links'} hidden.` : ''}` :
     S.view === 'map' ? 'Double-click a node marked + to unfold it, or an open one to fold it.' :
     S.view === 'near' ? 'Click a neighbour to walk to it.' : `${ids.size} nodes, ${es.length} connections.${cut ? ` ${cut} nodes without a visible connection are left out.` : ''} Click a node to isolate its links.`;
@@ -220,13 +223,14 @@ const pick = (id, v, none) => `<select id="${id}" aria-label="${id === 'sa' ? 'F
 const shapeSvg = t => { const s = NT[t][1]; return `<svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${s === 'ellipse' ? '<ellipse cx="10" cy="7" rx="9" ry="6"/>' : s === 'round-rectangle' ? '<rect x="1" y="1" width="18" height="12" rx="4"/>' : s === 'barrel' ? '<path d="M1 2Q10 0 19 2V12Q10 14 1 12Z"/>' : `<polygon points="${SHAPE[s]}"/>`}</svg>`; };
 function controls() {
   $('views').innerHTML = Object.entries(VIEWS).map(([k, t]) => act(t, 'view', k, S.view === k)).join('');
-  const dom = chip('--maths', 'Mathematics') + chip('--stats', 'Statistics') + chip('--epi', 'Epistemology');
   if (S.view === 'prereq') {
     const A = closure(S.a, true), B = S.b ? closure(S.b, true) : new Set(), both = [...A].filter(x => B.has(x)).length;
-    $('opts').innerHTML = `${pick('sa', S.a)} with ${pick('sb', S.b, true)}` + (S.b ? chip('--a', `Only the first: ${A.size - both}`) + chip('--b', `Only the second: ${B.size - both}`) + chip('--none', `Shared: ${both}`) : dom);
-  } else if (S.view === 'map') $('opts').innerHTML = `Start from <div class="seg">${Object.entries(LENS).map(([k, [t]]) => act(t, 'lens', k, S.lens === k)).join('')}</div>${dom}`;
-  else if (S.view === 'near') $('opts').innerHTML = `Reach <div class="seg">${act('1 step', 'hops', 1, S.hops === 1)}${act('2 steps', 'hops', 2, S.hops === 2)}</div>${dom}`;
-  else $('opts').innerHTML = dom;
+    $('opts').innerHTML = `${pick('sa', S.a)} with ${pick('sb', S.b, true)}` + (S.b ? chip('--a', `Only the first: ${A.size - both}`) + chip('--b', `Only the second: ${B.size - both}`) + chip('--none', `Shared: ${both}`): '');
+  } else if (S.view === 'map') $('opts').innerHTML = `Start from <div class="seg">${Object.entries(LENS).map(([k, [t]]) => act(t, 'lens', k, S.lens === k)).join('')}</div>`;
+  else if (S.view === 'near') $('opts').innerHTML = `Reach <div class="seg">${act('1 step', 'hops', 1, S.hops === 1)}${act('2 steps', 'hops', 2, S.hops === 2)}</div>`;
+  else $('opts').innerHTML = 'The whole graph';
+  const plain = S.view === 'prereq' && S.b; // colours mean first/second/shared while comparing
+  $('doms').innerHTML = '<b>Domains</b>' + Object.entries(DOM).map(([d, v]) => check('dm', d, N[d].title, !S.hideD.includes(d), plain ? '' : `<svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="3" fill="var(--${v})"/></svg>`)).join('');
   $('ntypes').innerHTML = '<b>Nodes</b>' + Object.keys(NT).map(t => check('nt', t, NT[t][0], !S.hideN.includes(t), shapeSvg(t))).join('');
   $('etypes').innerHTML = '<b>Connections</b>' + Object.entries(ET).map(([t, [l, c, d]]) => check('et', t, l, S.showE.includes(t), `<svg width="22" height="6" aria-hidden="true"><path d="M0 3H22" stroke="var(${c})" stroke-width="2.5" stroke-dasharray="${{solid: '', dashed: '6 3', dotted: '2 3'}[d]}"/></svg>`)).join('');
   $('lay').innerHTML = '<b>Layout</b>' + (S.view === 'near' || S.view === 'all' ? '' : act(S.dir === 'TB' ? 'Lay out sideways' : 'Lay out downwards', 'dir')) + act('Re-arrange', 'arrange') + act('Fit', 'fit') + (S.view === 'map' ? act('Unfold all', 'unfold') + act('Fold all', 'fold') : '') + (S.view === 'prereq' ? check('opt', 'direct', 'Hide shortcut links', S.direct) + check('opt', 'helpful', 'Include helpful, not only essential', S.helpful) : '');
@@ -253,7 +257,7 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.go) go(d.go);
   else if (d.view) setView(d.view);
-  else if (d.lens) { S.lens = d.lens; S.open = roots().slice(0, 2); refresh(); }
+  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['mathematics', 'engineering'] : roots().slice(0, 2); refresh(); }
   else if (d.hops) { S.hops = +d.hops; refresh(); }
   else if ('dir' in d) { S.dir = S.dir === 'TB' ? 'LR' : 'TB'; refresh(); }
   else if ('arrange' in d) arrange();
@@ -271,6 +275,7 @@ document.addEventListener('change', ev => {
   if (t.id === 'sa') { S.a = t.value; go(t.value); }
   else if (t.id === 'sb') { S.b = t.value; if (t.value) go(t.value); else go(S.a); }
   else if (d.nt) S.hideN = set(S.hideN, d.nt, !t.checked);
+  else if (d.dm) S.hideD = set(S.hideD, d.dm, !t.checked);
   else if (d.et) S.showE = set(S.showE, d.et, t.checked);
   else if (d.opt) S[d.opt] = t.checked; else return;
   const id = t.id; refresh(); $(id)?.focus();

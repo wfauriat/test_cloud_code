@@ -9,6 +9,7 @@ key_nodes:
 - limit
 - derivative
 - integral
+- differential-equation
 - measure
 - optimization
 - gradient-descent

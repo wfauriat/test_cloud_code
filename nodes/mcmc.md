@@ -18,6 +18,9 @@ related_to:
 - to: bayesian-inference
   label: makes practical
   why: It avoids computing the normalising constant of the posterior.
+specializes:
+- to: monte-carlo
+  why: It is Monte Carlo in which the draws come from a Markov chain and are therefore dependent.
 ---
 
 Draw dependent samples from a distribution that is hard to handle directly, by running a random process whose long-run distribution is the target. It made many realistic Bayesian models computable.

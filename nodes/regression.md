@@ -12,6 +12,10 @@ requires:
 - to: expectation
   strength: essential
   why: The most common target is the conditional expectation of the response.
+related_to:
+- to: loss-function
+  label: shaped by
+  why: 'The choice of loss decides the target: squared loss leads to the conditional mean, absolute loss to the conditional median.'
 ---
 
 Describe or predict how a response varies with other variables. It can serve prediction or explanation, and the two goals can call for different models.

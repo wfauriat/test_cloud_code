@@ -1,0 +1,23 @@
+---
+id: dynamic-programming
+type: method
+title: Dynamic Programming
+part_of:
+- decision-theory
+- engineering-design
+requires:
+- to: optimization
+  strength: essential
+  why: Each stage solves a smaller optimization problem.
+- to: markov-decision-process
+  strength: helpful
+  why: It is the most common setting in which the method is taught.
+addresses:
+- to: choice-under-uncertainty
+  why: It solves sequential decisions under uncertainty.
+embodies:
+- to: modularity
+  why: It splits one long problem into overlapping smaller ones.
+---
+
+Solve a sequential problem by working back from the end: the best plan from any state uses the best plan from the state that follows. Its cost grows quickly with the number of state variables.
