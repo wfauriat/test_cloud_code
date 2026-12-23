@@ -14,6 +14,9 @@ requires:
 challenges:
 - to: instrumentalism
   why: It argues that predictive success would be surprising if theories were not roughly true.
+addresses:
+- to: truth-or-usefulness
+  why: It answers that our best theories are at least approximately true.
 ---
 
 Our best scientific theories are at least approximately true, including what they say about unobservable things. The main argument is that their success would otherwise be hard to explain.

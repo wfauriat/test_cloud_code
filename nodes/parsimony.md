@@ -9,6 +9,9 @@ related_to:
 - to: bias-variance-decomposition
   label: partial rationale
   why: The variance cost of flexible models gives a predictive reason to favour simplicity in some settings.
+addresses:
+- to: finite-vantage-point
+  why: It offers a rule for choosing among explanations that limited data cannot separate.
 ---
 
 Among explanations that fit comparably well, prefer the simpler one. Statistics gives this preference a partial rationale: needless flexibility tends to fit noise. Whether simplicity is also a sign of truth is disputed.

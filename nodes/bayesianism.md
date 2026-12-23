@@ -11,6 +11,9 @@ requires:
 challenges:
 - to: frequentism
   why: It objects that long-run error rates do not say how plausible a hypothesis is given these data.
+addresses:
+- to: meaning-of-uncertainty
+  why: Uncertainty is a degree of belief or plausibility.
 ---
 
 Probability expresses a degree of belief or plausibility, so hypotheses and parameters can have probabilities. Learning means updating them by conditioning on data.

@@ -18,6 +18,9 @@ related_to:
 - to: axiomatic-method
   label: limits
   why: They show that no single such system can settle every arithmetical question.
+addresses:
+- to: ultimate-grounds
+  why: They limit how far a formal system can serve as a complete, self-certifying foundation.
 ---
 
 Any consistent, effectively axiomatised system able to express enough arithmetic contains statements it can neither prove nor refute. Such a system also cannot prove its own consistency. Truth and provability therefore come apart.

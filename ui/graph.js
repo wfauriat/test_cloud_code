@@ -1,4 +1,4 @@
-{
+window.GRAPH = {
  "nodes": [
   {
    "id": "analysis",
@@ -267,6 +267,13 @@
    "supports": 0
   },
   {
+   "id": "finite-vantage-point",
+   "type": "question",
+   "title": "Concluding from a Finite Vantage Point",
+   "key_nodes": [],
+   "summary": "We only ever see a limited sample of the world, from a particular position, yet we want conclusions that reach beyond it. Philosophy asks whether this can be justified at all. Statistics asks how to do it well, and at what risk of error."
+  },
+  {
    "id": "foundationalism",
    "type": "position",
    "title": "Foundationalism",
@@ -382,6 +389,13 @@
    "summary": "What makes a belief reasonable to hold, as opposed to a lucky guess. Internalists require that the reasons be accessible to the believer; externalists may require only a reliable process.",
    "depth": 2,
    "supports": 9
+  },
+  {
+   "id": "knowledge-or-luck",
+   "type": "question",
+   "title": "Telling Knowledge from Luck",
+   "key_nodes": [],
+   "summary": "Being right is not enough, since one can be right by accident. The question is what separates a well-founded conclusion from a fortunate guess, or a real pattern from a coincidence."
   },
   {
    "id": "knowledge",
@@ -516,6 +530,13 @@
    "summary": "Draw dependent samples from a distribution that is hard to handle directly, by running a random process whose long-run distribution is the target. It made many realistic Bayesian models computable.",
    "depth": 6,
    "supports": 0
+  },
+  {
+   "id": "meaning-of-uncertainty",
+   "type": "question",
+   "title": "What Does Uncertainty Mean?",
+   "key_nodes": [],
+   "summary": "The rules of probability are widely shared, but what a probability is a probability *of* is disputed: frequencies in the world, or degrees of belief. The answer shapes which statistical statements make sense."
   },
   {
    "id": "measure",
@@ -798,6 +819,20 @@
    "supports": 0
   },
   {
+   "id": "tractability",
+   "type": "question",
+   "title": "Making the Intractable Tractable",
+   "key_nodes": [],
+   "summary": "Most exact problems are too hard to solve directly. Progress often comes from replacing them with something simpler, while keeping track of what the simplification costs."
+  },
+  {
+   "id": "truth-or-usefulness",
+   "type": "question",
+   "title": "True, or Merely Useful?",
+   "key_nodes": [],
+   "summary": "A theory or model may predict well without describing how things really are. Whether success is evidence of truth, and whether truth is needed at all, divides philosophers and shapes how practitioners judge models."
+  },
+  {
    "id": "truth",
    "type": "concept",
    "title": "Truth",
@@ -805,6 +840,13 @@
    "summary": "The property a statement has when things are as it says. That is roughly the correspondence view; coherence, pragmatic and deflationary accounts compete with it.",
    "depth": 0,
    "supports": 21
+  },
+  {
+   "id": "ultimate-grounds",
+   "type": "question",
+   "title": "What Can Everything Else Rest On?",
+   "key_nodes": [],
+   "summary": "Every claim leans on others. Mathematics meets this as the choice of axioms, epistemology as the search for basic beliefs or an alternative to them. Both must accept something without deriving it."
   },
   {
    "id": "underdetermination",
@@ -837,6 +879,12 @@
    "type": "part_of",
    "to": "analysis",
    "primary": true
+  },
+  {
+   "from": "approximation",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "It trades exactness for a simpler object with controlled error."
   },
   {
    "from": "autoencoder",
@@ -890,6 +938,12 @@
    "to": "deduction",
    "strength": "essential",
    "why": "Accepting only what follows from axioms presupposes a notion of valid deduction."
+  },
+  {
+   "from": "axiomatic-method",
+   "type": "addresses",
+   "to": "ultimate-grounds",
+   "why": "It answers by stipulation: state the starting points openly and claim only what follows from them."
   },
   {
    "from": "axiomatic-method",
@@ -1000,6 +1054,12 @@
    "to": "conditional-probability",
    "strength": "essential",
    "why": "Updating is conditioning on what was observed."
+  },
+  {
+   "from": "bayesianism",
+   "type": "addresses",
+   "to": "meaning-of-uncertainty",
+   "why": "Uncertainty is a degree of belief or plausibility."
   },
   {
    "from": "bayesianism",
@@ -1215,6 +1275,12 @@
   },
   {
    "from": "cross-validation",
+   "type": "addresses",
+   "to": "truth-or-usefulness",
+   "why": "It judges a model purely by predictive performance, leaving its truth aside."
+  },
+  {
+   "from": "cross-validation",
    "type": "related_to",
    "to": "falsificationism",
    "label": "partial analogy",
@@ -1298,6 +1364,12 @@
    "why": "Data points are treated as vectors in a high-dimensional space."
   },
   {
+   "from": "dimensionality-reduction",
+   "type": "specializes",
+   "to": "tractability",
+   "why": "It makes high-dimensional data workable by discarding what matters least."
+  },
+  {
    "from": "eigenvalues",
    "type": "part_of",
    "to": "linear-algebra",
@@ -1336,6 +1408,12 @@
    "to": "evidence",
    "strength": "essential",
    "why": "It makes sensory evidence the basis of knowledge."
+  },
+  {
+   "from": "empiricism",
+   "type": "addresses",
+   "to": "ultimate-grounds",
+   "why": "It rests knowledge of the world on experience."
   },
   {
    "from": "empiricism",
@@ -1486,6 +1564,12 @@
   },
   {
    "from": "frequentism",
+   "type": "addresses",
+   "to": "meaning-of-uncertainty",
+   "why": "Uncertainty is variation over repeated trials."
+  },
+  {
+   "from": "frequentism",
    "type": "challenges",
    "to": "bayesianism",
    "why": "It objects that prior probabilities bring in elements the data do not support."
@@ -1518,6 +1602,12 @@
   },
   {
    "from": "generalization",
+   "type": "specializes",
+   "to": "finite-vantage-point",
+   "why": "It is the question asked of a model fitted to a limited dataset."
+  },
+  {
+   "from": "generalization",
    "type": "related_to",
    "to": "problem-of-induction",
    "label": "operational counterpart",
@@ -1535,6 +1625,12 @@
    "to": "knowledge",
    "strength": "essential",
    "why": "It is an objection to the justified-true-belief analysis."
+  },
+  {
+   "from": "gettier-problem",
+   "type": "specializes",
+   "to": "knowledge-or-luck",
+   "why": "It shows that being justified and right can still be a matter of luck."
   },
   {
    "from": "gradient-descent",
@@ -1589,6 +1685,12 @@
   },
   {
    "from": "hypothesis-testing",
+   "type": "addresses",
+   "to": "knowledge-or-luck",
+   "why": "It asks whether a pattern in data could easily have arisen by chance."
+  },
+  {
+   "from": "hypothesis-testing",
    "type": "embodies",
    "to": "frequentism",
    "why": "It controls error rates over repeated use."
@@ -1626,6 +1728,12 @@
    "to": "truth",
    "strength": "helpful",
    "why": "Distinguishing true from provable is central to the usual interpretation."
+  },
+  {
+   "from": "incompleteness-theorems",
+   "type": "addresses",
+   "to": "ultimate-grounds",
+   "why": "They limit how far a formal system can serve as a complete, self-certifying foundation."
   },
   {
    "from": "incompleteness-theorems",
@@ -1682,6 +1790,12 @@
   },
   {
    "from": "instrumentalism",
+   "type": "addresses",
+   "to": "truth-or-usefulness",
+   "why": "It answers that usefulness is all we need to claim."
+  },
+  {
+   "from": "instrumentalism",
    "type": "challenges",
    "to": "scientific-realism",
    "why": "It points out that successful past theories were later abandoned."
@@ -1725,6 +1839,12 @@
    "to": "evidence",
    "strength": "essential",
    "why": "Evidence is a central, though not the only proposed, source of justification."
+  },
+  {
+   "from": "justification",
+   "type": "addresses",
+   "to": "knowledge-or-luck",
+   "why": "It is the traditional answer: good reasons are what a lucky guess lacks."
   },
   {
    "from": "knowledge",
@@ -1772,6 +1892,12 @@
    "to": "limit",
    "strength": "essential",
    "why": "The statement is one of convergence."
+  },
+  {
+   "from": "law-of-large-numbers",
+   "type": "addresses",
+   "to": "finite-vantage-point",
+   "why": "It shows when averages of growing samples settle on the true expectation."
   },
   {
    "from": "law-of-large-numbers",
@@ -1921,6 +2047,12 @@
    "type": "part_of",
    "to": "linear-algebra",
    "primary": true
+  },
+  {
+   "from": "linearity",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "It lets a problem be split into parts that are solved separately and added back."
   },
   {
    "from": "logic-and-foundations",
@@ -2086,6 +2218,13 @@
    "why": "The objective being optimized is a function."
   },
   {
+   "from": "optimization",
+   "type": "related_to",
+   "to": "tractability",
+   "label": "recurring form",
+   "why": "Many hard questions are made workable by restating them as optimization problems."
+  },
+  {
    "from": "parameter-estimation",
    "type": "part_of",
    "to": "statistical-inference",
@@ -2099,6 +2238,12 @@
    "why": "The parameters are those of a model."
   },
   {
+   "from": "parameter-estimation",
+   "type": "specializes",
+   "to": "finite-vantage-point",
+   "why": "It is the question asked of a population known only through a sample."
+  },
+  {
    "from": "parsimony",
    "type": "part_of",
    "to": "philosophy-of-science",
@@ -2109,6 +2254,12 @@
    "type": "part_of",
    "to": "statistics",
    "primary": false
+  },
+  {
+   "from": "parsimony",
+   "type": "addresses",
+   "to": "finite-vantage-point",
+   "why": "It offers a rule for choosing among explanations that limited data cannot separate."
   },
   {
    "from": "parsimony",
@@ -2177,6 +2328,12 @@
   },
   {
    "from": "probability-space",
+   "type": "addresses",
+   "to": "meaning-of-uncertainty",
+   "why": "It fixes how probabilities must behave while staying silent on what they mean."
+  },
+  {
+   "from": "probability-space",
    "type": "embodies",
    "to": "axiomatic-method",
    "why": "Kolmogorov's formulation derives probability from a few axioms."
@@ -2227,6 +2384,12 @@
    "to": "justification",
    "strength": "essential",
    "why": "What is missing is a justification."
+  },
+  {
+   "from": "problem-of-induction",
+   "type": "specializes",
+   "to": "finite-vantage-point",
+   "why": "It is the question in its most general philosophical form: why trust the observed as a guide to the unobserved?"
   },
   {
    "from": "problem-of-induction",
@@ -2294,6 +2457,12 @@
   },
   {
    "from": "rationalism",
+   "type": "addresses",
+   "to": "ultimate-grounds",
+   "why": "It rests some knowledge on reason."
+  },
+  {
+   "from": "rationalism",
    "type": "challenges",
    "to": "empiricism",
    "why": "It argues that experience alone cannot account for necessary truths."
@@ -2330,6 +2499,12 @@
    "to": "justification",
    "strength": "essential",
    "why": "The regress is a regress of justifications."
+  },
+  {
+   "from": "regress-problem",
+   "type": "specializes",
+   "to": "ultimate-grounds",
+   "why": "It is the question asked of reasons for belief."
   },
   {
    "from": "regression",
@@ -2402,6 +2577,12 @@
    "to": "evidence",
    "strength": "essential",
    "why": "It holds that evidence can support claims about unobservables."
+  },
+  {
+   "from": "scientific-realism",
+   "type": "addresses",
+   "to": "truth-or-usefulness",
+   "why": "It answers that our best theories are at least approximately true."
   },
   {
    "from": "scientific-realism",
@@ -2569,6 +2750,12 @@
   },
   {
    "from": "underdetermination",
+   "type": "specializes",
+   "to": "finite-vantage-point",
+   "why": "Limited evidence may leave several theories standing."
+  },
+  {
+   "from": "underdetermination",
    "type": "challenges",
    "to": "falsificationism",
    "why": "A failed test can be blamed on an auxiliary assumption instead of the theory."
@@ -2578,6 +2765,13 @@
    "type": "challenges",
    "to": "scientific-realism",
    "why": "If rival theories fit equally well, success alone does not show which is true."
+  },
+  {
+   "from": "underdetermination",
+   "type": "related_to",
+   "to": "truth-or-usefulness",
+   "label": "sharpens",
+   "why": "If evidence cannot single out one theory, it is harder to say that the chosen one is true."
   },
   {
    "from": "vector-space",
@@ -2612,4 +2806,4 @@
    "why": "It is defined by axioms, not by what its elements are."
   }
  ]
-}
+};

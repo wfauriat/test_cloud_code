@@ -10,6 +10,7 @@ The purpose is to **map** how fields are organised. Learning paths are derived f
 | Type | Meaning |
 |---|---|
 | `field` | An area of study. Has `key_nodes`, an ordered short curriculum |
+| `question` | A core question that recurs across fields; a sibling of `field` as an entry point |
 | `idea` | A guiding principle or way of thinking |
 | `position` | A stance that can be held and disputed |
 | `concept` | A defined object or notion |
@@ -26,8 +27,8 @@ Edges are written on the source node and read "source *type* target".
 |---|---|---|
 | `part_of` | Belongs to a field; the first one listed is primary | acyclic |
 | `requires` | Target is needed to understand the source; `strength` is `essential` or `helpful` | acyclic |
-| `specializes` | Source is a particular case of the target | acyclic |
-| `addresses` | Source responds to a problem | target is a problem |
+| `specializes` | Source is a particular case of the target (including a problem that is one form of a core question) | acyclic |
+| `addresses` | Source responds to a problem or core question | target is a problem or question |
 | `implements` | Tool provides a method | tool → method |
 | `embodies` | Source expresses an idea or position | target is an idea or position |
 | `challenges` | Source argues against the target | target is an idea or position |
@@ -53,6 +54,11 @@ other than its fields. The checker warns about the second condition.
 Needs Python 3.8+ and PyYAML.
 
     python3 tools/kg.py check
-    python3 tools/kg.py build        # writes graph.json and OVERVIEW.md
+    python3 tools/kg.py build        # writes ui/graph.js and OVERVIEW.md
     python3 tools/kg.py path pca
     python3 tools/kg.py show pca
+
+## Explorer
+
+Run `build`, then open `ui/index.html` in a browser. It loads its libraries from a CDN,
+so it needs an internet connection.

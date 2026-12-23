@@ -15,6 +15,9 @@ related_to:
 - to: falsificationism
   label: partial analogy
   why: Both put hypotheses at risk of rejection, but tests reject only probabilistically and usually target a null rather than the theory of interest.
+addresses:
+- to: knowledge-or-luck
+  why: It asks whether a pattern in data could easily have arisen by chance.
 ---
 
 Measure how surprising the data would be if a null hypothesis were true, and reject it if they are surprising enough. A p-value is not the probability that the null is true.

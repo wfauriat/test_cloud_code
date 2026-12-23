@@ -21,6 +21,9 @@ related_to:
 - to: bayesianism
   label: interpreted by
   why: The axioms are neutral; Bayesianism is another account of what the numbers mean.
+addresses:
+- to: meaning-of-uncertainty
+  why: It fixes how probabilities must behave while staying silent on what they mean.
 ---
 
 A set of outcomes, a family of events, and a measure assigning each event a probability, with total 1. Kolmogorov's axioms fix how probabilities behave without saying what they mean.

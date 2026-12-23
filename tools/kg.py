@@ -2,7 +2,7 @@
 """Validate and query the knowledge graph stored in nodes/*.md.
 
   kg.py check          validate; exit 1 on errors
-  kg.py build          validate, then write graph.json and OVERVIEW.md
+  kg.py build          validate, then write ui/graph.js and OVERVIEW.md
   kg.py path NODE      learning path to NODE (essential prerequisites, in order)
   kg.py show NODE      a node's outgoing and incoming edges
 """
@@ -14,14 +14,15 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-TYPES = {"field", "idea", "position", "concept", "result", "problem", "method", "tool"}
-CONTENT = TYPES - {"field", "tool"}
+TYPES = {"field", "question", "idea", "position", "concept", "result", "problem", "method", "tool"}
+CONTENT = TYPES - {"field", "question", "tool"}
+CROSS_CUTTING = {"field", "question"}  # entry points that need no parent field
 # edge type -> (allowed source types, allowed target types)
 EDGES = {
     "part_of": (TYPES, {"field"}),
     "requires": (CONTENT, CONTENT),
-    "specializes": (CONTENT, CONTENT),
-    "addresses": (CONTENT, {"problem"}),
+    "specializes": (CONTENT, CONTENT | {"question"}),
+    "addresses": (CONTENT, {"problem", "question"}),
     "implements": ({"tool"}, {"method"}),
     "embodies": (CONTENT, {"idea", "position"}),
     "challenges": (CONTENT, {"idea", "position"}),
@@ -137,9 +138,9 @@ def check(nodes, edges, errors):
             errors.append(f"cycle in {kind}: {' -> '.join(cycle)}")
     homed = {e["from"] for e in edges if e["type"] == "part_of"}
     for n in nodes.values():
+        if n["type"] not in CROSS_CUTTING and n["id"] not in homed:
+            errors.append(f"{n['id']}: belongs to no field")
         if n["type"] != "field":
-            if n["id"] not in homed:
-                errors.append(f"{n['id']}: belongs to no field")
             if len(neighbours[n["id"]]) < 2:
                 warnings.append(f"{n['id']}: fewer than 2 neighbours; does it deserve a node?")
     return errors, warnings
@@ -201,10 +202,16 @@ def overview(nodes, edges):
         return n
 
     for e in edges:
-        if e["type"] != "part_of" and root(e["from"]) != root(e["to"]):
+        if e["type"] != "part_of" and "question" not in (nodes[e["from"]]["type"], nodes[e["to"]]["type"]) \
+                and root(e["from"]) != root(e["to"]):
             bridges[root(e["from"]), root(e["to"])] += 1
     out += ["", "## Links between domains", "", "| From | To | Edges |", "|---|---|---|"]
     out += [f"| {link(a)} | {link(b)} | {c} |" for (a, b), c in bridges.most_common()]
+    out += ["", "## Core questions", "", "Entry points that cut across fields."]
+    for q in (n for n in nodes.values() if n["type"] == "question"):
+        out += ["", f"### {link(q['id'])}", "", q["summary"], ""]
+        out += [f"- {link(e['from'])} (`{e['type']}`): {e['why']}"
+                for e in edges if e["to"] == q["id"]]
     out += ["", "## Contents by field", "",
             "Each node appears under its primary field with its outgoing edges, for review."]
 
@@ -254,8 +261,10 @@ def main(argv):
     else:
         if argv[0] == "build":
             data = {"nodes": list(nodes.values()), "edges": edges}
-            (ROOT / "graph.json").write_text(
-                json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            # A script rather than JSON, so ui/index.html also works opened from disk.
+            (ROOT / "ui" / "graph.js").write_text(
+                "window.GRAPH = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
+                encoding="utf-8")
             (ROOT / "OVERVIEW.md").write_text(overview(nodes, edges), encoding="utf-8")
         print(f"ok: {len(nodes)} nodes, {len(edges)} edges, {len(warnings)} warnings")
         print("nodes:", dict(Counter(n["type"] for n in nodes.values())))

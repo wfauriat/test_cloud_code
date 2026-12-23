@@ -15,6 +15,9 @@ related_to:
 - to: proof
   label: cites as example
   why: Proof appears to give knowledge without observation.
+addresses:
+- to: ultimate-grounds
+  why: It rests some knowledge on reason.
 ---
 
 Some substantive knowledge comes from reason, independently of experience. Mathematics is its most persuasive example.

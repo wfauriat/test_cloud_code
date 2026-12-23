@@ -15,6 +15,9 @@ related_to:
 - to: statistical-learning
   label: kindred attitude
   why: Judging models by prediction rather than truth is a similar stance, though practitioners need not hold it about science generally.
+addresses:
+- to: truth-or-usefulness
+  why: It answers that usefulness is all we need to claim.
 ---
 
 Theories are tools for organising and predicting observations, and need not be read as true descriptions of unobservable reality.

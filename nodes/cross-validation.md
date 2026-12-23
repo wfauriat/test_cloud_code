@@ -11,6 +11,8 @@ requires:
 addresses:
 - to: generalization
   why: It detects overfitting and helps choose between models.
+- to: truth-or-usefulness
+  why: It judges a model purely by predictive performance, leaving its truth aside.
 related_to:
 - to: falsificationism
   label: partial analogy

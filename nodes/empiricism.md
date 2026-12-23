@@ -14,6 +14,9 @@ requires:
 challenges:
 - to: rationalism
   why: It denies that reason alone yields substantive knowledge of the world.
+addresses:
+- to: ultimate-grounds
+  why: It rests knowledge of the world on experience.
 ---
 
 Substantive knowledge of the world comes from experience. Its classic difficulties are mathematics, which seems independent of experience, and induction, which goes beyond it.

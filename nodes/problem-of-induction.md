@@ -14,6 +14,9 @@ requires:
 challenges:
 - to: empiricism
   why: If knowledge comes from experience, our beliefs about the unobserved need a warrant that experience alone seems not to give.
+specializes:
+- to: finite-vantage-point
+  why: 'It is the question in its most general philosophical form: why trust the observed as a guide to the unobserved?'
 ---
 
 Hume's challenge: any argument that past regularities will continue seems either to assume what it must show or to fail to support it. Inductive practice then lacks a non-circular justification.

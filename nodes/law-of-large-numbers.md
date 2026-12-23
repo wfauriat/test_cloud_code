@@ -18,6 +18,9 @@ related_to:
 - to: induction
   label: formal counterpart
   why: It licenses generalising from samples, but only once a stable random mechanism is assumed.
+addresses:
+- to: finite-vantage-point
+  why: It shows when averages of growing samples settle on the true expectation.
 ---
 
 The average of many independent, identically distributed observations converges to their expectation, when that expectation is finite. It links theoretical averages to long-run observed ones.
