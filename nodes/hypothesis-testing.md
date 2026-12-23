@@ -1,0 +1,20 @@
+---
+id: hypothesis-testing
+type: method
+title: Hypothesis Testing
+part_of:
+- statistical-inference
+requires:
+- to: sampling-distribution
+  strength: essential
+  why: Surprise is judged against the statistic's distribution under the null.
+embodies:
+- to: frequentism
+  why: It controls error rates over repeated use.
+related_to:
+- to: falsificationism
+  label: partial analogy
+  why: Both put hypotheses at risk of rejection, but tests reject only probabilistically and usually target a null rather than the theory of interest.
+---
+
+Measure how surprising the data would be if a null hypothesis were true, and reject it if they are surprising enough. A p-value is not the probability that the null is true.

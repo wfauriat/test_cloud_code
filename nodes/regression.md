@@ -1,0 +1,17 @@
+---
+id: regression
+type: problem
+title: Regression
+part_of:
+- statistical-learning
+- statistical-inference
+requires:
+- to: function
+  strength: essential
+  why: The target is a function from predictors to a typical response.
+- to: expectation
+  strength: essential
+  why: The most common target is the conditional expectation of the response.
+---
+
+Describe or predict how a response varies with other variables. It can serve prediction or explanation, and the two goals can call for different models.

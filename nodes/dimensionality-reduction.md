@@ -1,0 +1,13 @@
+---
+id: dimensionality-reduction
+type: problem
+title: Dimensionality Reduction
+part_of:
+- statistical-learning
+requires:
+- to: vector-space
+  strength: essential
+  why: Data points are treated as vectors in a high-dimensional space.
+---
+
+Represent high-dimensional data with fewer variables while keeping the structure that matters. Methods differ mainly in what they count as structure.

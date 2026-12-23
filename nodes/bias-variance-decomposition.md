@@ -1,0 +1,19 @@
+---
+id: bias-variance-decomposition
+type: result
+title: Bias–Variance Decomposition
+part_of:
+- statistical-learning
+requires:
+- to: estimator
+  strength: essential
+  why: It analyses the error of an estimated quantity.
+- to: covariance
+  strength: essential
+  why: One of its terms is a variance.
+addresses:
+- to: generalization
+  why: It identifies distinct sources of error on new data.
+---
+
+Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture.

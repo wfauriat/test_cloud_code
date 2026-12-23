@@ -1,0 +1,19 @@
+---
+id: problem-of-induction
+type: problem
+title: Problem of Induction
+part_of:
+- philosophy-of-science
+requires:
+- to: induction
+  strength: essential
+  why: It questions the justification of inductive inference.
+- to: justification
+  strength: essential
+  why: What is missing is a justification.
+challenges:
+- to: empiricism
+  why: If knowledge comes from experience, our beliefs about the unobserved need a warrant that experience alone seems not to give.
+---
+
+Hume's challenge: any argument that past regularities will continue seems either to assume what it must show or to fail to support it. Inductive practice then lacks a non-circular justification.

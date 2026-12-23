@@ -1,0 +1,19 @@
+---
+id: scientific-realism
+type: position
+title: Scientific Realism
+part_of:
+- philosophy-of-science
+requires:
+- to: truth
+  strength: essential
+  why: It claims that theories are approximately true.
+- to: evidence
+  strength: essential
+  why: It holds that evidence can support claims about unobservables.
+challenges:
+- to: instrumentalism
+  why: It argues that predictive success would be surprising if theories were not roughly true.
+---
+
+Our best scientific theories are at least approximately true, including what they say about unobservable things. The main argument is that their success would otherwise be hard to explain.
