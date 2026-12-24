@@ -9,6 +9,9 @@ requires:
 - to: requirement
   strength: essential
   why: Failure means no longer meeting a requirement.
+- to: energy
+  strength: helpful
+  why: Much physical harm comes from energy released where it was not meant to go.
 specializes:
 - to: acting-before-knowing
   why: Protection must be chosen before the failures it guards against have been observed.

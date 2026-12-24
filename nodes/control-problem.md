@@ -9,6 +9,9 @@ requires:
 - to: dynamical-system
   strength: essential
   why: What is controlled is a dynamical system.
+- to: newtons-laws
+  strength: helpful
+  why: Most systems first studied in control obey the laws of motion.
 specializes:
 - to: acting-before-knowing
   why: Inputs are chosen before all disturbances are known.

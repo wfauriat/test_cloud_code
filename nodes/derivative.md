@@ -22,6 +22,9 @@ embodies:
 influenced:
 - to: limit
   why: Calculus worked for over a century before Cauchy and others gave it a rigorous basis.
+used_in:
+- to: marginal-reasoning
+  why: 'A marginal value is a derivative: the change that one more unit brings.'
 year: 1684
 references:
 - title: 'Lecture 1: derivatives, slope, velocity and rate of change'

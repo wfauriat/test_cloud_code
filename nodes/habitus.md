@@ -4,6 +4,7 @@ type: position
 title: Habitus and Practice
 level: standard
 part_of:
+- mind-and-society
 - philosophy-of-action
 requires:
 - to: structure-and-agency

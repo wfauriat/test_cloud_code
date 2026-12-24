@@ -7,6 +7,9 @@ The purpose is to **map** how fields are organised. Learning paths are derived f
 
 ## Scope
 
+For how this map relates to other ways of ordering knowledge, see [ORDERING.md](ORDERING.md).
+
+
 The map is for grasping the core, structuring ideas, concepts and problems of each field, and
 how they connect and descend from one another. Breadth and connection matter more than depth:
 

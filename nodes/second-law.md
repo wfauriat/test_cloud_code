@@ -21,6 +21,9 @@ addresses:
 embodies:
 - to: stability
   why: Isolated systems tend to an equilibrium of maximum entropy.
+limits:
+- to: design-problem
+  why: No design, however clever, can turn heat completely into work in a repeating cycle.
 references:
 - title: Thermodynamic Asymmetry in Time
   authors: Craig Callender, Stanford Encyclopedia of Philosophy

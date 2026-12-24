@@ -15,6 +15,9 @@ requires:
 - to: integral
   strength: essential
   why: One term uses the accumulated error.
+- to: harmonic-oscillator
+  strength: helpful
+  why: A controlled system often responds like a damped oscillator, overshooting before it settles.
 addresses:
 - to: control-problem
   why: It drives the error towards zero.

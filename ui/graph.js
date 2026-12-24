@@ -1336,7 +1336,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 3
+   "dependents": 5
   },
   {
    "id": "control-dilemma",
@@ -1590,7 +1590,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 24
+   "dependents": 26
   },
   {
    "id": "decision-theory",
@@ -1700,7 +1700,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 38
+   "dependents": 39
   },
   {
    "id": "design-optimization",
@@ -1940,6 +1940,22 @@ window.GRAPH = {
    "dependents": 6
   },
   {
+   "id": "economics",
+   "type": "field",
+   "title": "Economics",
+   "level": null,
+   "year": null,
+   "key_nodes": [
+    "opportunity-cost",
+    "marginal-reasoning",
+    "market-coordination",
+    "market-failure",
+    "information-asymmetry"
+   ],
+   "summary": "The study of how people choose when means are limited, and of what results when many do so together. Covered here through its ways of reasoning, not its account of the economy.",
+   "references": []
+  },
+  {
    "id": "eigenvalues",
    "type": "concept",
    "title": "Eigenvalues and Eigenvectors",
@@ -1976,7 +1992,7 @@ window.GRAPH = {
    "summary": "How solids deform under load and spring back. For small deformations, stress is proportional to strain, which is the basis of most structural calculations.",
    "references": [],
    "depth": 5,
-   "dependents": 0
+   "dependents": 1
   },
   {
    "id": "electromagnetism",
@@ -2738,7 +2754,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 143
+   "dependents": 146
   },
   {
    "id": "functionalism",
@@ -2988,6 +3004,26 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "heuristics-and-biases",
+   "type": "result",
+   "title": "Heuristics and Biases",
+   "level": "standard",
+   "year": 1974,
+   "key_nodes": [],
+   "summary": "People judge and choose by mental shortcuts that usually work, but lead to regular and predictable errors: they give too much weight to what comes easily to mind, and fear losses more than they value equal gains. How serious these errors are outside the laboratory is debated.",
+   "references": [
+    {
+     "title": "Bounded Rationality",
+     "authors": "Gregory Wheeler, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/bounded-rationality/",
+     "covers": "Covers prospect theory, heuristics and the dispute over biases.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "hierarchy",
    "type": "idea",
    "title": "Nested Levels",
@@ -3118,6 +3154,18 @@ window.GRAPH = {
    "references": [],
    "depth": 0,
    "dependents": 5
+  },
+  {
+   "id": "information-asymmetry",
+   "type": "problem",
+   "title": "Hidden Information",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "One side of a relation knows more than the other: a seller about a used car, an employee about their own effort. How can one get good results from someone whose knowledge or actions one cannot see?",
+   "references": [],
+   "depth": 4,
+   "dependents": 0
   },
   {
    "id": "information-theory",
@@ -3619,6 +3667,26 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "learning-by-reinforcement",
+   "type": "concept",
+   "title": "Learning by Reinforcement",
+   "level": "standard",
+   "year": 1911,
+   "key_nodes": [],
+   "summary": "Behaviour followed by reward becomes more frequent. For behaviourists such as Thorndike and Skinner this explained most of what people and animals do, with no need to appeal to inner states. Its limits, notably over language, helped to bring the mind back into psychology.",
+   "references": [
+    {
+     "title": "Behaviorism",
+     "authors": "George Graham, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/behaviorism/",
+     "covers": "Covers Pavlov, Thorndike, Watson and Skinner, and why behaviourism declined.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "least-action",
    "type": "idea",
    "title": "Principle of Least Action",
@@ -3679,7 +3747,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 82
+   "dependents": 83
   },
   {
    "id": "linear-algebra",
@@ -3879,6 +3947,73 @@ window.GRAPH = {
    "summary": "Everett's view that the state never collapses: every result occurs, each in its own branch of the universe. It keeps the equations simple, but must explain what probability then means.",
    "references": [],
    "depth": 7,
+   "dependents": 0
+  },
+  {
+   "id": "marginal-reasoning",
+   "type": "idea",
+   "title": "Thinking at the Margin",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Decide by the effect of a little more or a little less, not by totals or averages. It explains why water, though vital, is cheap where it is plentiful: what counts is the value of the next glass.",
+   "references": [
+    {
+     "title": "Philosophy of Economics",
+     "authors": "Daniel M. Hausman, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/economics/",
+     "covers": "Covers the marginalist revolution and marginal utility.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
+   "id": "market-coordination",
+   "type": "idea",
+   "title": "Coordination by Prices",
+   "level": "core",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Many people pursuing their own aims can produce an order that none of them planned. Adam Smith's \"invisible hand\" is the classic image. Hayek added that prices gather knowledge scattered among many people, which no planner could collect.",
+   "references": [
+    {
+     "title": "Adam Smith’s Moral and Political Philosophy",
+     "authors": "Samuel Fleischacker, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/smith-moral-political/",
+     "covers": "Covers the invisible hand and the assumptions it needs.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Markets",
+     "authors": "Lisa Herzog, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/markets/",
+     "covers": "Covers prices as carriers of dispersed information, after Hayek.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 1
+  },
+  {
+   "id": "market-failure",
+   "type": "problem",
+   "title": "Externalities and Public Goods",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Prices mislead when an act affects others who have no say in it, as with pollution, or when people cannot be kept from enjoying what they did not pay for, as with clean air. Each person's sensible choice then leads to a result that is bad for all.",
+   "references": [
+    {
+     "title": "Public Goods",
+     "authors": "Julian Reiss, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/public-goods/",
+     "covers": "Covers non-rivalry, non-excludability and free riding.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 1,
    "dependents": 0
   },
   {
@@ -4196,6 +4331,41 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "mind-and-society",
+   "type": "field",
+   "title": "Mind and Society",
+   "level": null,
+   "year": null,
+   "key_nodes": [
+    "psychology",
+    "economics",
+    "structure-and-agency",
+    "habitus"
+   ],
+   "summary": "How people perceive, learn and decide, and how their actions combine into markets, institutions and customs. Only a few structuring ideas are given, chosen for their links with the rest of the map.",
+   "references": []
+  },
+  {
+   "id": "mind-as-computation",
+   "type": "position",
+   "title": "Mind as Information Processing",
+   "level": "core",
+   "year": 1956,
+   "key_nodes": [],
+   "summary": "Thinking consists of operations on representations, much as a program works on data. This idea founded cognitive science in the 1950s. Critics reply that it neglects the body, the emotions and the situation in which thinking takes place.",
+   "references": [
+    {
+     "title": "Cognitive Science",
+     "authors": "Paul Thagard, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/cognitive-science/",
+     "covers": "Covers thinking as computation on representations, and the main challenges.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "mind-body-problem",
    "type": "problem",
    "title": "Mind–Body Problem",
@@ -4409,7 +4579,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 6
+   "dependents": 7
   },
   {
    "id": "no-free-lunch",
@@ -4557,6 +4727,26 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "opportunity-cost",
+   "type": "concept",
+   "title": "Scarcity and Opportunity Cost",
+   "level": "core",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Means are limited and can be used in different ways, so choosing one thing is giving up another. The real cost of anything is the best alternative forgone, whether or not money changes hands.",
+   "references": [
+    {
+     "title": "Philosophy of Economics",
+     "authors": "Daniel M. Hausman, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/economics/",
+     "covers": "Covers Robbins's definition of economics by scarce means with alternative uses.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 4,
+   "dependents": 0
+  },
+  {
    "id": "optimal-control",
    "type": "method",
    "title": "Optimal Control",
@@ -4668,6 +4858,26 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "perception-as-inference",
+   "type": "position",
+   "title": "Perception as Inference",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "What we see is not a copy of what reaches the eye, but the brain's best guess at its causes. Helmholtz spoke of unconscious inferences; recent models describe them as Bayesian. Illusions show the guessing at work.",
+   "references": [
+    {
+     "title": "Hermann von Helmholtz",
+     "authors": "Lydia Patton, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/hermann-helmholtz/",
+     "covers": "Covers Helmholtz's unconscious inferences, not the Bayesian models.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "phase-transition",
    "type": "concept",
    "title": "Phase Transition",
@@ -4690,7 +4900,6 @@ window.GRAPH = {
     "reasons-or-causes",
     "weakness-of-will",
     "structure-and-agency",
-    "habitus",
     "free-will",
     "compatibilism",
     "conatus"
@@ -4832,7 +5041,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 8
+   "dependents": 10
   },
   {
    "id": "physics",
@@ -4970,7 +5179,7 @@ window.GRAPH = {
    "summary": "A ranking of outcomes or options by a decision maker. It is usually called rational when it is complete and transitive, conditions that real choices do not always meet.",
    "references": [],
    "depth": 3,
-   "dependents": 12
+   "dependents": 13
   },
   {
    "id": "prime-numbers",
@@ -5172,6 +5381,21 @@ window.GRAPH = {
    "references": [],
    "depth": 2,
    "dependents": 0
+  },
+  {
+   "id": "psychology",
+   "type": "field",
+   "title": "Psychology",
+   "level": null,
+   "year": null,
+   "key_nodes": [
+    "learning-by-reinforcement",
+    "mind-as-computation",
+    "perception-as-inference",
+    "heuristics-and-biases"
+   ],
+   "summary": "The scientific study of mind and behaviour. Covered here through the ideas that changed how the mind is conceived.",
+   "references": []
   },
   {
    "id": "public-key-cryptography",
@@ -5377,7 +5601,7 @@ window.GRAPH = {
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "references": [],
    "depth": 1,
-   "dependents": 86
+   "dependents": 87
   },
   {
    "id": "reasons-or-causes",
@@ -5535,7 +5759,7 @@ window.GRAPH = {
    "summary": "A specification of which elements stand in a certain connection, given as a set of pairs. Orders rank things, and equivalence relations group things that count as the same for some purpose.",
    "references": [],
    "depth": 1,
-   "dependents": 15
+   "dependents": 16
   },
   {
    "id": "relational-model",
@@ -5745,7 +5969,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Design for a load larger than the one expected, by a fixed ratio. It is simple and proven in practice, but it covers uncertainty without saying how much uncertainty there is.",
    "references": [],
-   "depth": 1,
+   "depth": 6,
    "dependents": 0
   },
   {
@@ -5903,7 +6127,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 184
+   "dependents": 187
   },
   {
    "id": "shaping-or-shaped",
@@ -6297,13 +6521,13 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 2
+   "dependents": 3
   },
   {
    "id": "structure-and-agency",
    "type": "problem",
    "title": "Structure and Agency",
-   "level": "standard",
+   "level": "core",
    "year": 1922,
    "key_nodes": [],
    "summary": "Do individuals make society, or does society make individuals? Weber began from action that has a meaning for the person who acts; Durkheim from social facts that weigh on everyone. Yet institutions exist only as long as people keep acting them out, and people act only within institutions they did not choose.",
@@ -6965,7 +7189,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 37
+   "dependents": 38
   },
   {
    "id": "verification-and-validation",
@@ -8103,6 +8327,12 @@ window.GRAPH = {
   },
   {
    "from": "bounded-rationality",
+   "type": "influenced",
+   "to": "heuristics-and-biases",
+   "why": "Simon showed that people must simplify; Kahneman and Tversky studied how they do, and what errors result."
+  },
+  {
+   "from": "bounded-rationality",
    "type": "related_to",
    "to": "tractability",
    "label": "same constraint",
@@ -9229,6 +9459,13 @@ window.GRAPH = {
   },
   {
    "from": "control-problem",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "helpful",
+   "why": "Most systems first studied in control obey the laws of motion."
+  },
+  {
+   "from": "control-problem",
    "type": "specializes",
    "to": "acting-before-knowing",
    "why": "Inputs are chosen before all disturbances are known."
@@ -9684,6 +9921,12 @@ window.GRAPH = {
    "type": "embodies",
    "to": "local-to-global",
    "why": "It captures the behaviour of a function near one point."
+  },
+  {
+   "from": "derivative",
+   "type": "used_in",
+   "to": "marginal-reasoning",
+   "why": "A marginal value is a derivative: the change that one more unit brings."
   },
   {
    "from": "derivative",
@@ -10208,6 +10451,12 @@ window.GRAPH = {
    "why": "In continuous time the rule is a differential equation."
   },
   {
+   "from": "economics",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
+  },
+  {
    "from": "eigenvalues",
    "type": "part_of",
    "to": "linear-algebra",
@@ -10283,12 +10532,6 @@ window.GRAPH = {
    "type": "embodies",
    "to": "linearity",
    "why": "Hooke's law is a proportionality."
-  },
-  {
-   "from": "elasticity",
-   "type": "used_in",
-   "to": "safety-factor",
-   "why": "Calculated stresses are compared with the strength of the material."
   },
   {
    "from": "elasticity",
@@ -10440,6 +10683,12 @@ window.GRAPH = {
    "why": "Its conservation is among the best-tested principles of physics."
   },
   {
+   "from": "energy",
+   "type": "used_in",
+   "to": "design-problem",
+   "why": "An energy balance is often the first check that a design is possible at all."
+  },
+  {
    "from": "enframing",
    "type": "part_of",
    "to": "philosophy-of-technics",
@@ -10573,6 +10822,12 @@ window.GRAPH = {
    "type": "influenced",
    "to": "language-model",
    "why": "Shannon estimated the entropy of English by predicting its next letter."
+  },
+  {
+   "from": "entropy",
+   "type": "influenced",
+   "to": "mind-as-computation",
+   "why": "Psychologists of the 1950s borrowed from information theory to measure what the mind can handle."
   },
   {
    "from": "entropy",
@@ -10970,6 +11225,13 @@ window.GRAPH = {
   },
   {
    "from": "failure-prevention",
+   "type": "requires",
+   "to": "energy",
+   "strength": "helpful",
+   "why": "Much physical harm comes from energy released where it was not meant to go."
+  },
+  {
+   "from": "failure-prevention",
    "type": "specializes",
    "to": "acting-before-knowing",
    "why": "Protection must be chosen before the failures it guards against have been observed."
@@ -11154,6 +11416,13 @@ window.GRAPH = {
    "to": "linear-system",
    "strength": "essential",
    "why": "Assembly ends in a large linear system to be solved."
+  },
+  {
+   "from": "finite-element-method",
+   "type": "requires",
+   "to": "continuum",
+   "strength": "essential",
+   "why": "It computes fields over matter treated as continuous."
   },
   {
    "from": "finite-element-method",
@@ -11867,8 +12136,14 @@ window.GRAPH = {
   {
    "from": "habitus",
    "type": "part_of",
-   "to": "philosophy-of-action",
+   "to": "mind-and-society",
    "primary": true
+  },
+  {
+   "from": "habitus",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": false
   },
   {
    "from": "habitus",
@@ -11971,6 +12246,38 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "bounded-rationality",
    "why": "Both settle for good enough because the best is too expensive to find."
+  },
+  {
+   "from": "heuristics-and-biases",
+   "type": "part_of",
+   "to": "psychology",
+   "primary": true
+  },
+  {
+   "from": "heuristics-and-biases",
+   "type": "part_of",
+   "to": "rational-choice",
+   "primary": false
+  },
+  {
+   "from": "heuristics-and-biases",
+   "type": "requires",
+   "to": "bounded-rationality",
+   "strength": "helpful",
+   "why": "Shortcuts are what limited minds use."
+  },
+  {
+   "from": "heuristics-and-biases",
+   "type": "challenges",
+   "to": "expected-utility-theory",
+   "why": "The departures from the theory are systematic, not random."
+  },
+  {
+   "from": "heuristics-and-biases",
+   "type": "related_to",
+   "to": "heuristic",
+   "label": "human counterpart of",
+   "why": "Both give up the best answer for a quick one."
   },
   {
    "from": "hierarchy",
@@ -12171,6 +12478,44 @@ window.GRAPH = {
    "type": "embodies",
    "to": "invariance",
    "why": "It is the first principle of relativity, due to Galileo."
+  },
+  {
+   "from": "information-asymmetry",
+   "type": "part_of",
+   "to": "economics",
+   "primary": true
+  },
+  {
+   "from": "information-asymmetry",
+   "type": "part_of",
+   "to": "collective-choice",
+   "primary": false
+  },
+  {
+   "from": "information-asymmetry",
+   "type": "requires",
+   "to": "strategic-interaction",
+   "strength": "essential",
+   "why": "Each side acts on what it expects of the other."
+  },
+  {
+   "from": "information-asymmetry",
+   "type": "limits",
+   "to": "market-coordination",
+   "why": "Prices cannot reflect what one side conceals, and trade may break down."
+  },
+  {
+   "from": "information-asymmetry",
+   "type": "analogous_to",
+   "to": "alignment-problem",
+   "why": "Both ask how to make an agent pursue one's aims when its actions cannot be fully checked or specified."
+  },
+  {
+   "from": "information-asymmetry",
+   "type": "related_to",
+   "to": "value-of-information",
+   "label": "makes costly",
+   "why": "What would help one side to decide is held by the other."
   },
   {
    "from": "information-theory",
@@ -13136,6 +13481,37 @@ window.GRAPH = {
    "why": "Real numbers in a program behave as expected until rounding becomes visible."
   },
   {
+   "from": "learning-by-reinforcement",
+   "type": "part_of",
+   "to": "psychology",
+   "primary": true
+  },
+  {
+   "from": "learning-by-reinforcement",
+   "type": "embodies",
+   "to": "feedback",
+   "why": "Consequences of past acts change future ones."
+  },
+  {
+   "from": "learning-by-reinforcement",
+   "type": "influenced",
+   "to": "reinforcement-learning",
+   "why": "The computer method took its name and its first idea from animal learning."
+  },
+  {
+   "from": "learning-by-reinforcement",
+   "type": "analogous_to",
+   "to": "evolution",
+   "why": "Both keep what succeeded among varied trials, as Skinner himself stressed."
+  },
+  {
+   "from": "learning-by-reinforcement",
+   "type": "related_to",
+   "to": "mind-as-computation",
+   "label": "displaced by",
+   "why": "From the 1950s, psychologists again explained behaviour by what goes on inside."
+  },
+  {
    "from": "least-action",
    "type": "part_of",
    "to": "classical-mechanics",
@@ -13516,6 +13892,109 @@ window.GRAPH = {
    "to": "parsimony",
    "label": "contested application of",
    "why": "It has fewer laws but far more universe, so which kind of simplicity counts?"
+  },
+  {
+   "from": "marginal-reasoning",
+   "type": "part_of",
+   "to": "economics",
+   "primary": true
+  },
+  {
+   "from": "marginal-reasoning",
+   "type": "addresses",
+   "to": "competing-aims",
+   "why": "A balance is best when shifting a little from one aim to another no longer helps."
+  },
+  {
+   "from": "marginal-reasoning",
+   "type": "related_to",
+   "to": "optimization",
+   "label": "condition for",
+   "why": "At an optimum inside the allowed range, a small change brings no gain."
+  },
+  {
+   "from": "marginal-reasoning",
+   "type": "related_to",
+   "to": "risk-aversion",
+   "label": "same shape as",
+   "why": "Each extra unit adds less, as in a concave utility function."
+  },
+  {
+   "from": "market-coordination",
+   "type": "part_of",
+   "to": "economics",
+   "primary": true
+  },
+  {
+   "from": "market-coordination",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It answers without a designer: let local decisions respond to shared signals."
+  },
+  {
+   "from": "market-coordination",
+   "type": "embodies",
+   "to": "emergence",
+   "why": "The overall allocation is no one's intention."
+  },
+  {
+   "from": "market-coordination",
+   "type": "related_to",
+   "to": "feedback",
+   "label": "works by",
+   "why": "A shortage raises the price, which calls forth supply and dampens demand."
+  },
+  {
+   "from": "market-coordination",
+   "type": "related_to",
+   "to": "self-organisation",
+   "label": "social case of",
+   "why": "Order arises from local interactions with no central control."
+  },
+  {
+   "from": "market-coordination",
+   "type": "related_to",
+   "to": "stability",
+   "label": "assumes",
+   "why": "Economists describe its result as an equilibrium, though reaching it is not guaranteed."
+  },
+  {
+   "from": "market-failure",
+   "type": "part_of",
+   "to": "economics",
+   "primary": true
+  },
+  {
+   "from": "market-failure",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": false
+  },
+  {
+   "from": "market-failure",
+   "type": "requires",
+   "to": "market-coordination",
+   "strength": "essential",
+   "why": "It marks where this kind of coordination breaks down."
+  },
+  {
+   "from": "market-failure",
+   "type": "specializes",
+   "to": "strategic-interaction",
+   "why": "The outcome depends on what everyone else does."
+  },
+  {
+   "from": "market-failure",
+   "type": "limits",
+   "to": "market-coordination",
+   "why": "Some costs and benefits never appear in prices."
+  },
+  {
+   "from": "market-failure",
+   "type": "related_to",
+   "to": "prisoners-dilemma",
+   "label": "has the structure of",
+   "why": "All would gain by contributing, yet each gains by leaving it to others."
   },
   {
    "from": "markov-chain",
@@ -13982,6 +14461,44 @@ window.GRAPH = {
    "to": "limit",
    "label": "general setting for",
    "why": "Limits and continuity can be defined wherever there is a distance."
+  },
+  {
+   "from": "mind-as-computation",
+   "type": "part_of",
+   "to": "psychology",
+   "primary": true
+  },
+  {
+   "from": "mind-as-computation",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": false
+  },
+  {
+   "from": "mind-as-computation",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "helpful",
+   "why": "Mental processes are described as procedures."
+  },
+  {
+   "from": "mind-as-computation",
+   "type": "addresses",
+   "to": "mind-body-problem",
+   "why": "It answers that the mind is to the brain roughly as a computation is to a machine."
+  },
+  {
+   "from": "mind-as-computation",
+   "type": "supports",
+   "to": "functionalism",
+   "why": "It gives a scientific use to the claim that mental states are defined by what they do."
+  },
+  {
+   "from": "mind-as-computation",
+   "type": "related_to",
+   "to": "symbolic-ai",
+   "label": "grew up with",
+   "why": "Early artificial intelligence and cognitive psychology shared people, models and meetings."
   },
   {
    "from": "mind-body-problem",
@@ -14670,6 +15187,13 @@ window.GRAPH = {
   },
   {
    "from": "numerical-simulation",
+   "type": "requires",
+   "to": "conservation",
+   "strength": "helpful",
+   "why": "Many schemes are built, and checked, by whether they conserve mass and energy."
+  },
+  {
+   "from": "numerical-simulation",
    "type": "addresses",
    "to": "tractability",
    "why": "It replaces unavailable exact solutions with computed ones."
@@ -14744,6 +15268,31 @@ window.GRAPH = {
    "to": "layered-architecture",
    "label": "a layer in",
    "why": "It stands between the hardware and the applications."
+  },
+  {
+   "from": "opportunity-cost",
+   "type": "part_of",
+   "to": "economics",
+   "primary": true
+  },
+  {
+   "from": "opportunity-cost",
+   "type": "requires",
+   "to": "preference",
+   "strength": "essential",
+   "why": "The best alternative is the one ranked next."
+  },
+  {
+   "from": "opportunity-cost",
+   "type": "addresses",
+   "to": "competing-aims",
+   "why": "It makes visible what each aim costs the others."
+  },
+  {
+   "from": "opportunity-cost",
+   "type": "embodies",
+   "to": "trade-off",
+   "why": "Every use of a scarce means excludes another."
   },
   {
    "from": "optimal-control",
@@ -15026,6 +15575,44 @@ window.GRAPH = {
    "why": "With linear layers and squared error, an optimal autoencoder spans the same subspace as PCA, though not necessarily along the same axes."
   },
   {
+   "from": "perception-as-inference",
+   "type": "part_of",
+   "to": "psychology",
+   "primary": true
+  },
+  {
+   "from": "perception-as-inference",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": false
+  },
+  {
+   "from": "perception-as-inference",
+   "type": "requires",
+   "to": "evidence",
+   "strength": "helpful",
+   "why": "Sensations serve as evidence for what is there."
+  },
+  {
+   "from": "perception-as-inference",
+   "type": "addresses",
+   "to": "finite-vantage-point",
+   "why": "It answers that even seeing goes beyond what is given."
+  },
+  {
+   "from": "perception-as-inference",
+   "type": "analogous_to",
+   "to": "bayesian-inference",
+   "why": "Expectation and sensation are combined as a prior and a likelihood would be."
+  },
+  {
+   "from": "perception-as-inference",
+   "type": "related_to",
+   "to": "kalman-filter",
+   "label": "resembles",
+   "why": "Both correct a prediction with noisy measurements."
+  },
+  {
    "from": "phase-transition",
    "type": "part_of",
    "to": "thermal-physics",
@@ -15174,6 +15761,13 @@ window.GRAPH = {
    "to": "integral",
    "strength": "essential",
    "why": "One term uses the accumulated error."
+  },
+  {
+   "from": "pid-control",
+   "type": "requires",
+   "to": "harmonic-oscillator",
+   "strength": "helpful",
+   "why": "A controlled system often responds like a damped oscillator, overshooting before it settles."
   },
   {
    "from": "pid-control",
@@ -15691,6 +16285,12 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "falsificationism",
    "why": "A prototype exposes a design idea to possible failure, though the aim is a working artefact, not a true theory."
+  },
+  {
+   "from": "psychology",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
   },
   {
    "from": "public-key-cryptography",
@@ -16619,6 +17219,13 @@ window.GRAPH = {
   },
   {
    "from": "safety-factor",
+   "type": "requires",
+   "to": "elasticity",
+   "strength": "essential",
+   "why": "The margin is set between the stress calculated in the part and the stress its material can bear."
+  },
+  {
+   "from": "safety-factor",
    "type": "addresses",
    "to": "failure-prevention",
    "why": "The margin absorbs unknown loads, materials and modelling errors."
@@ -16823,6 +17430,12 @@ window.GRAPH = {
    "type": "embodies",
    "to": "stability",
    "why": "Isolated systems tend to an equilibrium of maximum entropy."
+  },
+  {
+   "from": "second-law",
+   "type": "limits",
+   "to": "design-problem",
+   "why": "No design, however clever, can turn heat completely into work in a repeating cycle."
   },
   {
    "from": "security",
@@ -17415,8 +18028,14 @@ window.GRAPH = {
   {
    "from": "structure-and-agency",
    "type": "part_of",
-   "to": "philosophy-of-action",
+   "to": "mind-and-society",
    "primary": true
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": false
   },
   {
    "from": "structure-and-agency",
@@ -18092,6 +18711,12 @@ window.GRAPH = {
    "type": "influenced",
    "to": "computational-complexity",
    "why": "Time and memory were first measured as steps and tape of this machine."
+  },
+  {
+   "from": "turing-machine",
+   "type": "influenced",
+   "to": "mind-as-computation",
+   "why": "It showed how a purely mechanical process can carry out reasoning."
   },
   {
    "from": "type-system",

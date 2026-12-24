@@ -2,8 +2,9 @@
 id: structure-and-agency
 type: problem
 title: Structure and Agency
-level: standard
+level: core
 part_of:
+- mind-and-society
 - philosophy-of-action
 - political-philosophy
 requires:

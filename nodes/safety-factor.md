@@ -10,6 +10,9 @@ requires:
 - to: requirement
   strength: essential
   why: It adds a margin to a required capacity.
+- to: elasticity
+  strength: essential
+  why: The margin is set between the stress calculated in the part and the stress its material can bear.
 addresses:
 - to: failure-prevention
   why: The margin absorbs unknown loads, materials and modelling errors.

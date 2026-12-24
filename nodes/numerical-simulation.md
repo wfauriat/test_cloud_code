@@ -12,6 +12,9 @@ requires:
 - to: differential-equation
   strength: essential
   why: Many engineering simulations solve differential equations.
+- to: conservation
+  strength: helpful
+  why: Many schemes are built, and checked, by whether they conserve mass and energy.
 embodies:
 - to: approximation
   why: Continuous equations are replaced by finite computations.

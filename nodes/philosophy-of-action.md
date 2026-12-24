@@ -9,7 +9,6 @@ key_nodes:
 - reasons-or-causes
 - weakness-of-will
 - structure-and-agency
-- habitus
 - free-will
 - compatibilism
 - conatus

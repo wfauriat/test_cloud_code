@@ -13,6 +13,9 @@ requires:
 embodies:
 - to: conservation
   why: Its conservation is among the best-tested principles of physics.
+used_in:
+- to: design-problem
+  why: An energy balance is often the first check that a design is possible at all.
 references:
 - title: The Equivalence of Mass and Energy
   authors: Francisco Fernflores, Stanford Encyclopedia of Philosophy

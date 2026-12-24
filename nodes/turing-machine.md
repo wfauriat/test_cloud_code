@@ -24,6 +24,8 @@ influenced:
   why: If all calculation can be mechanised, the next question was whether thinking can.
 - to: computational-complexity
   why: Time and memory were first measured as steps and tape of this machine.
+- to: mind-as-computation
+  why: It showed how a purely mechanical process can carry out reasoning.
 year: 1936
 references:
 - title: Turing Machines

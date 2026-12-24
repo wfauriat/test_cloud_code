@@ -21,6 +21,9 @@ related_to:
 - to: tractability
   label: same constraint
   why: Both begin from the fact that exact solutions are often out of reach.
+influenced:
+- to: heuristics-and-biases
+  why: Simon showed that people must simplify; Kahneman and Tversky studied how they do, and what errors result.
 year: 1955
 ---
 

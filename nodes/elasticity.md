@@ -19,8 +19,6 @@ embodies:
 - to: linearity
   why: Hooke's law is a proportionality.
 used_in:
-- to: safety-factor
-  why: Calculated stresses are compared with the strength of the material.
 - to: finite-element-method
   why: The method was developed largely to calculate how structures deform.
 ---

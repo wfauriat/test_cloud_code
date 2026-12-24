@@ -21,6 +21,9 @@ requires:
 - to: linear-system
   strength: essential
   why: Assembly ends in a large linear system to be solved.
+- to: continuum
+  strength: essential
+  why: It computes fields over matter treated as continuous.
 specializes:
 - to: numerical-simulation
   why: It is one of the main ways to discretise the equations of a model.
