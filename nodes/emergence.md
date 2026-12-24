@@ -1,0 +1,17 @@
+---
+id: emergence
+type: idea
+title: Emergence
+part_of:
+- systems-and-complexity
+- philosophy-of-science
+addresses:
+- to: why-things-happen
+  why: It points to interactions, and not only to components, as what needs explaining.
+related_to:
+- to: near-decomposability
+  label: flourishes without
+  why: Where interactions between parts are strong, the parts studied alone reveal little about the whole.
+---
+
+A whole shows orderly behaviour that none of its parts has and that is not evident from them: flocks, traffic jams, temperature. Whether such behaviour is only hard to deduce, or truly not deducible, divides the weak and strong versions of the idea.

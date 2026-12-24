@@ -17,6 +17,9 @@ related_to:
 - to: feedback
   label: relies on
   why: TCP adjusts its sending rate according to signs of congestion.
+specializes:
+- to: layered-architecture
+  why: The internet protocols are a standard example of a layered design.
 ---
 
 Agreed rules for exchanging messages between machines. The internet stacks them in layers, each relying only on the one below, so that a new application does not require a new network.

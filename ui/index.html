@@ -90,7 +90,7 @@ const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['spe
 // Which connections each view starts with.
 const PRESET = {prereq: ['requires'], map: [], near: Object.keys(ET), all: Object.keys(ET).filter(t => t !== 'part_of')};
 
-const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['computer-science'], picked: false, level: 'field', inside: '', min: 3, pair: null, hops: 1, hideN: [], hideD: [], showE: ['requires'], dir: 'TB', trail: ['pca']};
+const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['mathematics'], picked: false, level: 'field', inside: '', min: 3, pair: null, hops: 1, hideN: [], hideD: [], showE: ['requires'], dir: 'TB', trail: ['pca']};
 let cy = null, split = 64;
 
 const parent = id => out[id].find(e => e.primary)?.to;
@@ -195,7 +195,7 @@ function draw() {
   cy.on('tap', 'node', ev => {
     const id = ev.target.id();
     if (S.view === 'all' && S.level === 'domain') { S.level = 'field'; S.inside = ''; S.sel = id; S.picked = true; S.pair = null; S.trail = [...S.trail, id].slice(-30); refresh(); }
-    else go(id);
+    else go(id, false, true);
   });
   cy.on('tap', '.bundle', ev => { S.pair = ev.target.id().split('|'); side(); save(); });
   cy.on('dbltap', 'node', ev => { if (S.view === 'map') toggle(ev.target.id()); });
@@ -270,8 +270,8 @@ function spread(fixed) { // push overlapping boxes apart
 function fit() { cy.fit(undefined, 24); if (cy.zoom() > 1.15) { cy.zoom(1.15); cy.center(); } }
 function mark() {
   cy.elements().removeClass('sel dim hot');
-  if (S.view === 'all' && S.level === 'field' && !S.inside && S.picked && N[S.sel].type === 'field' && !cy.$id(S.sel).length) { // a field with subfields: light them up
-    const sub = cy.nodes().filter(n => chain(n.id()).includes(S.sel)); if (sub.length) { cy.elements().not(sub.union(sub.connectedEdges()).union(sub.neighborhood())).addClass('dim'); sub.addClass('sel'); } return;
+  if (S.view === 'all' && S.level === 'field' && !S.inside && S.picked && N[S.sel].type === 'field' && (!parent(S.sel) || !cy.$id(S.sel).length)) { // a field with subfields: light them up
+    const sub = cy.nodes().filter(n => within(n.id(), S.sel)); if (sub.length) { cy.elements().not(sub.union(sub.connectedEdges()).union(sub.neighborhood())).addClass('dim'); sub.addClass('sel'); } return;
   }
   const s = cy.$id(S.sel); if (!s.length || (S.view === 'all' && !S.picked)) return;
   s.addClass('sel');
@@ -290,13 +290,13 @@ function note() {
     S.view === 'all' && S.level === 'field' ? (S.inside ? 'Other fields stay closed around this one. Click one to open it, or a line to list its links.' : `Thicker lines mean more links. Click a field to open it, or a line to list its links.${cut ? ` ${cut} weaker pairs hidden.` : ''}`) : `${ids.size} nodes, ${es.length} connections.${cut ? ` ${cut} nodes without a visible connection are left out.` : ''} Click a node to isolate its links.`;
 }
 
-function go(id, quiet) {
+function go(id, quiet, tapped) { // tapped: clicked on the graph itself
   if (!N[id]) return;
   S.sel = id; S.picked = true; if (!quiet && S.trail.at(-1) !== id) S.trail = [...S.trail, id].slice(-30);
   S.pair = null;
   if (S.view === 'all' && S.level === 'domain' && !DOM[id]) S.level = 'field';
   if (S.view === 'all' && S.level === 'field' && !(cy.$id(id).length && N[id].type !== 'field')) {
-    const f = N[id].type === 'question' ? S.inside : group(id); S.inside = f && members(f).length ? f : ''; controls(); draw();
+    const f = N[id].type === 'question' ? S.inside : group(id); S.inside = f && members(f).length && (parent(f) || tapped) ? f : ''; controls(); draw();
   } else if (S.view === 'near') draw(); else mark();
   if (S.view !== 'near' && cy.$id(id).length) { const b = cy.$id(id).renderedBoundingBox(); if (b.x1 < 0 || b.y1 < 0 || b.x2 > cy.width() || b.y2 > cy.height()) cy.center(cy.$id(id)); }
   side(); save();
@@ -361,7 +361,7 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.go) go(d.go);
   else if (d.view) setView(d.view);
-  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['computer-science'] : roots().slice(0, 2); refresh(); }
+  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['mathematics'] : roots().slice(0, 2); refresh(); }
   else if (d.level) { S.level = d.level; S.inside = ''; S.picked = false; S.pair = null; refresh(); }
   else if ('shut' in d) { S.inside = ''; S.pair = null; refresh(); }
   else if (d.pair) { S.pair = d.pair.split('|'); side(); save(); }

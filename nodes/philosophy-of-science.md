@@ -15,6 +15,8 @@ key_nodes:
 - kuhn-paradigms
 - underdetermination
 - scientific-explanation
+- reductionism
+- emergentism
 - scientific-realism
 - instrumentalism
 ---

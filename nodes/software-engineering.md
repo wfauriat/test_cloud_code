@@ -8,6 +8,9 @@ part_of:
 key_nodes:
 - programming-language
 - abstraction
+- information-hiding
+- layered-architecture
+- essential-complexity
 - type-system
 - compiler
 - program-correctness

@@ -18,6 +18,9 @@ related_to:
 - to: statistical-model
   label: counterpart
   why: One usually starts from mechanisms, the other from patterns in data; many models combine both.
+addresses:
+- to: managing-complexity
+  why: It keeps only what matters for a purpose.
 ---
 
 A simplified description of a system in mathematical terms, built for a purpose. What it leaves out matters as much as what it includes.

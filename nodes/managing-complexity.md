@@ -1,7 +1,7 @@
 ---
 id: managing-complexity
 type: question
-title: How Do We Build What No One Can Fully Grasp?
+title: How to Manage Complexity?
 ---
 
-Large systems contain more detail than any person can hold in mind. They can still be built, understood and changed if that detail is organised well. The question is how to divide, hide and layer it, and what goes wrong when this fails.
+Large systems contain more detail than anyone can hold in mind, yet they can be built, understood and changed if that detail is well organised. The main strategies are to hide detail (abstraction), to divide it (modularity), to stack it in levels (hierarchy), and to look from further away (coarse-graining). Each has a cost: something is always hidden that may one day matter.

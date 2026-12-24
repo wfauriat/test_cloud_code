@@ -18,6 +18,9 @@ related_to:
 - to: meaning-of-uncertainty
   label: bears on
   why: If the world is deterministic, uncertainty about it reflects ignorance, not chance.
+- to: chaos
+  label: does not imply predictability
+  why: A deterministic system can still be impossible to predict far ahead.
 ---
 
 The complete state of the world at one time, together with the laws, fixes everything that follows. Some interpretations of quantum mechanics reject this and others preserve it.

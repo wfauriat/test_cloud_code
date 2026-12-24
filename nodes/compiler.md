@@ -14,6 +14,8 @@ requires:
 embodies:
 - to: abstraction
   why: It lets programmers ignore the target machine.
+- to: hierarchy
+  why: It connects two levels of description, and is often built as a chain of intermediate ones.
 ---
 
 A program that translates programs from one language to another, usually towards the machine, while preserving their meaning and often improving their speed.

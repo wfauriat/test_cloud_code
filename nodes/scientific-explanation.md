@@ -18,6 +18,9 @@ related_to:
 - to: truth-or-usefulness
   label: bears on
   why: A model can predict well and yet explain nothing.
+- to: reductionism
+  label: one ideal of
+  why: Explaining a whole by its parts is one influential model of explanation.
 ---
 
 What does it take to explain a phenomenon and not merely predict it? Proposals include deriving it from laws, unifying it with others, and identifying its causes.

@@ -4,6 +4,7 @@ type: field
 title: Engineering
 key_nodes:
 - engineering-design
+- systems-and-complexity
 - modelling-and-simulation
 - control-engineering
 - reliability-engineering

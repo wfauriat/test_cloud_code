@@ -16,6 +16,8 @@ embodies:
   why: Each part is solved by the same method.
 - to: modularity
   why: The parts are solved independently.
+- to: hierarchy
+  why: Splitting repeatedly produces a tree of ever smaller problems.
 related_to:
 - to: dynamic-programming
   label: contrasts with

@@ -11,6 +11,8 @@ requires:
 addresses:
 - to: choice-under-uncertainty
   why: It proposes workable rules in place of exhaustive optimization.
+- to: managing-complexity
+  why: Limited minds cope by simplifying, by routine and by dividing the work.
 challenges:
 - to: expected-utility-theory
   why: It objects that maximising demands knowledge and computation that no real agent has.

@@ -14,6 +14,10 @@ embodies:
 addresses:
 - to: managing-complexity
   why: Programs need not know about each other or about the hardware.
+related_to:
+- to: layered-architecture
+  label: a layer in
+  why: It stands between the hardware and the applications.
 ---
 
 The software that shares a machine's processor, memory and devices among programs, and gives each the impression of having the machine to itself.

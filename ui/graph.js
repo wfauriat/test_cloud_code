@@ -69,6 +69,15 @@ window.GRAPH = {
    "summary": "The study of beauty, art and taste. Covered here in outline."
   },
   {
+   "id": "agent-based-model",
+   "type": "method",
+   "title": "Agent-Based Modelling",
+   "key_nodes": [],
+   "summary": "Simulate many individuals that follow simple rules, and observe what happens overall. It is suited to systems with no convenient equations, but many different rules may produce the same pattern.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
    "id": "algorithm",
    "type": "concept",
    "title": "Algorithm",
@@ -459,6 +468,15 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "chaos",
+   "type": "concept",
+   "title": "Deterministic Chaos",
+   "key_nodes": [],
+   "summary": "Behaviour that follows exact rules and yet cannot be predicted for long, because tiny differences in the starting point grow exponentially. Weather is the classic example. Chaos does not require many parts: three variables are enough.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
    "id": "chinese-room",
    "type": "problem",
    "title": "Chinese Room Argument",
@@ -483,6 +501,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Every function that can be computed by an effective procedure can be computed by a Turing machine. It cannot be proved, since it links an informal idea to a formal one, but every serious proposal so far has agreed with it.",
    "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "coarse-graining",
+   "type": "method",
+   "title": "Coarse-Graining",
+   "key_nodes": [],
+   "summary": "Replace many small-scale details by a few averages that are enough at a larger scale. Temperature and pressure stand for the motion of countless molecules. It works when the discarded detail does not affect the larger scale.",
+   "depth": 3,
    "supports": 0
   },
   {
@@ -532,6 +559,15 @@ window.GRAPH = {
    "summary": "Numbers of the form $a+bi$ with $i^2=-1$, pictured as points in a plane. Multiplying by one rotates and scales, and every non-constant polynomial has a root among them.",
    "depth": 2,
    "supports": 0
+  },
+  {
+   "id": "complexity",
+   "type": "concept",
+   "title": "Complexity",
+   "key_nodes": [],
+   "summary": "What makes a system hard to describe, predict or change. The word covers different things: the number of parts, the density of their interactions, the length of the shortest description, or the cost of computing an answer. There is no single accepted measure.",
+   "depth": 0,
+   "supports": 1
   },
   {
    "id": "computational-complexity",
@@ -661,7 +697,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Choose inputs so that a system follows a desired behaviour despite disturbances and an imperfect model.",
    "depth": 6,
-   "supports": 2
+   "supports": 3
   },
   {
    "id": "convexity",
@@ -689,6 +725,15 @@ window.GRAPH = {
    "summary": "Determine how many arrangements satisfy given conditions without listing them. The numbers often grow explosively, which is why exhaustive search so quickly becomes impossible.",
    "depth": 1,
    "supports": 0
+  },
+  {
+   "id": "coupling",
+   "type": "concept",
+   "title": "Coupling and Cohesion",
+   "key_nodes": [],
+   "summary": "Coupling is how strongly parts depend on each other; cohesion is how well the contents of one part belong together. Low coupling with high cohesion keeps the effects of a change local.",
+   "depth": 0,
+   "supports": 3
   },
   {
    "id": "covariance",
@@ -823,7 +868,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The best linear approximation to a function near a point. In one dimension this is the slope; in several it is a linear map, represented by the Jacobian.",
    "depth": 3,
-   "supports": 18
+   "supports": 20
   },
   {
    "id": "design-optimization",
@@ -868,7 +913,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "An equation relating an unknown function to its derivatives. Most physical laws take this form: they say how things change, and solving the equation tells what happens.",
    "depth": 4,
-   "supports": 10
+   "supports": 12
   },
   {
    "id": "dimensionality-reduction",
@@ -960,7 +1005,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A system described by a state and a rule for how that state evolves. Even simple deterministic rules can produce behaviour that is unpredictable in practice.",
    "depth": 5,
-   "supports": 5
+   "supports": 7
   },
   {
    "id": "eigenvalues",
@@ -970,6 +1015,24 @@ window.GRAPH = {
    "summary": "Directions that a linear map only stretches: $Av=\\lambda v$ with $v\\neq 0$. They reveal how the map acts when repeated or decomposed.",
    "depth": 4,
    "supports": 3
+  },
+  {
+   "id": "emergence",
+   "type": "idea",
+   "title": "Emergence",
+   "key_nodes": [],
+   "summary": "A whole shows orderly behaviour that none of its parts has and that is not evident from them: flocks, traffic jams, temperature. Whether such behaviour is only hard to deduce, or truly not deducible, divides the weak and strong versions of the idea.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
+   "id": "emergentism",
+   "type": "position",
+   "title": "Emergentism",
+   "key_nodes": [],
+   "summary": "Each level of organisation has laws and concepts of its own that cannot usefully, or for some cannot even in principle, be replaced by those of the level below. Anderson summed up the moderate version as \"more is different\".",
+   "depth": 1,
+   "supports": 0
   },
   {
    "id": "empiricism",
@@ -1002,6 +1065,7 @@ window.GRAPH = {
    "title": "Engineering",
    "key_nodes": [
     "engineering-design",
+    "systems-and-complexity",
     "modelling-and-simulation",
     "control-engineering",
     "reliability-engineering",
@@ -1044,6 +1108,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Add structured redundancy to a message so that errors can be detected and corrected. Used in storage, mobile communication and deep-space transmission.",
    "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "essential-complexity",
+   "type": "concept",
+   "title": "Essential and Accidental Complexity",
+   "key_nodes": [],
+   "summary": "Brooks's distinction between the difficulty that belongs to the problem itself and the difficulty added by our tools and choices. Better tools remove the second kind only, so he expected no single invention to transform productivity.",
+   "depth": 1,
    "supports": 0
   },
   {
@@ -1129,7 +1202,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Keep a system from causing harm or ceasing to work, including through combinations of events that no one has seen together. Absence of past failures is limited evidence of safety.",
    "depth": 1,
-   "supports": 1
+   "supports": 2
   },
   {
    "id": "falsificationism",
@@ -1282,7 +1355,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A rule assigning to each element of one set exactly one element of another. Linear maps, random variables, estimators and predictive models are all functions.",
    "depth": 1,
-   "supports": 115
+   "supports": 119
   },
   {
    "id": "functionalism",
@@ -1424,6 +1497,15 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "hierarchy",
+   "type": "idea",
+   "title": "Nested Levels",
+   "key_nodes": [],
+   "summary": "Organise a system as levels within levels, each with its own vocabulary, so that one can work at a single level at a time. Cells form tissues and organs; circuits support instructions, languages and applications.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "homomorphism",
    "type": "concept",
    "title": "Structure-Preserving Map",
@@ -1458,6 +1540,15 @@ window.GRAPH = {
    "summary": "Inference that goes beyond its premises, typically from observed cases to unobserved ones. Its conclusions can be well supported and still false.",
    "depth": 2,
    "supports": 2
+  },
+  {
+   "id": "information-hiding",
+   "type": "method",
+   "title": "Information Hiding",
+   "key_nodes": [],
+   "summary": "Parnas's rule for dividing a system: give each module one design decision that may change, and hide it behind an interface that will not. Others then depend on what the module promises, not on how it works.",
+   "depth": 1,
+   "supports": 0
   },
   {
    "id": "information-theory",
@@ -1679,6 +1770,24 @@ window.GRAPH = {
    "supports": 2
   },
   {
+   "id": "layered-architecture",
+   "type": "method",
+   "title": "Layered Architecture",
+   "key_nodes": [],
+   "summary": "Build a system as a stack in which each layer uses only the services of the one below. In computing: transistors, logic gates, processor, operating system, programming language, application. Each layer can be replaced if its interface is kept, at some cost in performance.",
+   "depth": 0,
+   "supports": 1
+  },
+  {
+   "id": "leaky-abstractions",
+   "type": "problem",
+   "title": "Leaky Abstractions",
+   "key_nodes": [],
+   "summary": "What a layer hides sometimes shows through: a remote file is suddenly slow, a rounding error changes a result. Using a layer then requires understanding the one below, which is just what it was meant to avoid.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
    "id": "least-squares",
    "type": "method",
    "title": "Least Squares",
@@ -1703,7 +1812,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The value a sequence or function approaches as closely as desired. It replaces vague talk of the infinitely small with a precise statement about errors.",
    "depth": 2,
-   "supports": 62
+   "supports": 64
   },
   {
    "id": "linear-algebra",
@@ -1798,9 +1907,9 @@ window.GRAPH = {
   {
    "id": "managing-complexity",
    "type": "question",
-   "title": "How Do We Build What No One Can Fully Grasp?",
+   "title": "How to Manage Complexity?",
    "key_nodes": [],
-   "summary": "Large systems contain more detail than any person can hold in mind. They can still be built, understood and changed if that detail is organised well. The question is how to divide, hide and layer it, and what goes wrong when this fails."
+   "summary": "Large systems contain more detail than anyone can hold in mind, yet they can be built, understood and changed if that detail is well organised. The main strategies are to hide detail (abstraction), to divide it (modularity), to stack it in levels (hierarchy), and to look from further away (coarse-graining). Each has a cost: something is always hidden that may one day matter."
   },
   {
    "id": "manifold",
@@ -1854,7 +1963,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A simplified description of a system in mathematical terms, built for a purpose. What it leaves out matters as much as what it includes.",
    "depth": 2,
-   "supports": 6
+   "supports": 8
   },
   {
    "id": "mathematics",
@@ -2020,6 +2129,15 @@ window.GRAPH = {
    "supports": 1
   },
   {
+   "id": "near-decomposability",
+   "type": "concept",
+   "title": "Near-Decomposability",
+   "key_nodes": [],
+   "summary": "Simon's observation that many lasting systems consist of parts whose internal interactions are much stronger than those between them. In the short run each part behaves almost on its own; in the long run only their overall states matter to one another.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
    "id": "network-protocol",
    "type": "concept",
    "title": "Layered Network Protocols",
@@ -2062,6 +2180,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Consistent geometries in which Euclid's parallel postulate fails. They showed that axioms are choices and not self-evident truths. General relativity later used curved geometry to describe gravity.",
    "depth": 1,
+   "supports": 0
+  },
+  {
+   "id": "normal-accidents",
+   "type": "position",
+   "title": "Normal Accidents",
+   "key_nodes": [],
+   "summary": "Perrow's thesis that in systems both tightly coupled and interactively complex, serious accidents are to be expected, however careful the operators. Added safety devices may even create new unforeseen interactions.",
+   "depth": 2,
    "supports": 0
   },
   {
@@ -2264,6 +2391,8 @@ window.GRAPH = {
     "kuhn-paradigms",
     "underdetermination",
     "scientific-explanation",
+    "reductionism",
+    "emergentism",
     "scientific-realism",
     "instrumentalism"
    ],
@@ -2528,7 +2657,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "depth": 1,
-   "supports": 66
+   "supports": 68
   },
   {
    "id": "recursion",
@@ -2537,6 +2666,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Define or solve something in terms of smaller instances of itself, down to a case simple enough to settle directly. It lets a finite description cover unlimited cases.",
    "depth": 0,
+   "supports": 0
+  },
+  {
+   "id": "reductionism",
+   "type": "position",
+   "title": "Reductionism",
+   "key_nodes": [],
+   "summary": "Wholes are best explained by their parts, and higher-level sciences can in principle be derived from lower-level ones. It has been remarkably productive, though success in taking systems apart does not guarantee success in putting them back together.",
+   "depth": 1,
    "supports": 0
   },
   {
@@ -2651,7 +2789,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Statements of what a system must do and the limits it must respect. A good requirement can be checked. Many project failures begin with requirements that were wrong or missing.",
    "depth": 0,
-   "supports": 14
+   "supports": 15
+  },
+  {
+   "id": "requisite-variety",
+   "type": "result",
+   "title": "Law of Requisite Variety",
+   "key_nodes": [],
+   "summary": "Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. Simple controls therefore cannot fully govern a complex system.",
+   "depth": 7,
+   "supports": 0
   },
   {
    "id": "rings-and-fields",
@@ -2732,7 +2879,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "What does it take to explain a phenomenon and not merely predict it? Proposals include deriving it from laws, unifying it with others, and identifying its causes.",
    "depth": 0,
-   "supports": 0
+   "supports": 2
   },
   {
    "id": "scientific-realism",
@@ -2762,6 +2909,15 @@ window.GRAPH = {
    "summary": "Making systems behave properly even when someone is actively trying to make them fail."
   },
   {
+   "id": "self-organisation",
+   "type": "concept",
+   "title": "Self-Organisation",
+   "key_nodes": [],
+   "summary": "Order that arises from local interactions with no central control or plan. Convection cells, ant trails and some markets are examples.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "sequential-decisions",
    "type": "field",
    "title": "Sequential Decisions",
@@ -2779,7 +2935,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A collection of objects determined entirely by its members. Most modern mathematics can be encoded in terms of sets, which makes them a common base language.",
    "depth": 0,
-   "supports": 159
+   "supports": 163
   },
   {
    "id": "simpsons-paradox",
@@ -2815,6 +2971,9 @@ window.GRAPH = {
    "key_nodes": [
     "programming-language",
     "abstraction",
+    "information-hiding",
+    "layered-architecture",
+    "essential-complexity",
     "type-system",
     "compiler",
     "program-correctness",
@@ -3007,6 +3166,28 @@ window.GRAPH = {
    "summary": "A transformation that leaves an object looking the same. The symmetries of any object form a group. In physics, Noether's theorem links continuous symmetries to conservation laws.",
    "depth": 3,
    "supports": 0
+  },
+  {
+   "id": "systems-and-complexity",
+   "type": "field",
+   "title": "Systems and Complexity",
+   "key_nodes": [
+    "complexity",
+    "managing-complexity",
+    "hierarchy",
+    "near-decomposability",
+    "coupling",
+    "layered-architecture",
+    "information-hiding",
+    "leaky-abstractions",
+    "essential-complexity",
+    "emergence",
+    "chaos",
+    "coarse-graining",
+    "requisite-variety",
+    "normal-accidents"
+   ],
+   "summary": "The study of wholes made of many interacting parts: how they behave in ways the parts do not, and how people can design and understand them nonetheless. It draws on engineering, computing, physics, biology and the social sciences."
   },
   {
    "id": "taylor-expansion",
@@ -3327,6 +3508,12 @@ window.GRAPH = {
   {
    "from": "abstraction",
    "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "abstraction",
+   "type": "part_of",
    "to": "mathematics",
    "primary": false
   },
@@ -3349,6 +3536,13 @@ window.GRAPH = {
    "to": "axiomatic-method",
    "label": "shared by",
    "why": "Defining objects by their properties alone is abstraction carried out systematically."
+  },
+  {
+   "from": "abstraction",
+   "type": "related_to",
+   "to": "hierarchy",
+   "label": "repeated to give",
+   "why": "Applying abstraction to its own results produces nested levels, each built on the one below."
   },
   {
    "from": "adversarial-security",
@@ -3407,6 +3601,45 @@ window.GRAPH = {
    "type": "part_of",
    "to": "philosophy",
    "primary": true
+  },
+  {
+   "from": "agent-based-model",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "agent-based-model",
+   "type": "part_of",
+   "to": "modelling-and-simulation",
+   "primary": false
+  },
+  {
+   "from": "agent-based-model",
+   "type": "requires",
+   "to": "numerical-simulation",
+   "strength": "helpful",
+   "why": "It is a form of simulation, often without underlying equations."
+  },
+  {
+   "from": "agent-based-model",
+   "type": "requires",
+   "to": "mathematical-model",
+   "strength": "essential",
+   "why": "The agents and their rules form a model."
+  },
+  {
+   "from": "agent-based-model",
+   "type": "embodies",
+   "to": "emergence",
+   "why": "Collective patterns are produced, not written into the model."
+  },
+  {
+   "from": "agent-based-model",
+   "type": "related_to",
+   "to": "underdetermination",
+   "label": "exposed to",
+   "why": "Reproducing a pattern does not show that the assumed rules are the real ones."
   },
   {
    "from": "algorithm",
@@ -4116,6 +4349,12 @@ window.GRAPH = {
   },
   {
    "from": "bounded-rationality",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "Limited minds cope by simplifying, by routine and by dividing the work."
+  },
+  {
+   "from": "bounded-rationality",
    "type": "challenges",
    "to": "expected-utility-theory",
    "why": "It objects that maximising demands knowledge and computation that no real agent has."
@@ -4472,6 +4711,46 @@ window.GRAPH = {
    "why": "The standard proof relies on long sequences behaving typically."
   },
   {
+   "from": "chaos",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "chaos",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": false
+  },
+  {
+   "from": "chaos",
+   "type": "requires",
+   "to": "dynamical-system",
+   "strength": "essential",
+   "why": "It is a property of some dynamical systems."
+  },
+  {
+   "from": "chaos",
+   "type": "requires",
+   "to": "stability",
+   "strength": "helpful",
+   "why": "Nearby trajectories separate instead of staying together."
+  },
+  {
+   "from": "chaos",
+   "type": "related_to",
+   "to": "complexity",
+   "label": "shows that simple rules can yield",
+   "why": "Complicated behaviour is no proof of a complicated cause."
+  },
+  {
+   "from": "chaos",
+   "type": "related_to",
+   "to": "finite-vantage-point",
+   "label": "sharpens",
+   "why": "Any error in measuring the present, however small, limits how far ahead one can see."
+  },
+  {
    "from": "chinese-room",
    "type": "part_of",
    "to": "philosophy-of-mind",
@@ -4548,6 +4827,63 @@ window.GRAPH = {
    "why": "It answers that all reasonable models set the same limit."
   },
   {
+   "from": "coarse-graining",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "coarse-graining",
+   "type": "part_of",
+   "to": "modelling-and-simulation",
+   "primary": false
+  },
+  {
+   "from": "coarse-graining",
+   "type": "requires",
+   "to": "expectation",
+   "strength": "helpful",
+   "why": "Large-scale quantities are often averages of small-scale ones."
+  },
+  {
+   "from": "coarse-graining",
+   "type": "requires",
+   "to": "mathematical-model",
+   "strength": "essential",
+   "why": "It derives one model from another at a finer scale."
+  },
+  {
+   "from": "coarse-graining",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It selects the scale at which a system becomes simple."
+  },
+  {
+   "from": "coarse-graining",
+   "type": "embodies",
+   "to": "approximation",
+   "why": "Detail is dropped in exchange for a usable description."
+  },
+  {
+   "from": "coarse-graining",
+   "type": "embodies",
+   "to": "hierarchy",
+   "why": "It connects the descriptions at two levels."
+  },
+  {
+   "from": "coarse-graining",
+   "type": "analogous_to",
+   "to": "dimensionality-reduction",
+   "why": "Both keep a few variables that summarise many, and must decide which differences matter."
+  },
+  {
+   "from": "coarse-graining",
+   "type": "related_to",
+   "to": "law-of-large-numbers",
+   "label": "often justified by",
+   "why": "Averages over many roughly independent parts fluctuate very little."
+  },
+  {
    "from": "coherentism",
    "type": "part_of",
    "to": "theory-of-justification",
@@ -4605,6 +4941,12 @@ window.GRAPH = {
    "why": "It lets programmers ignore the target machine."
   },
   {
+   "from": "compiler",
+   "type": "embodies",
+   "to": "hierarchy",
+   "why": "It connects two levels of description, and is often built as a chain of intermediate ones."
+  },
+  {
    "from": "complex-numbers",
    "type": "part_of",
    "to": "analysis",
@@ -4636,6 +4978,40 @@ window.GRAPH = {
    "to": "polynomial",
    "label": "completes",
    "why": "With them, a polynomial of degree $n$ has $n$ roots, counted with multiplicity."
+  },
+  {
+   "from": "complexity",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "complexity",
+   "type": "related_to",
+   "to": "kolmogorov-complexity",
+   "label": "measured in one sense by",
+   "why": "The shortest description captures complexity as information, though it rates pure randomness highest."
+  },
+  {
+   "from": "complexity",
+   "type": "related_to",
+   "to": "computational-complexity",
+   "label": "distinct from",
+   "why": "That notion measures the cost of solving a problem, not how intricate a system is."
+  },
+  {
+   "from": "complexity",
+   "type": "related_to",
+   "to": "entropy",
+   "label": "partly captured by",
+   "why": "Entropy measures disorder, whereas complex systems tend to lie between order and disorder."
+  },
+  {
+   "from": "complexity",
+   "type": "related_to",
+   "to": "managing-complexity",
+   "label": "raises",
+   "why": "The practical question starts where a system exceeds what one mind can follow."
   },
   {
    "from": "computational-complexity",
@@ -4997,6 +5373,38 @@ window.GRAPH = {
    "to": "computational-complexity",
    "label": "explains",
    "why": "The number of candidate solutions often grows exponentially with the size of the problem."
+  },
+  {
+   "from": "coupling",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "coupling",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": false
+  },
+  {
+   "from": "coupling",
+   "type": "requires",
+   "to": "graph",
+   "strength": "helpful",
+   "why": "Dependencies between parts can be drawn as a directed graph."
+  },
+  {
+   "from": "coupling",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It shows where a system is hard to change, and why."
+  },
+  {
+   "from": "coupling",
+   "type": "related_to",
+   "to": "modularity",
+   "label": "measures the quality of",
+   "why": "A division into modules is good when little needs to cross between them."
   },
   {
    "from": "covariance",
@@ -5419,6 +5827,13 @@ window.GRAPH = {
    "why": "If the world is deterministic, uncertainty about it reflects ignorance, not chance."
   },
   {
+   "from": "determinism",
+   "type": "related_to",
+   "to": "chaos",
+   "label": "does not imply predictability",
+   "why": "A deterministic system can still be impossible to predict far ahead."
+  },
+  {
    "from": "differential-equation",
    "type": "part_of",
    "to": "analysis",
@@ -5539,6 +5954,12 @@ window.GRAPH = {
    "type": "embodies",
    "to": "modularity",
    "why": "The parts are solved independently."
+  },
+  {
+   "from": "divide-and-conquer",
+   "type": "embodies",
+   "to": "hierarchy",
+   "why": "Splitting repeatedly produces a tree of ever smaller problems."
   },
   {
    "from": "divide-and-conquer",
@@ -5767,6 +6188,68 @@ window.GRAPH = {
    "why": "The eigenvalues of a linear system decide whether its deviations grow or die out."
   },
   {
+   "from": "emergence",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "emergence",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "emergence",
+   "type": "addresses",
+   "to": "why-things-happen",
+   "why": "It points to interactions, and not only to components, as what needs explaining."
+  },
+  {
+   "from": "emergence",
+   "type": "related_to",
+   "to": "near-decomposability",
+   "label": "flourishes without",
+   "why": "Where interactions between parts are strong, the parts studied alone reveal little about the whole."
+  },
+  {
+   "from": "emergentism",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": true
+  },
+  {
+   "from": "emergentism",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "emergentism",
+   "type": "requires",
+   "to": "scientific-explanation",
+   "strength": "essential",
+   "why": "It is a view about how explanations at different levels are related."
+  },
+  {
+   "from": "emergentism",
+   "type": "addresses",
+   "to": "scientific-explanation",
+   "why": "It answers: each level needs its own explanations."
+  },
+  {
+   "from": "emergentism",
+   "type": "embodies",
+   "to": "emergence",
+   "why": "It takes emergence to be a real feature of the world or of our knowledge of it."
+  },
+  {
+   "from": "emergentism",
+   "type": "challenges",
+   "to": "reductionism",
+   "why": "It objects that knowing the basic laws does not enable us to reconstruct what follows from them."
+  },
+  {
    "from": "empiricism",
    "type": "part_of",
    "to": "sources-of-knowledge",
@@ -5868,6 +6351,38 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "redundancy",
    "why": "Both add more than is strictly needed so that partial failure can be tolerated."
+  },
+  {
+   "from": "essential-complexity",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "essential-complexity",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "essential-complexity",
+   "type": "requires",
+   "to": "complexity",
+   "strength": "essential",
+   "why": "It divides complexity according to its source."
+  },
+  {
+   "from": "essential-complexity",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It tells which part can be removed and which can only be organised."
+  },
+  {
+   "from": "essential-complexity",
+   "type": "related_to",
+   "to": "parsimony",
+   "label": "cautions",
+   "why": "A solution cannot be made simpler than the problem demands without leaving something out."
   },
   {
    "from": "estimator",
@@ -6113,6 +6628,13 @@ window.GRAPH = {
    "to": "problem-of-induction",
    "label": "practical case",
    "why": "A record without accidents does not by itself show that the next period will be safe."
+  },
+  {
+   "from": "failure-prevention",
+   "type": "related_to",
+   "to": "normal-accidents",
+   "label": "limited by",
+   "why": "Some failures arise from interactions that no one could reasonably have foreseen."
   },
   {
    "from": "falsificationism",
@@ -6682,6 +7204,13 @@ window.GRAPH = {
    "why": "Both describe a component by its role and connections, not by its internal make-up."
   },
   {
+   "from": "functionalism",
+   "type": "related_to",
+   "to": "emergence",
+   "label": "compatible with",
+   "why": "Mental states may be patterns that appear only at the level of the whole organisation."
+  },
+  {
    "from": "fundamental-theorem-of-arithmetic",
    "type": "part_of",
    "to": "number-theory",
@@ -7080,6 +7609,32 @@ window.GRAPH = {
    "why": "Both settle for good enough because the best is too expensive to find."
   },
   {
+   "from": "hierarchy",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "hierarchy",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "Only one level, and its boundary with the next, needs attention at a time."
+  },
+  {
+   "from": "hierarchy",
+   "type": "related_to",
+   "to": "recursion",
+   "label": "related form",
+   "why": "Recursion repeats the same structure at each level, whereas the levels here may differ in kind."
+  },
+  {
+   "from": "hierarchy",
+   "type": "related_to",
+   "to": "modularity",
+   "label": "adds depth to",
+   "why": "Modularity places parts side by side; hierarchy places parts within parts."
+  },
+  {
    "from": "homomorphism",
    "type": "part_of",
    "to": "abstract-algebra",
@@ -7223,6 +7778,50 @@ window.GRAPH = {
    "to": "deduction",
    "strength": "helpful",
    "why": "It is usually introduced by contrast with deduction."
+  },
+  {
+   "from": "information-hiding",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "information-hiding",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "information-hiding",
+   "type": "requires",
+   "to": "coupling",
+   "strength": "essential",
+   "why": "Its purpose is to reduce what modules must know of each other."
+  },
+  {
+   "from": "information-hiding",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "A change stays inside one module."
+  },
+  {
+   "from": "information-hiding",
+   "type": "embodies",
+   "to": "modularity",
+   "why": "It gives a criterion for where to draw the boundaries."
+  },
+  {
+   "from": "information-hiding",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "An interface states what matters to the user and nothing more."
+  },
+  {
+   "from": "information-hiding",
+   "type": "related_to",
+   "to": "data-structure",
+   "label": "classic case",
+   "why": "An abstract data type offers operations while hiding its representation."
   },
   {
    "from": "information-theory",
@@ -7923,6 +8522,101 @@ window.GRAPH = {
    "why": "It connects probabilities with long-run frequencies, though it already presupposes probability and so cannot define it."
   },
   {
+   "from": "layered-architecture",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "layered-architecture",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": false
+  },
+  {
+   "from": "layered-architecture",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": false
+  },
+  {
+   "from": "layered-architecture",
+   "type": "requires",
+   "to": "coupling",
+   "strength": "helpful",
+   "why": "Layers restrict which dependencies are allowed."
+  },
+  {
+   "from": "layered-architecture",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "Someone writing an application need not think about transistors."
+  },
+  {
+   "from": "layered-architecture",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "Each layer offers a simpler machine than the one beneath it."
+  },
+  {
+   "from": "layered-architecture",
+   "type": "embodies",
+   "to": "hierarchy",
+   "why": "It is a strict form of nested levels."
+  },
+  {
+   "from": "layered-architecture",
+   "type": "embodies",
+   "to": "trade-off",
+   "why": "Clarity and independence are paid for in speed and in indirection."
+  },
+  {
+   "from": "layered-architecture",
+   "type": "related_to",
+   "to": "functionalism",
+   "label": "suggests",
+   "why": "The same program can run on very different hardware, a common analogy for minds and brains."
+  },
+  {
+   "from": "leaky-abstractions",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "leaky-abstractions",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "leaky-abstractions",
+   "type": "requires",
+   "to": "layered-architecture",
+   "strength": "essential",
+   "why": "The leak occurs between layers."
+  },
+  {
+   "from": "leaky-abstractions",
+   "type": "specializes",
+   "to": "managing-complexity",
+   "why": "It marks the limit of hiding detail as a strategy."
+  },
+  {
+   "from": "leaky-abstractions",
+   "type": "related_to",
+   "to": "floating-point",
+   "label": "example",
+   "why": "Real numbers in a program behave as expected until rounding becomes visible."
+  },
+  {
+   "from": "leaky-abstractions",
+   "type": "related_to",
+   "to": "approximation",
+   "label": "shares its risk with",
+   "why": "Both work well until a neglected detail starts to matter."
+  },
+  {
    "from": "least-squares",
    "type": "part_of",
    "to": "statistical-learning",
@@ -8378,6 +9072,12 @@ window.GRAPH = {
   },
   {
    "from": "mathematical-model",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It keeps only what matters for a purpose."
+  },
+  {
+   "from": "mathematical-model",
    "type": "embodies",
    "to": "approximation",
    "why": "It deliberately simplifies the system it describes."
@@ -8664,6 +9364,12 @@ window.GRAPH = {
   {
    "from": "modularity",
    "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "modularity",
+   "type": "part_of",
    "to": "software-engineering",
    "primary": false
   },
@@ -8771,6 +9477,43 @@ window.GRAPH = {
    "why": "In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones."
   },
   {
+   "from": "near-decomposability",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "near-decomposability",
+   "type": "requires",
+   "to": "coupling",
+   "strength": "essential",
+   "why": "It compares the strength of interactions within and between parts."
+  },
+  {
+   "from": "near-decomposability",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It says when a complex system can be understood part by part."
+  },
+  {
+   "from": "near-decomposability",
+   "type": "embodies",
+   "to": "hierarchy",
+   "why": "It explains why levels can be studied almost separately."
+  },
+  {
+   "from": "near-decomposability",
+   "type": "embodies",
+   "to": "modularity",
+   "why": "It describes the condition under which dividing a system works."
+  },
+  {
+   "from": "near-decomposability",
+   "type": "embodies",
+   "to": "approximation",
+   "why": "The separation is nearly exact, never fully so."
+  },
+  {
    "from": "network-protocol",
    "type": "part_of",
    "to": "computer-systems",
@@ -8782,6 +9525,12 @@ window.GRAPH = {
    "to": "graph",
    "strength": "helpful",
    "why": "A network is a graph through which messages are routed."
+  },
+  {
+   "from": "network-protocol",
+   "type": "specializes",
+   "to": "layered-architecture",
+   "why": "The internet protocols are a standard example of a layered design."
   },
   {
    "from": "network-protocol",
@@ -8944,6 +9693,45 @@ window.GRAPH = {
    "to": "underdetermination",
    "label": "illustrates",
    "why": "Poincaré argued that observations alone do not force one geometry, since the physics can be adjusted instead."
+  },
+  {
+   "from": "normal-accidents",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "normal-accidents",
+   "type": "part_of",
+   "to": "reliability-engineering",
+   "primary": false
+  },
+  {
+   "from": "normal-accidents",
+   "type": "requires",
+   "to": "coupling",
+   "strength": "essential",
+   "why": "Tight coupling lets failures spread before anyone can intervene."
+  },
+  {
+   "from": "normal-accidents",
+   "type": "requires",
+   "to": "failure-prevention",
+   "strength": "essential",
+   "why": "It is a claim about the limits of preventing failure."
+  },
+  {
+   "from": "normal-accidents",
+   "type": "addresses",
+   "to": "failure-prevention",
+   "why": "It answers that some systems cannot be made safe enough by adding protections."
+  },
+  {
+   "from": "normal-accidents",
+   "type": "related_to",
+   "to": "redundancy",
+   "label": "warns about",
+   "why": "Redundancy adds parts and interactions, and so adds complexity as well."
   },
   {
    "from": "normal-distribution",
@@ -9136,6 +9924,13 @@ window.GRAPH = {
    "type": "embodies",
    "to": "abstraction",
    "why": "Files and processes hide the details of disks and processors."
+  },
+  {
+   "from": "operating-system",
+   "type": "related_to",
+   "to": "layered-architecture",
+   "label": "a layer in",
+   "why": "It stands between the hardware and the applications."
   },
   {
    "from": "optimal-control",
@@ -10136,6 +10931,37 @@ window.GRAPH = {
    "why": "The ability of programs to refer to programs is what makes the halting argument possible."
   },
   {
+   "from": "reductionism",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": true
+  },
+  {
+   "from": "reductionism",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "reductionism",
+   "type": "requires",
+   "to": "scientific-explanation",
+   "strength": "essential",
+   "why": "It is a view of what a good explanation is."
+  },
+  {
+   "from": "reductionism",
+   "type": "addresses",
+   "to": "scientific-explanation",
+   "why": "It answers: explain a thing by its components and their laws."
+  },
+  {
+   "from": "reductionism",
+   "type": "challenges",
+   "to": "emergentism",
+   "why": "It holds that apparently new properties only reflect our limited ability to calculate."
+  },
+  {
    "from": "redundancy",
    "type": "part_of",
    "to": "reliability-engineering",
@@ -10482,6 +11308,45 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "requisite-variety",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "requisite-variety",
+   "type": "part_of",
+   "to": "control-engineering",
+   "primary": false
+  },
+  {
+   "from": "requisite-variety",
+   "type": "requires",
+   "to": "control-problem",
+   "strength": "essential",
+   "why": "It concerns what a regulator can achieve."
+  },
+  {
+   "from": "requisite-variety",
+   "type": "requires",
+   "to": "function",
+   "strength": "helpful",
+   "why": "It follows from counting how responses can be matched to disturbances."
+  },
+  {
+   "from": "requisite-variety",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "One must either increase the variety of responses or reduce the variety to be faced."
+  },
+  {
+   "from": "requisite-variety",
+   "type": "related_to",
+   "to": "entropy",
+   "label": "can be stated with",
+   "why": "Variety can be measured in bits, which ties regulation to information."
+  },
+  {
    "from": "rings-and-fields",
    "type": "part_of",
    "to": "abstract-algebra",
@@ -10756,6 +11621,13 @@ window.GRAPH = {
    "why": "A model can predict well and yet explain nothing."
   },
   {
+   "from": "scientific-explanation",
+   "type": "related_to",
+   "to": "reductionism",
+   "label": "one ideal of",
+   "why": "Explaining a whole by its parts is one influential model of explanation."
+  },
+  {
    "from": "scientific-realism",
    "type": "part_of",
    "to": "philosophy-of-science",
@@ -10828,6 +11700,31 @@ window.GRAPH = {
    "type": "part_of",
    "to": "computer-science",
    "primary": true
+  },
+  {
+   "from": "self-organisation",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "self-organisation",
+   "type": "requires",
+   "to": "dynamical-system",
+   "strength": "helpful",
+   "why": "It is commonly modelled as many interacting units evolving in time."
+  },
+  {
+   "from": "self-organisation",
+   "type": "embodies",
+   "to": "emergence",
+   "why": "The overall pattern is not present in any of the units."
+  },
+  {
+   "from": "self-organisation",
+   "type": "embodies",
+   "to": "feedback",
+   "why": "Reinforcing and limiting feedbacks amplify a pattern and then stabilise it."
   },
   {
    "from": "sequential-decisions",
@@ -11196,6 +12093,13 @@ window.GRAPH = {
    "why": "The conflicting aims belong to different agents."
   },
   {
+   "from": "strategic-interaction",
+   "type": "related_to",
+   "to": "emergence",
+   "label": "a source of",
+   "why": "Collective patterns can arise that no participant intended."
+  },
+  {
    "from": "surrogate-model",
    "type": "part_of",
    "to": "modelling-and-simulation",
@@ -11335,6 +12239,24 @@ window.GRAPH = {
    "to": "beauty",
    "label": "long associated with",
    "why": "Symmetry is among the oldest proposed marks of beauty."
+  },
+  {
+   "from": "systems-and-complexity",
+   "type": "part_of",
+   "to": "engineering",
+   "primary": true
+  },
+  {
+   "from": "systems-and-complexity",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": false
+  },
+  {
+   "from": "systems-and-complexity",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
   },
   {
    "from": "taylor-expansion",
@@ -11494,6 +12416,13 @@ window.GRAPH = {
    "to": "parallel-computing",
    "label": "well suited to",
    "why": "All positions can be processed at the same time during training."
+  },
+  {
+   "from": "transformer",
+   "type": "related_to",
+   "to": "emergence",
+   "label": "debated case of",
+   "why": "Whether large models gain abilities abruptly with scale, or only appear to because of how they are measured, is disputed."
   },
   {
    "from": "truth",

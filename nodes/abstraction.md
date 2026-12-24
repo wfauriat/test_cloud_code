@@ -4,6 +4,7 @@ type: idea
 title: Abstraction
 part_of:
 - software-engineering
+- systems-and-complexity
 - mathematics
 addresses:
 - to: managing-complexity
@@ -15,6 +16,9 @@ related_to:
 - to: axiomatic-method
   label: shared by
   why: Defining objects by their properties alone is abstraction carried out systematically.
+- to: hierarchy
+  label: repeated to give
+  why: Applying abstraction to its own results produces nested levels, each built on the one below.
 ---
 
 Ignore the details that do not matter for the purpose at hand, and work with what remains. A good abstraction can be used without knowing what lies beneath, although hidden details sometimes leak through.

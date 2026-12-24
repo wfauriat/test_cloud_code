@@ -4,6 +4,7 @@ type: idea
 title: Modularity
 part_of:
 - engineering-design
+- systems-and-complexity
 - software-engineering
 addresses:
 - to: tractability

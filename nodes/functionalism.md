@@ -20,6 +20,10 @@ challenges:
 analogous_to:
 - to: modularity
   why: Both describe a component by its role and connections, not by its internal make-up.
+related_to:
+- to: emergence
+  label: compatible with
+  why: Mental states may be patterns that appear only at the level of the whole organisation.
 ---
 
 Mental states are defined by what they do, that is, by their causal roles, and not by what they are made of. The same mind could then in principle run on different hardware.
