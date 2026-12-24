@@ -2,8 +2,9 @@
 id: precautionary-principle
 type: position
 title: Precautionary Principle
-level: standard
+level: detail
 part_of:
+- rational-choice
 - philosophy-of-technics
 - ethics
 requires:

@@ -1,8 +1,8 @@
 ---
 id: autonomous-technique
 type: position
-title: Ellul on Technique
-level: standard
+title: Autonomous Technology
+level: detail
 part_of:
 - philosophy-of-technics
 addresses:
@@ -19,6 +19,11 @@ related_to:
   label: can be read as
   why: A direction no one chose arises from countless local choices of the most efficient means.
 references:
+- title: Philosophy of Technology
+  authors: Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/technology/
+  covers: Covers technological determinism and its critics; Ellul only briefly.
+  checked: '2026-12-24'
 - title: La technique, ou l'enjeu du siècle (The Technological Society)
   authors: Jacques Ellul (1954)
   url: https://openlibrary.org/works/OL1985863W
@@ -26,4 +31,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Ellul meant by "technique" the whole of rational methods aimed at efficiency in every area of life, not machines alone. He argued that it has become autonomous: methods select one another by efficiency, and ends adapt to means. How strictly he meant this is debated.
+Technology develops by its own logic, and people adapt to the result. In Ellul's version, the search for the most efficient method spreads to every area of life until ends adapt to means. Strong versions, known as technological determinism, are now widely criticised.

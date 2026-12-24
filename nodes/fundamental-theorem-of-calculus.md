@@ -2,7 +2,7 @@
 id: fundamental-theorem-of-calculus
 type: result
 title: Fundamental Theorem of Calculus
-level: standard
+level: detail
 part_of:
 - analysis
 requires:

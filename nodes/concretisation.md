@@ -10,9 +10,6 @@ requires:
 - to: technical-artefact
   strength: essential
   why: It describes how such objects develop.
-- to: technical-function
-  strength: essential
-  why: Its measure is how functions are distributed over parts.
 related_to:
 - to: modularity
   label: pulls against

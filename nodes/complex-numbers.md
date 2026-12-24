@@ -2,7 +2,7 @@
 id: complex-numbers
 type: concept
 title: Complex Numbers
-level: standard
+level: detail
 part_of:
 - analysis
 - abstract-algebra

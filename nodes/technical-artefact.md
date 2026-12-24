@@ -26,4 +26,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Something made to serve a purpose. It has a double nature: a physical structure that obeys natural laws, and a function that refers to human intentions. Neither description replaces the other. Simondon reserved the term for machines and their like, as distinct from simple utensils.
+Something made to serve a purpose. It has a double nature: a physical structure that obeys natural laws, and a function that refers to human intentions. Neither description replaces the other: a broken clock is still for telling the time.

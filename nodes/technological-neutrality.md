@@ -2,7 +2,7 @@
 id: technological-neutrality
 type: position
 title: Technological Neutrality
-level: core
+level: standard
 part_of:
 - philosophy-of-technics
 - ethics
@@ -13,9 +13,6 @@ requires:
 addresses:
 - to: shaping-or-shaped
   why: It answers that we remain in charge, and tools only serve.
-challenges:
-- to: technical-mediation-thesis
-  why: It holds that influence attributed to objects really belongs to the people who use them.
 references:
 - title: Philosophy of Technology
   authors: Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy

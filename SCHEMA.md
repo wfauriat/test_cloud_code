@@ -5,6 +5,16 @@ edges; the body is a short summary. The file name is the node id.
 
 The purpose is to **map** how fields are organised. Learning paths are derived from the map.
 
+## Scope
+
+The map is for grasping the core, structuring ideas, concepts and problems of each field, and
+how they connect and descend from one another. Breadth and connection matter more than depth:
+
+- A new or suggested topic normally gets 3 to 8 nodes, at the depth of its neighbours.
+- Prefer a node that links several fields to one that refines a single field.
+- Variants, sub-positions and individual authors belong in the summary of a broader node.
+- A field holds at most 12 core and standard nodes; the checker warns beyond that.
+
 ## Node types
 
 | Type | Meaning |

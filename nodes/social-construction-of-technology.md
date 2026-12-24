@@ -2,15 +2,12 @@
 id: social-construction-of-technology
 type: position
 title: Social Construction of Technology
-level: standard
+level: detail
 part_of:
 - philosophy-of-technics
 addresses:
 - to: shaping-or-shaped
   why: It answers that society shapes technology, through choices that later look inevitable.
-challenges:
-- to: technological-determinism
-  why: It objects that things could have developed otherwise.
 related_to:
 - to: underdetermination
   label: carries over
@@ -18,6 +15,11 @@ related_to:
 - to: kuhn-paradigms
   label: inspired partly by
   why: Social studies of technology grew out of the social study of science that followed Kuhn.
+challenges:
+- to: autonomous-technique
+  why: It objects that things could have developed otherwise.
+- to: technological-neutrality
+  why: It objects that a design can favour certain interests however it is used.
 references:
 - title: Philosophy of Technology
   authors: Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy
@@ -31,4 +33,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Which design prevails is not settled by technical merit alone: groups with different interests give an object different meanings until one version stabilises. The early history of the bicycle is the standard example.
+Which design prevails is not settled by technical merit alone: it results from choices made by groups with different interests. Designs can then favour some of those interests, which is why Winner said that artefacts have politics.

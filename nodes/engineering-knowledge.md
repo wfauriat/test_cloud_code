@@ -2,7 +2,7 @@
 id: engineering-knowledge
 type: problem
 title: Is Engineering Applied Science?
-level: standard
+level: detail
 part_of:
 - philosophy-of-technics
 - philosophy-of-science

@@ -1,8 +1,8 @@
 ---
 id: technical-mediation
-type: concept
+type: position
 title: Technical Mediation
-level: standard
+level: detail
 part_of:
 - philosophy-of-technics
 requires:
@@ -16,6 +16,12 @@ related_to:
 - to: evidence
   label: conditions
   why: Much scientific evidence exists only through instruments.
+addresses:
+- to: shaping-or-shaped
+  why: It answers that the shaping is mutual, and different in each case.
+challenges:
+- to: technological-neutrality
+  why: It objects that technologies help to form the very aims they serve.
 references:
 - title: Phenomenological Approaches to Ethics and Information Technology
   authors: Lucas Introna, Stanford Encyclopedia of Philosophy
@@ -24,4 +30,4 @@ references:
   checked: '2026-12-24'
 ---
 
-Technologies stand between people and their world and alter both sides. A telescope enlarges the moon but removes it from its sky; an ultrasound scan makes an unborn child a patient. Ihde and Verbeek describe the forms such relations take.
+Technologies stand between people and their world and alter both. A telescope enlarges the moon but removes it from its sky. For Ihde and Verbeek, people and technologies therefore shape one another in every use, so neither can be described first and on its own.

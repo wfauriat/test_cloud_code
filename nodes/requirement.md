@@ -5,10 +5,6 @@ title: Requirements and Constraints
 level: core
 part_of:
 - engineering-design
-related_to:
-- to: value-sensitive-design
-  label: extended by
-  why: Moral values can be treated as requirements too, although they are harder to state and to test.
 references:
 - title: 'Session 2: requirements definition'
   authors: Fundamentals of Systems Engineering, Fall 2015, MIT OpenCourseWare

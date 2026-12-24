@@ -36,6 +36,7 @@ EDGES = {
 }
 SYMMETRIC = ("analogous_to", "equivalent_to")  # recorded on one side only
 ACYCLIC = ("part_of", "requires", "specializes")
+MAX_PER_FIELD = 12  # core and standard nodes in one field, to keep the map balanced
 LEVELS = ("core", "standard", "detail")  # most to least important
 META = {"id", "type", "title", "level", "key_nodes", "references"}
 REF_KEYS = {"title", "authors", "url", "covers", "checked", "confirmed"}
@@ -173,6 +174,10 @@ def check(nodes, edges, errors):
     with_nodes = {e["to"] for e in edges if e.get("primary") and nodes[e["from"]]["type"] != "field"}
     for f in sorted(with_nodes - with_core):
         warnings.append(f"{f}: no core node, so it looks empty at the essential level")
+    size = Counter(e["to"] for e in edges if e.get("primary") and nodes[e["from"]]["level"] in ("core", "standard"))
+    for f, count in sorted(size.items()):
+        if count > MAX_PER_FIELD:
+            warnings.append(f"{f}: {count} core and standard nodes (limit {MAX_PER_FIELD}); condense, split or demote")
     homed = {e["from"] for e in edges if e["type"] == "part_of"}
     for n in nodes.values():
         if n["type"] not in CROSS_CUTTING and n["id"] not in homed:

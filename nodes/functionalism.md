@@ -25,7 +25,7 @@ related_to:
 - to: emergence
   label: compatible with
   why: Mental states may be patterns that appear only at the level of the whole organisation.
-- to: technical-function
+- to: technical-artefact
   label: borrows from
   why: The idea that one function can be realised in many materials is familiar from tools and machines.
 ---
