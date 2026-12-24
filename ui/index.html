@@ -92,7 +92,7 @@ const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['spe
 // Which connections each view starts with.
 const PRESET = {prereq: ['requires'], map: [], near: Object.keys(ET), all: Object.keys(ET).filter(t => t !== 'part_of')};
 
-const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['physics'], picked: false, level: 'field', inside: '', min: 3, pair: null, hops: 1, hideN: [], hideD: [], detail: 2, showE: ['requires'], dir: 'TB', trail: ['pca']};
+const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['philosophy'], picked: false, level: 'field', inside: '', min: 3, pair: null, hops: 1, hideN: [], hideD: [], detail: 2, showE: ['requires'], dir: 'TB', trail: ['pca']};
 let cy = null, split = 64;
 
 const parent = id => out[id].find(e => e.primary)?.to;
@@ -384,7 +384,7 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.go) go(d.go);
   else if (d.view) setView(d.view);
-  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['physics'] : roots().slice(0, 2); refresh(); }
+  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['philosophy'] : roots().slice(0, 2); refresh(); }
   else if (d.level) { S.level = d.level; S.inside = ''; S.picked = false; S.pair = null; refresh(); }
   else if ('shut' in d) { S.inside = ''; S.pair = null; refresh(); }
   else if (d.pair) { S.pair = d.pair.split('|'); side(); save(); }

@@ -21,6 +21,10 @@ limits:
   why: Redundancy adds parts and interactions, and so adds complexity as well.
 - to: failure-prevention
   why: Some failures arise from interactions that no one could reasonably have foreseen.
+related_to:
+- to: problem-of-many-hands
+  label: makes harder
+  why: When an accident arises from interactions, no single person's action explains it.
 ---
 
 Perrow's thesis that in systems both tightly coupled and interactively complex, serious accidents are to be expected, however careful the operators. Added safety devices may even create new unforeseen interactions.

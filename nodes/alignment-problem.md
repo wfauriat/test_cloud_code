@@ -20,6 +20,9 @@ related_to:
 - to: requirement
   label: extreme case of
   why: A requirement that is wrong or incomplete is met faithfully, with bad results.
+- to: control-dilemma
+  label: sharp case of
+  why: The goals of a system are easiest to change before anyone can see how it will behave at scale.
 ---
 
 Make a capable system pursue what we actually want. Stated objectives are usually incomplete, and a strong optimiser can satisfy the letter of an objective while defeating its purpose.

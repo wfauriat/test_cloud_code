@@ -202,7 +202,8 @@ window.GRAPH = {
     "truth",
     "knowledge",
     "gettier-problem",
-    "reliabilism"
+    "reliabilism",
+    "know-how"
    ],
    "summary": "What knowing is, and how it differs from merely believing something that happens to be true.",
    "references": []
@@ -290,6 +291,25 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "artefacts-have-politics",
+   "type": "position",
+   "title": "Politics of Artefacts",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Winner's claim that some technologies embody forms of power, either through choices made in their design or because they work only with a certain organisation. A nuclear plant, for example, calls for strict central control.",
+   "references": [
+    {
+     "title": "Phenomenological Approaches to Ethics and Information Technology",
+     "authors": "Lucas Introna, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/ethics-it-phenomenology/",
+     "covers": "Covers Winner's argument, with everyday examples.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 1,
+   "dependents": 0
+  },
+  {
    "id": "artificial-intelligence",
    "type": "field",
    "title": "Artificial Intelligence",
@@ -312,6 +332,25 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "associated-milieu",
+   "type": "concept",
+   "title": "Associated Milieu",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "The part of its surroundings that a technical object needs and also helps to maintain. In Simondon's example, a turbine placed inside the water pipe is cooled by the very water that drives it, and could not run at that size without it.",
+   "references": [
+    {
+     "title": "Du mode d'existence des objets techniques",
+     "authors": "Gilbert Simondon (1958)",
+     "url": "https://openlibrary.org/works/OL16930276W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 3,
+   "dependents": 0
+  },
+  {
    "id": "autoencoder",
    "type": "method",
    "title": "Autoencoder",
@@ -331,6 +370,25 @@ window.GRAPH = {
    "summary": "Compute the derivatives of a program by applying the chain rule to each elementary step. The result is exact up to rounding, unlike finite differences.",
    "references": [],
    "depth": 4,
+   "dependents": 0
+  },
+  {
+   "id": "autonomous-technique",
+   "type": "position",
+   "title": "Ellul on Technique",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Ellul meant by \"technique\" the whole of rational methods aimed at efficiency in every area of life, not machines alone. He argued that it has become autonomous: methods select one another by efficiency, and ends adapt to means. How strictly he meant this is debated.",
+   "references": [
+    {
+     "title": "La technique, ou l'enjeu du siècle (The Technological Society)",
+     "authors": "Jacques Ellul (1954)",
+     "url": "https://openlibrary.org/works/OL1985863W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
    "dependents": 0
   },
   {
@@ -542,7 +600,7 @@ window.GRAPH = {
    "summary": "The attitude of taking something to be the case. It may be treated as all-or-nothing or as coming in degrees, and the choice shapes later theory.",
    "references": [],
    "depth": 0,
-   "dependents": 15
+   "dependents": 17
   },
   {
    "id": "bells-theorem",
@@ -759,7 +817,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 13
+   "dependents": 14
   },
   {
    "id": "central-limit-theorem",
@@ -1026,6 +1084,25 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "concretisation",
+   "type": "concept",
+   "title": "Concretisation",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Simondon's account of how technical objects evolve. In an early, \"abstract\" object each part does one job and must be protected from the others. As it matures, parts come to serve several functions at once and support each other: cooling fins that also reinforce an engine's cylinder head, for example.",
+   "references": [
+    {
+     "title": "Du mode d'existence des objets techniques",
+     "authors": "Gilbert Simondon (1958)",
+     "url": "https://openlibrary.org/works/OL16930276W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 2,
+   "dependents": 1
+  },
+  {
    "id": "concurrency",
    "type": "problem",
    "title": "Concurrency",
@@ -1215,6 +1292,32 @@ window.GRAPH = {
    ],
    "depth": 3,
    "dependents": 5
+  },
+  {
+   "id": "control-dilemma",
+   "type": "problem",
+   "title": "Collingridge Dilemma",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Early on, a technology is easy to change, but its effects cannot be foreseen. Once they are clear, it is so embedded that change is slow and costly. We can act when we do not know, and know when we can no longer act.",
+   "references": [
+    {
+     "title": "Philosophy of Technology",
+     "authors": "Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/technology/",
+     "covers": "Covers the dilemma of control over technological development.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Social Control of Technology",
+     "authors": "David Collingridge (1980)",
+     "url": "https://openlibrary.org/works/OL4114351W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "control-engineering",
@@ -1430,7 +1533,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 23
+   "dependents": 24
   },
   {
    "id": "decision-theory",
@@ -1565,7 +1668,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 1
+   "dependents": 2
   },
   {
    "id": "determinant",
@@ -1913,6 +2016,32 @@ window.GRAPH = {
    "dependents": 14
   },
   {
+   "id": "enframing",
+   "type": "position",
+   "title": "Heidegger on Technology",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "For Heidegger, the essence of modern technology is not a set of devices but a way in which everything shows itself: as a stock of resources, standing ready to be ordered and used. He called it *Gestell*, often translated as \"enframing\". The danger is that it hides every other way of understanding things, ourselves included.",
+   "references": [
+    {
+     "title": "Martin Heidegger",
+     "authors": "Mark Wrathall, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/heidegger/",
+     "covers": "Covers Gestell, standing reserve and competing readings.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Question Concerning Technology, and Other Essays",
+     "authors": "Martin Heidegger (1977 translation)",
+     "url": "https://openlibrary.org/works/OL77646W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "engineering-design",
    "type": "field",
    "title": "Engineering Design",
@@ -1929,6 +2058,32 @@ window.GRAPH = {
    ],
    "summary": "Turning a need into a specified artefact. It moves back and forth between proposing solutions and learning what the problem really requires.",
    "references": []
+  },
+  {
+   "id": "engineering-knowledge",
+   "type": "problem",
+   "title": "Is Engineering Applied Science?",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Science asks what is the case; engineering asks what is to be made. Some see engineering as science put to use, others as having knowledge of its own: design concepts, rules of thumb, tolerances and practised skill.",
+   "references": [
+    {
+     "title": "Philosophy of Technology",
+     "authors": "Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/technology/",
+     "covers": "Covers the debate from Bunge and Skolimowski to Vincenti.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "What Engineers Know and How They Know It",
+     "authors": "Walter G. Vincenti (1990)",
+     "url": "https://openlibrary.org/works/OL4805206W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 4,
+   "dependents": 0
   },
   {
    "id": "engineering",
@@ -2120,7 +2275,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 21
+   "dependents": 24
   },
   {
    "id": "expectation",
@@ -2184,6 +2339,25 @@ window.GRAPH = {
    "references": [],
    "depth": 4,
    "dependents": 1
+  },
+  {
+   "id": "exteriorisation",
+   "type": "idea",
+   "title": "Exteriorisation",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Tools place outside the body what was once done by limbs, senses and memory: first the hand's force, then skill, then calculation. Leroi-Gourhan saw human evolution in these terms. Stiegler concluded that the human and the technical came into being together, so there was never a human nature without technics.",
+   "references": [
+    {
+     "title": "Technics and Time",
+     "authors": "Bernard Stiegler (1998 translation)",
+     "url": "https://openlibrary.org/works/OL2702715W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "failure-prevention",
@@ -2456,7 +2630,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 151
+   "dependents": 152
   },
   {
    "id": "functionalism",
@@ -3085,7 +3259,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 12
+   "dependents": 14
   },
   {
    "id": "kalman-filter",
@@ -3107,6 +3281,25 @@ window.GRAPH = {
    "summary": "A measure of how far one distribution is from another: the extra bits needed, on average, when data from one are coded as if they came from the other. It is not symmetric, so it is not a distance.",
    "references": [],
    "depth": 6,
+   "dependents": 0
+  },
+  {
+   "id": "know-how",
+   "type": "concept",
+   "title": "Knowing How",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Being able to do something, such as riding a bicycle or welding a joint, as opposed to knowing that something is true. Ryle argued that the first cannot be reduced to the second; intellectualists reply that it is a kind of knowing that.",
+   "references": [
+    {
+     "title": "Knowledge How",
+     "authors": "Carlotta Pavese, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/knowledge-how/",
+     "covers": "Covers Ryle's distinction and the intellectualist reply.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 4,
    "dependents": 0
   },
   {
@@ -3164,7 +3357,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 4
+   "dependents": 6
   },
   {
    "id": "kolmogorov-complexity",
@@ -3440,7 +3633,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 3
+   "dependents": 4
   },
   {
    "id": "machine-intelligence",
@@ -4346,6 +4539,29 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "philosophy-of-technics",
+   "type": "field",
+   "title": "Philosophy of Technics",
+   "level": null,
+   "key_nodes": [
+    "technical-artefact",
+    "technical-function",
+    "engineering-knowledge",
+    "shaping-or-shaped",
+    "technological-neutrality",
+    "enframing",
+    "autonomous-technique",
+    "concretisation",
+    "exteriorisation",
+    "technical-mediation",
+    "social-construction-of-technology",
+    "control-dilemma",
+    "value-sensitive-design"
+   ],
+   "summary": "The study of what technical objects are, what kind of knowledge makes them possible, and what they do to those who live with them. One tradition, often continental, asks about technics and the human condition; another, more analytic, studies engineering practice and its products from within.",
+   "references": []
+  },
+  {
    "id": "philosophy",
    "type": "field",
    "title": "Philosophy",
@@ -4357,6 +4573,7 @@ window.GRAPH = {
     "metaphysics",
     "philosophy-of-language",
     "philosophy-of-mind",
+    "philosophy-of-technics",
     "ethics",
     "political-philosophy",
     "aesthetics"
@@ -4467,6 +4684,25 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "precautionary-principle",
+   "type": "position",
+   "title": "Precautionary Principle",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Where serious harm is possible, lack of full scientific proof should not be a reason to put off protective measures. It is written into environmental treaties and European law. Critics find it vague, or paralysing if applied to every possible harm.",
+   "references": [
+    {
+     "title": "Risk",
+     "authors": "Sven Ove Hansson, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/risk/",
+     "covers": "Covers how treaties and European law define the principle.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 5,
+   "dependents": 0
+  },
+  {
    "id": "predicate-logic",
    "type": "concept",
    "title": "Predicate Logic",
@@ -4560,7 +4796,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 82
+   "dependents": 83
   },
   {
    "id": "probability-theory",
@@ -4608,6 +4844,25 @@ window.GRAPH = {
    ],
    "depth": 3,
    "dependents": 1
+  },
+  {
+   "id": "problem-of-many-hands",
+   "type": "problem",
+   "title": "Problem of Many Hands",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "When many people contribute to a harmful result, it can be impossible to hold any one of them responsible, although it seems that someone should be. Large technical projects are typical cases, and systems that learn add a further difficulty.",
+   "references": [
+    {
+     "title": "Computing and Moral Responsibility",
+     "authors": "Merel Noorman, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/computing-responsibility/",
+     "covers": "Covers why responsibility is hard to assign, with computing cases.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 1,
+   "dependents": 0
   },
   {
    "id": "program-correctness",
@@ -5120,7 +5375,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 15
+   "dependents": 16
   },
   {
    "id": "requisite-variety",
@@ -5190,7 +5445,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 0
+   "dependents": 1
   },
   {
    "id": "robustness",
@@ -5391,7 +5646,16 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 195
+   "dependents": 196
+  },
+  {
+   "id": "shaping-or-shaped",
+   "type": "question",
+   "title": "Do We Shape Our Tools, or Do They Shape Us?",
+   "level": null,
+   "key_nodes": [],
+   "summary": "People design technology for their purposes, yet it changes how they live, perceive and think, often in ways no one chose. The question is whether technology is an instrument in our hands, a force with a direction of its own, or something that cannot be separated from being human at all.",
+   "references": []
   },
   {
    "id": "simpsons-paradox",
@@ -5416,6 +5680,32 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "social-construction-of-technology",
+   "type": "position",
+   "title": "Social Construction of Technology",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Which design prevails is not settled by technical merit alone: groups with different interests give an object different meanings until one version stabilises. The early history of the bicycle is the standard example.",
+   "references": [
+    {
+     "title": "Philosophy of Technology",
+     "authors": "Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/technology/",
+     "covers": "Covers technology as the outcome of social choices.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Social Construction of Technological Systems",
+     "authors": "Wiebe E. Bijker, Thomas P. Hughes and Trevor Pinch, editors (1987)",
+     "url": "https://openlibrary.org/works/OL16979573W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "social-contract",
    "type": "position",
    "title": "Social Contract",
@@ -5423,6 +5713,25 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Political authority is justified because people would agree to it, to escape the disadvantages of having none. Hobbes, Locke and Rousseau disagree on what would be agreed.",
    "references": [],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
+   "id": "social-experiment",
+   "type": "idea",
+   "title": "Technology as Social Experiment",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Some effects of a technology can be learned only by introducing it, so society itself is the laboratory. If so, we should ask of new technologies what we ask of experiments: are they monitored, reversible, and accepted by those who bear the risk?",
+   "references": [
+    {
+     "title": "Philosophy of Technology",
+     "authors": "Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/technology/",
+     "covers": "Covers the conditions under which such experiments are acceptable.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -5818,6 +6127,134 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "technical-artefact",
+   "type": "concept",
+   "title": "Technical Object",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "Something made to serve a purpose. It has a double nature: a physical structure that obeys natural laws, and a function that refers to human intentions. Neither description replaces the other. Simondon reserved the term for machines and their like, as distinct from simple utensils.",
+   "references": [
+    {
+     "title": "Philosophy of Technology",
+     "authors": "Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/technology/",
+     "covers": "Covers the dual nature of technical artefacts, and Simondon's narrower use of the term.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Du mode d'existence des objets techniques",
+     "authors": "Gilbert Simondon (1958)",
+     "url": "https://openlibrary.org/works/OL16930276W",
+     "covers": "Defines technical objects as distinct from utensils.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 7
+  },
+  {
+   "id": "technical-function",
+   "type": "concept",
+   "title": "Technical Function",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "What an object is for. A broken clock is still for telling the time, so function is more than what the object actually does. Accounts appeal to the designer's intentions, to use, or to the history that led such objects to be made.",
+   "references": [
+    {
+     "title": "Artifact",
+     "authors": "Beth Preston, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/artifact/",
+     "covers": "Covers proper functions, malfunction and the role of intentions.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 1,
+   "dependents": 2
+  },
+  {
+   "id": "technical-mediation-thesis",
+   "type": "position",
+   "title": "Postphenomenology",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "The view developed by Ihde and Verbeek that human beings and technologies shape one another in every use, so that neither can be described first and on its own. It studies particular technologies closely instead of judging technology as a whole.",
+   "references": [
+    {
+     "title": "Phenomenological Approaches to Ethics and Information Technology",
+     "authors": "Lucas Introna, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/ethics-it-phenomenology/",
+     "covers": "Covers the mutual shaping of people and technologies.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "What Things Do",
+     "authors": "Peter-Paul Verbeek (2005)",
+     "url": "https://openlibrary.org/works/OL9224025W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 2,
+   "dependents": 0
+  },
+  {
+   "id": "technical-mediation",
+   "type": "concept",
+   "title": "Technical Mediation",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Technologies stand between people and their world and alter both sides. A telescope enlarges the moon but removes it from its sky; an ultrasound scan makes an unborn child a patient. Ihde and Verbeek describe the forms such relations take.",
+   "references": [
+    {
+     "title": "Phenomenological Approaches to Ethics and Information Technology",
+     "authors": "Lucas Introna, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/ethics-it-phenomenology/",
+     "covers": "Covers Ihde's human-technology relations, including the telescope.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 1,
+   "dependents": 1
+  },
+  {
+   "id": "technological-determinism",
+   "type": "position",
+   "title": "Technological Determinism",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Technology develops by its own logic, and society must adapt to the result. Strong versions have few defenders today, but the assumption is common in talk of what technology \"will\" bring.",
+   "references": [
+    {
+     "title": "Philosophy of Technology",
+     "authors": "Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/technology/",
+     "covers": "Covers the move away from determinism in the ethics of technology.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
+   "id": "technological-neutrality",
+   "type": "position",
+   "title": "Technological Neutrality",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "Technology is a mere instrument: good or bad lies in how it is used, and responsibility lies with the users. The view is intuitive and still common, but few philosophers of technology now accept it without qualification.",
+   "references": [
+    {
+     "title": "Philosophy of Technology",
+     "authors": "Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/technology/",
+     "covers": "Covers the instrumental view and its critics.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 1,
+   "dependents": 0
+  },
+  {
    "id": "temperature",
    "type": "concept",
    "title": "Temperature",
@@ -6026,7 +6463,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 40
+   "dependents": 43
   },
   {
    "id": "turbulence",
@@ -6234,6 +6671,25 @@ window.GRAPH = {
    "summary": "How much better one expects to do by learning something before choosing. Information that could not change the decision has no value for that decision, however interesting it is.",
    "references": [],
    "depth": 6,
+   "dependents": 0
+  },
+  {
+   "id": "value-sensitive-design",
+   "type": "method",
+   "title": "Value-Sensitive Design",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "Bring moral values such as privacy, safety or fairness into the design process from the start, by asking who is affected, studying what they care about, and turning this into technical choices. Which values count, and who decides, remains contested.",
+   "references": [
+    {
+     "title": "Philosophy of Technology",
+     "authors": "Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/technology/",
+     "covers": "Covers the approach and the main criticisms of it.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 2,
    "dependents": 0
   },
   {
@@ -6629,6 +7085,13 @@ window.GRAPH = {
    "why": "A requirement that is wrong or incomplete is met faithfully, with bad results."
   },
   {
+   "from": "alignment-problem",
+   "type": "related_to",
+   "to": "control-dilemma",
+   "label": "sharp case of",
+   "why": "The goals of a system are easiest to change before anyone can see how it will behave at scale."
+  },
+  {
    "from": "allais-paradox",
    "type": "part_of",
    "to": "rational-choice",
@@ -6799,10 +7262,75 @@ window.GRAPH = {
    "why": "It derives an impossibility from stated conditions."
   },
   {
+   "from": "artefacts-have-politics",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "artefacts-have-politics",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": false
+  },
+  {
+   "from": "artefacts-have-politics",
+   "type": "requires",
+   "to": "technical-artefact",
+   "strength": "essential",
+   "why": "It attributes political properties to such objects."
+  },
+  {
+   "from": "artefacts-have-politics",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that design decisions settle some social questions in advance."
+  },
+  {
+   "from": "artefacts-have-politics",
+   "type": "challenges",
+   "to": "technological-neutrality",
+   "why": "It objects that some designs favour certain interests however they are used."
+  },
+  {
+   "from": "artefacts-have-politics",
+   "type": "related_to",
+   "to": "justice",
+   "label": "makes a matter of design",
+   "why": "Who can use a system, and who is excluded by it, is partly decided on the drawing board."
+  },
+  {
    "from": "artificial-intelligence",
    "type": "part_of",
    "to": "computer-science",
    "primary": true
+  },
+  {
+   "from": "associated-milieu",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "associated-milieu",
+   "type": "requires",
+   "to": "concretisation",
+   "strength": "essential",
+   "why": "It is what a highly concrete object achieves with its environment."
+  },
+  {
+   "from": "associated-milieu",
+   "type": "related_to",
+   "to": "feedback",
+   "label": "works through",
+   "why": "Object and environment regulate each other."
+  },
+  {
+   "from": "associated-milieu",
+   "type": "related_to",
+   "to": "near-decomposability",
+   "label": "limits",
+   "why": "Object and surroundings cannot be understood separately when each sustains the other."
   },
   {
    "from": "autoencoder",
@@ -6881,6 +7409,38 @@ window.GRAPH = {
    "type": "used_in",
    "to": "design-optimization",
    "why": "Gradients of large simulations with respect to many design variables become affordable."
+  },
+  {
+   "from": "autonomous-technique",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "autonomous-technique",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that technique now follows a logic of its own."
+  },
+  {
+   "from": "autonomous-technique",
+   "type": "challenges",
+   "to": "technological-neutrality",
+   "why": "It objects that efficiency has itself become the goal."
+  },
+  {
+   "from": "autonomous-technique",
+   "type": "related_to",
+   "to": "competing-aims",
+   "label": "describes a loss of",
+   "why": "When efficiency decides everything, other aims are no longer really weighed."
+  },
+  {
+   "from": "autonomous-technique",
+   "type": "related_to",
+   "to": "emergence",
+   "label": "can be read as",
+   "why": "A direction no one chose arises from countless local choices of the most efficient means."
   },
   {
    "from": "axiomatic-method",
@@ -8137,6 +8697,60 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "concretisation",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "concretisation",
+   "type": "part_of",
+   "to": "engineering-design",
+   "primary": false
+  },
+  {
+   "from": "concretisation",
+   "type": "requires",
+   "to": "technical-artefact",
+   "strength": "essential",
+   "why": "It describes how such objects develop."
+  },
+  {
+   "from": "concretisation",
+   "type": "requires",
+   "to": "technical-function",
+   "strength": "essential",
+   "why": "Its measure is how functions are distributed over parts."
+  },
+  {
+   "from": "concretisation",
+   "type": "related_to",
+   "to": "modularity",
+   "label": "pulls against",
+   "why": "Modular design keeps functions apart so that parts can be changed; a concrete object gains by uniting them."
+  },
+  {
+   "from": "concretisation",
+   "type": "related_to",
+   "to": "coupling",
+   "label": "gives a positive value to",
+   "why": "What software engineers avoid as tight coupling can here be a sign of maturity."
+  },
+  {
+   "from": "concretisation",
+   "type": "related_to",
+   "to": "trade-off",
+   "label": "overcomes some",
+   "why": "When one part serves two functions, a conflict between them may disappear instead of being balanced."
+  },
+  {
+   "from": "concretisation",
+   "type": "related_to",
+   "to": "self-organisation",
+   "label": "kindred theme",
+   "why": "Simondon was interested in how coherent individuals form, in nature as in technics."
+  },
+  {
    "from": "concurrency",
    "type": "part_of",
    "to": "computer-systems",
@@ -8380,6 +8994,51 @@ window.GRAPH = {
    "type": "embodies",
    "to": "conservation",
    "why": "Its equations state the balance of mass, momentum and energy in every small volume."
+  },
+  {
+   "from": "control-dilemma",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "control-dilemma",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "control-dilemma",
+   "type": "requires",
+   "to": "risk",
+   "strength": "helpful",
+   "why": "It concerns the control of possible harms."
+  },
+  {
+   "from": "control-dilemma",
+   "type": "specializes",
+   "to": "acting-before-knowing",
+   "why": "It is the question asked of technology and society."
+  },
+  {
+   "from": "control-dilemma",
+   "type": "specializes",
+   "to": "shaping-or-shaped",
+   "why": "It asks when, if ever, the shaping can be steered."
+  },
+  {
+   "from": "control-dilemma",
+   "type": "related_to",
+   "to": "value-of-information",
+   "label": "complicates",
+   "why": "Waiting brings knowledge but uses up the freedom to act on it."
+  },
+  {
+   "from": "control-dilemma",
+   "type": "related_to",
+   "to": "feedback",
+   "label": "limits of",
+   "why": "By the time the error can be measured, the means of correcting it have weakened."
   },
   {
    "from": "control-engineering",
@@ -9623,10 +10282,75 @@ window.GRAPH = {
    "why": "Its conservation is among the best-tested principles of physics."
   },
   {
+   "from": "enframing",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "enframing",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that technology shapes what we can see as real, before any particular use."
+  },
+  {
+   "from": "enframing",
+   "type": "challenges",
+   "to": "technological-neutrality",
+   "why": "It objects that treating technology as a neutral means makes us blind to its essence."
+  },
+  {
+   "from": "enframing",
+   "type": "related_to",
+   "to": "optimization",
+   "label": "puts in question",
+   "why": "To see something only as a quantity to be optimised is, on this view, already to have decided what it is."
+  },
+  {
    "from": "engineering-design",
    "type": "part_of",
    "to": "engineering",
    "primary": true
+  },
+  {
+   "from": "engineering-knowledge",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "engineering-knowledge",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "engineering-knowledge",
+   "type": "requires",
+   "to": "technical-artefact",
+   "strength": "helpful",
+   "why": "What engineers know is directed at making such objects."
+  },
+  {
+   "from": "engineering-knowledge",
+   "type": "requires",
+   "to": "knowledge",
+   "strength": "essential",
+   "why": "It asks whether there are different kinds of knowledge."
+  },
+  {
+   "from": "engineering-knowledge",
+   "type": "related_to",
+   "to": "mathematical-model",
+   "label": "shows in",
+   "why": "Engineers often keep a model known to be false because it is adequate for design."
+  },
+  {
+   "from": "engineering-knowledge",
+   "type": "related_to",
+   "to": "truth-or-usefulness",
+   "label": "practical side of",
+   "why": "Engineering knowledge is judged largely by whether it works."
   },
   {
    "from": "entanglement",
@@ -9971,6 +10695,32 @@ window.GRAPH = {
    "type": "embodies",
    "to": "trade-off",
    "why": "Immediate gain is exchanged for information."
+  },
+  {
+   "from": "exteriorisation",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "exteriorisation",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that the question sets apart two things that were never separate."
+  },
+  {
+   "from": "exteriorisation",
+   "type": "related_to",
+   "to": "recursion",
+   "label": "resembles",
+   "why": "People make tools that change the people who will make the next ones."
+  },
+  {
+   "from": "exteriorisation",
+   "type": "related_to",
+   "to": "language-model",
+   "label": "extends to",
+   "why": "Producing text joins the list of activities that can be placed outside the person."
   },
   {
    "from": "failure-prevention",
@@ -10561,6 +11311,13 @@ window.GRAPH = {
    "to": "emergence",
    "label": "compatible with",
    "why": "Mental states may be patterns that appear only at the level of the whole organisation."
+  },
+  {
+   "from": "functionalism",
+   "type": "related_to",
+   "to": "technical-function",
+   "label": "borrows from",
+   "why": "The idea that one function can be realised in many materials is familiar from tools and machines."
   },
   {
    "from": "fundamental-theorem-of-arithmetic",
@@ -11751,6 +12508,45 @@ window.GRAPH = {
    "type": "used_in",
    "to": "loss-function",
    "why": "The cross-entropy loss used to train classifiers differs from it only by a term that does not depend on the model."
+  },
+  {
+   "from": "know-how",
+   "type": "part_of",
+   "to": "analysis-of-knowledge",
+   "primary": true
+  },
+  {
+   "from": "know-how",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": false
+  },
+  {
+   "from": "know-how",
+   "type": "requires",
+   "to": "knowledge",
+   "strength": "essential",
+   "why": "It is defined by contrast with knowledge of facts."
+  },
+  {
+   "from": "know-how",
+   "type": "addresses",
+   "to": "engineering-knowledge",
+   "why": "It names a kind of knowledge that texts and theories do not fully transmit."
+  },
+  {
+   "from": "know-how",
+   "type": "related_to",
+   "to": "machine-intelligence",
+   "label": "bears on",
+   "why": "If skill cannot be written down as rules, that limits what explicit programming can capture."
+  },
+  {
+   "from": "know-how",
+   "type": "related_to",
+   "to": "connectionism",
+   "label": "often linked with",
+   "why": "Trained networks acquire abilities without storing explicit rules."
   },
   {
    "from": "knowledge-graph",
@@ -13572,6 +14368,13 @@ window.GRAPH = {
    "why": "Some failures arise from interactions that no one could reasonably have foreseen."
   },
   {
+   "from": "normal-accidents",
+   "type": "related_to",
+   "to": "problem-of-many-hands",
+   "label": "makes harder",
+   "why": "When an accident arises from interactions, no single person's action explains it."
+  },
+  {
    "from": "normal-distribution",
    "type": "part_of",
    "to": "probability-theory",
@@ -14147,6 +14950,18 @@ window.GRAPH = {
    "primary": false
   },
   {
+   "from": "philosophy-of-technics",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
+   "from": "philosophy-of-technics",
+   "type": "part_of",
+   "to": "engineering",
+   "primary": false
+  },
+  {
    "from": "physical-field",
    "type": "part_of",
    "to": "electromagnetism",
@@ -14311,6 +15126,50 @@ window.GRAPH = {
    "type": "addresses",
    "to": "causal-identification",
    "why": "It states precisely what is to be estimated and what must be assumed."
+  },
+  {
+   "from": "precautionary-principle",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "precautionary-principle",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "precautionary-principle",
+   "type": "requires",
+   "to": "risk",
+   "strength": "essential",
+   "why": "It says how to act on uncertain risks."
+  },
+  {
+   "from": "precautionary-principle",
+   "type": "requires",
+   "to": "evidence",
+   "strength": "essential",
+   "why": "It concerns how much evidence is needed before acting."
+  },
+  {
+   "from": "precautionary-principle",
+   "type": "addresses",
+   "to": "control-dilemma",
+   "why": "It answers: act early, on incomplete knowledge."
+  },
+  {
+   "from": "precautionary-principle",
+   "type": "addresses",
+   "to": "choice-under-uncertainty",
+   "why": "It gives weight to serious possible harms even without reliable probabilities."
+  },
+  {
+   "from": "precautionary-principle",
+   "type": "analogous_to",
+   "to": "minimax",
+   "why": "Both let the worst outcomes guide the choice when probabilities are not trusted."
   },
   {
    "from": "predicate-logic",
@@ -14524,6 +15383,38 @@ window.GRAPH = {
    "type": "challenges",
    "to": "empiricism",
    "why": "If knowledge comes from experience, our beliefs about the unobserved need a warrant that experience alone seems not to give."
+  },
+  {
+   "from": "problem-of-many-hands",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "problem-of-many-hands",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "problem-of-many-hands",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "Responsibility is usually tied to having contributed causally."
+  },
+  {
+   "from": "problem-of-many-hands",
+   "type": "specializes",
+   "to": "what-ought-we-do",
+   "why": "It asks how responsibility can be shared."
+  },
+  {
+   "from": "problem-of-many-hands",
+   "type": "related_to",
+   "to": "modularity",
+   "label": "side effect of",
+   "why": "Dividing the work also divides the view of its consequences."
   },
   {
    "from": "program-correctness",
@@ -15340,6 +16231,13 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "requirement",
+   "type": "related_to",
+   "to": "value-sensitive-design",
+   "label": "extended by",
+   "why": "Moral values can be treated as requirements too, although they are harder to state and to test."
+  },
+  {
    "from": "requisite-variety",
    "type": "part_of",
    "to": "systems-and-complexity",
@@ -15912,6 +16810,38 @@ window.GRAPH = {
    "why": "It asks why the supposed basic beliefs should be exempt from doubt."
   },
   {
+   "from": "social-construction-of-technology",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "social-construction-of-technology",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that society shapes technology, through choices that later look inevitable."
+  },
+  {
+   "from": "social-construction-of-technology",
+   "type": "challenges",
+   "to": "technological-determinism",
+   "why": "It objects that things could have developed otherwise."
+  },
+  {
+   "from": "social-construction-of-technology",
+   "type": "related_to",
+   "to": "underdetermination",
+   "label": "carries over",
+   "why": "As evidence may fit several theories, a technical problem may admit several workable designs."
+  },
+  {
+   "from": "social-construction-of-technology",
+   "type": "related_to",
+   "to": "kuhn-paradigms",
+   "label": "inspired partly by",
+   "why": "Social studies of technology grew out of the social study of science that followed Kuhn."
+  },
+  {
    "from": "social-contract",
    "type": "part_of",
    "to": "political-philosophy",
@@ -15929,6 +16859,38 @@ window.GRAPH = {
    "type": "addresses",
    "to": "justice",
    "why": "It takes agreement as the test of just institutions."
+  },
+  {
+   "from": "social-experiment",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "social-experiment",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "social-experiment",
+   "type": "addresses",
+   "to": "control-dilemma",
+   "why": "It answers: proceed step by step, watching and ready to withdraw."
+  },
+  {
+   "from": "social-experiment",
+   "type": "related_to",
+   "to": "prototyping",
+   "label": "widens",
+   "why": "The trial is no longer of the object alone but of life with it."
+  },
+  {
+   "from": "social-experiment",
+   "type": "related_to",
+   "to": "randomized-experiment",
+   "label": "differs from",
+   "why": "There is usually no control group and no clear end."
   },
   {
    "from": "software-engineering",
@@ -16521,6 +17483,179 @@ window.GRAPH = {
    "type": "used_in",
    "to": "harmonic-oscillator",
    "why": "Near a minimum, a smooth potential is approximately a parabola."
+  },
+  {
+   "from": "technical-artefact",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "technical-artefact",
+   "type": "part_of",
+   "to": "engineering-design",
+   "primary": false
+  },
+  {
+   "from": "technical-artefact",
+   "type": "related_to",
+   "to": "technological-neutrality",
+   "label": "leaves open",
+   "why": "Whether an object made for a purpose can be neutral about purposes depends on what belongs to the object itself."
+  },
+  {
+   "from": "technical-artefact",
+   "type": "related_to",
+   "to": "what-exists",
+   "label": "raises",
+   "why": "If artefacts depend on intentions, it is disputed whether kinds such as \"clock\" are as real as natural kinds."
+  },
+  {
+   "from": "technical-function",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "technical-function",
+   "type": "part_of",
+   "to": "engineering-design",
+   "primary": false
+  },
+  {
+   "from": "technical-function",
+   "type": "requires",
+   "to": "technical-artefact",
+   "strength": "essential",
+   "why": "It is one of the two sides of a technical object."
+  },
+  {
+   "from": "technical-function",
+   "type": "related_to",
+   "to": "requirement",
+   "label": "expressed as",
+   "why": "Designers translate an intended function into requirements that can be checked."
+  },
+  {
+   "from": "technical-function",
+   "type": "related_to",
+   "to": "is-ought-problem",
+   "label": "touches",
+   "why": "To say that something malfunctions is already to say how it ought to work."
+  },
+  {
+   "from": "technical-mediation-thesis",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "technical-mediation-thesis",
+   "type": "requires",
+   "to": "technical-mediation",
+   "strength": "essential",
+   "why": "It makes mediation the basic relation."
+  },
+  {
+   "from": "technical-mediation-thesis",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that the shaping is mutual, and different in each case."
+  },
+  {
+   "from": "technical-mediation-thesis",
+   "type": "challenges",
+   "to": "technological-neutrality",
+   "why": "It objects that technologies help to form the very aims they serve."
+  },
+  {
+   "from": "technical-mediation-thesis",
+   "type": "challenges",
+   "to": "enframing",
+   "why": "It objects that one verdict on technology as such overlooks how much technologies differ."
+  },
+  {
+   "from": "technical-mediation",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "technical-mediation",
+   "type": "requires",
+   "to": "technical-artefact",
+   "strength": "essential",
+   "why": "It is something technical objects do in use."
+  },
+  {
+   "from": "technical-mediation",
+   "type": "related_to",
+   "to": "finite-vantage-point",
+   "label": "alters",
+   "why": "Instruments extend what can be observed, and select it at the same time."
+  },
+  {
+   "from": "technical-mediation",
+   "type": "related_to",
+   "to": "evidence",
+   "label": "conditions",
+   "why": "Much scientific evidence exists only through instruments."
+  },
+  {
+   "from": "technological-determinism",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "technological-determinism",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that technology drives social change, not the reverse."
+  },
+  {
+   "from": "technological-determinism",
+   "type": "challenges",
+   "to": "social-construction-of-technology",
+   "why": "It holds that technical constraints leave little room for social choice."
+  },
+  {
+   "from": "technological-determinism",
+   "type": "related_to",
+   "to": "determinism",
+   "label": "not to be confused with",
+   "why": "It is a thesis about history and society, not about the laws of nature."
+  },
+  {
+   "from": "technological-neutrality",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "technological-neutrality",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "technological-neutrality",
+   "type": "requires",
+   "to": "technical-artefact",
+   "strength": "essential",
+   "why": "It is a claim about technical objects."
+  },
+  {
+   "from": "technological-neutrality",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that we remain in charge, and tools only serve."
+  },
+  {
+   "from": "technological-neutrality",
+   "type": "challenges",
+   "to": "technical-mediation-thesis",
+   "why": "It holds that influence attributed to objects really belongs to the people who use them."
   },
   {
    "from": "temperature",
@@ -17175,6 +18310,51 @@ window.GRAPH = {
    "type": "used_in",
    "to": "exploration-exploitation",
    "why": "Exploring is worthwhile when what is learned can improve later choices."
+  },
+  {
+   "from": "value-sensitive-design",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": true
+  },
+  {
+   "from": "value-sensitive-design",
+   "type": "part_of",
+   "to": "engineering-design",
+   "primary": false
+  },
+  {
+   "from": "value-sensitive-design",
+   "type": "requires",
+   "to": "requirement",
+   "strength": "essential",
+   "why": "Values must be translated into requirements."
+  },
+  {
+   "from": "value-sensitive-design",
+   "type": "requires",
+   "to": "design-problem",
+   "strength": "essential",
+   "why": "It is a way of working through a design problem."
+  },
+  {
+   "from": "value-sensitive-design",
+   "type": "addresses",
+   "to": "control-dilemma",
+   "why": "It tries to act while the design is still open."
+  },
+  {
+   "from": "value-sensitive-design",
+   "type": "addresses",
+   "to": "what-ought-we-do",
+   "why": "It answers in the choice of designs, and not only in the choice of actions."
+  },
+  {
+   "from": "value-sensitive-design",
+   "type": "related_to",
+   "to": "artefacts-have-politics",
+   "label": "constructive reply to",
+   "why": "If designs carry values in any case, they can be chosen deliberately."
   },
   {
    "from": "vector-space",

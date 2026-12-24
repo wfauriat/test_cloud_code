@@ -10,6 +10,7 @@ key_nodes:
 - knowledge
 - gettier-problem
 - reliabilism
+- know-how
 ---
 
 What knowing is, and how it differs from merely believing something that happens to be true.

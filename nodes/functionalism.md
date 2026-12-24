@@ -25,6 +25,9 @@ related_to:
 - to: emergence
   label: compatible with
   why: Mental states may be patterns that appear only at the level of the whole organisation.
+- to: technical-function
+  label: borrows from
+  why: The idea that one function can be realised in many materials is familiar from tools and machines.
 ---
 
 Mental states are defined by what they do, that is, by their causal roles, and not by what they are made of. The same mind could then in principle run on different hardware.
