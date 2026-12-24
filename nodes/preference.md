@@ -3,7 +3,7 @@ id: preference
 type: concept
 title: Preference
 part_of:
-- decision-theory
+- rational-choice
 requires:
 - to: decision-problem
   strength: essential

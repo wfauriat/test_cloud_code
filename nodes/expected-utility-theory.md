@@ -3,7 +3,7 @@ id: expected-utility-theory
 type: position
 title: Expected Utility Theory
 part_of:
-- decision-theory
+- rational-choice
 requires:
 - to: utility
   strength: essential

@@ -3,7 +3,7 @@ id: markov-decision-process
 type: concept
 title: Markov Decision Process
 part_of:
-- decision-theory
+- sequential-decisions
 requires:
 - to: decision-problem
   strength: essential
@@ -14,6 +14,9 @@ requires:
 - to: expectation
   strength: essential
   why: The aim is to maximise expected cumulative reward.
+addresses:
+- to: exploration-exploitation
+  why: It gives the formal setting in which the dilemma can be stated and, in principle, solved.
 ---
 
 A sequence of decisions in which each act yields a reward and influences the next state. The future depends on the past only through the current state.

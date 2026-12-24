@@ -9,6 +9,9 @@ related_to:
 - to: bias-variance-decomposition
   label: partial rationale
   why: The variance cost of flexible models gives a predictive reason to favour simplicity in some settings.
+- to: beauty
+  label: often confused with
+  why: Simple theories are often called elegant, and whether elegance is any guide to truth is disputed.
 addresses:
 - to: finite-vantage-point
   why: It offers a rule for choosing among explanations that limited data cannot separate.

@@ -3,7 +3,7 @@ id: justification
 type: concept
 title: Justification
 part_of:
-- epistemology
+- theory-of-justification
 requires:
 - to: belief
   strength: essential

@@ -11,6 +11,7 @@ key_nodes:
 - safety-factor
 - redundancy
 - fault-tree-analysis
+- root-cause-analysis
 ---
 
 Understanding how systems fail, how likely this is, and how to prevent or survive it.

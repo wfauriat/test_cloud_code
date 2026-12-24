@@ -15,6 +15,9 @@ related_to:
 - to: stability
   label: determines
   why: The eigenvalues of a linear system decide whether its deviations grow or die out.
+embodies:
+- to: invariance
+  why: Eigenvectors are the directions a map leaves unchanged.
 ---
 
 Directions that a linear map only stretches: $Av=\lambda v$ with $v\neq 0$. They reveal how the map acts when repeated or decomposed.

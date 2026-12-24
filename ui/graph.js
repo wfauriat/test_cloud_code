@@ -1,11 +1,39 @@
 window.GRAPH = {
  "nodes": [
   {
+   "id": "a-priori",
+   "type": "concept",
+   "title": "A Priori and A Posteriori",
+   "key_nodes": [],
+   "summary": "A claim is known a priori if its justification does not depend on experience, and a posteriori if it does. The distinction concerns how something is justified, not how it was first learned.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
    "id": "acting-before-knowing",
    "type": "question",
    "title": "Acting Before We Know Enough",
    "key_nodes": [],
    "summary": "Decisions rarely wait for certainty. A bridge must be built, a treatment chosen or a system controlled while important facts remain unknown. The question is what makes such a choice a good one, given that a good choice can still turn out badly."
+  },
+  {
+   "id": "aesthetic-judgement",
+   "type": "problem",
+   "title": "Is Taste Subjective?",
+   "key_nodes": [],
+   "summary": "Judgements of beauty seem to express personal feeling, yet we argue about them as if some were better than others. The question is what, if anything, could make them correct.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
+   "id": "aesthetics",
+   "type": "field",
+   "title": "Aesthetics",
+   "key_nodes": [
+    "beauty",
+    "aesthetic-judgement"
+   ],
+   "summary": "The study of beauty, art and taste. Covered here in outline."
   },
   {
    "id": "allais-paradox",
@@ -15,6 +43,19 @@ window.GRAPH = {
    "summary": "A pair of choices in which many people prefer options that no single expected-utility function can justify together. The pattern violates the independence axiom.",
    "depth": 6,
    "supports": 0
+  },
+  {
+   "id": "analysis-of-knowledge",
+   "type": "field",
+   "title": "Analysis of Knowledge",
+   "key_nodes": [
+    "belief",
+    "truth",
+    "knowledge",
+    "gettier-problem",
+    "reliabilism"
+   ],
+   "summary": "What knowing is, and how it differs from merely believing something that happens to be true."
   },
   {
    "id": "analysis",
@@ -33,12 +74,30 @@ window.GRAPH = {
    "summary": "The study of limits and of what is built from them: continuity, derivatives, integrals and measure. It makes reasoning about the continuous and the infinitely small rigorous."
   },
   {
+   "id": "applicability-of-mathematics",
+   "type": "problem",
+   "title": "Applicability of Mathematics",
+   "key_nodes": [],
+   "summary": "Why does mathematics, often developed with no application in mind, describe the physical world so well? Wigner spoke of its \"unreasonable effectiveness\".",
+   "depth": 3,
+   "supports": 0
+  },
+  {
    "id": "approximation",
    "type": "idea",
    "title": "Approximation",
    "key_nodes": [],
    "summary": "Replace an intractable object with a simpler one while controlling the error. Limits, derivatives, numerical methods and large-sample statistics all follow this pattern.",
    "depth": 0,
+   "supports": 0
+  },
+  {
+   "id": "arrows-theorem",
+   "type": "result",
+   "title": "Arrow's Impossibility Theorem",
+   "key_nodes": [],
+   "summary": "With three or more options, no rule for combining rankings can meet a short list of reasonable-looking conditions at once, one of which is that no single person dictates the result.",
+   "depth": 5,
    "supports": 0
   },
   {
@@ -57,7 +116,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "State a few assumptions explicitly, then accept only what can be deduced from them. This separates the question of whether a conclusion follows from the question of whether the assumptions are true.",
    "depth": 2,
-   "supports": 1
+   "supports": 2
+  },
+  {
+   "id": "backdoor-adjustment",
+   "type": "method",
+   "title": "Back-Door Adjustment",
+   "key_nodes": [],
+   "summary": "Compare units that share the same values of suitable common causes, then average over those values. A causal graph shows which variables suffice, and warns that adjusting for the wrong ones can create bias.",
+   "depth": 4,
+   "supports": 0
   },
   {
    "id": "bayes-decision-rule",
@@ -105,13 +173,22 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "beauty",
+   "type": "concept",
+   "title": "Beauty",
+   "key_nodes": [],
+   "summary": "A quality that gives pleasure or commands attention for its own sake. Accounts locate it in the object, in the observer, or in the relation between them.",
+   "depth": 0,
+   "supports": 1
+  },
+  {
    "id": "belief",
    "type": "concept",
    "title": "Belief",
    "key_nodes": [],
    "summary": "The attitude of taking something to be the case. It may be treated as all-or-nothing or as coming in degrees, and the choice shapes later theory.",
    "depth": 0,
-   "supports": 11
+   "supports": 15
   },
   {
    "id": "bias-variance-decomposition",
@@ -141,6 +218,62 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "causal-discovery",
+   "type": "method",
+   "title": "Causal Discovery",
+   "key_nodes": [],
+   "summary": "Search for causal graphs compatible with the independences found in data. In general this yields a class of equivalent graphs, not a single one, and it depends on strong assumptions.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "causal-graph",
+   "type": "concept",
+   "title": "Causal Graph",
+   "key_nodes": [],
+   "summary": "A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others.",
+   "depth": 3,
+   "supports": 2
+  },
+  {
+   "id": "causal-identification",
+   "type": "problem",
+   "title": "From Association to Causation",
+   "key_nodes": [],
+   "summary": "Determine when a causal effect can be computed from the data available, and under which assumptions. More data of the same kind does not help if the effect is not identified.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "causal-inference",
+   "type": "field",
+   "title": "Causality and Causal Inference",
+   "key_nodes": [
+    "causation",
+    "causal-identification",
+    "confounding",
+    "simpsons-paradox",
+    "intervention",
+    "counterfactual",
+    "potential-outcomes",
+    "causal-graph",
+    "randomized-experiment",
+    "backdoor-adjustment",
+    "instrumental-variables",
+    "causal-discovery"
+   ],
+   "summary": "Learning what causes what, and by how much. Data alone show associations; going further needs either an experiment or explicit assumptions about how the data came about."
+  },
+  {
+   "id": "causation",
+   "type": "concept",
+   "title": "Causation",
+   "key_nodes": [],
+   "summary": "The relation in which one thing brings about or makes a difference to another. It is directional, unlike association, and there is no agreed definition.",
+   "depth": 0,
+   "supports": 13
+  },
+  {
    "id": "central-limit-theorem",
    "type": "result",
    "title": "Central Limit Theorem",
@@ -156,7 +289,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Choose an act when its outcome depends on something unknown. It is common to separate risk, where probabilities are available, from deeper uncertainty, where they are not.",
    "depth": 3,
-   "supports": 4
+   "supports": 6
   },
   {
    "id": "coherentism",
@@ -166,6 +299,20 @@ window.GRAPH = {
    "summary": "Beliefs are justified by how well they fit together, not by resting on a privileged base. The difficulty is that well-made fictions are coherent too.",
    "depth": 4,
    "supports": 0
+  },
+  {
+   "id": "collective-choice",
+   "type": "field",
+   "title": "Games and Collective Choice",
+   "key_nodes": [
+    "strategic-interaction",
+    "nash-equilibrium",
+    "prisoners-dilemma",
+    "pareto-optimality",
+    "preference-aggregation",
+    "arrows-theorem"
+   ],
+   "summary": "Choice involving several agents: how they act in response to one another, and how their preferences can be combined."
   },
   {
    "id": "competing-aims",
@@ -181,7 +328,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The probability of $A$ given that $B$ occurred: $P(A\\mid B)=P(A\\cap B)/P(B)$ when $P(B)>0$. It describes how information changes probabilities, and it defines independence as the absence of change.",
    "depth": 2,
-   "supports": 8
+   "supports": 19
   },
   {
    "id": "confidence-interval",
@@ -190,6 +337,24 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A procedure producing intervals that contain the true value in a stated proportion of repeated samples. The 95% belongs to the procedure, not to any single computed interval.",
    "depth": 7,
+   "supports": 0
+  },
+  {
+   "id": "confounding",
+   "type": "concept",
+   "title": "Confounding",
+   "key_nodes": [],
+   "summary": "A common cause of two variables makes them associated even if neither affects the other. Hot weather raises both ice cream sales and drownings.",
+   "depth": 3,
+   "supports": 3
+  },
+  {
+   "id": "consequentialism",
+   "type": "position",
+   "title": "Consequentialism",
+   "key_nodes": [],
+   "summary": "Acts are right or wrong according to their consequences. Utilitarianism, its best-known form, tells us to produce the greatest total well-being.",
+   "depth": 0,
    "supports": 0
   },
   {
@@ -217,6 +382,15 @@ window.GRAPH = {
    "supports": 2
   },
   {
+   "id": "counterfactual",
+   "type": "concept",
+   "title": "Counterfactual",
+   "key_nodes": [],
+   "summary": "A claim about what would have happened had things been different. Such claims underlie judgements of cause, blame and regret, but can never be observed directly.",
+   "depth": 0,
+   "supports": 1
+  },
+  {
    "id": "covariance",
    "type": "concept",
    "title": "Variance and Covariance",
@@ -241,7 +415,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set of available acts, a set of possible states of the world, and an outcome for each pair. Writing a choice this way separates what we control, what we do not, and what we care about.",
    "depth": 2,
-   "supports": 17
+   "supports": 22
   },
   {
    "id": "decision-theory",
@@ -249,18 +423,11 @@ window.GRAPH = {
    "title": "Decision Theory",
    "key_nodes": [
     "decision-problem",
-    "preference",
-    "utility",
-    "expected-utility-theory",
-    "von-neumann-morgenstern",
-    "risk-aversion",
-    "loss-function",
-    "bayes-decision-rule",
-    "value-of-information",
-    "bounded-rationality",
-    "dynamic-programming",
-    "strategic-interaction",
-    "nash-equilibrium"
+    "rational-choice",
+    "statistical-decision-theory",
+    "sequential-decisions",
+    "collective-choice",
+    "trade-off"
    ],
    "summary": "The study of how choices are made, and how they should be, when outcomes are uncertain or aims conflict. It joins probability, which describes what may happen, to a representation of what is wanted. It has a normative side (what is rational) and a descriptive one (what people do)."
   },
@@ -271,7 +438,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Inference in which true premises guarantee a true conclusion. The guarantee has a price: in an important sense, the conclusion says nothing beyond what the premises already contained.",
    "depth": 1,
-   "supports": 5
+   "supports": 8
   },
   {
    "id": "demarcation-problem",
@@ -280,6 +447,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "What distinguishes science from non-science and pseudoscience? Many philosophers now doubt that a single criterion exists.",
    "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "deontology",
+   "type": "position",
+   "title": "Deontological Ethics",
+   "key_nodes": [],
+   "summary": "Some acts are required or forbidden whatever their consequences. For Kant, one must act only on principles one could will everyone to follow.",
+   "depth": 0,
    "supports": 0
   },
   {
@@ -310,6 +486,15 @@ window.GRAPH = {
    "supports": 1
   },
   {
+   "id": "determinism",
+   "type": "position",
+   "title": "Determinism",
+   "key_nodes": [],
+   "summary": "The complete state of the world at one time, together with the laws, fixes everything that follows. Some interpretations of quantum mechanics reject this and others preserve it.",
+   "depth": 0,
+   "supports": 1
+  },
+  {
    "id": "differential-equation",
    "type": "concept",
    "title": "Differential Equation",
@@ -325,6 +510,31 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Represent high-dimensional data with fewer variables while keeping the structure that matters. Methods differ mainly in what they count as structure.",
    "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "dowhy",
+   "type": "tool",
+   "title": "DoWhy",
+   "key_nodes": [],
+   "summary": "An open-source Python library for causal analysis that asks the user to state assumptions as a graph, then identifies, estimates and tries to refute an effect."
+  },
+  {
+   "id": "dualism",
+   "type": "position",
+   "title": "Dualism",
+   "key_nodes": [],
+   "summary": "Mind and matter are fundamentally different. It does justice to the distinctiveness of experience, but must explain how the two interact.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
+   "id": "dutch-book",
+   "type": "result",
+   "title": "Dutch Book Theorem",
+   "key_nodes": [],
+   "summary": "If someone's betting rates violate the probability axioms, a set of bets can be built that they accept as fair and yet are certain to lose on. Whether this shows a flaw in belief, or only in betting, is debated.",
+   "depth": 2,
    "supports": 0
   },
   {
@@ -400,15 +610,14 @@ window.GRAPH = {
    "type": "field",
    "title": "Epistemology",
    "key_nodes": [
-    "belief",
-    "truth",
-    "justification",
+    "analysis-of-knowledge",
+    "theory-of-justification",
+    "sources-of-knowledge",
+    "formal-epistemology",
     "knowledge",
-    "gettier-problem",
     "regress-problem",
-    "rationalism",
     "empiricism",
-    "philosophy-of-science"
+    "rationalism"
    ],
    "summary": "The philosophical study of knowledge: what it is, what justifies belief, and how far it can extend. It is organised by problems and competing positions more than by accumulated results."
   },
@@ -422,13 +631,26 @@ window.GRAPH = {
    "supports": 6
   },
   {
+   "id": "ethics",
+   "type": "field",
+   "title": "Ethics",
+   "key_nodes": [
+    "what-ought-we-do",
+    "is-ought-problem",
+    "consequentialism",
+    "deontology",
+    "virtue-ethics"
+   ],
+   "summary": "What is good, what is right, and what kind of claims these are. Covered here in outline, with its links to decision theory."
+  },
+  {
    "id": "evidence",
    "type": "concept",
    "title": "Evidence",
    "key_nodes": [],
    "summary": "Whatever bears on whether a claim is true. How observations support general theories, and how strongly, is the subject of confirmation theory.",
    "depth": 1,
-   "supports": 16
+   "supports": 21
   },
   {
    "id": "expectation",
@@ -437,7 +659,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The probability-weighted average of a random variable. It is linear even when the variables are dependent, which accounts for much of its usefulness.",
    "depth": 4,
-   "supports": 25
+   "supports": 29
   },
   {
    "id": "expected-utility-theory",
@@ -446,7 +668,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A rational agent chooses the act with the highest probability-weighted average utility. It is the standard normative account, and a contested description of actual behaviour.",
    "depth": 5,
-   "supports": 3
+   "supports": 4
+  },
+  {
+   "id": "exploration-exploitation",
+   "type": "problem",
+   "title": "Exploration versus Exploitation",
+   "key_nodes": [],
+   "summary": "Use the option that looks best so far, or try another to learn more? Pure exploitation can lock in a poor choice, while pure exploration never benefits from what it learns.",
+   "depth": 4,
+   "supports": 0
   },
   {
    "id": "failure-prevention",
@@ -455,7 +686,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Keep a system from causing harm or ceasing to work, including through combinations of events that no one has seen together. Absence of past failures is limited evidence of safety.",
    "depth": 1,
-   "supports": 0
+   "supports": 1
   },
   {
    "id": "falsificationism",
@@ -508,12 +739,43 @@ window.GRAPH = {
    "summary": "We only ever see a limited sample of the world, from a particular position, yet we want conclusions that reach beyond it. Philosophy asks whether this can be justified at all. Statistics asks how to do it well, and at what risk of error."
   },
   {
+   "id": "formal-epistemology",
+   "type": "field",
+   "title": "Formal Epistemology",
+   "key_nodes": [
+    "bayesian-epistemology",
+    "dutch-book",
+    "reference-class-problem",
+    "frequentism",
+    "bayesianism"
+   ],
+   "summary": "The study of rational belief with mathematical tools, above all probability. It is where epistemology, statistics and decision theory meet."
+  },
+  {
+   "id": "formalism",
+   "type": "position",
+   "title": "Formalism",
+   "key_nodes": [],
+   "summary": "Mathematics is the study of what follows from stated rules, without commitment to objects behind the symbols. Hilbert's related programme sought to prove such systems consistent by elementary means.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
    "id": "foundationalism",
    "type": "position",
    "title": "Foundationalism",
    "key_nodes": [],
    "summary": "Some beliefs are justified without support from others, and all remaining justification rests on them. The difficulty is to say which beliefs these are and why.",
    "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "free-will",
+   "type": "problem",
+   "title": "Free Will",
+   "key_nodes": [],
+   "summary": "If our actions follow from earlier causes, in what sense are they up to us? Compatibilists hold that freedom and determinism can coexist, while incompatibilists deny it.",
+   "depth": 1,
    "supports": 0
   },
   {
@@ -532,7 +794,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A rule assigning to each element of one set exactly one element of another. Linear maps, random variables, estimators and predictive models are all functions.",
    "depth": 1,
-   "supports": 65
+   "supports": 73
+  },
+  {
+   "id": "functionalism",
+   "type": "position",
+   "title": "Functionalism",
+   "key_nodes": [],
+   "summary": "Mental states are defined by what they do, that is, by their causal roles, and not by what they are made of. The same mind could then in principle run on different hardware.",
+   "depth": 1,
+   "supports": 0
   },
   {
    "id": "generalization",
@@ -598,6 +869,15 @@ window.GRAPH = {
    "supports": 4
   },
   {
+   "id": "instrumental-variables",
+   "type": "method",
+   "title": "Instrumental Variables",
+   "key_nodes": [],
+   "summary": "Use a variable that shifts the treatment, affects the outcome only through it, and shares no common cause with the outcome. It then acts like a natural experiment, even when some confounders are unmeasured.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
    "id": "instrumentalism",
    "type": "position",
    "title": "Instrumentalism",
@@ -613,7 +893,70 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The accumulated total of a quantity over a region, defined as a limit of finite sums. The Lebesgue version extends the idea to any measure, which unifies sums and integrals.",
    "depth": 3,
-   "supports": 28
+   "supports": 32
+  },
+  {
+   "id": "intervention",
+   "type": "concept",
+   "title": "Intervention",
+   "key_nodes": [],
+   "summary": "Setting a variable from outside instead of observing the value it takes. Pearl writes $P(Y\\mid do(X=x))$, which in general differs from $P(Y\\mid X=x)$.",
+   "depth": 3,
+   "supports": 2
+  },
+  {
+   "id": "interventionism",
+   "type": "position",
+   "title": "Interventionism",
+   "key_nodes": [],
+   "summary": "A cause is something that could be manipulated to change its effect. This matches experimental practice, though critics object that the notion of manipulation is itself causal.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "intuitionism",
+   "type": "position",
+   "title": "Intuitionism",
+   "key_nodes": [],
+   "summary": "Mathematical objects are mental constructions, so to claim that something exists is to be able to construct it. This leads to rejecting the general use of the law of excluded middle.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "invariance",
+   "type": "idea",
+   "title": "Invariance",
+   "key_nodes": [],
+   "summary": "Understand something by finding what stays the same when other things change. Symmetries in mathematics and physics, and laws that hold across conditions, are all of this kind.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
+   "id": "is-ought-problem",
+   "type": "problem",
+   "title": "Is–Ought Problem",
+   "key_nodes": [],
+   "summary": "Hume's observation that statements about what ought to be do not follow from statements about what is. A purely factual argument for a value seems to need a value among its premises.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "justice-as-fairness",
+   "type": "position",
+   "title": "Justice as Fairness",
+   "key_nodes": [],
+   "summary": "Rawls's view that just principles are those we would choose without knowing our own place in society. He argues that inequalities must then benefit the least advantaged.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
+   "id": "justice",
+   "type": "problem",
+   "title": "Justice",
+   "key_nodes": [],
+   "summary": "How should benefits, burdens and power be distributed among people with competing claims? Equality, need, merit and liberty each suggest a different answer.",
+   "depth": 0,
+   "supports": 1
   },
   {
    "id": "justification",
@@ -622,7 +965,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "What makes a belief reasonable to hold, as opposed to a lucky guess. Internalists require that the reasons be accessible to the believer; externalists may require only a reliable process.",
    "depth": 2,
-   "supports": 9
+   "supports": 12
   },
   {
    "id": "kalman-filter",
@@ -647,7 +990,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Traditionally analysed as justified true belief. That analysis is now widely regarded as insufficient, and there is no agreed replacement.",
    "depth": 3,
-   "supports": 3
+   "supports": 4
+  },
+  {
+   "id": "kuhn-paradigms",
+   "type": "position",
+   "title": "Kuhn's Paradigms",
+   "key_nodes": [],
+   "summary": "Science normally works within a shared framework that defines good questions and answers. Accumulating anomalies can lead to a revolution that replaces the framework, and with it part of the standards of judgement.",
+   "depth": 2,
+   "supports": 0
   },
   {
    "id": "law-of-large-numbers",
@@ -683,7 +1035,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The value a sequence or function approaches as closely as desired. It replaces vague talk of the infinitely small with a precise statement about errors.",
    "depth": 2,
-   "supports": 40
+   "supports": 44
   },
   {
    "id": "linear-algebra",
@@ -751,13 +1103,22 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "mathematical-existence",
+   "type": "problem",
+   "title": "What Are Mathematical Objects?",
+   "key_nodes": [],
+   "summary": "We say that infinitely many primes exist, yet no one meets a number in space or time. Either such objects exist in some special way, or this talk must be understood differently.",
+   "depth": 0,
+   "supports": 3
+  },
+  {
    "id": "mathematical-model",
    "type": "concept",
    "title": "Mathematical Model",
    "key_nodes": [],
    "summary": "A simplified description of a system in mathematical terms, built for a purpose. What it leaves out matters as much as what it includes.",
    "depth": 2,
-   "supports": 5
+   "supports": 6
   },
   {
    "id": "mathematics",
@@ -809,6 +1170,15 @@ window.GRAPH = {
    "summary": "The rules of probability are widely shared, but what a probability is a probability *of* is disputed: frequencies in the world, or degrees of belief. The answer shapes which statistical statements make sense."
   },
   {
+   "id": "meaning",
+   "type": "concept",
+   "title": "Meaning",
+   "key_nodes": [],
+   "summary": "What a word or sentence conveys, and how it relates to things in the world. Accounts explain it through reference, truth conditions, or the way expressions are used.",
+   "depth": 1,
+   "supports": 1
+  },
+  {
    "id": "measure",
    "type": "concept",
    "title": "Measure",
@@ -816,6 +1186,28 @@ window.GRAPH = {
    "summary": "A consistent way of assigning size to sets, with the size of countably many disjoint pieces adding up. Length, area and probability are all measures.",
    "depth": 3,
    "supports": 0
+  },
+  {
+   "id": "metaphysics",
+   "type": "field",
+   "title": "Metaphysics",
+   "key_nodes": [
+    "what-exists",
+    "causation",
+    "regularity-theory",
+    "determinism",
+    "free-will"
+   ],
+   "summary": "The study of what exists and of its most general features, such as causation, possibility and time. Covered here mainly where it touches science."
+  },
+  {
+   "id": "mind-body-problem",
+   "type": "problem",
+   "title": "Mind–Body Problem",
+   "key_nodes": [],
+   "summary": "How do thought and conscious experience relate to the brain and the physical world? Explaining why there is experience at all is often considered the hardest part.",
+   "depth": 0,
+   "supports": 2
   },
   {
    "id": "minimax",
@@ -867,6 +1259,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A combination of strategies in which no one gains by changing their own alone. Every finite game has one if randomised strategies are allowed, but it need not be good for anyone.",
    "depth": 5,
+   "supports": 1
+  },
+  {
+   "id": "newcombs-problem",
+   "type": "problem",
+   "title": "Newcomb's Problem",
+   "key_nodes": [],
+   "summary": "A very reliable predictor has filled a box with a fortune only if it foresaw that you would leave a second, visible prize behind. Should you take both boxes? Your choice is evidence about the contents, but does not cause them.",
+   "depth": 6,
    "supports": 0
   },
   {
@@ -942,7 +1343,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "An option is Pareto optimal if no other option improves one aim without worsening another. The set of such options shows which compromises are possible, without saying which to choose.",
    "depth": 4,
-   "supports": 0
+   "supports": 1
   },
   {
    "id": "parsimony",
@@ -963,6 +1364,42 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "philosophy-of-language",
+   "type": "field",
+   "title": "Philosophy of Language",
+   "key_nodes": [
+    "meaning",
+    "truth",
+    "verificationism"
+   ],
+   "summary": "How words and sentences come to mean something and to be about the world. Covered here in outline."
+  },
+  {
+   "id": "philosophy-of-mathematics",
+   "type": "field",
+   "title": "Philosophy of Mathematics",
+   "key_nodes": [
+    "mathematical-existence",
+    "platonism",
+    "formalism",
+    "intuitionism",
+    "applicability-of-mathematics"
+   ],
+   "summary": "What mathematical statements are about, how we can know them, and why they apply so well to the physical world."
+  },
+  {
+   "id": "philosophy-of-mind",
+   "type": "field",
+   "title": "Philosophy of Mind",
+   "key_nodes": [
+    "mind-body-problem",
+    "dualism",
+    "functionalism",
+    "free-will"
+   ],
+   "summary": "What minds are, and how thought and experience relate to the physical world. Covered here in outline."
+  },
+  {
    "id": "philosophy-of-science",
    "type": "field",
    "title": "Philosophy of Science",
@@ -971,13 +1408,32 @@ window.GRAPH = {
     "induction",
     "problem-of-induction",
     "demarcation-problem",
+    "verificationism",
     "falsificationism",
-    "bayesian-epistemology",
+    "kuhn-paradigms",
     "underdetermination",
+    "scientific-explanation",
     "scientific-realism",
     "instrumentalism"
    ],
-   "summary": "Epistemology applied to science: how evidence supports theories, what distinguishes science from other pursuits, and whether successful theories should be believed true. It belongs to other parts of philosophy as well, such as metaphysics."
+   "summary": "Epistemology applied to science: how evidence supports theories, what distinguishes science from other pursuits, and whether successful theories should be believed true. It also reaches into metaphysics, when it asks what theories commit us to."
+  },
+  {
+   "id": "philosophy",
+   "type": "field",
+   "title": "Philosophy",
+   "key_nodes": [
+    "epistemology",
+    "philosophy-of-science",
+    "philosophy-of-mathematics",
+    "metaphysics",
+    "philosophy-of-language",
+    "philosophy-of-mind",
+    "ethics",
+    "political-philosophy",
+    "aesthetics"
+   ],
+   "summary": "The examination of the most general questions about knowledge, reality, value and reasoning, by argument more than by experiment. Many sciences began within it. Here the parts closest to mathematics, statistics and science are developed; the others appear only in outline."
   },
   {
    "id": "pid-control",
@@ -989,13 +1445,61 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "platonism",
+   "type": "position",
+   "title": "Mathematical Platonism",
+   "key_nodes": [],
+   "summary": "Mathematical objects exist independently of us, and mathematicians discover truths about them. It matches how mathematics is spoken of, but leaves unclear how we come to know such objects.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
+   "id": "political-philosophy",
+   "type": "field",
+   "title": "Political Philosophy",
+   "key_nodes": [
+    "justice",
+    "social-contract",
+    "justice-as-fairness",
+    "preference-aggregation"
+   ],
+   "summary": "How people should live together: what justifies authority, and what makes institutions just. Covered here in outline."
+  },
+  {
+   "id": "potential-outcomes",
+   "type": "concept",
+   "title": "Potential Outcomes",
+   "key_nodes": [],
+   "summary": "Give each unit one outcome for every treatment it might receive; the causal effect is the difference between them. Only one is ever observed, so effects are usually estimated as averages.",
+   "depth": 5,
+   "supports": 0
+  },
+  {
+   "id": "preference-aggregation",
+   "type": "problem",
+   "title": "Aggregating Preferences",
+   "key_nodes": [],
+   "summary": "Combine many individual rankings into one collective ranking. Majority voting can fail even at this: with three options, a group may prefer A to B, B to C, and C to A.",
+   "depth": 4,
+   "supports": 1
+  },
+  {
    "id": "preference",
    "type": "concept",
    "title": "Preference",
    "key_nodes": [],
    "summary": "A ranking of outcomes or options by a decision maker. It is usually called rational when it is complete and transitive, conditions that real choices do not always meet.",
    "depth": 3,
-   "supports": 8
+   "supports": 12
+  },
+  {
+   "id": "prisoners-dilemma",
+   "type": "concept",
+   "title": "Prisoner's Dilemma",
+   "key_nodes": [],
+   "summary": "A game in which each player does better by defecting whatever the other does, yet both would be better off cooperating. Repetition or enforcement can change the outcome.",
+   "depth": 6,
+   "supports": 0
   },
   {
    "id": "probability-space",
@@ -1004,7 +1508,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set of outcomes, a family of events, and a measure assigning each event a probability, with total 1. Kolmogorov's axioms fix how probabilities behave without saying what they mean.",
    "depth": 1,
-   "supports": 44
+   "supports": 59
   },
   {
    "id": "probability-theory",
@@ -1038,7 +1542,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A finite chain of valid deductions from axioms or established results to a conclusion. It is the standard of justification specific to mathematics.",
    "depth": 2,
-   "supports": 1
+   "supports": 2
   },
   {
    "id": "prototyping",
@@ -1056,7 +1560,33 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A function assigning a number to each outcome of a random experiment. Its distribution records how probability is spread over its values.",
    "depth": 2,
-   "supports": 34
+   "supports": 38
+  },
+  {
+   "id": "randomized-experiment",
+   "type": "method",
+   "title": "Randomised Experiment",
+   "key_nodes": [],
+   "summary": "Assign the treatment by chance, so that the groups differ systematically only in the treatment received. Its conclusions may not carry over to people or conditions outside the study.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "rational-choice",
+   "type": "field",
+   "title": "Rational Choice",
+   "key_nodes": [
+    "preference",
+    "utility",
+    "choice-under-uncertainty",
+    "expected-utility-theory",
+    "von-neumann-morgenstern",
+    "risk-aversion",
+    "allais-paradox",
+    "bounded-rationality",
+    "newcombs-problem"
+   ],
+   "summary": "How a single agent should choose, and how people actually do, given preferences and uncertainty."
   },
   {
    "id": "rationalism",
@@ -1074,7 +1604,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "depth": 1,
-   "supports": 41
+   "supports": 45
   },
   {
    "id": "redundancy",
@@ -1082,6 +1612,15 @@ window.GRAPH = {
    "title": "Redundancy",
    "key_nodes": [],
    "summary": "Provide more components than are strictly needed, so that the system survives the failure of some. The benefit depends on failures being independent, and shared causes often undermine this.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "reference-class-problem",
+   "type": "problem",
+   "title": "Reference Class Problem",
+   "key_nodes": [],
+   "summary": "A single case belongs to many groups, each with a different frequency: a patient is a smoker, a runner and a 60-year-old. Which group gives *the* probability for this case?",
    "depth": 3,
    "supports": 0
   },
@@ -1101,7 +1640,25 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Describe or predict how a response varies with other variables. It can serve prediction or explanation, and the two goals can call for different models.",
    "depth": 5,
-   "supports": 1
+   "supports": 2
+  },
+  {
+   "id": "regularity-theory",
+   "type": "position",
+   "title": "Regularity Theory of Causation",
+   "key_nodes": [],
+   "summary": "Following Hume, causation is nothing more than constant succession: events of one kind regularly followed by events of another. It asks for nothing unobservable, but has trouble telling causes from mere accompaniments.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
+   "id": "reliabilism",
+   "type": "position",
+   "title": "Reliabilism",
+   "key_nodes": [],
+   "summary": "A belief is justified, or counts as knowledge, when it was produced by a process that tends to yield true beliefs. The believer need not be able to give reasons. A known difficulty is how to specify which process was used.",
+   "depth": 3,
+   "supports": 0
   },
   {
    "id": "reliability-engineering",
@@ -1113,7 +1670,8 @@ window.GRAPH = {
     "risk",
     "safety-factor",
     "redundancy",
-    "fault-tree-analysis"
+    "fault-tree-analysis",
+    "root-cause-analysis"
    ],
    "summary": "Understanding how systems fail, how likely this is, and how to prevent or survive it."
   },
@@ -1133,7 +1691,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Statements of what a system must do and the limits it must respect. A good requirement can be checked. Many project failures begin with requirements that were wrong or missing.",
    "depth": 0,
-   "supports": 8
+   "supports": 9
   },
   {
    "id": "risk-aversion",
@@ -1163,6 +1721,15 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "root-cause-analysis",
+   "type": "method",
+   "title": "Root Cause Analysis",
+   "key_nodes": [],
+   "summary": "After a failure, work back from the event to the conditions that allowed it, so that correcting them prevents a recurrence. The idea of one single root cause can mislead when several conditions combined.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "safety-factor",
    "type": "method",
    "title": "Safety Factor",
@@ -1181,6 +1748,15 @@ window.GRAPH = {
    "supports": 3
   },
   {
+   "id": "scientific-explanation",
+   "type": "problem",
+   "title": "Scientific Explanation",
+   "key_nodes": [],
+   "summary": "What does it take to explain a phenomenon and not merely predict it? Proposals include deriving it from laws, unifying it with others, and identifying its causes.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "scientific-realism",
    "type": "position",
    "title": "Scientific Realism",
@@ -1197,13 +1773,63 @@ window.GRAPH = {
    "summary": "A Python library offering many statistical learning methods behind one consistent fit/predict interface."
   },
   {
+   "id": "sequential-decisions",
+   "type": "field",
+   "title": "Sequential Decisions",
+   "key_nodes": [
+    "markov-decision-process",
+    "dynamic-programming",
+    "exploration-exploitation"
+   ],
+   "summary": "Choices made over time, where each one changes the situation and the information available for the next."
+  },
+  {
    "id": "set",
    "type": "concept",
    "title": "Set",
    "key_nodes": [],
    "summary": "A collection of objects determined entirely by its members. Most modern mathematics can be encoded in terms of sets, which makes them a common base language.",
    "depth": 0,
-   "supports": 83
+   "supports": 102
+  },
+  {
+   "id": "simpsons-paradox",
+   "type": "result",
+   "title": "Simpson's Paradox",
+   "key_nodes": [],
+   "summary": "A trend present in every subgroup can vanish or reverse when the groups are combined. Which figure to use depends on the causal structure, not on the numbers alone.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "skepticism",
+   "type": "position",
+   "title": "Skepticism",
+   "key_nodes": [],
+   "summary": "We know far less than we think, perhaps nothing about the external world, since our evidence would be the same if we were systematically deceived. It serves more often as a challenge to be met than as a view to be held.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "social-contract",
+   "type": "position",
+   "title": "Social Contract",
+   "key_nodes": [],
+   "summary": "Political authority is justified because people would agree to it, to escape the disadvantages of having none. Hobbes, Locke and Rousseau disagree on what would be agreed.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
+   "id": "sources-of-knowledge",
+   "type": "field",
+   "title": "Sources and Limits of Knowledge",
+   "key_nodes": [
+    "a-priori",
+    "rationalism",
+    "empiricism",
+    "skepticism"
+   ],
+   "summary": "Where knowledge comes from, chiefly reason and experience, and whether there is as much of it as we suppose."
   },
   {
    "id": "spectral-theorem",
@@ -1229,6 +1855,18 @@ window.GRAPH = {
    "title": "Stan",
    "key_nodes": [],
    "summary": "A probabilistic programming language: the user writes the model, and Stan samples from its posterior, chiefly with Hamiltonian Monte Carlo."
+  },
+  {
+   "id": "statistical-decision-theory",
+   "type": "field",
+   "title": "Statistical Decision Theory",
+   "key_nodes": [
+    "loss-function",
+    "bayes-decision-rule",
+    "minimax",
+    "value-of-information"
+   ],
+   "summary": "Statistics treated as choosing an action from data, with the cost of errors made explicit."
   },
   {
    "id": "statistical-inference",
@@ -1279,6 +1917,7 @@ window.GRAPH = {
    "key_nodes": [
     "statistical-inference",
     "statistical-learning",
+    "causal-inference",
     "statistical-model",
     "frequentism",
     "bayesianism"
@@ -1292,7 +1931,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Choose well when the outcome also depends on others who are choosing too. This is the subject of game theory.",
    "depth": 3,
-   "supports": 1
+   "supports": 2
   },
   {
    "id": "surrogate-model",
@@ -1311,6 +1950,20 @@ window.GRAPH = {
    "summary": "Every real matrix factors as $A=U\\Sigma V^\\top$: rotate or reflect, scale, then rotate or reflect again. Keeping only the largest singular values gives a best low-rank approximation in the least-squares sense.",
    "depth": 6,
    "supports": 0
+  },
+  {
+   "id": "theory-of-justification",
+   "type": "field",
+   "title": "Theory of Justification",
+   "key_nodes": [
+    "justification",
+    "evidence",
+    "regress-problem",
+    "foundationalism",
+    "coherentism",
+    "reliabilism"
+   ],
+   "summary": "What makes a belief reasonable, and how justification is passed from one belief to another."
   },
   {
    "id": "tractability",
@@ -1342,7 +1995,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The property a statement has when things are as it says. That is roughly the correspondence view; coherence, pragmatic and deflationary accounts compete with it.",
    "depth": 0,
-   "supports": 23
+   "supports": 33
   },
   {
    "id": "ultimate-grounds",
@@ -1376,7 +2029,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A numerical representation of preference: better outcomes receive higher numbers. It need not measure happiness or money; it records how options are ranked and, in some theories, how strongly.",
    "depth": 4,
-   "supports": 6
+   "supports": 7
   },
   {
    "id": "value-of-information",
@@ -1406,6 +2059,24 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "verificationism",
+   "type": "position",
+   "title": "Verificationism",
+   "key_nodes": [],
+   "summary": "The view, linked to the Vienna Circle, that a non-logical statement is meaningful only if experience could in principle confirm it. It set aside much of metaphysics, but struggled to account for general laws and for its own status.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "virtue-ethics",
+   "type": "position",
+   "title": "Virtue Ethics",
+   "key_nodes": [],
+   "summary": "The central question is what kind of person to be, rather than which rule to apply. Good action is what a person of good character and practical wisdom would do.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "von-neumann-morgenstern",
    "type": "result",
    "title": "Von Neumann–Morgenstern Theorem",
@@ -1413,13 +2084,87 @@ window.GRAPH = {
    "summary": "If preferences over lotteries satisfy completeness, transitivity, continuity and independence, they can be represented by maximising the expectation of some utility function. That function is unique up to scale and origin.",
    "depth": 5,
    "supports": 0
+  },
+  {
+   "id": "what-exists",
+   "type": "question",
+   "title": "What Is There?",
+   "key_nodes": [],
+   "summary": "Tables and trees seem uncontroversial, but what about numbers, electrons, minds or values? The question is what we commit ourselves to by speaking of such things, and whether they would exist without us."
+  },
+  {
+   "id": "what-ought-we-do",
+   "type": "question",
+   "title": "What Ought We to Do?",
+   "key_nodes": [],
+   "summary": "Knowing how the world is, and what we happen to want, does not obviously settle what is right. The question is what makes actions, lives and institutions good or bad, and how such claims can be defended."
+  },
+  {
+   "id": "why-things-happen",
+   "type": "question",
+   "title": "What Makes Things Happen?",
+   "key_nodes": [],
+   "summary": "We observe that events go together, but we want to know which ones bring others about. The answer matters for explaining the past, predicting the effect of an action, and assigning responsibility."
   }
  ],
  "edges": [
   {
+   "from": "a-priori",
+   "type": "part_of",
+   "to": "sources-of-knowledge",
+   "primary": true
+  },
+  {
+   "from": "a-priori",
+   "type": "requires",
+   "to": "justification",
+   "strength": "essential",
+   "why": "The distinction is between kinds of justification."
+  },
+  {
+   "from": "a-priori",
+   "type": "related_to",
+   "to": "proof",
+   "label": "typical example",
+   "why": "Mathematical proof is the usual example of a priori justification."
+  },
+  {
+   "from": "a-priori",
+   "type": "related_to",
+   "to": "rationalism",
+   "label": "contested by",
+   "why": "Rationalists hold that some a priori knowledge is substantive."
+  },
+  {
+   "from": "aesthetic-judgement",
+   "type": "part_of",
+   "to": "aesthetics",
+   "primary": true
+  },
+  {
+   "from": "aesthetic-judgement",
+   "type": "requires",
+   "to": "beauty",
+   "strength": "essential",
+   "why": "Judgements of beauty are the central case."
+  },
+  {
+   "from": "aesthetic-judgement",
+   "type": "related_to",
+   "to": "is-ought-problem",
+   "label": "parallel difficulty",
+   "why": "Both ask how evaluative claims can be supported when facts alone seem insufficient."
+  },
+  {
+   "from": "aesthetics",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
    "from": "allais-paradox",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": true
   },
   {
@@ -1443,10 +2188,48 @@ window.GRAPH = {
    "why": "The common responses conflict with independence."
   },
   {
+   "from": "analysis-of-knowledge",
+   "type": "part_of",
+   "to": "epistemology",
+   "primary": true
+  },
+  {
    "from": "analysis",
    "type": "part_of",
    "to": "mathematics",
    "primary": true
+  },
+  {
+   "from": "applicability-of-mathematics",
+   "type": "part_of",
+   "to": "philosophy-of-mathematics",
+   "primary": true
+  },
+  {
+   "from": "applicability-of-mathematics",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "applicability-of-mathematics",
+   "type": "requires",
+   "to": "mathematical-model",
+   "strength": "essential",
+   "why": "Models are how mathematics is applied to the world."
+  },
+  {
+   "from": "applicability-of-mathematics",
+   "type": "specializes",
+   "to": "truth-or-usefulness",
+   "why": "It asks what the success of mathematical descriptions shows."
+  },
+  {
+   "from": "applicability-of-mathematics",
+   "type": "related_to",
+   "to": "platonism",
+   "label": "used to argue for",
+   "why": "Some hold that mathematical objects must be accepted because our best science cannot do without them."
   },
   {
    "from": "approximation",
@@ -1459,6 +2242,44 @@ window.GRAPH = {
    "type": "addresses",
    "to": "tractability",
    "why": "It trades exactness for a simpler object with controlled error."
+  },
+  {
+   "from": "arrows-theorem",
+   "type": "part_of",
+   "to": "collective-choice",
+   "primary": true
+  },
+  {
+   "from": "arrows-theorem",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": false
+  },
+  {
+   "from": "arrows-theorem",
+   "type": "requires",
+   "to": "preference-aggregation",
+   "strength": "essential",
+   "why": "It limits what any aggregation rule can achieve."
+  },
+  {
+   "from": "arrows-theorem",
+   "type": "requires",
+   "to": "pareto-optimality",
+   "strength": "helpful",
+   "why": "One condition is that unanimous preferences are respected."
+  },
+  {
+   "from": "arrows-theorem",
+   "type": "addresses",
+   "to": "preference-aggregation",
+   "why": "It shows that some desirable condition must be given up."
+  },
+  {
+   "from": "arrows-theorem",
+   "type": "embodies",
+   "to": "axiomatic-method",
+   "why": "It derives an impossibility from stated conditions."
   },
   {
    "from": "autoencoder",
@@ -1527,9 +2348,35 @@ window.GRAPH = {
    "why": "Both rest a body of claims on a base that is not itself derived, though modern axioms are stipulated rather than claimed to be self-evident."
   },
   {
+   "from": "backdoor-adjustment",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "backdoor-adjustment",
+   "type": "requires",
+   "to": "causal-graph",
+   "strength": "essential",
+   "why": "The graph determines which variables to adjust for."
+  },
+  {
+   "from": "backdoor-adjustment",
+   "type": "requires",
+   "to": "confounding",
+   "strength": "essential",
+   "why": "It removes the confounding due to measured variables."
+  },
+  {
+   "from": "backdoor-adjustment",
+   "type": "addresses",
+   "to": "causal-identification",
+   "why": "It recovers an effect from observational data if the graph is right."
+  },
+  {
    "from": "bayes-decision-rule",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "statistical-decision-theory",
    "primary": true
   },
   {
@@ -1580,8 +2427,14 @@ window.GRAPH = {
   {
    "from": "bayesian-epistemology",
    "type": "part_of",
-   "to": "philosophy-of-science",
+   "to": "formal-epistemology",
    "primary": true
+  },
+  {
+   "from": "bayesian-epistemology",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
   },
   {
    "from": "bayesian-epistemology",
@@ -1669,6 +2522,12 @@ window.GRAPH = {
   },
   {
    "from": "bayesianism",
+   "type": "part_of",
+   "to": "formal-epistemology",
+   "primary": false
+  },
+  {
+   "from": "bayesianism",
    "type": "requires",
    "to": "conditional-probability",
    "strength": "essential",
@@ -1687,9 +2546,22 @@ window.GRAPH = {
    "why": "It objects that long-run error rates do not say how plausible a hypothesis is given these data."
   },
   {
+   "from": "beauty",
+   "type": "part_of",
+   "to": "aesthetics",
+   "primary": true
+  },
+  {
+   "from": "beauty",
+   "type": "related_to",
+   "to": "proof",
+   "label": "claimed of",
+   "why": "Mathematicians often call a proof beautiful when it is short, surprising and revealing."
+  },
+  {
    "from": "belief",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "analysis-of-knowledge",
    "primary": true
   },
   {
@@ -1752,7 +2624,7 @@ window.GRAPH = {
   {
    "from": "bounded-rationality",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": true
   },
   {
@@ -1780,6 +2652,147 @@ window.GRAPH = {
    "to": "tractability",
    "label": "same constraint",
    "why": "Both begin from the fact that exact solutions are often out of reach."
+  },
+  {
+   "from": "causal-discovery",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "causal-discovery",
+   "type": "requires",
+   "to": "causal-graph",
+   "strength": "essential",
+   "why": "Its output is one or more causal graphs."
+  },
+  {
+   "from": "causal-discovery",
+   "type": "requires",
+   "to": "hypothesis-testing",
+   "strength": "helpful",
+   "why": "Many algorithms rely on tests of conditional independence."
+  },
+  {
+   "from": "causal-discovery",
+   "type": "addresses",
+   "to": "causal-identification",
+   "why": "It narrows down which causal structures the data allow."
+  },
+  {
+   "from": "causal-discovery",
+   "type": "related_to",
+   "to": "underdetermination",
+   "label": "limited by",
+   "why": "Several graphs can imply exactly the same independences."
+  },
+  {
+   "from": "causal-graph",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "causal-graph",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "Arrows stand for direct causal influence."
+  },
+  {
+   "from": "causal-graph",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "The graph implies conditional independences."
+  },
+  {
+   "from": "causal-graph",
+   "type": "addresses",
+   "to": "causal-identification",
+   "why": "It shows whether, and by which adjustment, an effect can be identified."
+  },
+  {
+   "from": "causal-graph",
+   "type": "embodies",
+   "to": "modularity",
+   "why": "Each variable has its own mechanism, which can be changed without altering the others."
+  },
+  {
+   "from": "causal-graph",
+   "type": "related_to",
+   "to": "potential-outcomes",
+   "label": "complementary framework",
+   "why": "The two languages can express many of the same assumptions, with different strengths in practice."
+  },
+  {
+   "from": "causal-identification",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "causal-identification",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "What is sought is a causal effect."
+  },
+  {
+   "from": "causal-identification",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "Associations in data are expressed as conditional probabilities."
+  },
+  {
+   "from": "causal-identification",
+   "type": "specializes",
+   "to": "why-things-happen",
+   "why": "It is the question asked of data."
+  },
+  {
+   "from": "causal-identification",
+   "type": "specializes",
+   "to": "finite-vantage-point",
+   "why": "What we observe is only part of what we need: never what would have happened otherwise."
+  },
+  {
+   "from": "causal-identification",
+   "type": "related_to",
+   "to": "underdetermination",
+   "label": "instance of",
+   "why": "Different causal structures can produce the same observed distribution."
+  },
+  {
+   "from": "causal-inference",
+   "type": "part_of",
+   "to": "statistics",
+   "primary": true
+  },
+  {
+   "from": "causal-inference",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "causation",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "causation",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
+  },
+  {
+   "from": "causation",
+   "type": "addresses",
+   "to": "why-things-happen",
+   "why": "It is the notion with which the question is usually answered."
   },
   {
    "from": "central-limit-theorem",
@@ -1817,7 +2830,7 @@ window.GRAPH = {
   {
    "from": "choice-under-uncertainty",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": true
   },
   {
@@ -1843,7 +2856,7 @@ window.GRAPH = {
   {
    "from": "coherentism",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "theory-of-justification",
    "primary": true
   },
   {
@@ -1864,6 +2877,12 @@ window.GRAPH = {
    "type": "challenges",
    "to": "foundationalism",
    "why": "It objects that no belief justifies itself independently of others."
+  },
+  {
+   "from": "collective-choice",
+   "type": "part_of",
+   "to": "decision-theory",
+   "primary": true
   },
   {
    "from": "conditional-probability",
@@ -1911,6 +2930,51 @@ window.GRAPH = {
    "why": "A confidence set can be formed from the parameter values that a family of tests does not reject."
   },
   {
+   "from": "confounding",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "confounding",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "A confounder is a common cause."
+  },
+  {
+   "from": "confounding",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "It is a reason why conditioning differs from intervening."
+  },
+  {
+   "from": "consequentialism",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": true
+  },
+  {
+   "from": "consequentialism",
+   "type": "addresses",
+   "to": "what-ought-we-do",
+   "why": "It answers: bring about the best outcome."
+  },
+  {
+   "from": "consequentialism",
+   "type": "challenges",
+   "to": "deontology",
+   "why": "It asks how it could be right to follow a rule when that makes things worse."
+  },
+  {
+   "from": "consequentialism",
+   "type": "related_to",
+   "to": "expected-utility-theory",
+   "label": "shares structure with",
+   "why": "Both rank acts by their outcomes, but one concerns the good overall and the other an agent's own preferences."
+  },
+  {
    "from": "control-engineering",
    "type": "part_of",
    "to": "engineering",
@@ -1934,6 +2998,32 @@ window.GRAPH = {
    "type": "specializes",
    "to": "acting-before-knowing",
    "why": "Inputs are chosen before all disturbances are known."
+  },
+  {
+   "from": "counterfactual",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "counterfactual",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
+  },
+  {
+   "from": "counterfactual",
+   "type": "requires",
+   "to": "causation",
+   "strength": "helpful",
+   "why": "Counterfactuals and causes are often explained through each other."
+  },
+  {
+   "from": "counterfactual",
+   "type": "related_to",
+   "to": "causation",
+   "label": "used to define",
+   "why": "On Lewis's account, a cause is roughly something without which the effect would not have occurred."
   },
   {
    "from": "covariance",
@@ -2015,12 +3105,6 @@ window.GRAPH = {
   },
   {
    "from": "deduction",
-   "type": "part_of",
-   "to": "epistemology",
-   "primary": false
-  },
-  {
-   "from": "deduction",
    "type": "requires",
    "to": "truth",
    "strength": "essential",
@@ -2038,6 +3122,24 @@ window.GRAPH = {
    "to": "evidence",
    "strength": "essential",
    "why": "Proposed criteria mostly concern how claims relate to evidence."
+  },
+  {
+   "from": "deontology",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": true
+  },
+  {
+   "from": "deontology",
+   "type": "addresses",
+   "to": "what-ought-we-do",
+   "why": "It answers: respect duties and the rights of persons."
+  },
+  {
+   "from": "deontology",
+   "type": "challenges",
+   "to": "consequentialism",
+   "why": "It objects that some things must not be done to a person even for a greater total benefit."
   },
   {
    "from": "derivative",
@@ -2143,6 +3245,39 @@ window.GRAPH = {
    "why": "Commitments are made before the behaviour of the artefact is fully known."
   },
   {
+   "from": "determinism",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": true
+  },
+  {
+   "from": "determinism",
+   "type": "requires",
+   "to": "causation",
+   "strength": "helpful",
+   "why": "It is often expressed as every event having a sufficient cause."
+  },
+  {
+   "from": "determinism",
+   "type": "addresses",
+   "to": "why-things-happen",
+   "why": "It answers that each state results entirely from earlier ones and the laws."
+  },
+  {
+   "from": "determinism",
+   "type": "related_to",
+   "to": "dynamical-system",
+   "label": "mathematical counterpart",
+   "why": "A differential equation with unique solutions is a model of deterministic evolution."
+  },
+  {
+   "from": "determinism",
+   "type": "related_to",
+   "to": "meaning-of-uncertainty",
+   "label": "bears on",
+   "why": "If the world is deterministic, uncertainty about it reflects ignorance, not chance."
+  },
+  {
    "from": "differential-equation",
    "type": "part_of",
    "to": "analysis",
@@ -2188,15 +3323,99 @@ window.GRAPH = {
    "why": "It makes high-dimensional data workable by discarding what matters least."
   },
   {
+   "from": "dowhy",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "dowhy",
+   "type": "implements",
+   "to": "backdoor-adjustment",
+   "why": "It finds valid adjustment sets from a graph and estimates effects with them."
+  },
+  {
+   "from": "dowhy",
+   "type": "implements",
+   "to": "instrumental-variables",
+   "why": "It can identify and estimate effects using instruments."
+  },
+  {
+   "from": "dowhy",
+   "type": "related_to",
+   "to": "falsificationism",
+   "label": "in the spirit of",
+   "why": "Its refutation step deliberately tries to break an estimate."
+  },
+  {
+   "from": "dualism",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": true
+  },
+  {
+   "from": "dualism",
+   "type": "requires",
+   "to": "mind-body-problem",
+   "strength": "essential",
+   "why": "It is a response to the problem."
+  },
+  {
+   "from": "dualism",
+   "type": "addresses",
+   "to": "mind-body-problem",
+   "why": "It answers that the mental cannot be reduced to the physical."
+  },
+  {
+   "from": "dualism",
+   "type": "challenges",
+   "to": "functionalism",
+   "why": "It objects that a functional description leaves out what experience is like."
+  },
+  {
+   "from": "dutch-book",
+   "type": "part_of",
+   "to": "formal-epistemology",
+   "primary": true
+  },
+  {
+   "from": "dutch-book",
+   "type": "requires",
+   "to": "probability-space",
+   "strength": "essential",
+   "why": "It concerns violations of the probability axioms."
+  },
+  {
+   "from": "dutch-book",
+   "type": "requires",
+   "to": "belief",
+   "strength": "essential",
+   "why": "It takes betting rates as a measure of degrees of belief."
+  },
+  {
+   "from": "dutch-book",
+   "type": "related_to",
+   "to": "bayesian-epistemology",
+   "label": "argument for",
+   "why": "It supports the claim that rational degrees of belief obey probability."
+  },
+  {
+   "from": "dutch-book",
+   "type": "related_to",
+   "to": "von-neumann-morgenstern",
+   "label": "parallel argument",
+   "why": "One ties coherence of belief to probability, the other coherence of preference to expected utility."
+  },
+  {
    "from": "dynamic-programming",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "sequential-decisions",
    "primary": true
   },
   {
    "from": "dynamic-programming",
    "type": "part_of",
-   "to": "engineering-design",
+   "to": "control-engineering",
    "primary": false
   },
   {
@@ -2273,6 +3492,12 @@ window.GRAPH = {
   },
   {
    "from": "eigenvalues",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "Eigenvectors are the directions a map leaves unchanged."
+  },
+  {
+   "from": "eigenvalues",
    "type": "related_to",
    "to": "stability",
    "label": "determines",
@@ -2281,7 +3506,7 @@ window.GRAPH = {
   {
    "from": "empiricism",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "sources-of-knowledge",
    "primary": true
   },
   {
@@ -2317,6 +3542,12 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "epistemology",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
    "from": "estimator",
    "type": "part_of",
    "to": "statistical-inference",
@@ -2343,9 +3574,15 @@ window.GRAPH = {
    "why": "As a function of random data it is itself a random variable."
   },
   {
+   "from": "ethics",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
    "from": "evidence",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "theory-of-justification",
    "primary": true
   },
   {
@@ -2390,7 +3627,7 @@ window.GRAPH = {
   {
    "from": "expected-utility-theory",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": true
   },
   {
@@ -2425,6 +3662,44 @@ window.GRAPH = {
    "type": "challenges",
    "to": "bounded-rationality",
    "why": "It holds that departures from the rule are errors, not an alternative standard of rationality."
+  },
+  {
+   "from": "exploration-exploitation",
+   "type": "part_of",
+   "to": "sequential-decisions",
+   "primary": true
+  },
+  {
+   "from": "exploration-exploitation",
+   "type": "part_of",
+   "to": "statistical-learning",
+   "primary": false
+  },
+  {
+   "from": "exploration-exploitation",
+   "type": "requires",
+   "to": "choice-under-uncertainty",
+   "strength": "essential",
+   "why": "The value of each option is uncertain."
+  },
+  {
+   "from": "exploration-exploitation",
+   "type": "specializes",
+   "to": "acting-before-knowing",
+   "why": "Acting is itself the way to find out."
+  },
+  {
+   "from": "exploration-exploitation",
+   "type": "embodies",
+   "to": "trade-off",
+   "why": "Immediate gain is exchanged for information."
+  },
+  {
+   "from": "exploration-exploitation",
+   "type": "related_to",
+   "to": "value-of-information",
+   "label": "depends on",
+   "why": "Exploring is worthwhile when what is learned can improve later choices."
   },
   {
    "from": "failure-prevention",
@@ -2485,6 +3760,12 @@ window.GRAPH = {
    "why": "It claims that science proceeds without inductive support."
   },
   {
+   "from": "falsificationism",
+   "type": "challenges",
+   "to": "verificationism",
+   "why": "It objects that general laws can never be verified, although they can be refuted."
+  },
+  {
    "from": "fault-tree-analysis",
    "type": "part_of",
    "to": "reliability-engineering",
@@ -2515,6 +3796,13 @@ window.GRAPH = {
    "type": "embodies",
    "to": "modularity",
    "why": "A system failure is broken down into simpler events."
+  },
+  {
+   "from": "fault-tree-analysis",
+   "type": "related_to",
+   "to": "causal-graph",
+   "label": "kindred structure",
+   "why": "Both represent how causes combine to produce an effect; a fault tree does so with logical gates and a single end event."
   },
   {
    "from": "feedback",
@@ -2600,9 +3888,54 @@ window.GRAPH = {
    "why": "A complicated domain is treated element by element."
   },
   {
-   "from": "foundationalism",
+   "from": "formal-epistemology",
    "type": "part_of",
    "to": "epistemology",
+   "primary": true
+  },
+  {
+   "from": "formalism",
+   "type": "part_of",
+   "to": "philosophy-of-mathematics",
+   "primary": true
+  },
+  {
+   "from": "formalism",
+   "type": "requires",
+   "to": "mathematical-existence",
+   "strength": "essential",
+   "why": "It responds to the question by setting aside special objects."
+  },
+  {
+   "from": "formalism",
+   "type": "requires",
+   "to": "axiomatic-method",
+   "strength": "essential",
+   "why": "It takes axioms and rules as the substance of mathematics."
+  },
+  {
+   "from": "formalism",
+   "type": "addresses",
+   "to": "mathematical-existence",
+   "why": "It answers that no such objects are needed."
+  },
+  {
+   "from": "formalism",
+   "type": "challenges",
+   "to": "platonism",
+   "why": "It avoids having to explain contact with abstract objects."
+  },
+  {
+   "from": "formalism",
+   "type": "related_to",
+   "to": "incompleteness-theorems",
+   "label": "set back by",
+   "why": "The theorems are widely taken to show that Hilbert's programme cannot succeed as first conceived."
+  },
+  {
+   "from": "foundationalism",
+   "type": "part_of",
+   "to": "theory-of-justification",
    "primary": true
   },
   {
@@ -2625,10 +3958,48 @@ window.GRAPH = {
    "why": "It objects that a coherent set of beliefs could be detached from reality."
   },
   {
+   "from": "free-will",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": true
+  },
+  {
+   "from": "free-will",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": false
+  },
+  {
+   "from": "free-will",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "free-will",
+   "type": "requires",
+   "to": "determinism",
+   "strength": "essential",
+   "why": "The classic form of the problem arises from determinism."
+  },
+  {
+   "from": "free-will",
+   "type": "related_to",
+   "to": "what-ought-we-do",
+   "label": "presupposed by",
+   "why": "Moral responsibility seems to require some form of freedom."
+  },
+  {
    "from": "frequentism",
    "type": "part_of",
    "to": "statistical-inference",
    "primary": true
+  },
+  {
+   "from": "frequentism",
+   "type": "part_of",
+   "to": "formal-epistemology",
+   "primary": false
   },
   {
    "from": "frequentism",
@@ -2663,6 +4034,45 @@ window.GRAPH = {
    "why": "A function is defined between a domain set and a codomain set."
   },
   {
+   "from": "functionalism",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": true
+  },
+  {
+   "from": "functionalism",
+   "type": "requires",
+   "to": "mind-body-problem",
+   "strength": "essential",
+   "why": "It is a response to the problem."
+  },
+  {
+   "from": "functionalism",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "Mental states are characterised by their causes and effects."
+  },
+  {
+   "from": "functionalism",
+   "type": "addresses",
+   "to": "mind-body-problem",
+   "why": "It answers that minds are a matter of organisation."
+  },
+  {
+   "from": "functionalism",
+   "type": "challenges",
+   "to": "dualism",
+   "why": "It accounts for the mental without a separate kind of substance."
+  },
+  {
+   "from": "functionalism",
+   "type": "related_to",
+   "to": "modularity",
+   "label": "shared theme",
+   "why": "Both describe a component by its role and connections, not by its internal make-up."
+  },
+  {
    "from": "generalization",
    "type": "part_of",
    "to": "statistical-learning",
@@ -2691,7 +4101,7 @@ window.GRAPH = {
   {
    "from": "gettier-problem",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "analysis-of-knowledge",
    "primary": true
   },
   {
@@ -2858,6 +4268,32 @@ window.GRAPH = {
    "why": "It is defined on pairs of vectors in a vector space."
   },
   {
+   "from": "instrumental-variables",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "instrumental-variables",
+   "type": "requires",
+   "to": "confounding",
+   "strength": "essential",
+   "why": "It is used when confounders cannot be measured."
+  },
+  {
+   "from": "instrumental-variables",
+   "type": "requires",
+   "to": "regression",
+   "strength": "essential",
+   "why": "Its standard form combines two regressions."
+  },
+  {
+   "from": "instrumental-variables",
+   "type": "addresses",
+   "to": "causal-identification",
+   "why": "It identifies an effect under different assumptions from adjustment."
+  },
+  {
    "from": "instrumentalism",
    "type": "part_of",
    "to": "philosophy-of-science",
@@ -2875,6 +4311,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "truth-or-usefulness",
    "why": "It answers that usefulness is all we need to claim."
+  },
+  {
+   "from": "instrumentalism",
+   "type": "addresses",
+   "to": "what-exists",
+   "why": "It answers that success with a theory does not commit us to its unobservable entities."
   },
   {
    "from": "instrumentalism",
@@ -2903,9 +4345,213 @@ window.GRAPH = {
    "why": "It is a limit of sums over ever finer pieces."
   },
   {
+   "from": "intervention",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "intervention",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "An intervention reveals or defines causal influence."
+  },
+  {
+   "from": "intervention",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "It is understood by contrast with conditioning."
+  },
+  {
+   "from": "intervention",
+   "type": "related_to",
+   "to": "decision-problem",
+   "label": "what an act is",
+   "why": "To choose an act is to intervene, so good decisions need causal knowledge and not only predictions."
+  },
+  {
+   "from": "interventionism",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "interventionism",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "interventionism",
+   "type": "requires",
+   "to": "intervention",
+   "strength": "essential",
+   "why": "It defines causation through interventions."
+  },
+  {
+   "from": "interventionism",
+   "type": "addresses",
+   "to": "why-things-happen",
+   "why": "It answers in terms of what would change under manipulation."
+  },
+  {
+   "from": "interventionism",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "Causal relations are those that stay stable under intervention."
+  },
+  {
+   "from": "interventionism",
+   "type": "challenges",
+   "to": "regularity-theory",
+   "why": "Two effects of a common cause succeed each other regularly, yet changing one does not alter the other."
+  },
+  {
+   "from": "intuitionism",
+   "type": "part_of",
+   "to": "philosophy-of-mathematics",
+   "primary": true
+  },
+  {
+   "from": "intuitionism",
+   "type": "requires",
+   "to": "mathematical-existence",
+   "strength": "essential",
+   "why": "It responds to the question of mathematical existence."
+  },
+  {
+   "from": "intuitionism",
+   "type": "requires",
+   "to": "proof",
+   "strength": "essential",
+   "why": "It identifies mathematical truth with the possession of a proof."
+  },
+  {
+   "from": "intuitionism",
+   "type": "addresses",
+   "to": "mathematical-existence",
+   "why": "It answers that such objects exist as constructions."
+  },
+  {
+   "from": "intuitionism",
+   "type": "challenges",
+   "to": "platonism",
+   "why": "It denies that mathematical truths hold independently of our proofs."
+  },
+  {
+   "from": "intuitionism",
+   "type": "related_to",
+   "to": "deduction",
+   "label": "revises",
+   "why": "It accepts fewer rules of inference than classical logic."
+  },
+  {
+   "from": "invariance",
+   "type": "part_of",
+   "to": "mathematics",
+   "primary": true
+  },
+  {
+   "from": "invariance",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "invariance",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "What does not change can be used to simplify what does."
+  },
+  {
+   "from": "is-ought-problem",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": true
+  },
+  {
+   "from": "is-ought-problem",
+   "type": "requires",
+   "to": "deduction",
+   "strength": "essential",
+   "why": "The gap concerns what can be deduced from factual premises."
+  },
+  {
+   "from": "is-ought-problem",
+   "type": "specializes",
+   "to": "what-ought-we-do",
+   "why": "It asks what could support any answer to that question."
+  },
+  {
+   "from": "is-ought-problem",
+   "type": "related_to",
+   "to": "utility",
+   "label": "marks the limit of",
+   "why": "Evidence can inform the consequences of a decision, but not by itself what is worth wanting."
+  },
+  {
+   "from": "justice-as-fairness",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": true
+  },
+  {
+   "from": "justice-as-fairness",
+   "type": "requires",
+   "to": "justice",
+   "strength": "essential",
+   "why": "It is a theory of justice."
+  },
+  {
+   "from": "justice-as-fairness",
+   "type": "requires",
+   "to": "choice-under-uncertainty",
+   "strength": "helpful",
+   "why": "The principles are chosen behind a veil of ignorance."
+  },
+  {
+   "from": "justice-as-fairness",
+   "type": "addresses",
+   "to": "justice",
+   "why": "It derives principles from a fair choice situation."
+  },
+  {
+   "from": "justice-as-fairness",
+   "type": "challenges",
+   "to": "consequentialism",
+   "why": "It objects that maximising a total ignores how it is shared out."
+  },
+  {
+   "from": "justice-as-fairness",
+   "type": "related_to",
+   "to": "social-contract",
+   "label": "modern form of",
+   "why": "The agreement is hypothetical and made under conditions designed to be fair."
+  },
+  {
+   "from": "justice",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": true
+  },
+  {
+   "from": "justice",
+   "type": "specializes",
+   "to": "competing-aims",
+   "why": "It concerns conflicting claims between people."
+  },
+  {
+   "from": "justice",
+   "type": "specializes",
+   "to": "what-ought-we-do",
+   "why": "It is the question applied to institutions."
+  },
+  {
    "from": "justification",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "theory-of-justification",
    "primary": true
   },
   {
@@ -2982,7 +4628,7 @@ window.GRAPH = {
   {
    "from": "knowledge",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "analysis-of-knowledge",
    "primary": true
   },
   {
@@ -3005,6 +4651,37 @@ window.GRAPH = {
    "to": "justification",
    "strength": "essential",
    "why": "Justification is meant to separate knowledge from lucky true belief."
+  },
+  {
+   "from": "kuhn-paradigms",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": true
+  },
+  {
+   "from": "kuhn-paradigms",
+   "type": "requires",
+   "to": "evidence",
+   "strength": "essential",
+   "why": "It concerns how evidence is interpreted within a framework."
+  },
+  {
+   "from": "kuhn-paradigms",
+   "type": "addresses",
+   "to": "demarcation-problem",
+   "why": "It points to puzzle-solving within a shared framework as the mark of science."
+  },
+  {
+   "from": "kuhn-paradigms",
+   "type": "challenges",
+   "to": "falsificationism",
+   "why": "Scientists routinely keep a theory despite failed predictions, and often with good reason."
+  },
+  {
+   "from": "kuhn-paradigms",
+   "type": "challenges",
+   "to": "scientific-realism",
+   "why": "Repeated changes of framework make steady progress towards truth less obvious."
   },
   {
    "from": "law-of-large-numbers",
@@ -3194,9 +4871,15 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "logic-and-foundations",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": false
+  },
+  {
    "from": "loss-function",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "statistical-decision-theory",
    "primary": true
   },
   {
@@ -3222,7 +4905,7 @@ window.GRAPH = {
   {
    "from": "markov-decision-process",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "sequential-decisions",
    "primary": true
   },
   {
@@ -3245,6 +4928,31 @@ window.GRAPH = {
    "to": "expectation",
    "strength": "essential",
    "why": "The aim is to maximise expected cumulative reward."
+  },
+  {
+   "from": "markov-decision-process",
+   "type": "addresses",
+   "to": "exploration-exploitation",
+   "why": "It gives the formal setting in which the dilemma can be stated and, in principle, solved."
+  },
+  {
+   "from": "mathematical-existence",
+   "type": "part_of",
+   "to": "philosophy-of-mathematics",
+   "primary": true
+  },
+  {
+   "from": "mathematical-existence",
+   "type": "requires",
+   "to": "set",
+   "strength": "helpful",
+   "why": "Sets are the usual candidate for what mathematics is about."
+  },
+  {
+   "from": "mathematical-existence",
+   "type": "specializes",
+   "to": "what-exists",
+   "why": "It is the question of existence applied to numbers, sets and functions."
   },
   {
    "from": "mathematical-model",
@@ -3365,6 +5073,19 @@ window.GRAPH = {
    "why": "It avoids computing the normalising constant of the posterior."
   },
   {
+   "from": "meaning",
+   "type": "part_of",
+   "to": "philosophy-of-language",
+   "primary": true
+  },
+  {
+   "from": "meaning",
+   "type": "requires",
+   "to": "truth",
+   "strength": "essential",
+   "why": "One leading account explains a sentence's meaning by the conditions under which it is true."
+  },
+  {
    "from": "measure",
    "type": "part_of",
    "to": "analysis",
@@ -3385,9 +5106,27 @@ window.GRAPH = {
    "why": "Countable additivity involves infinite sums."
   },
   {
+   "from": "metaphysics",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
+   "from": "mind-body-problem",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": true
+  },
+  {
+   "from": "mind-body-problem",
+   "type": "specializes",
+   "to": "what-exists",
+   "why": "It asks whether minds are something over and above the physical."
+  },
+  {
    "from": "minimax",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "statistical-decision-theory",
    "primary": true
   },
   {
@@ -3408,6 +5147,13 @@ window.GRAPH = {
    "type": "embodies",
    "to": "robustness",
    "why": "It guarantees a level of performance across all the states considered."
+  },
+  {
+   "from": "minimax",
+   "type": "related_to",
+   "to": "justice-as-fairness",
+   "label": "analogous rule",
+   "why": "Rawls argues that behind the veil of ignorance one would choose by the worst position, much as maximin does."
   },
   {
    "from": "modelling-and-simulation",
@@ -3482,7 +5228,7 @@ window.GRAPH = {
   {
    "from": "nash-equilibrium",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "collective-choice",
    "primary": true
   },
   {
@@ -3511,6 +5257,45 @@ window.GRAPH = {
    "to": "minimax",
    "label": "coincides with",
    "why": "In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones."
+  },
+  {
+   "from": "newcombs-problem",
+   "type": "part_of",
+   "to": "rational-choice",
+   "primary": true
+  },
+  {
+   "from": "newcombs-problem",
+   "type": "requires",
+   "to": "expected-utility-theory",
+   "strength": "essential",
+   "why": "Two readings of the theory give opposite advice."
+  },
+  {
+   "from": "newcombs-problem",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "The puzzle turns on the difference between causing an outcome and being evidence for it."
+  },
+  {
+   "from": "newcombs-problem",
+   "type": "specializes",
+   "to": "choice-under-uncertainty",
+   "why": "It is a choice made without knowing what is in the box."
+  },
+  {
+   "from": "newcombs-problem",
+   "type": "challenges",
+   "to": "expected-utility-theory",
+   "why": "It shows that the theory must say whether acts are weighed as evidence or as causes."
+  },
+  {
+   "from": "newcombs-problem",
+   "type": "related_to",
+   "to": "intervention",
+   "label": "turns on",
+   "why": "Treating the act as an intervention favours taking both boxes; conditioning on it favours one."
   },
   {
    "from": "normal-distribution",
@@ -3727,7 +5512,7 @@ window.GRAPH = {
   {
    "from": "pareto-optimality",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "collective-choice",
    "primary": true
   },
   {
@@ -3781,6 +5566,13 @@ window.GRAPH = {
    "why": "The variance cost of flexible models gives a predictive reason to favour simplicity in some settings."
   },
   {
+   "from": "parsimony",
+   "type": "related_to",
+   "to": "beauty",
+   "label": "often confused with",
+   "why": "Simple theories are often called elegant, and whether elegance is any guide to truth is disputed."
+  },
+  {
    "from": "pca",
    "type": "part_of",
    "to": "statistical-learning",
@@ -3820,10 +5612,40 @@ window.GRAPH = {
    "why": "It only considers linear projections."
   },
   {
+   "from": "philosophy-of-language",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
+   "from": "philosophy-of-mathematics",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
+   "from": "philosophy-of-mathematics",
+   "type": "part_of",
+   "to": "mathematics",
+   "primary": false
+  },
+  {
+   "from": "philosophy-of-mind",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
+   "from": "philosophy-of-science",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
    "from": "philosophy-of-science",
    "type": "part_of",
    "to": "epistemology",
-   "primary": true
+   "primary": false
   },
   {
    "from": "pid-control",
@@ -3865,9 +5687,105 @@ window.GRAPH = {
    "why": "It acts on the measured error."
   },
   {
+   "from": "platonism",
+   "type": "part_of",
+   "to": "philosophy-of-mathematics",
+   "primary": true
+  },
+  {
+   "from": "platonism",
+   "type": "requires",
+   "to": "mathematical-existence",
+   "strength": "essential",
+   "why": "It is an answer to the question of mathematical existence."
+  },
+  {
+   "from": "platonism",
+   "type": "requires",
+   "to": "truth",
+   "strength": "essential",
+   "why": "It holds that mathematical statements are objectively true or false."
+  },
+  {
+   "from": "platonism",
+   "type": "addresses",
+   "to": "mathematical-existence",
+   "why": "It answers that such objects exist in their own right."
+  },
+  {
+   "from": "platonism",
+   "type": "challenges",
+   "to": "formalism",
+   "why": "It argues that mathematics is about something, not only the manipulation of symbols."
+  },
+  {
+   "from": "political-philosophy",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
+   "from": "potential-outcomes",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "potential-outcomes",
+   "type": "requires",
+   "to": "counterfactual",
+   "strength": "essential",
+   "why": "The unobserved outcomes are counterfactual."
+  },
+  {
+   "from": "potential-outcomes",
+   "type": "requires",
+   "to": "random-variable",
+   "strength": "essential",
+   "why": "Potential outcomes are treated as random variables."
+  },
+  {
+   "from": "potential-outcomes",
+   "type": "requires",
+   "to": "expectation",
+   "strength": "essential",
+   "why": "The usual target is an average effect."
+  },
+  {
+   "from": "potential-outcomes",
+   "type": "addresses",
+   "to": "causal-identification",
+   "why": "It states precisely what is to be estimated and what must be assumed."
+  },
+  {
+   "from": "preference-aggregation",
+   "type": "part_of",
+   "to": "collective-choice",
+   "primary": true
+  },
+  {
+   "from": "preference-aggregation",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": false
+  },
+  {
+   "from": "preference-aggregation",
+   "type": "requires",
+   "to": "preference",
+   "strength": "essential",
+   "why": "Individual preferences are the inputs."
+  },
+  {
+   "from": "preference-aggregation",
+   "type": "specializes",
+   "to": "competing-aims",
+   "why": "The aims to be reconciled belong to different people."
+  },
+  {
    "from": "preference",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": true
   },
   {
@@ -3876,6 +5794,32 @@ window.GRAPH = {
    "to": "decision-problem",
    "strength": "essential",
    "why": "Preferences rank the options and outcomes of a decision."
+  },
+  {
+   "from": "prisoners-dilemma",
+   "type": "part_of",
+   "to": "collective-choice",
+   "primary": true
+  },
+  {
+   "from": "prisoners-dilemma",
+   "type": "requires",
+   "to": "nash-equilibrium",
+   "strength": "essential",
+   "why": "Mutual defection is its only equilibrium."
+  },
+  {
+   "from": "prisoners-dilemma",
+   "type": "requires",
+   "to": "pareto-optimality",
+   "strength": "essential",
+   "why": "That equilibrium is not Pareto optimal."
+  },
+  {
+   "from": "prisoners-dilemma",
+   "type": "addresses",
+   "to": "strategic-interaction",
+   "why": "It is the standard example of individual and collective interest diverging."
   },
   {
    "from": "probability-space",
@@ -4039,9 +5983,61 @@ window.GRAPH = {
    "why": "Formally it is a measurable function on outcomes."
   },
   {
+   "from": "randomized-experiment",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "randomized-experiment",
+   "type": "part_of",
+   "to": "statistical-inference",
+   "primary": false
+  },
+  {
+   "from": "randomized-experiment",
+   "type": "requires",
+   "to": "confounding",
+   "strength": "essential",
+   "why": "Randomisation is a way of removing confounding."
+  },
+  {
+   "from": "randomized-experiment",
+   "type": "requires",
+   "to": "intervention",
+   "strength": "essential",
+   "why": "The experimenter sets the treatment."
+  },
+  {
+   "from": "randomized-experiment",
+   "type": "addresses",
+   "to": "causal-identification",
+   "why": "It makes a simple comparison of groups causally meaningful."
+  },
+  {
+   "from": "randomized-experiment",
+   "type": "related_to",
+   "to": "hypothesis-testing",
+   "label": "justifies",
+   "why": "Random assignment itself can supply the distribution needed for a test."
+  },
+  {
+   "from": "randomized-experiment",
+   "type": "related_to",
+   "to": "verification-and-validation",
+   "label": "shared concern",
+   "why": "Both must ask whether a result holds outside the conditions that were tested."
+  },
+  {
+   "from": "rational-choice",
+   "type": "part_of",
+   "to": "decision-theory",
+   "primary": true
+  },
+  {
    "from": "rationalism",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "sources-of-knowledge",
    "primary": true
   },
   {
@@ -4116,9 +6112,40 @@ window.GRAPH = {
    "why": "The system tolerates the loss of a part."
   },
   {
+   "from": "reference-class-problem",
+   "type": "part_of",
+   "to": "formal-epistemology",
+   "primary": true
+  },
+  {
+   "from": "reference-class-problem",
+   "type": "part_of",
+   "to": "statistical-inference",
+   "primary": false
+  },
+  {
+   "from": "reference-class-problem",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "Each choice of group gives a different conditional probability."
+  },
+  {
+   "from": "reference-class-problem",
+   "type": "specializes",
+   "to": "meaning-of-uncertainty",
+   "why": "It asks what probability means for a single case."
+  },
+  {
+   "from": "reference-class-problem",
+   "type": "challenges",
+   "to": "frequentism",
+   "why": "Frequencies belong to groups, so the view does not directly give probabilities for single cases."
+  },
+  {
    "from": "regress-problem",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "theory-of-justification",
    "primary": true
   },
   {
@@ -4168,6 +6195,96 @@ window.GRAPH = {
    "why": "The choice of loss decides the target: squared loss leads to the conditional mean, absolute loss to the conditional median."
   },
   {
+   "from": "regression",
+   "type": "related_to",
+   "to": "causal-identification",
+   "label": "does not settle",
+   "why": "A regression describes association; reading a coefficient as an effect needs causal assumptions."
+  },
+  {
+   "from": "regularity-theory",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": true
+  },
+  {
+   "from": "regularity-theory",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": false
+  },
+  {
+   "from": "regularity-theory",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "It is an analysis of causation."
+  },
+  {
+   "from": "regularity-theory",
+   "type": "addresses",
+   "to": "why-things-happen",
+   "why": "It answers that there is only regular succession."
+  },
+  {
+   "from": "regularity-theory",
+   "type": "embodies",
+   "to": "empiricism",
+   "why": "It admits only what experience can show."
+  },
+  {
+   "from": "reliabilism",
+   "type": "part_of",
+   "to": "analysis-of-knowledge",
+   "primary": true
+  },
+  {
+   "from": "reliabilism",
+   "type": "part_of",
+   "to": "theory-of-justification",
+   "primary": false
+  },
+  {
+   "from": "reliabilism",
+   "type": "requires",
+   "to": "justification",
+   "strength": "essential",
+   "why": "It is a theory of what justification consists in."
+  },
+  {
+   "from": "reliabilism",
+   "type": "requires",
+   "to": "truth",
+   "strength": "essential",
+   "why": "Reliability is a tendency to produce true beliefs."
+  },
+  {
+   "from": "reliabilism",
+   "type": "addresses",
+   "to": "knowledge-or-luck",
+   "why": "It answers that a reliable process is what a lucky guess lacks."
+  },
+  {
+   "from": "reliabilism",
+   "type": "addresses",
+   "to": "regress-problem",
+   "why": "Justification can come from a process, not only from further reasons."
+  },
+  {
+   "from": "reliabilism",
+   "type": "related_to",
+   "to": "frequentism",
+   "label": "structural analogy",
+   "why": "Both judge a particular result by the long-run performance of the procedure that produced it."
+  },
+  {
+   "from": "reliabilism",
+   "type": "related_to",
+   "to": "reference-class-problem",
+   "label": "faces a version of",
+   "why": "A belief belongs to many process types, each with its own reliability."
+  },
+  {
    "from": "reliability-engineering",
    "type": "part_of",
    "to": "engineering",
@@ -4202,7 +6319,7 @@ window.GRAPH = {
   {
    "from": "risk-aversion",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": true
   },
   {
@@ -4228,7 +6345,7 @@ window.GRAPH = {
   {
    "from": "risk",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": false
   },
   {
@@ -4283,6 +6400,45 @@ window.GRAPH = {
    "to": "trade-off",
    "label": "usually involves",
    "why": "Robustness is often bought with nominal performance or cost."
+  },
+  {
+   "from": "root-cause-analysis",
+   "type": "part_of",
+   "to": "reliability-engineering",
+   "primary": true
+  },
+  {
+   "from": "root-cause-analysis",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "It traces the causes of an observed failure."
+  },
+  {
+   "from": "root-cause-analysis",
+   "type": "requires",
+   "to": "failure-prevention",
+   "strength": "essential",
+   "why": "Its purpose is to prevent the failure from recurring."
+  },
+  {
+   "from": "root-cause-analysis",
+   "type": "addresses",
+   "to": "failure-prevention",
+   "why": "It turns a past failure into corrective action."
+  },
+  {
+   "from": "root-cause-analysis",
+   "type": "embodies",
+   "to": "feedback",
+   "why": "What is learned from a failure changes the system."
+  },
+  {
+   "from": "root-cause-analysis",
+   "type": "related_to",
+   "to": "counterfactual",
+   "label": "relies on",
+   "why": "It asks whether the failure would have happened without a given condition."
   },
   {
    "from": "safety-factor",
@@ -4349,10 +6505,49 @@ window.GRAPH = {
    "why": "It describes behaviour over hypothetical repetitions."
   },
   {
+   "from": "scientific-explanation",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": true
+  },
+  {
+   "from": "scientific-explanation",
+   "type": "requires",
+   "to": "deduction",
+   "strength": "helpful",
+   "why": "The classic account treats explanation as deduction from laws."
+  },
+  {
+   "from": "scientific-explanation",
+   "type": "requires",
+   "to": "causation",
+   "strength": "helpful",
+   "why": "Causal accounts respond to difficulties in the deductive one."
+  },
+  {
+   "from": "scientific-explanation",
+   "type": "specializes",
+   "to": "why-things-happen",
+   "why": "It asks what a satisfying answer to a \"why\" question looks like."
+  },
+  {
+   "from": "scientific-explanation",
+   "type": "related_to",
+   "to": "truth-or-usefulness",
+   "label": "bears on",
+   "why": "A model can predict well and yet explain nothing."
+  },
+  {
    "from": "scientific-realism",
    "type": "part_of",
    "to": "philosophy-of-science",
    "primary": true
+  },
+  {
+   "from": "scientific-realism",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
   },
   {
    "from": "scientific-realism",
@@ -4373,6 +6568,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "truth-or-usefulness",
    "why": "It answers that our best theories are at least approximately true."
+  },
+  {
+   "from": "scientific-realism",
+   "type": "addresses",
+   "to": "what-exists",
+   "why": "It answers that the unobservable entities of our best theories are, broadly, real."
   },
   {
    "from": "scientific-realism",
@@ -4405,9 +6606,113 @@ window.GRAPH = {
    "why": "Through `sklearn.model_selection`."
   },
   {
+   "from": "sequential-decisions",
+   "type": "part_of",
+   "to": "decision-theory",
+   "primary": true
+  },
+  {
    "from": "set",
    "type": "part_of",
    "to": "logic-and-foundations",
+   "primary": true
+  },
+  {
+   "from": "simpsons-paradox",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": true
+  },
+  {
+   "from": "simpsons-paradox",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "It is a fact about conditional and marginal probabilities."
+  },
+  {
+   "from": "simpsons-paradox",
+   "type": "related_to",
+   "to": "confounding",
+   "label": "often caused by",
+   "why": "The grouping variable frequently influences both the treatment and the outcome."
+  },
+  {
+   "from": "simpsons-paradox",
+   "type": "related_to",
+   "to": "reference-class-problem",
+   "label": "illustrates",
+   "why": "The conclusion changes with the group considered."
+  },
+  {
+   "from": "skepticism",
+   "type": "part_of",
+   "to": "sources-of-knowledge",
+   "primary": true
+  },
+  {
+   "from": "skepticism",
+   "type": "requires",
+   "to": "knowledge",
+   "strength": "essential",
+   "why": "It denies that we have knowledge in some or all areas."
+  },
+  {
+   "from": "skepticism",
+   "type": "requires",
+   "to": "justification",
+   "strength": "essential",
+   "why": "Its usual argument is that our justification falls short."
+  },
+  {
+   "from": "skepticism",
+   "type": "addresses",
+   "to": "ultimate-grounds",
+   "why": "It answers that no adequate ground is available."
+  },
+  {
+   "from": "skepticism",
+   "type": "challenges",
+   "to": "foundationalism",
+   "why": "It asks why the supposed basic beliefs should be exempt from doubt."
+  },
+  {
+   "from": "skepticism",
+   "type": "related_to",
+   "to": "problem-of-induction",
+   "label": "local form",
+   "why": "Hume's argument is a skeptical challenge confined to inductive inference."
+  },
+  {
+   "from": "social-contract",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": true
+  },
+  {
+   "from": "social-contract",
+   "type": "requires",
+   "to": "strategic-interaction",
+   "strength": "helpful",
+   "why": "The state of nature is often modelled as a strategic interaction."
+  },
+  {
+   "from": "social-contract",
+   "type": "addresses",
+   "to": "justice",
+   "why": "It takes agreement as the test of just institutions."
+  },
+  {
+   "from": "social-contract",
+   "type": "related_to",
+   "to": "prisoners-dilemma",
+   "label": "often modelled by",
+   "why": "Mutual restraint benefits everyone, yet without enforcement each is tempted to defect."
+  },
+  {
+   "from": "sources-of-knowledge",
+   "type": "part_of",
+   "to": "epistemology",
    "primary": true
   },
   {
@@ -4483,6 +6788,18 @@ window.GRAPH = {
    "why": "It produces posterior samples for a model written by the user."
   },
   {
+   "from": "statistical-decision-theory",
+   "type": "part_of",
+   "to": "decision-theory",
+   "primary": true
+  },
+  {
+   "from": "statistical-decision-theory",
+   "type": "part_of",
+   "to": "statistics",
+   "primary": false
+  },
+  {
    "from": "statistical-inference",
    "type": "part_of",
    "to": "statistics",
@@ -4523,7 +6840,7 @@ window.GRAPH = {
   {
    "from": "strategic-interaction",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "collective-choice",
    "primary": true
   },
   {
@@ -4610,6 +6927,12 @@ window.GRAPH = {
    "why": "Truncating it gives optimal low-rank approximations."
   },
   {
+   "from": "theory-of-justification",
+   "type": "part_of",
+   "to": "epistemology",
+   "primary": true
+  },
+  {
    "from": "trade-off",
    "type": "part_of",
    "to": "engineering-design",
@@ -4630,8 +6953,20 @@ window.GRAPH = {
   {
    "from": "truth",
    "type": "part_of",
-   "to": "epistemology",
+   "to": "analysis-of-knowledge",
    "primary": true
+  },
+  {
+   "from": "truth",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
+  },
+  {
+   "from": "truth",
+   "type": "part_of",
+   "to": "philosophy-of-language",
+   "primary": false
   },
   {
    "from": "uncertainty-quantification",
@@ -4708,7 +7043,7 @@ window.GRAPH = {
   {
    "from": "utility",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": true
   },
   {
@@ -4734,7 +7069,7 @@ window.GRAPH = {
   {
    "from": "value-of-information",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "statistical-decision-theory",
    "primary": true
   },
   {
@@ -4830,9 +7165,72 @@ window.GRAPH = {
    "why": "Agreement with limited tests does not show that the model is right elsewhere."
   },
   {
+   "from": "verificationism",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": true
+  },
+  {
+   "from": "verificationism",
+   "type": "part_of",
+   "to": "philosophy-of-language",
+   "primary": false
+  },
+  {
+   "from": "verificationism",
+   "type": "requires",
+   "to": "meaning",
+   "strength": "essential",
+   "why": "It is a criterion of meaning."
+  },
+  {
+   "from": "verificationism",
+   "type": "requires",
+   "to": "evidence",
+   "strength": "essential",
+   "why": "Meaning is tied to possible evidence."
+  },
+  {
+   "from": "verificationism",
+   "type": "addresses",
+   "to": "demarcation-problem",
+   "why": "It draws a line between meaningful scientific claims and the rest."
+  },
+  {
+   "from": "verificationism",
+   "type": "related_to",
+   "to": "empiricism",
+   "label": "radical form of",
+   "why": "It extends the empiricist demand from knowledge to meaning."
+  },
+  {
+   "from": "virtue-ethics",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": true
+  },
+  {
+   "from": "virtue-ethics",
+   "type": "addresses",
+   "to": "what-ought-we-do",
+   "why": "It answers: cultivate good character."
+  },
+  {
+   "from": "virtue-ethics",
+   "type": "challenges",
+   "to": "consequentialism",
+   "why": "It doubts that good action can be reduced to a calculation of outcomes."
+  },
+  {
+   "from": "virtue-ethics",
+   "type": "challenges",
+   "to": "deontology",
+   "why": "It doubts that good action can be captured by general rules."
+  },
+  {
    "from": "von-neumann-morgenstern",
    "type": "part_of",
-   "to": "decision-theory",
+   "to": "rational-choice",
    "primary": true
   },
   {

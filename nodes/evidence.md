@@ -3,7 +3,7 @@ id: evidence
 type: concept
 title: Evidence
 part_of:
-- epistemology
+- theory-of-justification
 - philosophy-of-science
 requires:
 - to: truth

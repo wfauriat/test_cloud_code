@@ -3,8 +3,8 @@ id: dynamic-programming
 type: method
 title: Dynamic Programming
 part_of:
-- decision-theory
-- engineering-design
+- sequential-decisions
+- control-engineering
 requires:
 - to: optimization
   strength: essential

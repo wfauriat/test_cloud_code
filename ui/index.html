@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Knowledge graph explorer</title>
-<meta name="claude:search" content="Interactive knowledge graph of core concepts in mathematics, statistics, epistemology, decision theory and engineering. Compare what two topics require, unfold fields, core questions or big ideas, and walk from node to node. A node diagram sits beside a reading panel with summaries and suggested next steps. Also a concept map or prerequisite tree.">
+<meta name="claude:search" content="Interactive knowledge graph of core concepts in mathematics, statistics, philosophy, decision theory and engineering. Compare what two topics require, unfold fields, core questions or big ideas, and walk from node to node. A node diagram sits beside a reading panel with summaries and suggested next steps. Also a concept map or prerequisite tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
@@ -87,12 +87,12 @@ const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['spe
 // Which connections each view starts with.
 const PRESET = {prereq: ['requires'], map: [], near: Object.keys(ET), all: ['requires', 'specializes', 'addresses', 'embodies']};
 
-const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['mathematics', 'engineering'], picked: false, hops: 1, hideN: [], hideD: [], showE: ['requires'], dir: 'TB', trail: ['pca']};
+const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['philosophy'], picked: false, hops: 1, hideN: [], hideD: [], showE: ['requires'], dir: 'TB', trail: ['pca']};
 let cy = null, split = 64;
 
 const parent = id => out[id].find(e => e.primary)?.to;
 const chain = id => { const c = []; for (let p = parent(id); p; p = parent(p)) c.unshift(p); return c; };
-const DOM = {mathematics: 'maths', statistics: 'stats', epistemology: 'epi', 'decision-theory': 'dec', engineering: 'eng'};
+const DOM = {mathematics: 'maths', statistics: 'stats', philosophy: 'epi', 'decision-theory': 'dec', engineering: 'eng'};
 const home = id => chain(id)[0] || id;
 const domain = id => DOM[home(id)] || 'none';
 const hidden = id => S.hideN.includes(N[id].type) || S.hideD.includes(home(id));
@@ -257,7 +257,7 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.go) go(d.go);
   else if (d.view) setView(d.view);
-  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['mathematics', 'engineering'] : roots().slice(0, 2); refresh(); }
+  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['philosophy'] : roots().slice(0, 2); refresh(); }
   else if (d.hops) { S.hops = +d.hops; refresh(); }
   else if ('dir' in d) { S.dir = S.dir === 'TB' ? 'LR' : 'TB'; refresh(); }
   else if ('arrange' in d) arrange();

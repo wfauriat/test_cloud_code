@@ -4,7 +4,7 @@ type: concept
 title: Risk
 part_of:
 - reliability-engineering
-- decision-theory
+- rational-choice
 requires:
 - to: probability-space
   strength: essential

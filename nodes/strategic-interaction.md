@@ -3,7 +3,7 @@ id: strategic-interaction
 type: problem
 title: Strategic Interaction
 part_of:
-- decision-theory
+- collective-choice
 requires:
 - to: decision-problem
   strength: essential

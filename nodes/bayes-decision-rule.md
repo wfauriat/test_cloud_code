@@ -3,7 +3,7 @@ id: bayes-decision-rule
 type: method
 title: Bayes Decision Rule
 part_of:
-- decision-theory
+- statistical-decision-theory
 - statistical-inference
 requires:
 - to: loss-function

@@ -3,7 +3,7 @@ id: choice-under-uncertainty
 type: problem
 title: Choice under Uncertainty
 part_of:
-- decision-theory
+- rational-choice
 requires:
 - to: decision-problem
   strength: essential

@@ -3,7 +3,7 @@ id: utility
 type: concept
 title: Utility
 part_of:
-- decision-theory
+- rational-choice
 requires:
 - to: preference
   strength: essential

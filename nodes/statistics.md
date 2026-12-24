@@ -5,6 +5,7 @@ title: Statistics
 key_nodes:
 - statistical-inference
 - statistical-learning
+- causal-inference
 - statistical-model
 - frequentism
 - bayesianism

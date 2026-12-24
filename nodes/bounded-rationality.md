@@ -3,7 +3,7 @@ id: bounded-rationality
 type: position
 title: Bounded Rationality
 part_of:
-- decision-theory
+- rational-choice
 requires:
 - to: expected-utility-theory
   strength: essential

@@ -3,7 +3,7 @@ id: regress-problem
 type: problem
 title: Regress Problem
 part_of:
-- epistemology
+- theory-of-justification
 requires:
 - to: justification
   strength: essential

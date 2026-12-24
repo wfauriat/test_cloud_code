@@ -3,7 +3,7 @@ id: von-neumann-morgenstern
 type: result
 title: Von Neumann–Morgenstern Theorem
 part_of:
-- decision-theory
+- rational-choice
 requires:
 - to: utility
   strength: essential

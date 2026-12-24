@@ -3,7 +3,7 @@ id: gettier-problem
 type: problem
 title: Gettier Problem
 part_of:
-- epistemology
+- analysis-of-knowledge
 requires:
 - to: knowledge
   strength: essential

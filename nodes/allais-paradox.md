@@ -3,7 +3,7 @@ id: allais-paradox
 type: result
 title: Allais Paradox
 part_of:
-- decision-theory
+- rational-choice
 requires:
 - to: expected-utility-theory
   strength: essential

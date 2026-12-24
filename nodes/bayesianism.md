@@ -4,6 +4,7 @@ type: position
 title: Bayesianism
 part_of:
 - statistical-inference
+- formal-epistemology
 requires:
 - to: conditional-probability
   strength: essential

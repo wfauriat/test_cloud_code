@@ -4,6 +4,7 @@ type: position
 title: Frequentism
 part_of:
 - statistical-inference
+- formal-epistemology
 requires:
 - to: probability-space
   strength: essential

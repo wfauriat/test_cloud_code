@@ -3,7 +3,7 @@ id: empiricism
 type: position
 title: Empiricism
 part_of:
-- epistemology
+- sources-of-knowledge
 requires:
 - to: knowledge
   strength: essential

@@ -2,16 +2,17 @@
 id: epistemology
 type: field
 title: Epistemology
+part_of:
+- philosophy
 key_nodes:
-- belief
-- truth
-- justification
+- analysis-of-knowledge
+- theory-of-justification
+- sources-of-knowledge
+- formal-epistemology
 - knowledge
-- gettier-problem
 - regress-problem
-- rationalism
 - empiricism
-- philosophy-of-science
+- rationalism
 ---
 
 The philosophical study of knowledge: what it is, what justifies belief, and how far it can extend. It is organised by problems and competing positions more than by accumulated results.

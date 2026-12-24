@@ -3,7 +3,7 @@ id: rationalism
 type: position
 title: Rationalism
 part_of:
-- epistemology
+- sources-of-knowledge
 requires:
 - to: knowledge
   strength: essential

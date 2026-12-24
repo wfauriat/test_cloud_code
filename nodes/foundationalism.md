@@ -3,7 +3,7 @@ id: foundationalism
 type: position
 title: Foundationalism
 part_of:
-- epistemology
+- theory-of-justification
 requires:
 - to: regress-problem
   strength: essential

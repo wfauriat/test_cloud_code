@@ -16,6 +16,9 @@ addresses:
   why: Falsifiability is its criterion for science.
 - to: problem-of-induction
   why: It claims that science proceeds without inductive support.
+challenges:
+- to: verificationism
+  why: It objects that general laws can never be verified, although they can be refuted.
 ---
 
 Popper's view that theories cannot be confirmed, only exposed to tests they might fail. A claim is scientific if some possible observation could refute it.

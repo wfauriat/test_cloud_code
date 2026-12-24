@@ -3,7 +3,7 @@ id: knowledge
 type: concept
 title: Knowledge
 part_of:
-- epistemology
+- analysis-of-knowledge
 requires:
 - to: belief
   strength: essential

@@ -3,7 +3,7 @@ id: value-of-information
 type: concept
 title: Value of Information
 part_of:
-- decision-theory
+- statistical-decision-theory
 requires:
 - to: expected-utility-theory
   strength: essential

@@ -3,7 +3,7 @@ id: risk-aversion
 type: concept
 title: Risk Aversion
 part_of:
-- decision-theory
+- rational-choice
 requires:
 - to: utility
   strength: essential

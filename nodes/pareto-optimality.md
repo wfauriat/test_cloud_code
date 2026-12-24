@@ -3,7 +3,7 @@ id: pareto-optimality
 type: concept
 title: Pareto Optimality
 part_of:
-- decision-theory
+- collective-choice
 - engineering-design
 requires:
 - to: preference

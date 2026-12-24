@@ -3,7 +3,7 @@ id: nash-equilibrium
 type: concept
 title: Nash Equilibrium
 part_of:
-- decision-theory
+- collective-choice
 requires:
 - to: strategic-interaction
   strength: essential

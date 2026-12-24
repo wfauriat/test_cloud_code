@@ -3,7 +3,7 @@ id: loss-function
 type: concept
 title: Loss Function
 part_of:
-- decision-theory
+- statistical-decision-theory
 - statistical-learning
 requires:
 - to: decision-problem

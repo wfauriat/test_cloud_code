@@ -4,6 +4,7 @@ type: field
 title: Logic and Foundations
 part_of:
 - mathematics
+- philosophy
 key_nodes:
 - set
 - function

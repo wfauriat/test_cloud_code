@@ -4,7 +4,6 @@ type: concept
 title: Deduction
 part_of:
 - logic-and-foundations
-- epistemology
 requires:
 - to: truth
   strength: essential

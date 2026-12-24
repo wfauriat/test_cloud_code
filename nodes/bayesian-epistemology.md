@@ -3,6 +3,7 @@ id: bayesian-epistemology
 type: position
 title: Bayesian Epistemology
 part_of:
+- formal-epistemology
 - philosophy-of-science
 requires:
 - to: bayes-theorem
