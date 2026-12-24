@@ -12,6 +12,12 @@ requires:
 used_in:
 - to: one-way-function
   why: Multiplying two large primes is easy, while no efficient classical method is known for recovering them from the product.
+references:
+- title: An Introduction to the Theory of Numbers
+  authors: G. H. Hardy and Edward M. Wright
+  url: https://openlibrary.org/works/OL14856220W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail.

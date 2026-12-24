@@ -18,6 +18,12 @@ requires:
 embodies:
 - to: approximation
   why: In practice it is used as an approximation for finite samples.
+references:
+- title: An Introduction to Probability Theory and Its Applications
+  authors: William Feller
+  url: https://openlibrary.org/works/OL146759W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Suitably standardised sums of many independent, identically distributed variables with finite variance become approximately normal, whatever the original distribution.

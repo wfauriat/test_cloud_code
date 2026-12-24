@@ -22,6 +22,17 @@ related_to:
 - to: chaos
   label: does not imply predictability
   why: A deterministic system can still be impossible to predict far ahead.
+references:
+- title: Causal Determinism
+  authors: Carl Hoefer, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/determinism-causal/
+  covers: Covers the definition, and determinism in classical and quantum physics.
+  checked: '2026-12-24'
+- title: A Primer on Determinism
+  authors: John Earman
+  url: https://openlibrary.org/works/OL19816937W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 The complete state of the world at one time, together with the laws, fixes everything that follows. Some interpretations of quantum mechanics reject this and others preserve it.

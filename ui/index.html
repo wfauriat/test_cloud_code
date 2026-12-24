@@ -360,7 +360,8 @@ function ties(f) { // strongest links from a field to others at the same level
 }
 function refs(n) {
   if (!n.references.length) return n.level ? '<p class="meta">No reference yet: this summary has not been checked against a source.</p>' : '';
-  return `<h3>References</h3><ul>${n.references.map(r => `<li>${/^https:/.test(r.url || '') ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : `<b>${esc(r.title)}</b>`}<span>${esc(r.authors)}. ${esc(r.covers)} ${r.checked ? `Checked ${esc(r.checked)}.` : 'Not confirmed.'}</span></li>`).join('')}</ul>`;
+  const none = n.references.some(r => r.checked) ? '' : '<p class="meta">This summary has not been checked against a source.</p>';
+  return `<h3>References</h3>${none}<ul>${n.references.map(r => `<li>${/^https:/.test(r.url || '') ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : `<b>${esc(r.title)}</b>`}<span>${esc(r.authors)}. ${esc(r.covers)} <em>${r.checked ? `Compared with this summary on ${esc(r.checked)}.` : r.confirmed ? 'Exists in a library catalogue; contents not compared.' : 'Not confirmed.'}</em></span></li>`).join('')}</ul>`;
 }
 function side() {
   if (S.pair) return pairSide();

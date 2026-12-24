@@ -25,6 +25,17 @@ related_to:
 influenced:
 - to: determinism
   why: Laplace imagined an intelligence able to compute the whole future from the present state and these laws.
+references:
+- title: Newton’s Philosophiae Naturalis Principia Mathematica
+  authors: George Smith, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/newton-principia/
+  covers: Covers how Newton himself stated the laws.
+  checked: '2026-12-24'
+- title: The Feynman Lectures on Physics
+  authors: Richard Phillips Feynman
+  url: https://openlibrary.org/works/OL514630W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Bodies keep their velocity unless a force acts; force equals mass times acceleration, $F=ma$; and every action has an equal and opposite reaction. They fail only at very high speeds, in very strong gravity, or at very small scales.

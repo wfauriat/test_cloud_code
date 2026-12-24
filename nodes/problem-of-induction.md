@@ -21,6 +21,17 @@ specializes:
 supports:
 - to: skepticism
   why: Hume's argument is a skeptical challenge confined to inductive inference.
+references:
+- title: The Problem of Induction
+  authors: Leah Henderson, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/induction-problem/
+  covers: Covers Hume's argument, step by step, and the main replies.
+  checked: '2026-12-24'
+- title: An Enquiry Concerning Human Understanding
+  authors: David Hume
+  url: https://openlibrary.org/works/OL93526W
+  covers: A classic work on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Hume's challenge: any argument that past regularities will continue seems either to assume what it must show or to fail to support it. Inductive practice then lacks a non-circular justification.

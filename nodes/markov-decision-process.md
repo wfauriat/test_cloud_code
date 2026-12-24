@@ -21,6 +21,12 @@ requires:
 addresses:
 - to: exploration-exploitation
   why: It gives the formal setting in which the dilemma can be stated and, in principle, solved.
+references:
+- title: Markov Decision Processes
+  authors: Martin L. Puterman
+  url: https://openlibrary.org/works/OL3904991W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 A sequence of decisions in which each act yields a reward and influences the next state. The future depends on the past only through the current state.

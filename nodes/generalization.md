@@ -15,6 +15,12 @@ analogous_to:
 specializes:
 - to: finite-vantage-point
   why: It is the question asked of a model fitted to a limited dataset.
+references:
+- title: The Elements of Statistical Learning
+  authors: Trevor Hastie, Robert Tibshirani and Jerome Friedman
+  url: https://openlibrary.org/works/OL4147338W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Ensure that a model performs well on new cases, not only on the data used to fit it. Failure through fitting noise is called overfitting.

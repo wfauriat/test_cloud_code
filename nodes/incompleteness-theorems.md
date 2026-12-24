@@ -30,6 +30,17 @@ related_to:
 challenges:
 - to: formalism
   why: The theorems are widely taken to show that Hilbert's programme cannot succeed as first conceived.
+references:
+- title: Gödel’s Incompleteness Theorems
+  authors: Panu Raatikainen, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/goedel-incompleteness/
+  covers: Covers both theorems, and truths that cannot be proved.
+  checked: '2026-12-24'
+- title: A Mathematical Introduction to Logic
+  authors: Herbert B. Enderton
+  url: https://openlibrary.org/works/OL20135604W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Any consistent, effectively axiomatised system able to express enough arithmetic contains statements it can neither prove nor refute. Such a system also cannot prove its own consistency. Truth and provability therefore come apart.

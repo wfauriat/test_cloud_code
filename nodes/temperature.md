@@ -16,6 +16,12 @@ related_to:
 embodies:
 - to: emergence
   why: A single molecule has no temperature.
+references:
+- title: An Introduction to Thermal Physics
+  authors: Daniel V. Schroeder
+  url: https://openlibrary.org/works/OL8020011W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 What a thermometer measures: bodies in contact end up sharing the same value, as heat flows from the hotter to the colder. In a gas it reflects the average kinetic energy of the molecules.

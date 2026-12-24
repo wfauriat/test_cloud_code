@@ -16,6 +16,17 @@ challenges:
 addresses:
 - to: meaning-of-uncertainty
   why: Uncertainty is a degree of belief or plausibility.
+references:
+- title: Interpretations of Probability
+  authors: Alan Hájek, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/probability-interpret/
+  covers: Covers subjective interpretations and updating by conditionalization.
+  checked: '2026-12-24'
+- title: An Introduction to Probability and Inductive Logic
+  authors: Ian Hacking
+  url: https://openlibrary.org/works/OL1888385W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Probability expresses a degree of belief or plausibility, so hypotheses and parameters can have probabilities. Learning means updating them by conditioning on data.

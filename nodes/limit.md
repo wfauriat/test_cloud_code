@@ -15,6 +15,17 @@ requires:
 embodies:
 - to: approximation
   why: Its definition states that the error can be made arbitrarily small.
+references:
+- title: Continuity and Infinitesimals
+  authors: John L. Bell, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/continuity/
+  covers: Covers the history of the limit concept, from D'Alembert to Cauchy.
+  checked: '2026-12-24'
+- title: Principles of Mathematical Analysis
+  authors: Walter Rudin
+  url: https://openlibrary.org/works/OL1295436W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 The value a sequence or function approaches as closely as desired. It replaces vague talk of the infinitely small with a precise statement about errors.

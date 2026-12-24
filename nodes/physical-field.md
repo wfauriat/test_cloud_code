@@ -13,6 +13,12 @@ requires:
 embodies:
 - to: local-to-global
   why: What happens at a point depends only on its immediate surroundings.
+references:
+- title: Introduction to Electrodynamics
+  authors: David Jeffrey Griffiths
+  url: https://openlibrary.org/works/OL1999763W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 A quantity with a value at every point of space and time, such as temperature in a room or the magnetic field around a magnet. Fields replaced the idea of forces acting instantly at a distance.

@@ -15,6 +15,17 @@ related_to:
 - to: modularity
   label: adds depth to
   why: Modularity places parts side by side; hierarchy places parts within parts.
+references:
+- title: Aggregation of Variables in Dynamic Systems
+  authors: Herbert A. Simon and Albert Ando, Econometrica (1961)
+  url: https://doi.org/10.2307/1909285
+  covers: The original paper on nearly decomposable systems.
+  confirmed: '2026-12-24'
+- title: The Sciences of the Artificial
+  authors: Herbert Alexander Simon
+  url: https://openlibrary.org/works/OL1205035W
+  covers: A classic work on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Organise a system as levels within levels, each with its own vocabulary, so that one can work at a single level at a time. Cells form tissues and organs; circuits support instructions, languages and applications.

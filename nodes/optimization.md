@@ -20,6 +20,12 @@ related_to:
 analogous_to:
 - to: least-action
   why: Both single out one possibility by comparing the value of a quantity over all of them, although nature is not thereby choosing.
+references:
+- title: Convex Optimization
+  authors: Stephen Boyd and Lieven Vandenberghe
+  url: https://openlibrary.org/works/OL16921774W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Find the input that makes a function as small or as large as possible, possibly under constraints. Many statistical methods amount to choosing an objective and then optimizing it.

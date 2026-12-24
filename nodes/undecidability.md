@@ -25,6 +25,17 @@ analogous_to:
 limits:
 - to: program-correctness
   why: Non-trivial questions about what programs compute are undecidable in general.
+references:
+- title: Computability and Complexity
+  authors: Neil Immerman, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/computability/
+  covers: Covers the halting problem and the diagonal argument.
+  checked: '2026-12-24'
+- title: Introduction to the Theory of Computation
+  authors: Michael Sipser
+  url: https://openlibrary.org/works/OL19859284W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 No algorithm can decide, for every program and input, whether the program will eventually stop. Many other questions about program behaviour are undecidable as a consequence.

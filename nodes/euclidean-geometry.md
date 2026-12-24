@@ -15,6 +15,17 @@ embodies:
 supports:
 - to: rationalism
   why: It seemed to be knowledge of the world obtained by reason alone.
+references:
+- title: Nineteenth Century Geometry
+  authors: Roberto Torretti, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/geometry-19th/
+  covers: Covers Euclid's postulate and the geometries that reject it.
+  checked: '2026-12-24'
+- title: 'Geometry: Euclid and Beyond'
+  authors: Robin Hartshorne
+  url: https://openlibrary.org/works/OL1717867W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 The geometry of flat space, derived by Euclid from a handful of postulates. For two thousand years it was the model of certain knowledge.

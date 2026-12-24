@@ -38,7 +38,7 @@ SYMMETRIC = ("analogous_to", "equivalent_to")  # recorded on one side only
 ACYCLIC = ("part_of", "requires", "specializes")
 LEVELS = ("core", "standard", "detail")  # most to least important
 META = {"id", "type", "title", "level", "key_nodes", "references"}
-REF_KEYS = {"title", "authors", "url", "covers", "checked"}
+REF_KEYS = {"title", "authors", "url", "covers", "checked", "confirmed"}
 
 
 def load():
@@ -64,8 +64,8 @@ def load():
         nodes[nid] = {
             "id": nid, "type": meta["type"], "title": meta["title"],
             "level": meta.get("level"), "key_nodes": meta.get("key_nodes", []), "summary": parts[2].strip(),
-            "references": [{**r, "checked": str(r["checked"])} if isinstance(r, dict) and r.get("checked") else r
-                           for r in meta.get("references") or []],
+            "references": [{k: str(v) if k in ("checked", "confirmed") else v for k, v in r.items()}
+                           if isinstance(r, dict) else r for r in meta.get("references") or []],
         }
         for kind in EDGES:
             for i, item in enumerate(meta.get(kind) or []):
@@ -120,7 +120,7 @@ def check(nodes, edges, errors):
             errors.append(f"{n['id']}: level must be one of {', '.join(LEVELS)}")
         for r in n["references"]:
             if not isinstance(r, dict) or not {"title", "authors", "covers"} <= r.keys() or r.keys() - REF_KEYS:
-                errors.append(f"{n['id']}: a reference needs title, authors and covers; url and checked are optional")
+                errors.append(f"{n['id']}: a reference needs title, authors and covers; url, checked and confirmed are optional")
             elif not str(r.get("url", "https://")).startswith("https://"):
                 errors.append(f"{n['id']}: reference url must start with https://")
         if not n["summary"]:
@@ -262,7 +262,7 @@ def overview(nodes, edges):
             for r in nodes[k]["references"]:
                 title = f"[{r['title']}]({r['url']})" if r.get("url") else r["title"]
                 out.append(f"  - Reference: {title}, {r['authors']}. {r['covers']} "
-                           f"({'checked ' + r['checked'] if r.get('checked') else 'not confirmed'})")
+                           f"({'checked ' + r['checked'] if r.get('checked') else 'exists, contents not compared' if r.get('confirmed') else 'not confirmed'})")
             for e in edges:
                 if e["from"] == k and e["type"] != "part_of":
                     note = e.get("label") or ("helpful" if e.get("strength") == "helpful" else "")

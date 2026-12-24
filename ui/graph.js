@@ -35,7 +35,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Ignore the details that do not matter for the purpose at hand, and work with what remains. A good abstraction can be used without knowing what lies beneath, although hidden details sometimes leak through.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Philosophy of Computer Science",
+     "authors": "Nicola Angius, Giuseppe Primiero and Raymond Turner, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/computer-science/",
+     "covers": "Covers levels of abstraction and the hiding of details.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Structure and Interpretation of Computer Programs",
+     "authors": "Harold Abelson, Gerald Jay Sussman and Julie Sussman",
+     "url": "https://openlibrary.org/works/OL3267304W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -55,7 +70,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Keep a system safe from someone who looks for its weakest point. Unlike accidents, attacks adapt to the defence, so average behaviour offers little comfort.",
-   "references": [],
+   "references": [
+    {
+     "title": "Security Engineering",
+     "authors": "Ross J. Anderson",
+     "url": "https://openlibrary.org/works/OL8229364W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 1
   },
@@ -100,7 +123,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A finite, unambiguous procedure that turns an input into an output step by step. The same function can be computed by many algorithms with very different costs.",
-   "references": [],
+   "references": [
+    {
+     "title": "Introduction to Algorithms",
+     "authors": "Thomas H. Cormen, Charles E. Leiserson and Ronald L. Rivest",
+     "url": "https://openlibrary.org/works/OL4781294W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 37
   },
@@ -203,7 +234,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Replace an intractable object with a simpler one while controlling the error. Limits, derivatives, numerical methods and large-sample statistics all follow this pattern.",
-   "references": [],
+   "references": [
+    {
+     "title": "Approximation Theory and Approximation Practice",
+     "authors": "Lloyd N. Trefethen",
+     "url": "https://openlibrary.org/works/OL20285964W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -280,7 +319,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "State a few assumptions explicitly, then accept only what can be deduced from them. This separates the question of whether a conclusion follows from the question of whether the assumptions are true.",
-   "references": [],
+   "references": [
+    {
+     "title": "Nineteenth Century Geometry",
+     "authors": "Roberto Torretti, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/geometry-19th/",
+     "covers": "Covers deriving geometry strictly from axioms.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "A Mathematical Introduction to Logic",
+     "authors": "Herbert B. Enderton",
+     "url": "https://openlibrary.org/works/OL20135604W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 2
   },
@@ -335,7 +389,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "$P(H\\mid E)=P(E\\mid H)P(H)/P(E)$: it reverses the direction of conditioning. As mathematics it is uncontroversial. Dispute begins over whether hypotheses may be given probabilities.",
-   "references": [],
+   "references": [
+    {
+     "title": "Bayes’ Theorem",
+     "authors": "James Joyce, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/bayes-theorem/",
+     "covers": "Covers the theorem, its uses and the dispute over priors.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Bayesian Data Analysis",
+     "authors": "Andrew Gelman, John B. Carlin and Hal S. Stern",
+     "url": "https://openlibrary.org/works/OL12630389W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 3
   },
@@ -346,7 +415,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Rational belief comes in degrees that should obey the probability axioms and be updated by conditioning on evidence. Evidence confirms a hypothesis when it raises its probability.",
-   "references": [],
+   "references": [
+    {
+     "title": "Bayesian Epistemology",
+     "authors": "Hanti Lin, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/epistemology-bayesian/",
+     "covers": "Covers degrees of belief, conditionalization and confirmation.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Scientific Reasoning: The Bayesian Approach",
+     "authors": "Colin Howson and Peter Urbach",
+     "url": "https://openlibrary.org/works/OL3243877W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 0
   },
@@ -357,7 +441,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Combine a prior over parameters with the likelihood to obtain a posterior distribution. Estimates, intervals and predictions are all read from that posterior.",
-   "references": [],
+   "references": [
+    {
+     "title": "Philosophy of Statistics",
+     "authors": "Jan-Willem Romeijn, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/statistics/",
+     "covers": "Covers priors, posteriors and how results are reported.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Bayesian Data Analysis",
+     "authors": "Andrew Gelman, John B. Carlin and Hal S. Stern",
+     "url": "https://openlibrary.org/works/OL12630389W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 1
   },
@@ -368,7 +467,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Probability expresses a degree of belief or plausibility, so hypotheses and parameters can have probabilities. Learning means updating them by conditioning on data.",
-   "references": [],
+   "references": [
+    {
+     "title": "Interpretations of Probability",
+     "authors": "Alan Hájek, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/probability-interpret/",
+     "covers": "Covers subjective interpretations and updating by conditionalization.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Introduction to Probability and Inductive Logic",
+     "authors": "Ian Hacking",
+     "url": "https://openlibrary.org/works/OL1888385W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 0
   },
@@ -379,7 +493,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A quality that gives pleasure or commands attention for its own sake. Accounts locate it in the object, in the observer, or in the relation between them.",
-   "references": [],
+   "references": [
+    {
+     "title": "Beauty",
+     "authors": "Crispin Sartwell, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/beauty/",
+     "covers": "Covers whether beauty is objective or subjective.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Beauty",
+     "authors": "Roger Scruton",
+     "url": "https://openlibrary.org/works/OL61138W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 1
   },
@@ -533,7 +662,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others.",
-   "references": [],
+   "references": [
+    {
+     "title": "Causal Models",
+     "authors": "Christopher Hitchcock, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/causal-models/",
+     "covers": "Covers directed acyclic graphs and the Markov condition.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Causality",
+     "authors": "Judea Pearl",
+     "url": "https://openlibrary.org/works/OL4624596W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 2
   },
@@ -577,7 +721,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The relation in which one thing brings about or makes a difference to another. It is directional, unlike association, and there is no agreed definition.",
-   "references": [],
+   "references": [
+    {
+     "title": "Causality",
+     "authors": "Judea Pearl",
+     "url": "https://openlibrary.org/works/OL4624596W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 13
   },
@@ -588,7 +740,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Suitably standardised sums of many independent, identically distributed variables with finite variance become approximately normal, whatever the original distribution.",
-   "references": [],
+   "references": [
+    {
+     "title": "An Introduction to Probability Theory and Its Applications",
+     "authors": "William Feller",
+     "url": "https://openlibrary.org/works/OL146759W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 7,
    "dependents": 0
   },
@@ -743,7 +903,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What makes a system hard to describe, predict or change. The word covers different things: the number of parts, the density of their interactions, the length of the shortest description, or the cost of computing an answer. There is no single accepted measure.",
-   "references": [],
+   "references": [
+    {
+     "title": "Complexity: A Guided Tour",
+     "authors": "Melanie Mitchell",
+     "url": "https://openlibrary.org/works/OL2936542W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 1
   },
@@ -754,7 +922,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "How the time or memory needed to solve a problem grows with the size of the input. Growth matters more than exact counts: doubling the input may double the work, or square it.",
-   "references": [],
+   "references": [
+    {
+     "title": "Computational Complexity Theory",
+     "authors": "Walter Dean, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/computational-complexity/",
+     "covers": "Covers growth rates and the main complexity classes.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Introduction to the Theory of Computation",
+     "authors": "Michael Sipser",
+     "url": "https://openlibrary.org/works/OL19859284W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 5
   },
@@ -825,7 +1008,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The probability of $A$ given that $B$ occurred: $P(A\\mid B)=P(A\\cap B)/P(B)$ when $P(B)>0$. It describes how information changes probabilities, and it defines independence as the absence of change.",
-   "references": [],
+   "references": [
+    {
+     "title": "Interpretations of Probability",
+     "authors": "Alan Hájek, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/probability-interpret/",
+     "covers": "Covers the definition as a ratio, and its condition.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Introduction to Probability Theory and Its Applications",
+     "authors": "William Feller",
+     "url": "https://openlibrary.org/works/OL146759W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 25
   },
@@ -847,7 +1045,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A common cause of two variables makes them associated even if neither affects the other. Hot weather raises both ice cream sales and drownings.",
-   "references": [],
+   "references": [
+    {
+     "title": "Causal Models",
+     "authors": "Christopher Hitchcock, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/causal-models/",
+     "covers": "Covers omitted common causes.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Causality",
+     "authors": "Judea Pearl",
+     "url": "https://openlibrary.org/works/OL4624596W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 3
   },
@@ -869,7 +1082,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Acts are right or wrong according to their consequences. Utilitarianism, its best-known form, tells us to produce the greatest total well-being.",
-   "references": [],
+   "references": [
+    {
+     "title": "Consequentialism",
+     "authors": "Walter Sinnott-Armstrong, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/consequentialism/",
+     "covers": "Covers classic utilitarianism and its many variants.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Utilitarianism",
+     "authors": "John Stuart Mill",
+     "url": "https://openlibrary.org/works/OL1068100W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -880,7 +1108,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Some quantities, such as energy, momentum and electric charge, never change in total, whatever happens in an isolated system. One can then draw conclusions about a process without following its details.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Equivalence of Mass and Energy",
+     "authors": "Francisco Fernflores, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/equivME/",
+     "covers": "Covers the classical conservation principles.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Feynman Lectures on Physics",
+     "authors": "Richard Phillips Feynman",
+     "url": "https://openlibrary.org/works/OL514630W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -919,7 +1162,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Treat matter as if it filled space smoothly, ignoring its molecules. The model holds when the scales of interest are much larger than the distance between molecular collisions.",
-   "references": [],
+   "references": [
+    {
+     "title": "An Introduction to Fluid Dynamics",
+     "authors": "G. K. Batchelor",
+     "url": "https://openlibrary.org/works/OL1345783W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 5
   },
@@ -1083,7 +1334,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others.",
-   "references": [],
+   "references": [
+    {
+     "title": "Introduction to Algorithms",
+     "authors": "Thomas H. Cormen, Charles E. Leiserson and Ronald L. Rivest",
+     "url": "https://openlibrary.org/works/OL4781294W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 2
   },
@@ -1105,7 +1364,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set of available acts, a set of possible states of the world, and an outcome for each pair. Writing a choice this way separates what we control, what we do not, and what we care about.",
-   "references": [],
+   "references": [
+    {
+     "title": "Decision Theory",
+     "authors": "Katie Steele and H. Orri Stefánsson, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/decision-theory/",
+     "covers": "Covers acts, states and outcomes.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Foundations of Statistics",
+     "authors": "Leonard J. Savage",
+     "url": "https://openlibrary.org/works/OL17945387W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 23
   },
@@ -1132,7 +1406,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Inference in which true premises guarantee a true conclusion. The guarantee has a price: in an important sense, the conclusion says nothing beyond what the premises already contained.",
-   "references": [],
+   "references": [
+    {
+     "title": "Logical Consequence",
+     "authors": "Jc Beall, Greg Restall and Gil Sagi, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/logical-consequence/",
+     "covers": "Covers validity as the preservation of truth.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "A Mathematical Introduction to Logic",
+     "authors": "Herbert B. Enderton",
+     "url": "https://openlibrary.org/works/OL20135604W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 15
   },
@@ -1154,7 +1443,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Some acts are required or forbidden whatever their consequences. For Kant, one must act only on principles one could will everyone to follow.",
-   "references": [],
+   "references": [
+    {
+     "title": "Deontological Ethics",
+     "authors": "Larry Alexander and Michael Moore, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/ethics-deontological/",
+     "covers": "Covers duties that hold whatever the consequences.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Groundwork of the Metaphysics of Morals",
+     "authors": "Immanuel Kant",
+     "url": "https://openlibrary.org/works/OL15836761W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -1165,7 +1469,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The best linear approximation to a function near a point. In one dimension this is the slope; in several it is a linear map, represented by the Jacobian.",
-   "references": [],
+   "references": [
+    {
+     "title": "Principles of Mathematical Analysis",
+     "authors": "Walter Rudin",
+     "url": "https://openlibrary.org/works/OL1295436W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 43
   },
@@ -1187,7 +1499,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Find an artefact that meets its requirements within the limits of physics, cost and time. Usually many solutions exist, and the problem itself becomes clearer as solutions are tried.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Sciences of the Artificial",
+     "authors": "Herbert Alexander Simon",
+     "url": "https://openlibrary.org/works/OL1205035W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 1
   },
@@ -1209,7 +1529,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The complete state of the world at one time, together with the laws, fixes everything that follows. Some interpretations of quantum mechanics reject this and others preserve it.",
-   "references": [],
+   "references": [
+    {
+     "title": "Causal Determinism",
+     "authors": "Carl Hoefer, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/determinism-causal/",
+     "covers": "Covers the definition, and determinism in classical and quantum physics.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "A Primer on Determinism",
+     "authors": "John Earman",
+     "url": "https://openlibrary.org/works/OL19816937W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 1
   },
@@ -1220,7 +1555,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "An equation relating an unknown function to its derivatives. Most physical laws take this form: they say how things change, and solving the equation tells what happens.",
-   "references": [],
+   "references": [
+    {
+     "title": "Elementary Differential Equations",
+     "authors": "William E. Boyce and Richard C. Diprima",
+     "url": "https://openlibrary.org/works/OL3270759W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 31
   },
@@ -1354,7 +1697,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A system described by a state and a rule for how that state evolves. Even simple deterministic rules can produce behaviour that is unpredictable in practice.",
-   "references": [],
+   "references": [
+    {
+     "title": "Chaos",
+     "authors": "Robert Bishop, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/chaos/",
+     "covers": "Covers state space, evolution rules and sensitive dependence.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Nonlinear Dynamics and Chaos",
+     "authors": "Steven H. Strogatz",
+     "url": "https://openlibrary.org/works/OL3907581W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 7
   },
@@ -1365,7 +1723,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Directions that a linear map only stretches: $Av=\\lambda v$ with $v\\neq 0$. They reveal how the map acts when repeated or decomposed.",
-   "references": [],
+   "references": [
+    {
+     "title": "Introduction to Linear Algebra",
+     "authors": "Gilbert Strang",
+     "url": "https://openlibrary.org/works/OL3285486W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 3
   },
@@ -1401,7 +1767,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A whole shows orderly behaviour that none of its parts has and that is not evident from them: flocks, traffic jams, temperature. Whether such behaviour is only hard to deduce, or truly not deducible, divides the weak and strong versions of the idea.",
-   "references": [],
+   "references": [
+    {
+     "title": "Emergent Properties",
+     "authors": "Timothy O’Connor, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/properties-emergent/",
+     "covers": "Covers weak and strong emergence.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -1423,7 +1797,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Substantive knowledge of the world comes from experience. Its classic difficulties are mathematics, which seems independent of experience, and induction, which goes beyond it.",
-   "references": [],
+   "references": [
+    {
+     "title": "Rationalism vs. Empiricism",
+     "authors": "Peter Markie and M. Folescu, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/rationalism-empiricism/",
+     "covers": "Covers the claim that experience is our only source of ideas.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Enquiry Concerning Human Understanding",
+     "authors": "David Hume",
+     "url": "https://openlibrary.org/works/OL93526W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 0
   },
@@ -1434,7 +1823,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A quantity that takes many forms, such as motion, height, heat or mass, and can be converted between them, but whose total in an isolated system never changes.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Equivalence of Mass and Energy",
+     "authors": "Francisco Fernflores, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/equivME/",
+     "covers": "Covers conservation, and the equivalence of mass and energy.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Feynman Lectures on Physics",
+     "authors": "Richard Phillips Feynman",
+     "url": "https://openlibrary.org/works/OL514630W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 14
   },
@@ -1493,7 +1897,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The average uncertainty of a random variable, $H(X)=-\\sum_x p(x)\\log_2 p(x)$, in bits. It is largest when all outcomes are equally likely and zero when the outcome is certain.",
-   "references": [],
+   "references": [
+    {
+     "title": "A Mathematical Theory of Communication",
+     "authors": "C. E. Shannon, Bell System Technical Journal (1948)",
+     "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+     "covers": "The original paper.",
+     "confirmed": "2026-12-24"
+    },
+    {
+     "title": "Elements of Information Theory",
+     "authors": "Thomas M. Cover and Joy A. Thomas",
+     "url": "https://openlibrary.org/works/OL21500808W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 3
   },
@@ -1570,7 +1989,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The geometry of flat space, derived by Euclid from a handful of postulates. For two thousand years it was the model of certain knowledge.",
-   "references": [],
+   "references": [
+    {
+     "title": "Nineteenth Century Geometry",
+     "authors": "Roberto Torretti, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/geometry-19th/",
+     "covers": "Covers Euclid's postulate and the geometries that reject it.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Geometry: Euclid and Beyond",
+     "authors": "Robin Hartshorne",
+     "url": "https://openlibrary.org/works/OL1717867W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 1
   },
@@ -1592,7 +2026,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Whatever bears on whether a claim is true. How observations support general theories, and how strongly, is the subject of confirmation theory.",
-   "references": [],
+   "references": [
+    {
+     "title": "Evidence",
+     "authors": "Thomas Kelly, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/evidence/",
+     "covers": "Covers the roles of evidence and confirmation theory.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Scientific Reasoning: The Bayesian Approach",
+     "authors": "Colin Howson and Peter Urbach",
+     "url": "https://openlibrary.org/works/OL3243877W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 21
   },
@@ -1603,7 +2052,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The probability-weighted average of a random variable. It is linear even when the variables are dependent, which accounts for much of its usefulness.",
-   "references": [],
+   "references": [
+    {
+     "title": "Normative Theories of Rational Choice: Expected Utility",
+     "authors": "R. A. Briggs, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/rationality-normative-utility/",
+     "covers": "Covers expectation as a probability-weighted average, applied to utility.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Probability and Random Processes",
+     "authors": "Geoffrey R. Grimmett and David R. Stirzaker",
+     "url": "https://openlibrary.org/works/OL4105562W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 38
   },
@@ -1614,7 +2078,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A rational agent chooses the act with the highest probability-weighted average utility. It is the standard normative account, and a contested description of actual behaviour.",
-   "references": [],
+   "references": [
+    {
+     "title": "Normative Theories of Rational Choice: Expected Utility",
+     "authors": "R. A. Briggs, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/rationality-normative-utility/",
+     "covers": "Covers the theory, its justifications and the Allais paradox.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Foundations of Statistics",
+     "authors": "Leonard J. Savage",
+     "url": "https://openlibrary.org/works/OL17945387W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 4
   },
@@ -1636,7 +2115,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Keep a system from causing harm or ceasing to work, including through combinations of events that no one has seen together. Absence of past failures is limited evidence of safety.",
-   "references": [],
+   "references": [
+    {
+     "title": "To Engineer Is Human",
+     "authors": "Henry Petroski",
+     "url": "https://openlibrary.org/works/OL112186W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 2
   },
@@ -1646,8 +2133,23 @@ window.GRAPH = {
    "title": "Falsificationism",
    "level": "core",
    "key_nodes": [],
-   "summary": "Popper's view that theories cannot be confirmed, only exposed to tests they might fail. A claim is scientific if some possible observation could refute it.",
-   "references": [],
+   "summary": "Popper's view that theories can never be verified, only exposed to tests they might fail. Surviving such tests corroborates a theory without proving it. A claim is scientific if some possible observation could refute it.",
+   "references": [
+    {
+     "title": "Karl Popper",
+     "authors": "Stephen Thornton, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/popper/",
+     "covers": "Covers falsifiability, corroboration and demarcation.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Logik der Forschung (The Logic of Scientific Discovery)",
+     "authors": "Karl Popper",
+     "url": "https://openlibrary.org/works/OL262211W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 0
   },
@@ -1669,7 +2171,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Use the observed result of an action to adjust the next one. It can correct for errors that were never predicted, but delayed or excessive correction can destabilise a system.",
-   "references": [],
+   "references": [
+    {
+     "title": "Feedback Systems",
+     "authors": "Karl Johan Astrom and Richard M. Murray",
+     "url": "https://openlibrary.org/works/OL21524220W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -1812,7 +2322,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Probability is a long-run relative frequency, so it applies to repeatable events and not to fixed hypotheses. Methods are judged by how they would perform over repeated samples.",
-   "references": [],
+   "references": [
+    {
+     "title": "Interpretations of Probability",
+     "authors": "Alan Hájek, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/probability-interpret/",
+     "covers": "Covers frequency interpretations and the problem of the single case.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Introduction to Probability and Inductive Logic",
+     "authors": "Ian Hacking",
+     "url": "https://openlibrary.org/works/OL1888385W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 0
   },
@@ -1823,7 +2348,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A rule assigning to each element of one set exactly one element of another. Linear maps, random variables, estimators and predictive models are all functions.",
-   "references": [],
+   "references": [
+    {
+     "title": "Set Theory",
+     "authors": "Joan Bagaria, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/set-theory/",
+     "covers": "Covers functions as sets of ordered tuples.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Naive Set Theory",
+     "authors": "Paul R. Halmos",
+     "url": "https://openlibrary.org/works/OL2776836W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 151
   },
@@ -1889,7 +2429,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Ensure that a model performs well on new cases, not only on the data used to fit it. Failure through fitting noise is called overfitting.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Elements of Statistical Learning",
+     "authors": "Trevor Hastie, Robert Tibshirani and Jerome Friedman",
+     "url": "https://openlibrary.org/works/OL4147338W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 2
   },
@@ -1959,7 +2507,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set of nodes joined by edges, with or without direction. It describes anything made of things and relations between them: roads, networks, dependencies, or this knowledge graph.",
-   "references": [],
+   "references": [
+    {
+     "title": "Graph Theory",
+     "authors": "Reinhard Diestel",
+     "url": "https://openlibrary.org/works/OL20667591W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 3
   },
@@ -1981,7 +2537,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set with one operation that is associative, has a neutral element, and can always be undone. Whole numbers under addition and the rotations of an object are examples.",
-   "references": [],
+   "references": [
+    {
+     "title": "Algebra",
+     "authors": "Vaughan Pratt, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/algebra/",
+     "covers": "Covers the definition of a group within algebra.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Abstract Algebra",
+     "authors": "David S. Dummit",
+     "url": "https://openlibrary.org/works/OL1968605W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 4
   },
@@ -2036,7 +2607,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Organise a system as levels within levels, each with its own vocabulary, so that one can work at a single level at a time. Cells form tissues and organs; circuits support instructions, languages and applications.",
-   "references": [],
+   "references": [
+    {
+     "title": "Aggregation of Variables in Dynamic Systems",
+     "authors": "Herbert A. Simon and Albert Ando, Econometrica (1961)",
+     "url": "https://doi.org/10.2307/1909285",
+     "covers": "The original paper on nearly decomposable systems.",
+     "confirmed": "2026-12-24"
+    },
+    {
+     "title": "The Sciences of the Artificial",
+     "authors": "Herbert Alexander Simon",
+     "url": "https://openlibrary.org/works/OL1205035W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -2058,7 +2644,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Measure how surprising the data would be if a null hypothesis were true, and reject it if they are surprising enough. A p-value is not the probability that the null is true.",
-   "references": [],
+   "references": [
+    {
+     "title": "Philosophy of Statistics",
+     "authors": "Jan-Willem Romeijn, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/statistics/",
+     "covers": "Covers null hypothesis tests and p-values.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Statistical Inference",
+     "authors": "George Casella and Roger L. Berger",
+     "url": "https://openlibrary.org/works/OL4791041W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 7,
    "dependents": 0
   },
@@ -2069,7 +2670,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Any consistent, effectively axiomatised system able to express enough arithmetic contains statements it can neither prove nor refute. Such a system also cannot prove its own consistency. Truth and provability therefore come apart.",
-   "references": [],
+   "references": [
+    {
+     "title": "Gödel’s Incompleteness Theorems",
+     "authors": "Panu Raatikainen, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/goedel-incompleteness/",
+     "covers": "Covers both theorems, and truths that cannot be proved.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "A Mathematical Introduction to Logic",
+     "authors": "Herbert B. Enderton",
+     "url": "https://openlibrary.org/works/OL20135604W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 0
   },
@@ -2080,7 +2696,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Inference that goes beyond its premises, typically from observed cases to unobserved ones. Its conclusions can be well supported and still false.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Problem of Induction",
+     "authors": "Leah Henderson, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/induction-problem/",
+     "covers": "Covers inductive inference from the observed to the unobserved.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Enquiry Concerning Human Understanding",
+     "authors": "David Hume",
+     "url": "https://openlibrary.org/works/OL93526W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 2
   },
@@ -2162,7 +2793,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The counting numbers, together with zero and the negatives. The natural numbers can be described by a few axioms, yet no effective list of axioms settles every question about them.",
-   "references": [],
+   "references": [
+    {
+     "title": "An Introduction to the Theory of Numbers",
+     "authors": "G. H. Hardy and Edward M. Wright",
+     "url": "https://openlibrary.org/works/OL14856220W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 4
   },
@@ -2173,7 +2812,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The accumulated total of a quantity over a region, defined as a limit of finite sums. The Lebesgue version extends the idea to any measure, which unifies sums and integrals.",
-   "references": [],
+   "references": [
+    {
+     "title": "Principles of Mathematical Analysis",
+     "authors": "Walter Rudin",
+     "url": "https://openlibrary.org/works/OL1295436W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 43
   },
@@ -2228,7 +2875,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Understand something by finding what stays the same when other things change. Symmetries in mathematics and physics, and laws that hold across conditions, are all of this kind.",
-   "references": [],
+   "references": [
+    {
+     "title": "Symmetry and Symmetry Breaking",
+     "authors": "Katherine Brading, Elena Castellani and Nicholas Teh, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/symmetry-breaking/",
+     "covers": "Covers invariance under transformations, and its link to objectivity.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Symmetry",
+     "authors": "Hermann Weyl",
+     "url": "https://openlibrary.org/works/OL8018946W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -2261,7 +2923,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "How should benefits, burdens and power be distributed among people with competing claims? Equality, need, merit and liberty each suggest a different answer.",
-   "references": [],
+   "references": [
+    {
+     "title": "Justice",
+     "authors": "David Miller, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/justice/",
+     "covers": "Covers equality, desert and other principles of distribution.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "A Theory of Justice",
+     "authors": "John Rawls",
+     "url": "https://openlibrary.org/works/OL30310W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 1
   },
@@ -2272,7 +2949,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What makes a belief reasonable to hold, as opposed to a lucky guess. Internalists require that the reasons be accessible to the believer; externalists may require only a reliable process.",
-   "references": [],
+   "references": [
+    {
+     "title": "Foundationalist Theories of Epistemic Justification",
+     "authors": "Ali Hasan and Richard Fumerton, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/justep-foundational/",
+     "covers": "Covers foundationalism, internalism and externalism.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Structure of Empirical Knowledge",
+     "authors": "Laurence BonJour",
+     "url": "https://openlibrary.org/works/OL2637021W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 12
   },
@@ -2336,7 +3028,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Traditionally analysed as justified true belief. That analysis is now widely regarded as insufficient, and there is no agreed replacement.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Analysis of Knowledge",
+     "authors": "Jonathan Ichikawa and Matthias Steup, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/knowledge-analysis/",
+     "covers": "Covers justified true belief and the attempts to repair it.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Is Justified True Belief Knowledge?",
+     "authors": "Edmund Gettier, Analysis (1963)",
+     "url": "https://doi.org/10.1093/analys/23.6.121",
+     "covers": "The original paper.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 4
   },
@@ -2391,7 +3098,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The average of many independent, identically distributed observations converges to their expectation, when that expectation is finite. It links theoretical averages to long-run observed ones.",
-   "references": [],
+   "references": [
+    {
+     "title": "Normative Theories of Rational Choice: Expected Utility",
+     "authors": "R. A. Briggs, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/rationality-normative-utility/",
+     "covers": "Covers what the weak and strong laws say about long-run averages.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Introduction to Probability Theory and Its Applications",
+     "authors": "William Feller",
+     "url": "https://openlibrary.org/works/OL146759W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 2
   },
@@ -2457,7 +3179,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The value a sequence or function approaches as closely as desired. It replaces vague talk of the infinitely small with a precise statement about errors.",
-   "references": [],
+   "references": [
+    {
+     "title": "Continuity and Infinitesimals",
+     "authors": "John L. Bell, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/continuity/",
+     "covers": "Covers the history of the limit concept, from D'Alembert to Cauchy.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Principles of Mathematical Analysis",
+     "authors": "Walter Rudin",
+     "url": "https://openlibrary.org/works/OL1295436W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 89
   },
@@ -2510,7 +3247,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The whole is the sum of its parts: the response to a combination is the combination of the responses. Assuming it makes problems decomposable, which is why it is so often the first model tried.",
-   "references": [],
+   "references": [
+    {
+     "title": "Linear Algebra Done Right",
+     "authors": "Sheldon Axler",
+     "url": "https://openlibrary.org/works/OL8059441W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -2552,7 +3297,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A function giving the cost of each act, prediction or estimate when the truth turns out a certain way. It is utility with the sign reversed, and it makes explicit which errors matter most.",
-   "references": [],
+   "references": [
+    {
+     "title": "Statistical Decision Theory and Bayesian Analysis",
+     "authors": "James O. Berger",
+     "url": "https://openlibrary.org/works/OL4039298W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 3
   },
@@ -2563,7 +3316,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Turing proposed to replace the question with a test: can a machine converse so that a judge cannot tell it from a person? Whether passing would show understanding, or only its imitation, remains disputed.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Turing Test",
+     "authors": "Graham Oppy and David Dowe, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/turing-test/",
+     "covers": "Covers Turing's proposal and the main objections, including Searle's.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Computing Machinery and Intelligence",
+     "authors": "A. M. Turing, Mind (1950)",
+     "url": "https://doi.org/10.1093/mind/LIX.236.433",
+     "covers": "The original paper.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 3
   },
@@ -2616,7 +3384,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A sequence of decisions in which each act yields a reward and influences the next state. The future depends on the past only through the current state.",
-   "references": [],
+   "references": [
+    {
+     "title": "Markov Decision Processes",
+     "authors": "Martin L. Puterman",
+     "url": "https://openlibrary.org/works/OL3904991W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 1
   },
@@ -2627,7 +3403,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "We say that infinitely many primes exist, yet no one meets a number in space or time. Either such objects exist in some special way, or this talk must be understood differently.",
-   "references": [],
+   "references": [
+    {
+     "title": "Philosophy of Mathematics",
+     "authors": "Leon Horsten, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/philosophy-mathematics/",
+     "covers": "Covers platonism, nominalism and other views of mathematical objects.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Thinking about Mathematics",
+     "authors": "Stewart Shapiro",
+     "url": "https://openlibrary.org/works/OL36528482W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 3
   },
@@ -2649,7 +3440,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A simplified description of a system in mathematical terms, built for a purpose. What it leaves out matters as much as what it includes.",
-   "references": [],
+   "references": [
+    {
+     "title": "Models in Science",
+     "authors": "Roman Frigg and Stephan Hartmann, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/models-science/",
+     "covers": "Covers idealisation, approximation and what models represent.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Verification and Validation in Scientific Computing",
+     "authors": "William L. Oberkampf and Christopher J. Roy",
+     "url": "https://openlibrary.org/works/OL25782073W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 8
   },
@@ -2681,7 +3487,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A rectangular array of numbers. Once bases are chosen it represents a linear map, and matrix multiplication corresponds to composing maps. It also serves as a plain table of data.",
-   "references": [],
+   "references": [
+    {
+     "title": "Introduction to Linear Algebra",
+     "authors": "Gilbert Strang",
+     "url": "https://openlibrary.org/works/OL3285486W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 13
   },
@@ -2714,7 +3528,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Four equations describing how electric and magnetic fields arise from charges and currents and from each other. They predict waves travelling at the speed of light, which revealed what light is.",
-   "references": [],
+   "references": [
+    {
+     "title": "Introduction to Electrodynamics",
+     "authors": "David Jeffrey Griffiths",
+     "url": "https://openlibrary.org/works/OL1999763W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 0
   },
@@ -2745,7 +3567,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What a word or sentence conveys, and how it relates to things in the world. Accounts explain it through reference, truth conditions, or the way expressions are used.",
-   "references": [],
+   "references": [
+    {
+     "title": "Theories of Meaning",
+     "authors": "Jeff Speaks, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/meaning/",
+     "covers": "Covers reference, truth conditions and what gives words their meaning.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Philosophy of Language",
+     "authors": "William G. Lycan",
+     "url": "https://openlibrary.org/works/OL2980102W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 1
   },
@@ -2804,7 +3641,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "How do thought and conscious experience relate to the brain and the physical world? Explaining why there is experience at all is often considered the hardest part.",
-   "references": [],
+   "references": [
+    {
+     "title": "Dualism",
+     "authors": "Howard Robinson and Ralph Weir, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/dualism/",
+     "covers": "Covers the problem and the argument from conscious experience.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Conscious Mind",
+     "authors": "David J. Chalmers",
+     "url": "https://openlibrary.org/works/OL2954764W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 2
   },
@@ -2855,7 +3707,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Divide a system into parts that interact only through limited, well-defined interfaces. Each part can then be understood, built and changed largely on its own.",
-   "references": [],
+   "references": [
+    {
+     "title": "Design Rules",
+     "authors": "Carliss Y. Baldwin and Kim B. Clark",
+     "url": "https://openlibrary.org/works/OL9205296W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -2932,7 +3792,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A function built from layers, each combining its inputs linearly and then applying a simple nonlinear function. Its behaviour is determined by many adjustable weights learned from data.",
-   "references": [],
+   "references": [
+    {
+     "title": "Connectionism",
+     "authors": "Cameron Buckner and James Garson, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/connectionism/",
+     "covers": "Covers units, layers, weights and training.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Deep Learning",
+     "authors": "Ian Goodfellow, Yoshua Bengio and Aaron Courville",
+     "url": "https://openlibrary.org/works/OL17801809W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 5
   },
@@ -2954,7 +3829,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Bodies keep their velocity unless a force acts; force equals mass times acceleration, $F=ma$; and every action has an equal and opposite reaction. They fail only at very high speeds, in very strong gravity, or at very small scales.",
-   "references": [],
+   "references": [
+    {
+     "title": "Newton’s Philosophiae Naturalis Principia Mathematica",
+     "authors": "George Smith, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/newton-principia/",
+     "covers": "Covers how Newton himself stated the laws.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Feynman Lectures on Physics",
+     "authors": "Richard Phillips Feynman",
+     "url": "https://openlibrary.org/works/OL514630W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 9
   },
@@ -3045,7 +3935,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Solve a model's equations approximately by computer, to observe behaviour that cannot be derived by hand or tested cheaply. It answers questions about the model, and about reality only as far as the model holds.",
-   "references": [],
+   "references": [
+    {
+     "title": "Computer Simulations in Science",
+     "authors": "Eric Winsberg and Ramon Alvarado, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/simulations-science/",
+     "covers": "Covers what simulations are, and their verification and validation.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Verification and Validation in Scientific Computing",
+     "authors": "William L. Oberkampf and Christopher J. Roy",
+     "url": "https://openlibrary.org/works/OL25782073W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 2
   },
@@ -3125,7 +4030,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Find the input that makes a function as small or as large as possible, possibly under constraints. Many statistical methods amount to choosing an objective and then optimizing it.",
-   "references": [],
+   "references": [
+    {
+     "title": "Convex Optimization",
+     "authors": "Stephen Boyd and Lieven Vandenberghe",
+     "url": "https://openlibrary.org/works/OL16921774W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 8
   },
@@ -3297,7 +4210,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A quantity with a value at every point of space and time, such as temperature in a room or the magnetic field around a magnet. Fields replaced the idea of forces acting instantly at a distance.",
-   "references": [],
+   "references": [
+    {
+     "title": "Introduction to Electrodynamics",
+     "authors": "David Jeffrey Griffiths",
+     "url": "https://openlibrary.org/works/OL1999763W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 10
   },
@@ -3417,7 +4338,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail.",
-   "references": [],
+   "references": [
+    {
+     "title": "An Introduction to the Theory of Numbers",
+     "authors": "G. H. Hardy and Edward M. Wright",
+     "url": "https://openlibrary.org/works/OL14856220W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 1
   },
@@ -3439,7 +4368,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set of outcomes, a family of events, and a measure assigning each event a probability, with total 1. Kolmogorov's axioms fix how probabilities behave without saying what they mean.",
-   "references": [],
+   "references": [
+    {
+     "title": "Interpretations of Probability",
+     "authors": "Alan Hájek, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/probability-interpret/",
+     "covers": "Covers Kolmogorov's axioms and the definition of a probability space.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Introduction to Probability Theory and Its Applications",
+     "authors": "William Feller",
+     "url": "https://openlibrary.org/works/OL146759W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 82
   },
@@ -3471,7 +4415,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Hume's challenge: any argument that past regularities will continue seems either to assume what it must show or to fail to support it. Inductive practice then lacks a non-circular justification.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Problem of Induction",
+     "authors": "Leah Henderson, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/induction-problem/",
+     "covers": "Covers Hume's argument, step by step, and the main replies.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Enquiry Concerning Human Understanding",
+     "authors": "David Hume",
+     "url": "https://openlibrary.org/works/OL93526W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 1
   },
@@ -3493,7 +4452,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A notation in which computations can be written precisely enough for a machine and readably enough for people. Its concepts shape which solutions come easily to mind.",
-   "references": [],
+   "references": [
+    {
+     "title": "Structure and Interpretation of Computer Programs",
+     "authors": "Harold Abelson, Gerald Jay Sussman and Julie Sussman",
+     "url": "https://openlibrary.org/works/OL3267304W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 3
   },
@@ -3504,7 +4471,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A finite chain of valid deductions from axioms or established results to a conclusion. It is the standard of justification specific to mathematics.",
-   "references": [],
+   "references": [
+    {
+     "title": "Proof Theory",
+     "authors": "Michael Rathjen and Wilfried Sieg, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/proof-theory/",
+     "covers": "Covers formal proofs as derivations from axioms by rules.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "How to Prove It",
+     "authors": "Daniel J. Velleman",
+     "url": "https://openlibrary.org/works/OL3918291W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 7
   },
@@ -3584,8 +4566,23 @@ window.GRAPH = {
    "title": "Quantum State",
    "level": "core",
    "key_nodes": [],
-   "summary": "The full description of a quantum system: a vector in a complex space, from which the probabilities of all measurement results can be computed. States can be added, so a system can be in a superposition of alternatives.",
-   "references": [],
+   "summary": "The full description of a quantum system. A pure state is a vector in a complex space, from which the probabilities of all measurement results can be computed. States can be added, so a system can be in a superposition of alternatives.",
+   "references": [
+    {
+     "title": "Quantum Mechanics",
+     "authors": "Jenann Ismael, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/qm/",
+     "covers": "Covers state vectors, superposition and operators.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Introduction to Quantum Mechanics",
+     "authors": "David Jeffrey Griffiths and Darrell F. Schroeter",
+     "url": "https://openlibrary.org/works/OL1999759W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 9
   },
@@ -3596,7 +4593,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A function assigning a number to each outcome of a random experiment. Its distribution records how probability is spread over its values.",
-   "references": [],
+   "references": [
+    {
+     "title": "Probability and Random Processes",
+     "authors": "Geoffrey R. Grimmett and David R. Stirzaker",
+     "url": "https://openlibrary.org/works/OL4105562W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 49
   },
@@ -3618,7 +4623,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Assign the treatment by chance, so that the groups differ systematically only in the treatment received. Its conclusions may not carry over to people or conditions outside the study.",
-   "references": [],
+   "references": [
+    {
+     "title": "Causal Models",
+     "authors": "Christopher Hitchcock, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/causal-models/",
+     "covers": "Covers why randomisation removes other influences on treatment.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "The Design of Experiments",
+     "authors": "Ronald Aylmer Fisher",
+     "url": "https://openlibrary.org/works/OL1153859W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 0
   },
@@ -3648,7 +4668,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Some substantive knowledge comes from reason, independently of experience. Mathematics is its most persuasive example.",
-   "references": [],
+   "references": [
+    {
+     "title": "Rationalism vs. Empiricism",
+     "authors": "Peter Markie and M. Folescu, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/rationalism-empiricism/",
+     "covers": "Covers the claim that reason gives knowledge independently of experience.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Meditations on First Philosophy",
+     "authors": "René Descartes",
+     "url": "https://openlibrary.org/works/OL27223666W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 0
   },
@@ -3670,7 +4705,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Define or solve something in terms of smaller instances of itself, down to a case simple enough to settle directly. It lets a finite description cover unlimited cases.",
-   "references": [],
+   "references": [
+    {
+     "title": "Recursive Functions",
+     "authors": "Walter Dean and Alberto Naibo, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/recursive-functions/",
+     "covers": "Covers definition by recursion and the base case.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Structure and Interpretation of Computer Programs",
+     "authors": "Harold Abelson, Gerald Jay Sussman and Julie Sussman",
+     "url": "https://openlibrary.org/works/OL3267304W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -3725,7 +4775,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Describe or predict how a response varies with other variables. It can serve prediction or explanation, and the two goals can call for different models.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Elements of Statistical Learning",
+     "authors": "Trevor Hastie, Robert Tibshirani and Jerome Friedman",
+     "url": "https://openlibrary.org/works/OL4147338W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 2
   },
@@ -3769,7 +4827,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Store data as tables, that is, as mathematical relations, and state what is wanted, not how to find it. The system then chooses an efficient way to compute the answer.",
-   "references": [],
+   "references": [
+    {
+     "title": "A Relational Model of Data for Large Shared Data Banks",
+     "authors": "E. F. Codd, Communications of the ACM (1970)",
+     "url": "https://doi.org/10.1145/362384.362685",
+     "covers": "The original paper.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 0
   },
@@ -3834,7 +4900,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Statements of what a system must do and the limits it must respect. A good requirement can be checked. Many project failures begin with requirements that were wrong or missing.",
-   "references": [],
+   "references": [
+    {
+     "title": "Software Engineering",
+     "authors": "Ian Sommerville",
+     "url": "https://openlibrary.org/works/OL2960016W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 15
   },
@@ -3889,7 +4963,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What could go wrong, how likely it is, and how bad it would be. Reducing it to probability times consequence is convenient, but treats frequent small losses and rare catastrophes as equivalent.",
-   "references": [],
+   "references": [
+    {
+     "title": "Risk",
+     "authors": "Sven Ove Hansson, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/risk/",
+     "covers": "Covers several definitions of risk, including probability times severity.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "On the Quantitative Definition of Risk",
+     "authors": "Stanley Kaplan and B. John Garrick, Risk Analysis (1981)",
+     "url": "https://doi.org/10.1111/j.1539-6924.1981.tb01350.x",
+     "covers": "The classic engineering definition.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 0
   },
@@ -3977,7 +5066,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Our best scientific theories are at least approximately true, including what they say about unobservable things. The main argument is that their success would otherwise be hard to explain.",
-   "references": [],
+   "references": [
+    {
+     "title": "Scientific Realism",
+     "authors": "Anjan Chakravartty, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/scientific-realism/",
+     "covers": "Covers approximate truth, the miracle argument and rival views.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Scientific Realism",
+     "authors": "Stathis Psillos",
+     "url": "https://openlibrary.org/works/OL25208816W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 0
   },
@@ -3997,7 +5101,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "In an isolated system entropy does not decrease, apart from tiny fluctuations. Heat flows from hot to cold, and no engine can turn heat completely into work in a repeating cycle.",
-   "references": [],
+   "references": [
+    {
+     "title": "Thermodynamic Asymmetry in Time",
+     "authors": "Craig Callender, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/time-thermo/",
+     "covers": "Covers the law, entropy and the direction of time.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Introduction to Thermal Physics",
+     "authors": "Daniel V. Schroeder",
+     "url": "https://openlibrary.org/works/OL8020011W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 2
   },
@@ -4045,7 +5164,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A collection of objects determined entirely by its members. Most modern mathematics can be encoded in terms of sets, which makes them a common base language.",
-   "references": [],
+   "references": [
+    {
+     "title": "Set Theory",
+     "authors": "Joan Bagaria, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/set-theory/",
+     "covers": "Covers what determines a set, and formalising mathematics in set theory.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Naive Set Theory",
+     "authors": "Paul R. Halmos",
+     "url": "https://openlibrary.org/works/OL2776836W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 195
   },
@@ -4146,7 +5280,29 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "If the laws of physics and the speed of light are the same for every inertial observer, then time and length cannot be. Moving clocks run slow, simultaneity is relative, and mass is a form of energy, $E=mc^2$.",
-   "references": [],
+   "references": [
+    {
+     "title": "Space and Time: Inertial Frames",
+     "authors": "Robert DiSalle, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/spacetime-iframes/",
+     "covers": "Covers simultaneity, inertial frames and the speed of light.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Zur Elektrodynamik bewegter Körper",
+     "authors": "Albert Einstein, Annalen der Physik (1905)",
+     "url": "https://doi.org/10.1002/andp.19053221004",
+     "covers": "The original paper, in German.",
+     "confirmed": "2026-12-24"
+    },
+    {
+     "title": "Spacetime Physics",
+     "authors": "Edwin F. Taylor",
+     "url": "https://openlibrary.org/works/OL143107W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 4
   },
@@ -4259,7 +5415,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A family of probability distributions proposed as candidates for the process that generated the data, often indexed by parameters. Conclusions are conditional on the family being adequate.",
-   "references": [],
+   "references": [
+    {
+     "title": "Statistical Inference",
+     "authors": "George Casella and Roger L. Berger",
+     "url": "https://openlibrary.org/works/OL4791041W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 14
   },
@@ -4297,7 +5461,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A machine that keeps its instructions in the same memory as its data, so that changing the program changes what the machine does. Nearly all computers descend from this design.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Modern History of Computing",
+     "authors": "B. Jack Copeland, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/computing-history/",
+     "covers": "Covers the origin of the stored-program concept.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Computer Organization and Design",
+     "authors": "John L. Hennessy and David A. Patterson",
+     "url": "https://openlibrary.org/works/OL2664272W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 2
   },
@@ -4308,7 +5487,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Choose well when the outcome also depends on others who are choosing too. This is the subject of game theory.",
-   "references": [],
+   "references": [
+    {
+     "title": "Game Theory",
+     "authors": "Don Ross, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/game-theory/",
+     "covers": "Covers interacting choices, equilibria and their assumptions.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "An Introduction to Game Theory",
+     "authors": "Martin J. Osborne",
+     "url": "https://openlibrary.org/works/OL3465728W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 2
   },
@@ -4352,7 +5546,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A transformation that leaves an object looking the same. The symmetries of any object form a group. In physics, Noether's theorem links continuous symmetries to conservation laws.",
-   "references": [],
+   "references": [
+    {
+     "title": "Symmetry and Symmetry Breaking",
+     "authors": "Katherine Brading, Elena Castellani and Nicholas Teh, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/symmetry-breaking/",
+     "covers": "Covers symmetry groups in physics and Noether's theorems.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Symmetry",
+     "authors": "Hermann Weyl",
+     "url": "https://openlibrary.org/works/OL8018946W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 1
   },
@@ -4398,7 +5607,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What a thermometer measures: bodies in contact end up sharing the same value, as heat flows from the hotter to the colder. In a gas it reflects the average kinetic energy of the molecules.",
-   "references": [],
+   "references": [
+    {
+     "title": "An Introduction to Thermal Physics",
+     "authors": "Daniel V. Schroeder",
+     "url": "https://openlibrary.org/works/OL8020011W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 7
   },
@@ -4483,7 +5700,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set with a notion of nearness that needs no distances. Two spaces count as the same if one can be deformed into the other continuously, without tearing or gluing.",
-   "references": [],
+   "references": [
+    {
+     "title": "Topology",
+     "authors": "James R. Munkres",
+     "url": "https://openlibrary.org/works/OL113948W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 2
   },
@@ -4503,7 +5728,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Gains in one respect are paid for in another, so the aim is a good balance, not a maximum of everything. Making the exchange explicit is often the most useful part of an analysis.",
-   "references": [],
+   "references": [
+    {
+     "title": "Decisions with Multiple Objectives",
+     "authors": "Ralph L. Keeney",
+     "url": "https://openlibrary.org/works/OL4107460W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 0
   },
@@ -4545,7 +5778,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The property a statement has when things are as it says. That is roughly the correspondence view; coherence, pragmatic and deflationary accounts compete with it.",
-   "references": [],
+   "references": [
+    {
+     "title": "Truth",
+     "authors": "Michael Glanzberg, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/truth/",
+     "covers": "Covers correspondence, coherence, pragmatist and deflationary theories.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Conceptions of Truth",
+     "authors": "Wolfgang Künne",
+     "url": "https://openlibrary.org/works/OL19836890W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 40
   },
@@ -4567,7 +5815,29 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "An idealised computer: a finite set of rules reading and writing symbols on an unlimited tape. Despite its simplicity, no known realistic model of computation can compute more functions.",
-   "references": [],
+   "references": [
+    {
+     "title": "Turing Machines",
+     "authors": "Liesbeth De Mol, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/turing-machine/",
+     "covers": "Covers the machine, its unlimited tape and the Church–Turing thesis.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "On Computable Numbers, with an Application to the Entscheidungsproblem",
+     "authors": "A. M. Turing, Proceedings of the London Mathematical Society (1937)",
+     "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+     "covers": "The original paper.",
+     "confirmed": "2026-12-24"
+    },
+    {
+     "title": "Introduction to the Theory of Computation",
+     "authors": "Michael Sipser",
+     "url": "https://openlibrary.org/works/OL19859284W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 3
   },
@@ -4598,7 +5868,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "No state has both a sharply defined position and a sharply defined momentum: $\\Delta x\\,\\Delta p\\ge\\hbar/2$. This is a feature of quantum states, not a defect of instruments.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Uncertainty Principle",
+     "authors": "Jan Hilgevoord and Jos Uffink, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/qt-uncertainty/",
+     "covers": "Covers the inequality and its interpretations.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Introduction to Quantum Mechanics",
+     "authors": "David Jeffrey Griffiths and Darrell F. Schroeter",
+     "url": "https://openlibrary.org/works/OL1999759W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 0
   },
@@ -4620,7 +5905,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "No algorithm can decide, for every program and input, whether the program will eventually stop. Many other questions about program behaviour are undecidable as a consequence.",
-   "references": [],
+   "references": [
+    {
+     "title": "Computability and Complexity",
+     "authors": "Neil Immerman, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/computability/",
+     "covers": "Covers the halting problem and the diagonal argument.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Introduction to the Theory of Computation",
+     "authors": "Michael Sipser",
+     "url": "https://openlibrary.org/works/OL19859284W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 0
   },
@@ -4675,7 +5975,22 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A numerical representation of preference: better outcomes receive higher numbers. It need not measure happiness or money; it records how options are ranked and, in some theories, how strongly.",
-   "references": [],
+   "references": [
+    {
+     "title": "Normative Theories of Rational Choice: Expected Utility",
+     "authors": "R. A. Briggs, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/rationality-normative-utility/",
+     "covers": "Covers what the numbers in a utility function mean.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Theory of Games and Economic Behavior",
+     "authors": "John Von Neumann and Oskar Morgenstern",
+     "url": "https://openlibrary.org/works/OL1204974W",
+     "covers": "A classic work on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 4,
    "dependents": 7
   },
@@ -4697,7 +6012,15 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set whose elements can be added and scaled under consistent rules. Arrows, lists of numbers, polynomials and functions all qualify, so one theory covers them all.",
-   "references": [],
+   "references": [
+    {
+     "title": "Linear Algebra Done Right",
+     "authors": "Sheldon Axler",
+     "url": "https://openlibrary.org/works/OL8059441W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 42
   },

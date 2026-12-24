@@ -18,6 +18,17 @@ embodies:
 addresses:
 - to: tractability
   why: It replaces unavailable exact solutions with computed ones.
+references:
+- title: Computer Simulations in Science
+  authors: Eric Winsberg and Ramon Alvarado, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/simulations-science/
+  covers: Covers what simulations are, and their verification and validation.
+  checked: '2026-12-24'
+- title: Verification and Validation in Scientific Computing
+  authors: William L. Oberkampf and Christopher J. Roy
+  url: https://openlibrary.org/works/OL25782073W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Solve a model's equations approximately by computer, to observe behaviour that cannot be derived by hand or tested cheaply. It answers questions about the model, and about reality only as far as the model holds.

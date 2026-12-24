@@ -14,6 +14,12 @@ related_to:
 - to: mathematical-existence
   label: central example for
   why: Whether numbers exist independently of us is asked first of all about these.
+references:
+- title: An Introduction to the Theory of Numbers
+  authors: G. H. Hardy and Edward M. Wright
+  url: https://openlibrary.org/works/OL14856220W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 The counting numbers, together with zero and the negatives. The natural numbers can be described by a few axioms, yet no effective list of axioms settles every question about them.

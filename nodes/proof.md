@@ -19,6 +19,17 @@ related_to:
 supports:
 - to: rationalism
   why: Proof appears to give knowledge without observation.
+references:
+- title: Proof Theory
+  authors: Michael Rathjen and Wilfried Sieg, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/proof-theory/
+  covers: Covers formal proofs as derivations from axioms by rules.
+  checked: '2026-12-24'
+- title: How to Prove It
+  authors: Daniel J. Velleman
+  url: https://openlibrary.org/works/OL3918291W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 A finite chain of valid deductions from axioms or established results to a conclusion. It is the standard of justification specific to mathematics.

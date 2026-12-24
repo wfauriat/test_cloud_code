@@ -22,6 +22,17 @@ related_to:
 addresses:
 - to: managing-complexity
   why: It keeps only what matters for a purpose.
+references:
+- title: Models in Science
+  authors: Roman Frigg and Stephan Hartmann, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/models-science/
+  covers: Covers idealisation, approximation and what models represent.
+  checked: '2026-12-24'
+- title: Verification and Validation in Scientific Computing
+  authors: William L. Oberkampf and Christopher J. Roy
+  url: https://openlibrary.org/works/OL25782073W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 A simplified description of a system in mathematical terms, built for a purpose. What it leaves out matters as much as what it includes.

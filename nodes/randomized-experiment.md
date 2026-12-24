@@ -22,6 +22,17 @@ used_in:
 analogous_to:
 - to: verification-and-validation
   why: Both must ask whether a result holds outside the conditions that were tested.
+references:
+- title: Causal Models
+  authors: Christopher Hitchcock, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/causal-models/
+  covers: Covers why randomisation removes other influences on treatment.
+  checked: '2026-12-24'
+- title: The Design of Experiments
+  authors: Ronald Aylmer Fisher
+  url: https://openlibrary.org/works/OL1153859W
+  covers: A classic work on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Assign the treatment by chance, so that the groups differ systematically only in the treatment received. Its conclusions may not carry over to people or conditions outside the study.

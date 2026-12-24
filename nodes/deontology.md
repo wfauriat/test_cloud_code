@@ -11,6 +11,17 @@ addresses:
 challenges:
 - to: consequentialism
   why: It objects that some things must not be done to a person even for a greater total benefit.
+references:
+- title: Deontological Ethics
+  authors: Larry Alexander and Michael Moore, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/ethics-deontological/
+  covers: Covers duties that hold whatever the consequences.
+  checked: '2026-12-24'
+- title: Groundwork of the Metaphysics of Morals
+  authors: Immanuel Kant
+  url: https://openlibrary.org/works/OL15836761W
+  covers: A classic work on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Some acts are required or forbidden whatever their consequences. For Kant, one must act only on principles one could will everyone to follow.

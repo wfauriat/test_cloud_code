@@ -15,6 +15,17 @@ analogous_to:
 addresses:
 - to: ultimate-grounds
   why: 'It answers by stipulation: state the starting points openly and claim only what follows from them.'
+references:
+- title: Nineteenth Century Geometry
+  authors: Roberto Torretti, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/geometry-19th/
+  covers: Covers deriving geometry strictly from axioms.
+  checked: '2026-12-24'
+- title: A Mathematical Introduction to Logic
+  authors: Herbert B. Enderton
+  url: https://openlibrary.org/works/OL20135604W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 State a few assumptions explicitly, then accept only what can be deduced from them. This separates the question of whether a conclusion follows from the question of whether the assumptions are true.

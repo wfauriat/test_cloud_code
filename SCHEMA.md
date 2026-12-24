@@ -38,7 +38,9 @@ separately, by `dependents`.
 
 A node may list `references`, each with a `title`, `authors` and `covers` (what it is useful
 for), and optionally a `url`. Set `checked` to a date only once the source has been opened and
-compared with the summary. Without it, the reference is shown as not confirmed.
+compared with the summary. Set `confirmed` to a date if the
+source was only found in a catalogue: it exists, but its contents were not compared. With neither,
+the reference is shown as not confirmed.
 
 ## Edge types
 

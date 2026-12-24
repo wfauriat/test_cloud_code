@@ -15,6 +15,17 @@ challenges:
 addresses:
 - to: ultimate-grounds
   why: It rests some knowledge on reason.
+references:
+- title: Rationalism vs. Empiricism
+  authors: Peter Markie and M. Folescu, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/rationalism-empiricism/
+  covers: Covers the claim that reason gives knowledge independently of experience.
+  checked: '2026-12-24'
+- title: Meditations on First Philosophy
+  authors: René Descartes
+  url: https://openlibrary.org/works/OL27223666W
+  covers: A classic work on the subject.
+  confirmed: '2026-12-24'
 ---
 
 Some substantive knowledge comes from reason, independently of experience. Mathematics is its most persuasive example.

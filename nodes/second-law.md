@@ -18,6 +18,17 @@ requires:
 addresses:
 - to: what-are-laws
   why: It is a law of tendency, resting on overwhelming probability instead of strict necessity.
+references:
+- title: Thermodynamic Asymmetry in Time
+  authors: Craig Callender, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/time-thermo/
+  covers: Covers the law, entropy and the direction of time.
+  checked: '2026-12-24'
+- title: An Introduction to Thermal Physics
+  authors: Daniel V. Schroeder
+  url: https://openlibrary.org/works/OL8020011W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 In an isolated system entropy does not decrease, apart from tiny fluctuations. Heat flows from hot to cold, and no engine can turn heat completely into work in a repeating cycle.

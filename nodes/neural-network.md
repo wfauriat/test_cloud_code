@@ -16,6 +16,17 @@ requires:
 addresses:
 - to: regression
   why: It provides a very flexible family of functions to fit.
+references:
+- title: Connectionism
+  authors: Cameron Buckner and James Garson, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/connectionism/
+  covers: Covers units, layers, weights and training.
+  checked: '2026-12-24'
+- title: Deep Learning
+  authors: Ian Goodfellow, Yoshua Bengio and Aaron Courville
+  url: https://openlibrary.org/works/OL17801809W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 A function built from layers, each combining its inputs linearly and then applying a simple nonlinear function. Its behaviour is determined by many adjustable weights learned from data.

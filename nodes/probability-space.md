@@ -25,6 +25,17 @@ related_to:
 addresses:
 - to: meaning-of-uncertainty
   why: It fixes how probabilities must behave while staying silent on what they mean.
+references:
+- title: Interpretations of Probability
+  authors: Alan Hájek, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/probability-interpret/
+  covers: Covers Kolmogorov's axioms and the definition of a probability space.
+  checked: '2026-12-24'
+- title: An Introduction to Probability Theory and Its Applications
+  authors: William Feller
+  url: https://openlibrary.org/works/OL146759W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 A set of outcomes, a family of events, and a measure assigning each event a probability, with total 1. Kolmogorov's axioms fix how probabilities behave without saying what they mean.

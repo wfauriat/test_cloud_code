@@ -25,6 +25,17 @@ influenced:
 used_in:
 - to: requisite-variety
   why: Variety can be measured in bits, which ties regulation to information.
+references:
+- title: A Mathematical Theory of Communication
+  authors: C. E. Shannon, Bell System Technical Journal (1948)
+  url: https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+  covers: The original paper.
+  confirmed: '2026-12-24'
+- title: Elements of Information Theory
+  authors: Thomas M. Cover and Joy A. Thomas
+  url: https://openlibrary.org/works/OL21500808W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 The average uncertainty of a random variable, $H(X)=-\sum_x p(x)\log_2 p(x)$, in bits. It is largest when all outcomes are equally likely and zero when the outcome is certain.

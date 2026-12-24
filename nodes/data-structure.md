@@ -14,6 +14,12 @@ embodies:
   why: Speed in one operation is paid for in another, or in memory.
 - to: abstraction
   why: Its users need only its operations, not its internal layout.
+references:
+- title: Introduction to Algorithms
+  authors: Thomas H. Cormen, Charles E. Leiserson and Ronald L. Rivest
+  url: https://openlibrary.org/works/OL4781294W
+  covers: A standard book on the subject.
+  confirmed: '2026-12-24'
 ---
 
 A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others.

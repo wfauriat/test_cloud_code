@@ -20,6 +20,17 @@ addresses:
 challenges:
 - to: verificationism
   why: It objects that general laws can never be verified, although they can be refuted.
+references:
+- title: Karl Popper
+  authors: Stephen Thornton, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/popper/
+  covers: Covers falsifiability, corroboration and demarcation.
+  checked: '2026-12-24'
+- title: Logik der Forschung (The Logic of Scientific Discovery)
+  authors: Karl Popper
+  url: https://openlibrary.org/works/OL262211W
+  covers: A classic work on the subject.
+  confirmed: '2026-12-24'
 ---
 
-Popper's view that theories cannot be confirmed, only exposed to tests they might fail. A claim is scientific if some possible observation could refute it.
+Popper's view that theories can never be verified, only exposed to tests they might fail. Surviving such tests corroborates a theory without proving it. A claim is scientific if some possible observation could refute it.
