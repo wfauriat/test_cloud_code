@@ -18,6 +18,8 @@ addresses:
 influenced:
 - to: empiricism
   why: Locke argued against the innate ideas that rationalists such as Descartes defended.
+- to: spinoza-monism
+  why: Spinoza took Descartes's idea of substance and drew from it a conclusion Descartes had avoided.
 year: 1637
 references:
 - title: Rationalism vs. Empiricism

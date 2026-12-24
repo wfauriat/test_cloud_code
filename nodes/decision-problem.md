@@ -9,6 +9,10 @@ requires:
 - to: function
   strength: essential
   why: An act can be seen as a function from states to outcomes.
+related_to:
+- to: intentional-action
+  label: leads up to
+  why: Decision theory asks which act to choose; the theory of action asks what it is to act at all.
 references:
 - title: Decision Theory
   authors: Katie Steele and H. Orri Stefánsson, Stanford Encyclopedia of Philosophy

@@ -15,6 +15,8 @@ addresses:
 influenced:
 - to: justice-as-fairness
   why: Rawls carried the theory of the social contract to a higher level of abstraction.
+- to: conatus
+  why: Hobbes had already explained human striving, and what we call good, without appeal to higher purposes.
 year: 1651
 ---
 

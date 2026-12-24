@@ -9,6 +9,7 @@ key_nodes:
 - metaphysics
 - philosophy-of-language
 - philosophy-of-mind
+- philosophy-of-action
 - philosophy-of-technics
 - ethics
 - political-philosophy

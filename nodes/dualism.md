@@ -15,6 +15,10 @@ addresses:
 challenges:
 - to: functionalism
   why: It objects that a functional description leaves out what experience is like.
+influenced:
+- to: spinoza-monism
+  why: He rejected Descartes's division of mind and body, making them two aspects of one thing.
+year: 1641
 ---
 
 Mind and matter are fundamentally different. It does justice to the distinctiveness of experience, but must explain how the two interact.

@@ -793,7 +793,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 12
+   "dependents": 13
   },
   {
    "id": "central-limit-theorem",
@@ -952,6 +952,26 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "compatibilism",
+   "type": "position",
+   "title": "Compatibilism",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "An act can be both determined and free. Freedom is not the absence of causes, but acting from one's own desires and reasons, without being forced. Critics object that this is not enough if those desires could not have been otherwise.",
+   "references": [
+    {
+     "title": "Compatibilism",
+     "authors": "Michael McKenna and D. Justin Coates, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/compatibilism/",
+     "covers": "Covers the main forms and the consequence argument against it.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 2,
+   "dependents": 0
+  },
+  {
    "id": "competing-aims",
    "type": "question",
    "title": "What to Do When Aims Conflict?",
@@ -1071,6 +1091,33 @@ window.GRAPH = {
    ],
    "summary": "The machines and basic software on which programs run, from processors to networks of computers.",
    "references": []
+  },
+  {
+   "id": "conatus",
+   "type": "concept",
+   "title": "Conatus and the Power to Act",
+   "level": "standard",
+   "year": 1677,
+   "key_nodes": [],
+   "summary": "For Spinoza, each thing strives to persevere in its being, and this striving, *conatus*, is its very essence. Joy is felt when our power to act grows, sadness when it shrinks. We are passive when moved by outside causes, and truly act when what we do can be understood through our own nature. Deleuze later revived these ideas.",
+   "references": [
+    {
+     "title": "Spinoza’s Psychological Theory",
+     "authors": "Michael LeBuffe, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/spinoza-psychological/",
+     "covers": "Covers striving, joy and sadness, and active and passive affects.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Ethics",
+     "authors": "Benedictus de Spinoza (1677)",
+     "url": "https://openlibrary.org/works/OL35989W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "concretisation",
@@ -1712,7 +1759,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 1
+   "dependents": 2
   },
   {
    "id": "differential-equation",
@@ -1822,7 +1869,7 @@ window.GRAPH = {
    "type": "position",
    "title": "Dualism",
    "level": "standard",
-   "year": null,
+   "year": 1641,
    "key_nodes": [],
    "summary": "Mind and matter are fundamentally different. It does justice to the distinctiveness of experience, but must explain how the two interact.",
    "references": [],
@@ -2637,7 +2684,7 @@ window.GRAPH = {
    "summary": "If our actions follow from earlier causes, in what sense are they up to us? Compatibilists hold that freedom and determinism can coexist, while incompatibilists deny it.",
    "references": [],
    "depth": 1,
-   "dependents": 0
+   "dependents": 1
   },
   {
    "id": "frequentism",
@@ -3158,6 +3205,33 @@ window.GRAPH = {
    ],
    "depth": 3,
    "dependents": 42
+  },
+  {
+   "id": "intentional-action",
+   "type": "concept",
+   "title": "Intentional Action",
+   "level": "core",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Something done, as opposed to something that happens. For Anscombe, an act is intentional when the question \"why?\" asks for the agent's reason. The same movement can be intentional under one description and not under another: in Davidson's example, I turn on the light intentionally, but do not mean to alert the burglar.",
+   "references": [
+    {
+     "title": "Action",
+     "authors": "Juan S. Piñeros Glasscock and Sergio Tenenbaum, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/action/",
+     "covers": "Covers Anscombe's account and acts under a description.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Intention",
+     "authors": "G. E. M. Anscombe (1957)",
+     "url": "https://openlibrary.org/works/OL5625137W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 2
   },
   {
    "id": "interference",
@@ -4084,7 +4158,7 @@ window.GRAPH = {
     "causation",
     "regularity-theory",
     "determinism",
-    "free-will"
+    "spinoza-monism"
    ],
    "summary": "The study of what exists and of its most general features, such as causation, possibility and time. Covered here mainly where it touches science.",
    "references": []
@@ -4586,6 +4660,23 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "philosophy-of-action",
+   "type": "field",
+   "title": "Philosophy of Action",
+   "level": null,
+   "year": null,
+   "key_nodes": [
+    "intentional-action",
+    "reasons-or-causes",
+    "weakness-of-will",
+    "free-will",
+    "compatibilism",
+    "conatus"
+   ],
+   "summary": "What distinguishes what we do from what merely happens to us, how reasons lead to action, and in what sense we are its source. Covered here in outline, as a bridge between mind, ethics and decision theory.",
+   "references": []
+  },
+  {
    "id": "philosophy-of-language",
    "type": "field",
    "title": "Philosophy of Language",
@@ -4685,6 +4776,7 @@ window.GRAPH = {
     "metaphysics",
     "philosophy-of-language",
     "philosophy-of-mind",
+    "philosophy-of-action",
     "philosophy-of-technics",
     "ethics",
     "political-philosophy",
@@ -5264,6 +5356,26 @@ window.GRAPH = {
    "references": [],
    "depth": 1,
    "dependents": 86
+  },
+  {
+   "id": "reasons-or-causes",
+   "type": "problem",
+   "title": "Are Reasons Causes?",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "We explain a stone's fall by causes and a person's act by reasons. Are these two kinds of explanation, or one? Davidson argued that a reason explains an act only if it also causes it. Others reply that reasons make sense of an act, and do not push it.",
+   "references": [
+    {
+     "title": "Action",
+     "authors": "Juan S. Piñeros Glasscock and Sergio Tenenbaum, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/action/",
+     "covers": "Covers Davidson's causal theory and its critics.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 1,
+   "dependents": 0
   },
   {
    "id": "recursion",
@@ -5933,6 +6045,33 @@ window.GRAPH = {
    "references": [],
    "depth": 5,
    "dependents": 2
+  },
+  {
+   "id": "spinoza-monism",
+   "type": "position",
+   "title": "Spinoza's Monism",
+   "level": "standard",
+   "year": 1677,
+   "key_nodes": [],
+   "summary": "There is only one substance, which Spinoza calls God or Nature, and everything else is a way in which it exists. Mind and body are not two things that interact, but the same thing seen under two aspects. All that happens follows from it with necessity, and without purpose.",
+   "references": [
+    {
+     "title": "Baruch Spinoza",
+     "authors": "Steven Nadler, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/spinoza/",
+     "covers": "Covers God or Nature, attributes, and the order of ideas and things.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Ethics",
+     "authors": "Benedictus de Spinoza (1677)",
+     "url": "https://openlibrary.org/works/OL35989W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "stability",
@@ -6831,6 +6970,26 @@ window.GRAPH = {
    "references": [],
    "depth": 5,
    "dependents": 1
+  },
+  {
+   "id": "weakness-of-will",
+   "type": "problem",
+   "title": "Weakness of Will",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "We sometimes do, knowingly and freely, what we judge to be the worse option. Socrates thought this impossible. If it does happen, judging something best is not enough to make us do it.",
+   "references": [
+    {
+     "title": "Weakness of Will",
+     "authors": "Sarah Stroud and Larisa Svirsky, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/weakness-will/",
+     "covers": "Covers acting against one's better judgement, from Hare to Davidson.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 1,
+   "dependents": 0
   },
   {
    "id": "what-are-laws",
@@ -8438,6 +8597,31 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "compatibilism",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": true
+  },
+  {
+   "from": "compatibilism",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
+  },
+  {
+   "from": "compatibilism",
+   "type": "requires",
+   "to": "free-will",
+   "strength": "essential",
+   "why": "It is an answer to this problem."
+  },
+  {
+   "from": "compatibilism",
+   "type": "addresses",
+   "to": "free-will",
+   "why": "It denies that freedom and determinism exclude each other."
+  },
+  {
    "from": "compiler",
    "type": "part_of",
    "to": "software-engineering",
@@ -8585,6 +8769,51 @@ window.GRAPH = {
    "type": "part_of",
    "to": "computer-science",
    "primary": true
+  },
+  {
+   "from": "conatus",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": true
+  },
+  {
+   "from": "conatus",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "conatus",
+   "type": "requires",
+   "to": "spinoza-monism",
+   "strength": "helpful",
+   "why": "It applies to each thing the necessity of nature as a whole."
+  },
+  {
+   "from": "conatus",
+   "type": "addresses",
+   "to": "free-will",
+   "why": "It answers that freedom is understanding what moves us and acting from our own nature, not escaping causes."
+  },
+  {
+   "from": "conatus",
+   "type": "supports",
+   "to": "compatibilism",
+   "why": "It is an early account of freedom within necessity."
+  },
+  {
+   "from": "conatus",
+   "type": "related_to",
+   "to": "is-ought-problem",
+   "label": "different approach to",
+   "why": "We do not desire things because they are good, Spinoza says; we call them good because we desire them."
+  },
+  {
+   "from": "conatus",
+   "type": "related_to",
+   "to": "stability",
+   "label": "akin to",
+   "why": "Both describe something that maintains itself against disturbance, although striving also seeks to increase."
   },
   {
    "from": "concretisation",
@@ -9306,6 +9535,13 @@ window.GRAPH = {
    "why": "An act can be seen as a function from states to outcomes."
   },
   {
+   "from": "decision-problem",
+   "type": "related_to",
+   "to": "intentional-action",
+   "label": "leads up to",
+   "why": "Decision theory asks which act to choose; the theory of action asks what it is to act at all."
+  },
+  {
    "from": "deduction",
    "type": "part_of",
    "to": "logic-and-foundations",
@@ -9769,6 +10005,12 @@ window.GRAPH = {
    "type": "challenges",
    "to": "functionalism",
    "why": "It objects that a functional description leaves out what experience is like."
+  },
+  {
+   "from": "dualism",
+   "type": "influenced",
+   "to": "spinoza-monism",
+   "why": "He rejected Descartes's division of mind and body, making them two aspects of one thing."
   },
   {
    "from": "duality",
@@ -10420,6 +10662,12 @@ window.GRAPH = {
    "type": "influenced",
    "to": "rationalism",
    "why": "It was the model of certain knowledge reached by reason alone."
+  },
+  {
+   "from": "euclidean-geometry",
+   "type": "influenced",
+   "to": "spinoza-monism",
+   "why": "Spinoza wrote his Ethics in Euclid's manner, with definitions, axioms and demonstrations."
   },
   {
    "from": "euler-characteristic",
@@ -11123,8 +11371,14 @@ window.GRAPH = {
   {
    "from": "free-will",
    "type": "part_of",
-   "to": "metaphysics",
+   "to": "philosophy-of-action",
    "primary": true
+  },
+  {
+   "from": "free-will",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
   },
   {
    "from": "free-will",
@@ -11963,6 +12217,33 @@ window.GRAPH = {
    "why": "It is a limit of sums over ever finer pieces."
   },
   {
+   "from": "intentional-action",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": true
+  },
+  {
+   "from": "intentional-action",
+   "type": "related_to",
+   "to": "meaning",
+   "label": "depends on",
+   "why": "What someone is doing depends on how the act is described."
+  },
+  {
+   "from": "intentional-action",
+   "type": "related_to",
+   "to": "technical-artefact",
+   "label": "gives purpose to",
+   "why": "Objects have functions because people act with them for reasons."
+  },
+  {
+   "from": "intentional-action",
+   "type": "related_to",
+   "to": "machine-intelligence",
+   "label": "test for",
+   "why": "Whether a machine acts, or only behaves, is part of the question whether it thinks."
+  },
+  {
    "from": "interference",
    "type": "part_of",
    "to": "electromagnetism",
@@ -12013,6 +12294,13 @@ window.GRAPH = {
    "to": "decision-problem",
    "label": "what an act is",
    "why": "To choose an act is to intervene, so good decisions need causal knowledge and not only predictions."
+  },
+  {
+   "from": "intervention",
+   "type": "related_to",
+   "to": "intentional-action",
+   "label": "abstract form of",
+   "why": "To act is to change something from outside its usual causes."
   },
   {
    "from": "interventionism",
@@ -14681,6 +14969,12 @@ window.GRAPH = {
    "why": "Collective behaviour near a transition is largely independent of microscopic details."
   },
   {
+   "from": "philosophy-of-action",
+   "type": "part_of",
+   "to": "philosophy",
+   "primary": true
+  },
+  {
    "from": "philosophy-of-language",
    "type": "part_of",
    "to": "philosophy",
@@ -15574,6 +15868,12 @@ window.GRAPH = {
    "why": "Locke argued against the innate ideas that rationalists such as Descartes defended."
   },
   {
+   "from": "rationalism",
+   "type": "influenced",
+   "to": "spinoza-monism",
+   "why": "Spinoza took Descartes's idea of substance and drew from it a conclusion Descartes had avoided."
+  },
+  {
    "from": "real-numbers",
    "type": "part_of",
    "to": "analysis",
@@ -15585,6 +15885,39 @@ window.GRAPH = {
    "to": "set",
    "strength": "essential",
    "why": "The reals are built as, or axiomatised on, a set."
+  },
+  {
+   "from": "reasons-or-causes",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": true
+  },
+  {
+   "from": "reasons-or-causes",
+   "type": "requires",
+   "to": "intentional-action",
+   "strength": "essential",
+   "why": "It asks how such acts are explained."
+  },
+  {
+   "from": "reasons-or-causes",
+   "type": "requires",
+   "to": "causation",
+   "strength": "essential",
+   "why": "It asks whether reasons act as causes."
+  },
+  {
+   "from": "reasons-or-causes",
+   "type": "specializes",
+   "to": "why-things-happen",
+   "why": "It is the question asked of what people do."
+  },
+  {
+   "from": "reasons-or-causes",
+   "type": "related_to",
+   "to": "scientific-explanation",
+   "label": "tests the reach of",
+   "why": "If reasons are not causes, the study of people may need another kind of explanation than physics."
   },
   {
    "from": "recursion",
@@ -16561,6 +16894,12 @@ window.GRAPH = {
    "why": "Rawls carried the theory of the social contract to a higher level of abstraction."
   },
   {
+   "from": "social-contract",
+   "type": "influenced",
+   "to": "conatus",
+   "why": "Hobbes had already explained human striving, and what we call good, without appeal to higher purposes."
+  },
+  {
    "from": "software-engineering",
    "type": "part_of",
    "to": "computer-science",
@@ -16693,6 +17032,60 @@ window.GRAPH = {
    "to": "matrix",
    "strength": "essential",
    "why": "The finite-dimensional statement concerns symmetric matrices."
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": true
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": false
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "addresses",
+   "to": "what-exists",
+   "why": "It answers: one thing, with infinitely many expressions."
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "addresses",
+   "to": "mind-body-problem",
+   "why": "It answers that mental and physical run in parallel because they are one."
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "It answers that only the whole exists in its own right."
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "embodies",
+   "to": "axiomatic-method",
+   "why": "The Ethics is set out as propositions proved from definitions and axioms."
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "supports",
+   "to": "determinism",
+   "why": "Everything is held to follow necessarily from the nature of the whole."
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "challenges",
+   "to": "dualism",
+   "why": "It objects that two separate substances could never act on each other."
+  },
+  {
+   "from": "spinoza-monism",
+   "type": "influenced",
+   "to": "conatus",
+   "why": "If everything belongs to one nature, human striving must follow the same laws as everything else."
   },
   {
    "from": "stability",
@@ -18089,6 +18482,38 @@ window.GRAPH = {
    "to": "harmonic-oscillator",
    "strength": "helpful",
    "why": "Each point of a simple wave oscillates in this way."
+  },
+  {
+   "from": "weakness-of-will",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": true
+  },
+  {
+   "from": "weakness-of-will",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "weakness-of-will",
+   "type": "requires",
+   "to": "intentional-action",
+   "strength": "essential",
+   "why": "The puzzle is that the act is intentional."
+  },
+  {
+   "from": "weakness-of-will",
+   "type": "challenges",
+   "to": "expected-utility-theory",
+   "why": "An agent can act against its own ranking of the options."
+  },
+  {
+   "from": "weakness-of-will",
+   "type": "related_to",
+   "to": "bounded-rationality",
+   "label": "differs from",
+   "why": "The failure here is not one of knowledge or calculation."
   }
  ]
 };

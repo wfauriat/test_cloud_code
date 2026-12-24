@@ -1,0 +1,16 @@
+---
+id: philosophy-of-action
+type: field
+title: Philosophy of Action
+part_of:
+- philosophy
+key_nodes:
+- intentional-action
+- reasons-or-causes
+- weakness-of-will
+- free-will
+- compatibilism
+- conatus
+---
+
+What distinguishes what we do from what merely happens to us, how reasons lead to action, and in what sense we are its source. Covered here in outline, as a bridge between mind, ethics and decision theory.

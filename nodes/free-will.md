@@ -4,6 +4,7 @@ type: problem
 title: Free Will
 level: standard
 part_of:
+- philosophy-of-action
 - metaphysics
 - philosophy-of-mind
 - ethics

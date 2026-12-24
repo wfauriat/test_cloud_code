@@ -17,6 +17,8 @@ influenced:
   why: Hilbert's axioms for geometry in 1899 rebuilt Euclid's example and set the modern standard for the method.
 - to: rationalism
   why: It was the model of certain knowledge reached by reason alone.
+- to: spinoza-monism
+  why: Spinoza wrote his Ethics in Euclid's manner, with definitions, axioms and demonstrations.
 year: -300
 references:
 - title: Nineteenth Century Geometry

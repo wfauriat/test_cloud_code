@@ -9,7 +9,7 @@ key_nodes:
 - causation
 - regularity-theory
 - determinism
-- free-will
+- spinoza-monism
 ---
 
 The study of what exists and of its most general features, such as causation, possibility and time. Covered here mainly where it touches science.
