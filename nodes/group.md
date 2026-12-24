@@ -17,6 +17,7 @@ embodies:
   why: It is defined by three short axioms.
 - to: abstraction
   why: It keeps the pattern of composition and ignores what is being composed.
+year: 1854
 references:
 - title: Algebra
   authors: Vaughan Pratt, Stanford Encyclopedia of Philosophy

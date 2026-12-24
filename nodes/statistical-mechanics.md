@@ -27,6 +27,10 @@ embodies:
 supports:
 - to: reductionism
   why: Temperature and pressure are explained by the motion of molecules.
+influenced:
+- to: entropy
+  why: Shannon's formula has the form of Boltzmann's, and he took its name from there.
+year: 1877
 ---
 
 Derive the behaviour of matter in bulk from the probable behaviour of its many particles. Exact knowledge of each particle is neither possible nor needed.

@@ -21,6 +21,10 @@ addresses:
 challenges:
 - to: bounded-rationality
   why: It holds that departures from the rule are errors, not an alternative standard of rationality.
+influenced:
+- to: von-neumann-morgenstern
+  why: The rule goes back to Bernoulli in 1738; two centuries later it was derived from axioms.
+year: 1738
 references:
 - title: 'Normative Theories of Rational Choice: Expected Utility'
   authors: R. A. Briggs, Stanford Encyclopedia of Philosophy

@@ -21,6 +21,7 @@ embodies:
 addresses:
 - to: what-are-laws
   why: It plays the part that Newton's second law has in mechanics.
+year: 1926
 ---
 
 The law by which a quantum state changes over time when it is not being measured. The evolution is deterministic and linear; chance enters only with measurement.

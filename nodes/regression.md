@@ -17,6 +17,7 @@ related_to:
 - to: causal-identification
   label: does not settle
   why: A regression describes association; reading a coefficient as an effect needs causal assumptions.
+year: 1886
 references:
 - title: Regression
   authors: Statistics for Applications, Fall 2016, MIT OpenCourseWare

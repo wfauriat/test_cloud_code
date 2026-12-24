@@ -18,6 +18,7 @@ requires:
 addresses:
 - to: what-are-laws
   why: It replaces a force with geometry.
+year: 1915
 ---
 
 Matter and energy curve space-time, and free bodies follow the straightest possible paths in it: this is what we call gravity. It explains Mercury's orbit, the bending of light and gravitational waves.

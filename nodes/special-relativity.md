@@ -21,6 +21,10 @@ supports:
 limits:
 - to: causation
   why: Nothing that carries influence travels faster than light, so a cause must lie within reach of its effect.
+influenced:
+- to: general-relativity
+  why: Einstein sought to extend relativity to gravity and accelerated motion.
+year: 1905
 references:
 - title: 'Space and Time: Inertial Frames'
   authors: Robert DiSalle, Stanford Encyclopedia of Philosophy

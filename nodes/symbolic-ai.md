@@ -21,6 +21,7 @@ challenges:
 influenced:
 - to: knowledge-graph
   why: Semantic networks were an early form of explicit knowledge in AI.
+year: 1956
 ---
 
 Intelligence consists in manipulating symbols according to rules, so it can be built from explicit knowledge and logical inference. It is transparent and precise, but brittle outside the situations foreseen.

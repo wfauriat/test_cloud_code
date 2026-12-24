@@ -16,6 +16,7 @@ requires:
 addresses:
 - to: knowledge-representation
   why: It expresses knowledge as a network of typed relations.
+year: 2012
 ---
 
 Knowledge stored as entities joined by typed relations. It is flexible and easy to walk through, but only as sound as its choice of types and the care taken over each link. What you are exploring is one.

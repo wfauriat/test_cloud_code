@@ -21,6 +21,10 @@ specializes:
 supports:
 - to: skepticism
   why: Hume's argument is a skeptical challenge confined to inductive inference.
+influenced:
+- to: falsificationism
+  why: Popper accepted Hume's argument, and proposed that science does not need induction.
+year: 1739
 references:
 - title: The Problem of Induction
   authors: Leah Henderson, Stanford Encyclopedia of Philosophy

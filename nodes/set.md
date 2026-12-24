@@ -5,6 +5,10 @@ title: Set
 level: core
 part_of:
 - logic-and-foundations
+influenced:
+- to: formalism
+  why: Paradoxes in early set theory made the security of mathematics an urgent question.
+year: 1874
 references:
 - title: Set Theory
   authors: Joan Bagaria, Stanford Encyclopedia of Philosophy

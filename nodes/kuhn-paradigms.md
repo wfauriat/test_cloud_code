@@ -17,6 +17,10 @@ challenges:
 addresses:
 - to: demarcation-problem
   why: It points to puzzle-solving within a shared framework as the mark of science.
+influenced:
+- to: social-construction-of-technology
+  why: Social studies of science followed Kuhn, and were then extended to technology.
+year: 1962
 ---
 
 Science normally works within a shared framework that defines good questions and answers. Accumulating anomalies can lead to a revolution that replaces the framework, and with it part of the standards of judgement.

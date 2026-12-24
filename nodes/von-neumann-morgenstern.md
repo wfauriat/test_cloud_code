@@ -18,6 +18,10 @@ embodies:
 supports:
 - to: expected-utility-theory
   why: It shifts the debate from the rule itself to whether its axioms are compelling.
+influenced:
+- to: nash-equilibrium
+  why: Nash generalised the theory of games that von Neumann and Morgenstern had founded.
+year: 1944
 ---
 
 If preferences over lotteries satisfy completeness, transitivity, continuity and independence, they can be represented by maximising the expectation of some utility function. That function is unique up to scale and origin.

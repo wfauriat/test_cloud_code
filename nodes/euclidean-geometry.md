@@ -15,6 +15,10 @@ embodies:
 supports:
 - to: rationalism
   why: It seemed to be knowledge of the world obtained by reason alone.
+influenced:
+- to: axiomatic-method
+  why: Hilbert's axioms for geometry in 1899 rebuilt Euclid's example and set the modern standard for the method.
+year: -300
 references:
 - title: Nineteenth Century Geometry
   authors: Roberto Torretti, Stanford Encyclopedia of Philosophy

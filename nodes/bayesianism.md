@@ -16,6 +16,7 @@ challenges:
 addresses:
 - to: meaning-of-uncertainty
   why: Uncertainty is a degree of belief or plausibility.
+year: 1926
 references:
 - title: Interpretations of Probability
   authors: Alan Hájek, Stanford Encyclopedia of Philosophy

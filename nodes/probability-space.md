@@ -25,6 +25,7 @@ related_to:
 addresses:
 - to: meaning-of-uncertainty
   why: It fixes how probabilities must behave while staying silent on what they mean.
+year: 1933
 references:
 - title: Interpretations of Probability
   authors: Alan Hájek, Stanford Encyclopedia of Philosophy

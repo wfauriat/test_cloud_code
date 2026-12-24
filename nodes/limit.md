@@ -15,6 +15,7 @@ requires:
 embodies:
 - to: approximation
   why: Its definition states that the error can be made arbitrarily small.
+year: 1821
 references:
 - title: Continuity and Infinitesimals
   authors: John L. Bell, Stanford Encyclopedia of Philosophy

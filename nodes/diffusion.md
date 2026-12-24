@@ -23,6 +23,7 @@ related_to:
 influenced:
 - to: fourier-analysis
   why: Fourier developed the method to solve the equation of heat conduction.
+year: 1822
 ---
 
 Differences even out: heat, ink or a smell spreads from where there is more to where there is less. On the small scale it results from countless random movements.

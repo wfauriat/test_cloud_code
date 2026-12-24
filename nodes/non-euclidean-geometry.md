@@ -22,6 +22,7 @@ related_to:
 used_in:
 - to: general-relativity
   why: Curved geometry had been developed by mathematicians decades earlier.
+year: 1829
 ---
 
 Consistent geometries in which Euclid's parallel postulate fails. They showed that axioms are choices and not self-evident truths. General relativity later used curved geometry to describe gravity.

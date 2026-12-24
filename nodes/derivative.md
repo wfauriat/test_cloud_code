@@ -19,6 +19,10 @@ embodies:
   why: It is an approximation whose error vanishes faster than the step.
 - to: local-to-global
   why: It captures the behaviour of a function near one point.
+influenced:
+- to: limit
+  why: Calculus worked for over a century before Cauchy and others gave it a rigorous basis.
+year: 1684
 references:
 - title: 'Lecture 1: derivatives, slope, velocity and rate of change'
   authors: Single Variable Calculus, Fall 2006, MIT OpenCourseWare

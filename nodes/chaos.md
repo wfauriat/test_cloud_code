@@ -20,6 +20,7 @@ related_to:
 - to: finite-vantage-point
   label: sharpens
   why: Any error in measuring the present, however small, limits how far ahead one can see.
+year: 1963
 ---
 
 Behaviour that follows exact rules and yet cannot be predicted for long, because tiny differences in the starting point grow exponentially. Weather is the classic example. Chaos does not require many parts: three variables are enough.

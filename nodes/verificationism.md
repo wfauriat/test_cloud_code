@@ -19,6 +19,10 @@ addresses:
 specializes:
 - to: empiricism
   why: It extends the empiricist demand from knowledge to meaning.
+influenced:
+- to: falsificationism
+  why: Popper worked out his criterion in debate with the Vienna Circle.
+year: 1929
 ---
 
 The view, linked to the Vienna Circle, that a non-logical statement is meaningful only if experience could in principle confirm it. It set aside much of metaphysics, but struggled to account for general laws and for its own status.

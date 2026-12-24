@@ -24,6 +24,7 @@ used_in:
 influenced:
 - to: finite-element-method
   why: The method was developed largely to calculate how structures deform.
+year: 1678
 ---
 
 How solids deform under load and spring back. For small deformations, stress is proportional to strain, which is the basis of most structural calculations.

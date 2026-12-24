@@ -26,6 +26,7 @@ used_in:
   why: Any wave can be described as a sum of pure frequencies.
 - to: uncertainty-principle
   why: A signal cannot be narrow both in time and in frequency.
+year: 1822
 ---
 
 Decompose a function into pure oscillations of different frequencies. Many problems about signals, heat or vibration become simple in this description.

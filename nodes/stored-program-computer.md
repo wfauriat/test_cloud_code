@@ -15,6 +15,7 @@ requires:
 analogous_to:
 - to: turing-machine
   why: A universal Turing machine likewise reads a description of the machine to imitate, but has unlimited memory.
+year: 1945
 references:
 - title: The Modern History of Computing
   authors: B. Jack Copeland, Stanford Encyclopedia of Philosophy

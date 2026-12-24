@@ -13,6 +13,10 @@ requires:
 embodies:
 - to: local-to-global
   why: What happens at a point depends only on its immediate surroundings.
+influenced:
+- to: maxwells-equations
+  why: Maxwell put Faraday's picture of fields into mathematical form.
+year: 1845
 references:
 - title: 'Chapter 1: fields'
   authors: 'Physics II: Electricity and Magnetism, Spring 2007, MIT OpenCourseWare'

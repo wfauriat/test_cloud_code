@@ -9,6 +9,10 @@ requires:
 - to: conditional-probability
   strength: essential
   why: It follows directly from the definition of conditional probability.
+influenced:
+- to: bayesianism
+  why: Ramsey and de Finetti turned Bayes's rule into a theory of rational belief.
+year: 1763
 references:
 - title: Bayes’ Theorem
   authors: James Joyce, Stanford Encyclopedia of Philosophy

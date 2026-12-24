@@ -28,6 +28,7 @@ related_to:
 - to: technical-artefact
   label: borrows from
   why: The idea that one function can be realised in many materials is familiar from tools and machines.
+year: 1960
 ---
 
 Mental states are defined by what they do, that is, by their causal roles, and not by what they are made of. The same mind could then in principle run on different hardware.

@@ -25,6 +25,10 @@ embodies:
 equivalent_to:
 - to: maximum-likelihood
   why: The two agree when errors are independent and normal with constant variance.
+influenced:
+- to: regression
+  why: Galton and Pearson adapted a method from astronomy to the study of heredity.
+year: 1805
 ---
 
 Choose coefficients that minimise the sum of squared residuals. Geometrically, the fitted values are the orthogonal projection of the response onto the span of the predictors.

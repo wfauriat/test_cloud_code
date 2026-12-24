@@ -23,7 +23,7 @@ header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 
 h1{font-size:18px;font-weight:600;margin:0}
 .seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}
 #q{margin-left:auto;width:210px}
-main{display:grid;grid-template-columns:minmax(0,var(--split,64%)) 9px minmax(0,1fr)}
+main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,var(--split,64%)) 9px minmax(0,1fr)}
 #left{display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative}
 #opts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 16px;font-size:14px;min-height:52px}
 #opts select{max-width:210px}
@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:8px 16px;display:grid;gap:4px;fo
 #tip{position:absolute;z-index:5;max-width:280px;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:13px;line-height:1.35;pointer-events:none}
 [hidden]{display:none!important}
 @media(max-width:1000px){.row{flex-wrap:nowrap;overflow-x:auto}.row>*{flex:none}}
-@media(max-width:680px){.seg button{padding:4px 8px;font-size:14px}html,body{height:auto}body{display:block;overflow:auto}main{display:block}#left{height:72vh}#bar{display:none}#q{margin:0;width:100%}footer{padding-bottom:24px}button,select,.tog{min-height:44px}.link{min-height:32px}}
+@media(max-width:680px){#views{flex-wrap:wrap}.seg button{padding:4px 8px;font-size:14px}html,body{height:auto}body{display:block;overflow:auto}main{display:block}#left{height:72vh}#bar{display:none}#q{margin:0;width:100%}footer{padding-bottom:24px}button,select,.tog{min-height:44px}.link{min-height:32px}}
 </style></head><body>
 <header><h1>Knowledge graph</h1>
 <div class="seg" id="views" role="group" aria-label="View"></div>
@@ -87,10 +87,10 @@ const NT = {field: ['Field', 'rectangle'], question: ['Core question', 'round-ta
 const SHAPE = {rectangle: '1,1 19,1 19,13 1,13', 'round-tag': '1,1 14,1 19,7 14,13 1,13', hexagon: '5,1 15,1 19,7 15,13 5,13 1,7', 'cut-rectangle': '4,1 16,1 19,4 19,10 16,13 4,13 1,10 1,4', tag: '1,1 14,1 19,7 14,13 1,13', 'concave-hexagon': '1,1 19,1 16,7 19,13 1,13 4,7'};
 const ET = {requires: ['Requires', '--ink', 'solid'], part_of: ['Part of', '--none', 'solid'], specializes: ['Specializes', '--a', 'solid'], addresses: ['Addresses', '--green', 'solid'], embodies: ['Embodies', '--b', 'solid'], supports: ['Supports', '--green', 'dashed'], challenges: ['Challenges', '--red', 'dashed'], limits: ['Limits', '--red', 'dotted'], used_in: ['Used in', '--maths', 'solid'], influenced: ['Influenced', '--maths', 'dashed'], equivalent_to: ['Equivalent to', '--ink', 'dotted'], implements: ['Implements', '--pink', 'dashed'], analogous_to: ['Analogous to', '--maths', 'dotted'], related_to: ['Related to', '--none', 'dotted']};
 const SYM = ['analogous_to', 'equivalent_to']; // no direction
-const VIEWS = {prereq: 'Prerequisites', map: 'Unfold', near: 'Neighbourhood', all: 'Map of fields'};
+const VIEWS = {prereq: 'Prerequisites', map: 'Unfold', near: 'Neighbourhood', all: 'Map of fields', line: 'Lineage'};
 const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['specializes', 'addresses', 'implements']], idea: ['Big ideas', ['embodies']]};
 // Which connections each view starts with.
-const PRESET = {prereq: ['requires'], map: [], near: Object.keys(ET), all: Object.keys(ET).filter(t => t !== 'part_of')};
+const PRESET = {prereq: ['requires'], map: [], near: Object.keys(ET), all: Object.keys(ET).filter(t => t !== 'part_of'), line: ['influenced']};
 
 const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['philosophy'], picked: false, level: 'field', inside: '', min: 3, pair: null, hops: 1, hideN: [], hideD: [], detail: 2, showE: ['requires'], dir: 'TB', trail: ['pca']};
 let cy = null, split = 64;
@@ -102,7 +102,7 @@ const home = id => chain(id)[0] || id;
 const domain = id => DOM[home(id)] || 'none';
 const RANK = {core: 1, standard: 2, detail: 3}, LEVEL = {core: 'Essential', standard: 'Standard', detail: 'Detail'};
 const rank = id => RANK[N[id].level] || 0; // fields and questions have no level: always shown
-const tooFine = id => rank(id) > S.detail && id !== S.sel; // the selected node always stays visible
+const tooFine = id => S.view !== 'line' && rank(id) > S.detail && id !== S.sel; // lineage shows its whole small set; // the selected node always stays visible
 const filtered = id => S.hideN.includes(N[id].type) || S.hideD.includes(home(id));
 const hidden = id => filtered(id) || tooFine(id);
 const usable = e => e.type === 'requires' && (S.helpful || e.strength === 'essential');
@@ -134,7 +134,14 @@ function visible() {
   } else if (S.view === 'near') {
     let ring = [S.sel]; ids.add(S.sel);
     for (let i = 0; i < S.hops; i++) { const next = []; for (const x of ring) for (const e of [...out[x], ...inn[x]]) if (S.showE.includes(e.type)) { const y = e.from === x ? e.to : e.from; if (!ids.has(y) && !hidden(y)) { ids.add(y); next.push(y); } } ring = next; }
-  } else if (S.level === 'node') GRAPH.nodes.forEach(n => ids.add(n.id));
+  } else if (S.view === 'line') {
+    const links = E.filter(e => e.type === 'influenced'); links.forEach(e => { ids.add(e.from); ids.add(e.to); });
+    if (S.picked && ids.has(S.sel)) { // only what led to the chosen idea, and what came of it
+      const line = new Set([S.sel]), follow = (from, to) => { const todo = [S.sel], seen = new Set(todo); while (todo.length) { const v = todo.pop(); for (const e of links) if (e[from] === v && !seen.has(e[to])) { seen.add(e[to]); line.add(e[to]); todo.push(e[to]); } } };
+      follow('from', 'to'); follow('to', 'from'); for (const v of [...ids]) if (!line.has(v)) ids.delete(v);
+    }
+  }
+  else if (S.level === 'node') GRAPH.nodes.forEach(n => ids.add(n.id));
   else if (S.level === 'domain') { Object.keys(DOM).filter(d => !S.hideD.includes(d)).forEach(d => ids.add(d)); bundles = bundle(x => N[x].type === 'question' ? null : home(x)); }
   else if (!S.inside) { GRAPH.nodes.filter(n => n.type === 'field' && members(n.id).length && !S.hideD.includes(home(n.id))).forEach(n => ids.add(n.id)); bundles = bundle(group).filter(b => ids.has(b.p) && ids.has(b.q)); }
   else { // one field open, the others kept closed around it
@@ -190,7 +197,7 @@ function draw() {
   const nodes = [...ids].map(id => {
     const n = N[id], hue = rgb(role[id] && S.b ? {a: '--a', b: '--b', both: '--none'}[role[id]] : '--' + domain(id)), big = n.type === 'field' || n.type === 'question';
     const folded = S.view === 'map' && !S.open.includes(id) ? kidEdges(id).length : 0, inner = map && n.type === 'field' ? S.level === 'domain' ? GRAPH.nodes.filter(m => m.type !== 'field' && home(m.id) === id).length : members(id).length : 0, z = size(n);
-    return {data: {id, label: z.label + (folded ? `\n+${folded}` : inner ? `\n${inner} ${inner === 1 ? 'node' : 'nodes'}` : ''), w: Math.max(z.w, inner ? 84 : 0), h: z.h + (folded || inner ? 18 : 0), shape: NT[n.type][1], fill: mix(hue, bg, big ? .42 : .17), edge: css(hue), mx: /tag/.test(NT[n.type][1]) ? -10 : 0}, classes: n.level === 'core' ? 'core' : ''};
+    return {data: {id, label: z.label + (folded ? `\n+${folded}` : inner ? `\n${inner} ${inner === 1 ? 'node' : 'nodes'}` : S.view === 'line' ? `\n${when(n)}` : ''), w: Math.max(z.w, inner ? 84 : 0), h: z.h + (folded || inner || S.view === 'line' ? 18 : 0), shape: NT[n.type][1], fill: mix(hue, bg, big ? .42 : .17), edge: css(hue), mx: /tag/.test(NT[n.type][1]) ? -10 : 0}, classes: n.level === 'core' ? 'core' : ''};
   });
   const edges = es.map(e => { const rev = flip(e) || tree.has(e.id); return {data: {id: e.id, source: rev ? e.to : e.from, target: rev ? e.from : e.to, col: css(rgb(ET[e.type][1])), dash: ET[e.type][2], arrow: rev !== flip(e) || SYM.includes(e.type) ? 'none' : 'triangle', tail: rev !== flip(e) ? 'triangle' : 'none', op: e.type === 'part_of' ? .5 : .75}, classes: e.skip ? 'skip' : e.strength === 'helpful' ? 'helpful' : ''}; });
   const most = Math.max(1, ...bundles.map(b => b.es.length));
@@ -200,6 +207,8 @@ function draw() {
     {selector: 'node', style: {label: 'data(label)', shape: 'data(shape)', width: 'data(w)', height: 'data(h)', 'background-color': 'data(fill)', 'border-color': 'data(edge)', 'border-width': 1.5, color: css(ink), 'font-size': 14, 'font-weight': 500, 'font-family': 'Geist, system-ui, sans-serif', 'line-height': 1.25, 'text-wrap': 'wrap', 'text-max-width': 400, 'text-margin-x': 'data(mx)', 'text-valign': 'center', 'text-halign': 'center'}},
     {selector: 'edge', style: {width: 1.5, 'line-color': 'data(col)', 'line-style': 'data(dash)', 'target-arrow-color': 'data(col)', 'source-arrow-color': 'data(col)', 'target-arrow-shape': 'data(arrow)', 'source-arrow-shape': 'data(tail)', 'arrow-scale': .9, 'curve-style': 'bezier', opacity: 'data(op)'}},
     {selector: '.helpful', style: {'line-style': 'dashed'}}, {selector: '.skip', style: {'line-style': 'dotted', width: 2}}, {selector: '.core', style: {'border-width': 3, 'font-weight': 700}},
+    {selector: '.bend', style: {'curve-style': 'unbundled-bezier', 'control-point-distances': [45], 'control-point-weights': [.5]}},
+    {selector: '.era', style: {'background-opacity': 0, 'border-width': 0, events: 'no', 'font-size': 15}},
     {selector: '.bundle', style: {width: 'data(wide)', 'curve-style': 'straight'}},
     {selector: '.bundle.hot[!off]', style: {label: 'data(n)'}}, {selector: '.count[off]', style: {'source-label': 'data(n)', 'source-text-offset': 'data(off)'}},
     {selector: '.count, .bundle.hot', style: { color: css(ink), 'font-size': 14, 'font-weight': 600, 'font-family': 'Geist, system-ui, sans-serif', 'text-background-color': css(bg), 'text-background-opacity': 1, 'text-background-padding': 3}},
@@ -211,6 +220,7 @@ function draw() {
     if (S.view === 'all' && S.level === 'domain') { S.level = 'field'; S.inside = ''; S.sel = id; S.picked = true; S.pair = null; S.trail = [...S.trail, id].slice(-30); refresh(); }
     else go(id, false, true);
   });
+  cy.on('tap', ev => { if (ev.target === cy && S.view === 'line') { S.picked = false; refresh(); } }); // empty space: back to the whole
   cy.on('tap', '.bundle', ev => { S.pair = ev.target.id().split('|'); side(); save(); });
   cy.on('dbltap', 'node', ev => { if (S.view === 'map') toggle(ev.target.id()); });
   cy.on('mouseover', '.bundle', ev => { const [a, b] = ev.target.id().split('|'), n = ev.target.data('n'); tip(`${N[a].title} and ${N[b].title}: ${n} ${n === 1 ? 'link' : 'links'}. Click to list.`, ev); });
@@ -220,10 +230,35 @@ function draw() {
   arrange(); mark(); note();
 }
 function tip(text, ev) { const t = $('tip'), p = ev.renderedPosition, top = $('cy').offsetTop; t.textContent = text; t.hidden = false; t.style.left = Math.max(4, Math.min(p.x + 12, $('left').clientWidth - t.offsetWidth - 8)) + 'px'; t.style.top = Math.min(p.y + top + 14, $('left').clientHeight - t.offsetHeight - 4) + 'px'; }
+const when = n => n.year < 0 ? `${-n.year} BCE` : `${n.year}`;
+const ERAS = [[1700, 'Before 1700'], [1800, '1700s'], [1850, '1800 to 1849'], [1900, '1850 to 1899'], [1930, '1900 to 1929'], [1950, '1930 to 1949'], [1980, '1950 to 1979'], [9999, 'Since 1980']];
+function timeLayout() { // rows by period, split further where one idea led to another within it
+  cy.remove('.era'); if (!cy.nodes().length) return;
+  const era = id => ERAS.findIndex(([end]) => N[id].year < end), ids = cy.nodes().map(n => n.id()).sort((a, b) => N[a].year - N[b].year), links = E.filter(e => e.type === 'influenced' && ids.includes(e.from) && ids.includes(e.to)), sub = {};
+  // several passes, because two linked nodes can share a year
+  ids.forEach(id => sub[id] = 0);
+  for (let i = 0; i < ids.length; i++) links.forEach(e => { if (era(e.from) === era(e.to)) sub[e.to] = Math.max(sub[e.to], sub[e.from] + 1); });
+  const start = []; let at = 0; ERAS.forEach((_, k) => { start[k] = at; const s = ids.filter(id => era(id) === k).map(id => sub[id]); if (s.length) at += Math.max(...s) + 1; });
+  const rows = Array.from({length: at}, () => []), row = {}; ids.forEach(id => { row[id] = start[era(id)] + sub[id]; rows[row[id]].push(id); });
+  const x = {}, W = id => cy.$id(id).width() + 18, near = id => links.filter(e => e.from === id || e.to === id).map(e => x[e.from === id ? e.to : e.from]), mean = v => v.reduce((a, b) => a + b, 0) / v.length;
+  const pack = c => { let p = -c.reduce((t, id) => t + W(id), 0) / 2; c.forEach(id => { x[id] = p + W(id) / 2; p += W(id); }); };
+  rows.forEach(pack);
+  for (let i = 0; i < 40; i++) (i % 2 ? [...rows].reverse() : rows).forEach(c => { // order each row by its neighbours, to limit crossings
+    const m = {}; c.forEach(id => { const v = near(id); m[id] = v.length ? mean(v) : x[id]; }); c.sort((a, b) => m[a] - m[b]); pack(c); });
+  const apart = c => { for (let j = 1; j < c.length; j++) { const gap = (W(c[j]) + W(c[j - 1])) / 2 - (x[c[j]] - x[c[j - 1]]); if (gap > 0) { x[c[j]] += gap / 2; x[c[j - 1]] -= gap / 2; } } };
+  for (let i = 0; i < 60; i++) rows.forEach(c => { c.forEach(id => { const v = near(id); if (v.length) x[id] += .3 * (mean(v) - x[id]); }); for (let k = 0; k < 8; k++) apart(c); }); // drift towards neighbours
+  for (const c of rows) for (let j = 1; j < c.length; j++) x[c[j]] = Math.max(x[c[j]], x[c[j - 1]] + (W(c[j]) + W(c[j - 1])) / 2);
+  const y = []; let p = 0; rows.forEach((c, k) => { const h = Math.max(...c.map(id => cy.$id(id).height())); y[k] = p + h / 2; p += h + 34; });
+  ids.forEach(id => cy.$id(id).position({x: x[id], y: y[row[id]]}));
+  cy.edges().forEach(e => { if (Math.abs(row[e.source().id()] - row[e.target().id()]) > 1) e.addClass('bend'); }); // keeps long links from hiding behind boxes
+  const left = Math.min(...ids.map(id => x[id] - W(id) / 2)) - 70;
+  ERAS.forEach(([, t], k) => { const own = ids.filter(id => era(id) === k).map(id => y[row[id]]); if (own.length) cy.add({data: {id: 'era' + k, label: t, w: 110, h: 24, shape: 'rectangle', fill: 'transparent', edge: 'transparent', mx: 0}, position: {x: left, y: (Math.min(...own) + Math.max(...own)) / 2}, classes: 'era', selectable: false, grabbable: false}); });
+}
 function arrange() {
   if (!cy.nodes().length) return;
   const ring = S.view === 'near';
-  if (ring) { const d = {[S.sel]: 9}; cy.layout({name: 'concentric', concentric: n => { if (!(n.id() in d)) d[n.id()] = cy.$id(S.sel).closedNeighborhood().contains(n) ? 5 : 1; return d[n.id()]; }, levelWidth: () => 1, minNodeSpacing: 18, avoidOverlap: true, animate: false, padding: 24}).run(); }
+  if (S.view === 'line') timeLayout();
+  else if (ring) { const d = {[S.sel]: 9}; cy.layout({name: 'concentric', concentric: n => { if (!(n.id() in d)) d[n.id()] = cy.$id(S.sel).closedNeighborhood().contains(n) ? 5 : 1; return d[n.id()]; }, levelWidth: () => 1, minNodeSpacing: 18, avoidOverlap: true, animate: false, padding: 24}).run(); }
   else if (S.view === 'all' && S.level === 'domain') {
     cy.layout({name: 'circle', padding: 60, animate: false}).run();
     cy.edges().forEach(e => { const a = e.source().position(), b = e.target().position(); e.data("off", .3 * Math.hypot(a.x - b.x, a.y - b.y)); }); // off-centre, so crossing lines keep separate numbers
@@ -290,9 +325,10 @@ function mark() {
   const s = cy.$id(S.sel); if (!s.length || (S.view === 'all' && !S.picked)) return;
   s.addClass('sel');
   let keep = s.closedNeighborhood();
+  if (S.view === 'line') return;
   if (S.view === 'prereq') { if (S.sel === S.a || S.sel === S.b) return; keep = s.union(s.predecessors()).union(s.successors()); }
   if (S.view === 'map' && !keep.edges().filter(e => !shown.tree.has(e.id())).length) return;
-  cy.elements().not(keep).addClass('dim'); if (S.view !== 'near') keep.edges().addClass('hot');
+  cy.elements().not(keep).not('.era').addClass('dim'); if (S.view !== 'near') keep.edges().addClass('hot');
 }
 function note() {
   const {ids, es, cut, skipped} = shown;
@@ -300,6 +336,7 @@ function note() {
     S.view === 'prereq' ? `Arrows run from a prerequisite to what builds on it.${cut ? ` ${cut} shortcut ${cut === 1 ? 'link' : 'links'} hidden.` : ''}${skipped > 0 ? ` ${skipped} ${skipped === 1 ? 'step' : 'steps'} left out; dotted lines pass through them.` : ''}` :
     S.view === 'map' ? 'Double-click a node marked + to unfold it, or an open one to fold it.' :
     S.view === 'near' ? 'Click a neighbour to walk to it.' :
+    S.view === 'line' ? `Time runs downwards; dates are approximate. ${S.picked ? 'Click another idea to follow it.' : 'Click an idea to see its own line of descent.'}` :
     S.view === 'all' && S.level === 'domain' ? 'Line thickness and numbers show how many links join two domains. Click a domain for its fields, or a line to list its links.' :
     S.view === 'all' && S.level === 'field' ? (S.inside ? 'Other fields stay closed around this one. Click one to open it, or a line to list its links.' : `Thicker lines mean more links. Click a field to open it, or a line to list its links.${cut ? ` ${cut} weaker pairs hidden.` : ''}`) : `${ids.size} nodes, ${es.length} connections.${cut ? ` ${cut} nodes without a visible connection are left out.` : ''} Click a node to isolate its links.`;
 }
@@ -312,7 +349,7 @@ function go(id, quiet, tapped) { // tapped: clicked on the graph itself
   if (S.view === 'all' && S.level === 'domain' && !DOM[id]) S.level = 'field';
   if (S.view === 'all' && S.level === 'field' && !(cy.$id(id).length && N[id].type !== 'field')) {
     const f = N[id].type === 'question' ? S.inside : group(id); S.inside = f && members(f).length && (parent(f) || tapped) ? f : ''; controls(); draw();
-  } else if (S.view === 'near' || (reveal && S.view === 'all')) draw(); else mark();
+  } else if (S.view === 'line') { controls(); draw(); } else if (S.view === 'near' || (reveal && S.view === 'all')) draw(); else mark();
   if (S.view !== 'near' && cy.$id(id).length) { const b = cy.$id(id).renderedBoundingBox(); if (b.x1 < 0 || b.y1 < 0 || b.x2 > cy.width() || b.y2 > cy.height()) cy.center(cy.$id(id)); }
   side(); save();
 }
@@ -333,15 +370,17 @@ function controls() {
     const A = closure(S.a, true), B = S.b ? closure(S.b, true) : new Set(), both = [...A].filter(x => B.has(x)).length;
     $('opts').innerHTML = `${pick('sa', S.a)} with ${pick('sb', S.b, true)}` + (S.b ? chip('--a', `Only the first: ${A.size - both}`) + chip('--b', `Only the second: ${B.size - both}`) + chip('--none', `Shared: ${both}`): '');
   } else if (S.view === 'map') $('opts').innerHTML = `Start from <div class="seg">${Object.entries(LENS).map(([k, [t]]) => act(t, 'lens', k, S.lens === k)).join('')}</div>`;
+  else if (S.view === 'line') $('opts').innerHTML = S.picked && E.some(e => e.type === 'influenced' && (e.from === S.sel || e.to === S.sel)) ? `What led to ${esc(N[S.sel].title)}, and what came of it ${act('Show all', 'whole')}` : 'Which ideas led to which';
   else if (S.view === 'near') $('opts').innerHTML = `Reach <div class="seg">${act('1 step', 'hops', 1, S.hops === 1)}${act('2 steps', 'hops', 2, S.hops === 2)}</div>`;
   else $('opts').innerHTML = `Show <div class="seg">${act('Domains', 'level', 'domain', S.level === 'domain')}${act('Fields', 'level', 'field', S.level === 'field')}${act('Every node', 'level', 'node', S.level === 'node')}</div>` + (S.level !== 'field' ? '' : S.inside ? act('Close ' + N[S.inside].title, 'shut') : `<label class="chip">Links at least <input type="range" id="min" min="1" max="10" value="${S.min}"> <output>${S.min}</output></label>`);
   const plain = S.view === 'prereq' && S.b; // colours mean first/second/shared while comparing
   $('doms').innerHTML = '<b>Domains</b>' + Object.entries(DOM).map(([d, v]) => check('dm', d, N[d].title, !S.hideD.includes(d), plain ? '' : `<svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="3" fill="var(--${v})"/></svg>`)).join('');
   const upTo = k => GRAPH.nodes.filter(n => n.level && RANK[n.level] <= k).length;
+  $('lvl').hidden = S.view === 'line';
   $('lvl').innerHTML = `<b>Detail</b><div class="seg">${[['Essential', 1], ['Standard', 2], ['Everything', 3]].map(([t, k]) => act(`${t} (${upTo(k)})`, 'detail', k, S.detail === k)).join('')}</div>`;
   $('ntypes').innerHTML = '<b>Nodes</b>' + Object.keys(NT).map(t => check('nt', t, NT[t][0], !S.hideN.includes(t), shapeSvg(t))).join('');
   $('etypes').innerHTML = '<b>Connections</b>' + Object.entries(ET).map(([t, [l, c, d]]) => check('et', t, l, S.showE.includes(t), `<svg width="22" height="6" aria-hidden="true"><path d="M0 3H22" stroke="var(${c})" stroke-width="2.5" stroke-dasharray="${{solid: '', dashed: '6 3', dotted: '2 3'}[d]}"/></svg>`)).join('');
-  $('lay').innerHTML = '<b>Layout</b>' + (S.view === 'near' || S.view === 'all' ? '' : act(S.dir === 'TB' ? 'Lay out sideways' : 'Lay out downwards', 'dir')) + act('Re-arrange', 'arrange') + act('Fit', 'fit') + (S.view === 'map' ? act('Unfold all', 'unfold') + act('Fold all', 'fold') : '') + (S.view === 'prereq' ? check('opt', 'direct', 'Hide shortcut links', S.direct) + check('opt', 'helpful', 'Include helpful, not only essential', S.helpful) : '');
+  $('lay').innerHTML = '<b>Layout</b>' + (S.view === 'near' || S.view === 'all' || S.view === 'line' ? '' : act(S.dir === 'TB' ? 'Lay out sideways' : 'Lay out downwards', 'dir')) + act('Re-arrange', 'arrange') + act('Fit', 'fit') + (S.view === 'map' ? act('Unfold all', 'unfold') + act('Fold all', 'fold') : '') + (S.view === 'prereq' ? check('opt', 'direct', 'Hide shortcut links', S.direct) + check('opt', 'helpful', 'Include helpful, not only essential', S.helpful) : '');
 }
 // Text is escaped first; only *emphasis*, `code` and $formulas$ are rendered.
 const rich = s => s.split(/(\$[^$]+\$)/).map(p => /^\$.*\$$/.test(p) && window.katex ? katex.renderToString(p.slice(1, -1), {throwOnError: false}) : esc(p).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>')).join('');
@@ -374,7 +413,7 @@ function side() {
   }).join('');
   const has = 'depth' in n;
   $('side').innerHTML = `<div class="crumbs">${c.map(link).join(' › ') || 'Entry point'}</div><h2>${esc(n.title)}</h2>
-  <div class="meta">${NT[n.type][0]}${n.level ? ', ' + LEVEL[n.level].toLowerCase() : ''}${has ? `, ${n.depth} ${n.depth === 1 ? 'step' : 'steps'} above the base, ${n.dependents} ${n.dependents === 1 ? 'node builds' : 'nodes build'} on it` : ''}</div><p>${rich(n.summary)}</p>
+  <div class="meta">${NT[n.type][0]}${n.level ? ', ' + LEVEL[n.level].toLowerCase() : ''}${n.year ? `, about ${when(n)}` : ''}${has ? `, ${n.depth} ${n.depth === 1 ? 'step' : 'steps'} above the base, ${n.dependents} ${n.dependents === 1 ? 'node builds' : 'nodes build'} on it` : ''}</div><p>${rich(n.summary)}</p>
   <div class="acts">${prev ? act('Back to ' + N[prev].title, 'back') : ''}${has ? act('Show prerequisites', 'only', n.id) + (n.id !== S.a ? act(`Compare with ${N[S.a].title}`, 'cmp', n.id) : '') : ''}${S.view !== 'near' ? act('Show neighbourhood', 'view', 'near') : ''}${S.view === 'map' && kidEdges(n.id).length ? act(S.open.includes(n.id) ? 'Fold' : 'Unfold', 'toggle', n.id) : ''}</div>
   ${refs(n)}${n.key_nodes.length ? `<h3>Start with, in this order</h3><ol>${n.key_nodes.map(k => `<li>${link(k)}</li>`).join('')}</ol>` : ''}${n.type === 'field' ? ties(n.id) : ''}${list}`;
   $('side').scrollTop = 0;
@@ -386,6 +425,7 @@ document.addEventListener('click', ev => {
   else if (d.view) setView(d.view);
   else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['philosophy'] : roots().slice(0, 2); refresh(); }
   else if (d.level) { S.level = d.level; S.inside = ''; S.picked = false; S.pair = null; refresh(); }
+  else if ('whole' in d) { S.picked = false; refresh(); }
   else if ('shut' in d) { S.inside = ''; S.pair = null; refresh(); }
   else if (d.pair) { S.pair = d.pair.split('|'); side(); save(); }
   else if ('unpair' in d) { S.pair = null; side(); save(); }

@@ -35,10 +35,10 @@ EDGES = {
     "related_to": (TYPES, TYPES),
 }
 SYMMETRIC = ("analogous_to", "equivalent_to")  # recorded on one side only
-ACYCLIC = ("part_of", "requires", "specializes")
+ACYCLIC = ("part_of", "requires", "specializes", "influenced")
 MAX_PER_FIELD = 12  # core and standard nodes in one field, to keep the map balanced
 LEVELS = ("core", "standard", "detail")  # most to least important
-META = {"id", "type", "title", "level", "key_nodes", "references"}
+META = {"id", "type", "title", "level", "year", "key_nodes", "references"}
 REF_KEYS = {"title", "authors", "url", "covers", "checked", "confirmed"}
 
 
@@ -64,7 +64,7 @@ def load():
             errors.append(f"{nid}: unknown key '{key}'")
         nodes[nid] = {
             "id": nid, "type": meta["type"], "title": meta["title"],
-            "level": meta.get("level"), "key_nodes": meta.get("key_nodes", []), "summary": parts[2].strip(),
+            "level": meta.get("level"), "year": meta.get("year"), "key_nodes": meta.get("key_nodes", []), "summary": parts[2].strip(),
             "references": [{k: str(v) if k in ("checked", "confirmed") else v for k, v in r.items()}
                            if isinstance(r, dict) else r for r in meta.get("references") or []],
         }
@@ -119,6 +119,8 @@ def check(nodes, edges, errors):
                 errors.append(f"{n['id']}: a {n['type']} is always shown and takes no level")
         elif n["level"] not in LEVELS:
             errors.append(f"{n['id']}: level must be one of {', '.join(LEVELS)}")
+        if n["year"] is not None and not isinstance(n["year"], int):
+            errors.append(f"{n['id']}: year must be a whole number, negative for BCE")
         for r in n["references"]:
             if not isinstance(r, dict) or not {"title", "authors", "covers"} <= r.keys() or r.keys() - REF_KEYS:
                 errors.append(f"{n['id']}: a reference needs title, authors and covers; url, checked and confirmed are optional")
@@ -160,6 +162,12 @@ def check(nodes, edges, errors):
             neighbours[b].add(a)
             if not e.get("why"):
                 errors.append(f"{name}: missing 'why'")
+        if kind == "influenced":
+            ya, yb = nodes[a]["year"], nodes[b]["year"]
+            if ya is None or yb is None:
+                errors.append(f"{name}: both nodes need a year")
+            elif isinstance(ya, int) and isinstance(yb, int) and ya > yb:
+                errors.append(f"{name}: runs backwards in time ({ya} to {yb})")
         la, lb = nodes[a]["level"], nodes[b]["level"]
         if kind == "requires" and e.get("strength") == "essential" and la in LEVELS and lb == "detail" and la != "detail":
             errors.append(f"{name}: a {la} node cannot essentially require a detail")

@@ -12,14 +12,12 @@ related_to:
 - to: underdetermination
   label: carries over
   why: As evidence may fit several theories, a technical problem may admit several workable designs.
-- to: kuhn-paradigms
-  label: inspired partly by
-  why: Social studies of technology grew out of the social study of science that followed Kuhn.
 challenges:
 - to: autonomous-technique
   why: It objects that things could have developed otherwise.
 - to: technological-neutrality
   why: It objects that a design can favour certain interests however it is used.
+year: 1984
 references:
 - title: Philosophy of Technology
   authors: Maarten Franssen, Ibo van de Poel, Michael Klenk and Filippo Santoni de Sio, Stanford Encyclopedia of Philosophy

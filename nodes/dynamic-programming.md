@@ -20,6 +20,10 @@ addresses:
 embodies:
 - to: modularity
   why: It splits one long problem into overlapping smaller ones.
+influenced:
+- to: reinforcement-learning
+  why: Modern reinforcement learning joined Bellman's equations with learning by trial and error.
+year: 1953
 ---
 
 Solve a sequential problem by working back from the end: the best plan from any state uses the best plan from the state that follows. Its cost grows quickly with the number of state variables.

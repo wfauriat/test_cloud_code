@@ -25,6 +25,7 @@ embodies:
 analogous_to:
 - to: optimal-control
   why: Both seek the best actions over time; here the dynamics need not be known in advance.
+year: 1989
 ---
 
 Learn how to act by trying actions and observing rewards, without being told the right answer. It has mastered board games, but often needs a great deal of experience and a carefully chosen reward.

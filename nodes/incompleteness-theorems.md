@@ -30,6 +30,10 @@ related_to:
 challenges:
 - to: formalism
   why: The theorems are widely taken to show that Hilbert's programme cannot succeed as first conceived.
+influenced:
+- to: turing-machine
+  why: Turing took up Gödel's device of representing statements and rules as numbers.
+year: 1931
 references:
 - title: Gödel’s Incompleteness Theorems
   authors: Panu Raatikainen, Stanford Encyclopedia of Philosophy

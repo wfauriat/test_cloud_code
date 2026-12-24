@@ -44,6 +44,12 @@ A `core` or `standard` node cannot essentially require a `detail`. Each field th
 nodes should have at least one `core` node. How much depends on a node is measured
 separately, by `dependents`.
 
+## Years
+
+`year` is the approximate date of the formulation that matters for the map's lineage, negative
+for BCE. It is needed only for nodes joined by `influenced`. Many ideas have older roots or
+several authors, so read it as "about", not as a claim of priority.
+
 ## References
 
 A node may list `references`, each with a `title`, `authors` and `covers` (what it is useful
@@ -68,7 +74,7 @@ Edges are written on the source node and read "source *type* target".
 | `challenges` | Source gives a reason to doubt the target | target is an idea, position or theory |
 | `limits` | Source sets a bound on what the target can do or guarantee | |
 | `used_in` | Source is applied in the target, without being needed to understand it | not where the target already `requires` it |
-| `influenced` | Source led historically to the target | |
+| `influenced` | Source led historically to the target | acyclic; both nodes need a `year`, and it cannot run backwards |
 | `equivalent_to` | The two amount to the same, under the conditions given in `why` | symmetric, recorded on one side only |
 | `analogous_to` | The two share a structure or pattern without one deriving from the other; `why` says what is shared | symmetric, recorded on one side only |
 | `related_to` | Last resort, when no other type fits | needs a `label` |

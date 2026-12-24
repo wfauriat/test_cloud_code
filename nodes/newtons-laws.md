@@ -25,6 +25,9 @@ related_to:
 influenced:
 - to: determinism
   why: Laplace imagined an intelligence able to compute the whole future from the present state and these laws.
+- to: lagrangian-mechanics
+  why: Lagrange recast Newton's mechanics in terms of energy instead of forces.
+year: 1687
 references:
 - title: Newton’s Philosophiae Naturalis Principia Mathematica
   authors: George Smith, Stanford Encyclopedia of Philosophy

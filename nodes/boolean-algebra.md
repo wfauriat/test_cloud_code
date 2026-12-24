@@ -20,6 +20,10 @@ related_to:
 - to: predicate-logic
   label: propositional core of
   why: Predicate logic adds objects, relations and quantifiers to propositional reasoning.
+influenced:
+- to: stored-program-computer
+  why: Shannon showed in 1937 that Boole's logic describes switching circuits.
+year: 1847
 ---
 
 The algebra of true and false under AND, OR and NOT. The same rules describe propositions, sets and switching circuits, which is why logic can be built into hardware.

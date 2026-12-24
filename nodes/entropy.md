@@ -25,6 +25,7 @@ influenced:
 used_in:
 - to: requisite-variety
   why: Variety can be measured in bits, which ties regulation to information.
+year: 1948
 references:
 - title: 'Chapter 1: information measures, entropy and divergence'
   authors: Information Theory, Spring 2016, MIT OpenCourseWare

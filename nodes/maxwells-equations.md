@@ -21,6 +21,7 @@ addresses:
 influenced:
 - to: special-relativity
   why: These equations fix the speed of light without saying relative to what.
+year: 1865
 references:
 - title: 'Chapter 13: Maxwell''s equations and electromagnetic waves'
   authors: 'Physics II: Electricity and Magnetism, Spring 2007, MIT OpenCourseWare'

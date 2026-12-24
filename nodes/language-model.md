@@ -19,6 +19,7 @@ related_to:
 - to: machine-intelligence
   label: renewed
   why: Conversational systems have made Turing's question practical.
+year: 1951
 ---
 
 A model that assigns probabilities to text, typically by predicting the next word or fragment from what precedes. Large ones acquire wide abilities, but fluent output is not a guarantee of truth.

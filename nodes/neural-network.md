@@ -16,6 +16,10 @@ requires:
 addresses:
 - to: regression
   why: It provides a very flexible family of functions to fit.
+influenced:
+- to: connectionism
+  why: Early mathematical models of neurons grew into a general view of intelligence.
+year: 1943
 references:
 - title: Connectionism
   authors: Cameron Buckner and James Garson, Stanford Encyclopedia of Philosophy

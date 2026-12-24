@@ -15,6 +15,10 @@ challenges:
 addresses:
 - to: ultimate-grounds
   why: It rests some knowledge on reason.
+influenced:
+- to: empiricism
+  why: Locke argued against the innate ideas that rationalists such as Descartes defended.
+year: 1637
 references:
 - title: Rationalism vs. Empiricism
   authors: Peter Markie and M. Folescu, Stanford Encyclopedia of Philosophy

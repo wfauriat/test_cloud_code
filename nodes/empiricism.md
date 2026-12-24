@@ -18,6 +18,12 @@ challenges:
 addresses:
 - to: ultimate-grounds
   why: It rests knowledge of the world on experience.
+influenced:
+- to: problem-of-induction
+  why: Hume pressed Locke's starting point until it seemed unable to justify science.
+- to: verificationism
+  why: The Vienna Circle combined the empiricist tradition with modern logic.
+year: 1689
 references:
 - title: Rationalism vs. Empiricism
   authors: Peter Markie and M. Folescu, Stanford Encyclopedia of Philosophy

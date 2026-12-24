@@ -20,6 +20,10 @@ related_to:
 - to: functionalism
   label: favoured by
   why: If minds are defined by what they do, a suitable program could have one.
+influenced:
+- to: symbolic-ai
+  why: The founders of AI in the 1950s set out to build what Turing had discussed.
+year: 1950
 references:
 - title: The Turing Test
   authors: Graham Oppy and David Dowe, Stanford Encyclopedia of Philosophy

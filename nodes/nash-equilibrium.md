@@ -21,6 +21,7 @@ addresses:
 equivalent_to:
 - to: minimax
   why: In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones.
+year: 1950
 ---
 
 A combination of strategies in which no one gains by changing their own alone. Every finite game has one if randomised strategies are allowed, but it need not be good for anyone.

@@ -18,6 +18,10 @@ requires:
 analogous_to:
 - to: undecidability
   why: Both prove that a method of a specified kind cannot exist.
+influenced:
+- to: group
+  why: The study of equations gave rise to the idea of a group, later defined in general.
+year: 1824
 ---
 
 No general formula using arithmetic operations and roots solves equations of the fifth degree, as there is for lower degrees. Galois explained why through the symmetries among an equation's solutions.

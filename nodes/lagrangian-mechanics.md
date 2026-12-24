@@ -24,6 +24,10 @@ analogous_to:
 equivalent_to:
 - to: newtons-laws
   why: For ordinary mechanical systems it predicts the same motion.
+influenced:
+- to: schrodinger-equation
+  why: Schrödinger started from Hamilton's form of mechanics.
+year: 1788
 ---
 
 Describe a system by energies instead of forces, in whatever coordinates are convenient, and derive the equations of motion from the principle of least action. The Hamiltonian form leads directly to quantum theory.

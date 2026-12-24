@@ -20,6 +20,10 @@ addresses:
 challenges:
 - to: verificationism
   why: It objects that general laws can never be verified, although they can be refuted.
+influenced:
+- to: kuhn-paradigms
+  why: Kuhn used the history of science to argue against Popper's picture of it.
+year: 1934
 references:
 - title: Karl Popper
   authors: Stephen Thornton, Stanford Encyclopedia of Philosophy

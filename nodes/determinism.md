@@ -22,6 +22,7 @@ related_to:
 - to: chaos
   label: does not imply predictability
   why: A deterministic system can still be impossible to predict far ahead.
+year: 1814
 references:
 - title: Causal Determinism
   authors: Carl Hoefer, Stanford Encyclopedia of Philosophy

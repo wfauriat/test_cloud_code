@@ -23,6 +23,7 @@ related_to:
 - to: empiricism
   label: affinity with
   why: Both stress learning from experience, although networks also depend on built-in structure.
+year: 1986
 ---
 
 Intelligence emerges from many simple connected units whose connections are adjusted by experience. It underlies today's deep learning, which is powerful but hard to interpret.
