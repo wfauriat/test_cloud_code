@@ -15,6 +15,11 @@ embodies:
 - to: abstraction
   why: Its users need only its operations, not its internal layout.
 references:
+- title: 'Lecture 2: data structures'
+  authors: Introduction to Algorithms, Spring 2020, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec2/
+  covers: Covers interfaces, and which operations each structure makes fast.
+  checked: '2026-12-24'
 - title: Introduction to Algorithms
   authors: Thomas H. Cormen, Charles E. Leiserson and Ronald L. Rivest
   url: https://openlibrary.org/works/OL4781294W

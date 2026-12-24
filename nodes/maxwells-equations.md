@@ -22,6 +22,11 @@ influenced:
 - to: special-relativity
   why: These equations fix the speed of light without saying relative to what.
 references:
+- title: 'Chapter 13: Maxwell''s equations and electromagnetic waves'
+  authors: 'Physics II: Electricity and Magnetism, Spring 2007, MIT OpenCourseWare'
+  url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/chapte13em_waves/
+  covers: Covers the equations, and light as an electromagnetic wave.
+  checked: '2026-12-24'
 - title: Introduction to Electrodynamics
   authors: David Jeffrey Griffiths
   url: https://openlibrary.org/works/OL1999763W

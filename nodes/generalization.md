@@ -16,6 +16,11 @@ specializes:
 - to: finite-vantage-point
   why: It is the question asked of a model fitted to a limited dataset.
 references:
+- title: Class 2
+  authors: Statistical Learning Theory and Applications, Spring 2006, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/resources/class02/
+  covers: Covers empirical and expected error, and regularisation.
+  checked: '2026-12-24'
 - title: The Elements of Statistical Learning
   authors: Trevor Hastie, Robert Tibshirani and Jerome Friedman
   url: https://openlibrary.org/works/OL4147338W

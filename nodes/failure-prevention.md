@@ -17,6 +17,11 @@ related_to:
   label: practical case
   why: A record without accidents does not by itself show that the next period will be safe.
 references:
+- title: Accident models, STAMP, systems theory
+  authors: System Safety, Spring 2016, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/16-863j-system-safety-spring-2016/resources/mit16_863js16_lecnotes2/
+  covers: Covers accidents from component failure and from component interaction.
+  checked: '2026-12-24'
 - title: To Engineer Is Human
   authors: Henry Petroski
   url: https://openlibrary.org/works/OL112186W
@@ -24,4 +29,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Keep a system from causing harm or ceasing to work, including through combinations of events that no one has seen together. Absence of past failures is limited evidence of safety.
+Keep a system from causing harm or ceasing to work. The two differ: accidents can arise from interactions between parts even though none of them has failed. Absence of past failures is limited evidence of safety.

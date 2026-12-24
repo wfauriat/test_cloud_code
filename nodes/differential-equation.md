@@ -15,6 +15,11 @@ requires:
   strength: helpful
   why: Solving simple cases amounts to integration.
 references:
+- title: 'Session 1 notes: basic examples'
+  authors: Differential Equations, Fall 2011, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/resources/mit18_03scf11_s1_1text/
+  covers: Covers examples from physics, and general solutions.
+  checked: '2026-12-24'
 - title: Elementary Differential Equations
   authors: William E. Boyce and Richard C. Diprima
   url: https://openlibrary.org/works/OL3270759W

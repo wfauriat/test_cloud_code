@@ -17,6 +17,11 @@ embodies:
 - to: emergence
   why: A single molecule has no temperature.
 references:
+- title: Lecture 1
+  authors: Thermodynamics and Kinetics, Spring 2008, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/resources/5_60_lecture1/
+  covers: Covers thermal equilibrium and the zeroth law, not the kinetic interpretation.
+  checked: '2026-12-24'
 - title: An Introduction to Thermal Physics
   authors: Daniel V. Schroeder
   url: https://openlibrary.org/works/OL8020011W

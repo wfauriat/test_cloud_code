@@ -14,6 +14,11 @@ embodies:
 - to: local-to-global
   why: What happens at a point depends only on its immediate surroundings.
 references:
+- title: 'Chapter 1: fields'
+  authors: 'Physics II: Electricity and Magnetism, Spring 2007, MIT OpenCourseWare'
+  url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/chapter1fields/
+  covers: Covers scalar and vector fields, and action at a distance.
+  checked: '2026-12-24'
 - title: Introduction to Electrodynamics
   authors: David Jeffrey Griffiths
   url: https://openlibrary.org/works/OL1999763W

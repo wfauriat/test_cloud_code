@@ -6,6 +6,11 @@ level: core
 part_of:
 - engineering-design
 references:
+- title: 'Session 2: requirements definition'
+  authors: Fundamentals of Systems Engineering, Fall 2015, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/resources/mit16_842f15_ses2_req/
+  covers: Covers what requirements specify, and the cost of poor ones.
+  checked: '2026-12-24'
 - title: Software Engineering
   authors: Ian Sommerville
   url: https://openlibrary.org/works/OL2960016W

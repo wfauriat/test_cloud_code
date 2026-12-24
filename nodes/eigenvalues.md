@@ -26,6 +26,11 @@ used_in:
 - to: quantum-state
   why: The possible results of a measurement are eigenvalues of an operator.
 references:
+- title: 'Session 2.8 summary: eigenvalues and eigenvectors'
+  authors: Linear Algebra, Fall 2011, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-8sum/
+  covers: Covers the definition, with projections and rotations as examples.
+  checked: '2026-12-24'
 - title: Introduction to Linear Algebra
   authors: Gilbert Strang
   url: https://openlibrary.org/works/OL3285486W

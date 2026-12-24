@@ -9,6 +9,11 @@ addresses:
 - to: tractability
   why: It lets a problem be split into parts that are solved separately and added back.
 references:
+- title: 'Session 3.6 summary: linear transformations and their matrices'
+  authors: Linear Algebra, Fall 2011, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6sum/
+  covers: Covers the two conditions that define linearity.
+  checked: '2026-12-24'
 - title: Linear Algebra Done Right
   authors: Sheldon Axler
   url: https://openlibrary.org/works/OL8059441W

@@ -18,6 +18,11 @@ related_to:
   label: does not settle
   why: A regression describes association; reading a coefficient as an effect needs causal assumptions.
 references:
+- title: Regression
+  authors: Statistics for Applications, Fall 2016, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-7-regression/
+  covers: Covers linear regression and model selection.
+  checked: '2026-12-24'
 - title: The Elements of Statistical Learning
   authors: Trevor Hastie, Robert Tibshirani and Jerome Friedman
   url: https://openlibrary.org/works/OL4147338W

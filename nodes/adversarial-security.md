@@ -20,6 +20,11 @@ related_to:
   label: calls for
   why: Designing against the worst case is natural when an opponent chooses the case.
 references:
+- title: 'Lecture 1: introduction, threat models'
+  authors: Computer Systems Security, Fall 2014, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_lec1/
+  covers: Covers adversaries, threat models and the weakest link.
+  checked: '2026-12-24'
 - title: Security Engineering
   authors: Ross J. Anderson
   url: https://openlibrary.org/works/OL8229364W

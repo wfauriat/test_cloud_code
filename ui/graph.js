@@ -72,6 +72,13 @@ window.GRAPH = {
    "summary": "Keep a system safe from someone who looks for its weakest point. Unlike accidents, attacks adapt to the defence, so average behaviour offers little comfort.",
    "references": [
     {
+     "title": "Lecture 1: introduction, threat models",
+     "authors": "Computer Systems Security, Fall 2014, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_lec1/",
+     "covers": "Covers adversaries, threat models and the weakest link.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Security Engineering",
      "authors": "Ross J. Anderson",
      "url": "https://openlibrary.org/works/OL8229364W",
@@ -124,6 +131,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A finite, unambiguous procedure that turns an input into an output step by step. The same function can be computed by many algorithms with very different costs.",
    "references": [
+    {
+     "title": "Lecture 1: introduction",
+     "authors": "Introduction to Algorithms, Spring 2020, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/",
+     "covers": "Covers problems, algorithms, correctness and efficiency.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Introduction to Algorithms",
      "authors": "Thomas H. Cormen, Charles E. Leiserson and Ronald L. Rivest",
@@ -235,6 +249,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Replace an intractable object with a simpler one while controlling the error. Limits, derivatives, numerical methods and large-sample statistics all follow this pattern.",
    "references": [
+    {
+     "title": "Chapter 3: interpolation",
+     "authors": "Introduction to Numerical Analysis, Spring 2012, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/mit18_330s12_chapter3/",
+     "covers": "Covers one main case, polynomial approximation, and its error.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Approximation Theory and Approximation Practice",
      "authors": "Lloyd N. Trefethen",
@@ -723,6 +744,13 @@ window.GRAPH = {
    "summary": "The relation in which one thing brings about or makes a difference to another. It is directional, unlike association, and there is no agreed definition.",
    "references": [
     {
+     "title": "The Metaphysics of Causation",
+     "authors": "J. Dmitri Gallow, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/causation-metaphysics/",
+     "covers": "Covers what causes relate, difference-making and the competing theories.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Causality",
      "authors": "Judea Pearl",
      "url": "https://openlibrary.org/works/OL4624596W",
@@ -741,6 +769,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Suitably standardised sums of many independent, identically distributed variables with finite variance become approximately normal, whatever the original distribution.",
    "references": [
+    {
+     "title": "Reading 6b: central limit theorem and the law of large numbers",
+     "authors": "Introduction to Probability and Statistics, Spring 2022, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class06-prep-b_pdf/",
+     "covers": "Covers the statement, standardisation and worked examples.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "An Introduction to Probability Theory and Its Applications",
      "authors": "William Feller",
@@ -1164,6 +1199,13 @@ window.GRAPH = {
    "summary": "Treat matter as if it filled space smoothly, ignoring its molecules. The model holds when the scales of interest are much larger than the distance between molecular collisions.",
    "references": [
     {
+     "title": "Lecture 1",
+     "authors": "Marine Hydrodynamics, Spring 2005, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/2-20-marine-hydrodynamics-13-021-spring-2005/resources/lecture1/",
+     "covers": "Covers the continuum hypothesis and the scales at which it holds.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "An Introduction to Fluid Dynamics",
      "authors": "G. K. Batchelor",
      "url": "https://openlibrary.org/works/OL1345783W",
@@ -1336,6 +1378,13 @@ window.GRAPH = {
    "summary": "A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others.",
    "references": [
     {
+     "title": "Lecture 2: data structures",
+     "authors": "Introduction to Algorithms, Spring 2020, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec2/",
+     "covers": "Covers interfaces, and which operations each structure makes fast.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Introduction to Algorithms",
      "authors": "Thomas H. Cormen, Charles E. Leiserson and Ronald L. Rivest",
      "url": "https://openlibrary.org/works/OL4781294W",
@@ -1471,6 +1520,13 @@ window.GRAPH = {
    "summary": "The best linear approximation to a function near a point. In one dimension this is the slope; in several it is a linear map, represented by the Jacobian.",
    "references": [
     {
+     "title": "Lecture 1: derivatives, slope, velocity and rate of change",
+     "authors": "Single Variable Calculus, Fall 2006, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec1/",
+     "covers": "Covers the derivative as a limit of slopes, in one dimension.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Principles of Mathematical Analysis",
      "authors": "Walter Rudin",
      "url": "https://openlibrary.org/works/OL1295436W",
@@ -1556,6 +1612,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "An equation relating an unknown function to its derivatives. Most physical laws take this form: they say how things change, and solving the equation tells what happens.",
    "references": [
+    {
+     "title": "Session 1 notes: basic examples",
+     "authors": "Differential Equations, Fall 2011, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/resources/mit18_03scf11_s1_1text/",
+     "covers": "Covers examples from physics, and general solutions.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Elementary Differential Equations",
      "authors": "William E. Boyce and Richard C. Diprima",
@@ -1724,6 +1787,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Directions that a linear map only stretches: $Av=\\lambda v$ with $v\\neq 0$. They reveal how the map acts when repeated or decomposed.",
    "references": [
+    {
+     "title": "Session 2.8 summary: eigenvalues and eigenvectors",
+     "authors": "Linear Algebra, Fall 2011, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-8sum/",
+     "covers": "Covers the definition, with projections and rotations as examples.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Introduction to Linear Algebra",
      "authors": "Gilbert Strang",
@@ -1898,6 +1968,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The average uncertainty of a random variable, $H(X)=-\\sum_x p(x)\\log_2 p(x)$, in bits. It is largest when all outcomes are equally likely and zero when the outcome is certain.",
    "references": [
+    {
+     "title": "Chapter 1: information measures, entropy and divergence",
+     "authors": "Information Theory, Spring 2016, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/resources/mit6_441s16_chapter_1/",
+     "covers": "Covers the definition, when it is zero and when it is largest.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "A Mathematical Theory of Communication",
      "authors": "C. E. Shannon, Bell System Technical Journal (1948)",
@@ -2114,8 +2191,15 @@ window.GRAPH = {
    "title": "Preventing Failure",
    "level": "core",
    "key_nodes": [],
-   "summary": "Keep a system from causing harm or ceasing to work, including through combinations of events that no one has seen together. Absence of past failures is limited evidence of safety.",
+   "summary": "Keep a system from causing harm or ceasing to work. The two differ: accidents can arise from interactions between parts even though none of them has failed. Absence of past failures is limited evidence of safety.",
    "references": [
+    {
+     "title": "Accident models, STAMP, systems theory",
+     "authors": "System Safety, Spring 2016, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/16-863j-system-safety-spring-2016/resources/mit16_863js16_lecnotes2/",
+     "covers": "Covers accidents from component failure and from component interaction.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "To Engineer Is Human",
      "authors": "Henry Petroski",
@@ -2172,6 +2256,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Use the observed result of an action to adjust the next one. It can correct for errors that were never predicted, but delayed or excessive correction can destabilise a system.",
    "references": [
+    {
+     "title": "Lecture 1",
+     "authors": "Feedback Control Systems, Fall 2010, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/resources/mit16_30f10_lec01/",
+     "covers": "Covers closed-loop and open-loop control, disturbances and delay.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Feedback Systems",
      "authors": "Karl Johan Astrom and Richard M. Murray",
@@ -2431,6 +2522,13 @@ window.GRAPH = {
    "summary": "Ensure that a model performs well on new cases, not only on the data used to fit it. Failure through fitting noise is called overfitting.",
    "references": [
     {
+     "title": "Class 2",
+     "authors": "Statistical Learning Theory and Applications, Spring 2006, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/resources/class02/",
+     "covers": "Covers empirical and expected error, and regularisation.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "The Elements of Statistical Learning",
      "authors": "Trevor Hastie, Robert Tibshirani and Jerome Friedman",
      "url": "https://openlibrary.org/works/OL4147338W",
@@ -2508,6 +2606,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set of nodes joined by edges, with or without direction. It describes anything made of things and relations between them: roads, networks, dependencies, or this knowledge graph.",
    "references": [
+    {
+     "title": "Chapter 5: graph theory",
+     "authors": "Mathematics for Computer Science, Fall 2010, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+     "covers": "Covers the definition of a graph, and directed edges.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Graph Theory",
      "authors": "Reinhard Diestel",
@@ -2792,8 +2897,15 @@ window.GRAPH = {
    "title": "Natural Numbers and Integers",
    "level": "core",
    "key_nodes": [],
-   "summary": "The counting numbers, together with zero and the negatives. The natural numbers can be described by a few axioms, yet no effective list of axioms settles every question about them.",
+   "summary": "The counting numbers, together with zero and the negatives. The natural numbers are usually described by Peano's axioms, yet no effective list of axioms settles every question about them.",
    "references": [
+    {
+     "title": "Gödel’s Incompleteness Theorems",
+     "authors": "Panu Raatikainen, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/goedel-incompleteness/",
+     "covers": "Covers Peano arithmetic and why no such system settles every question.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "An Introduction to the Theory of Numbers",
      "authors": "G. H. Hardy and Edward M. Wright",
@@ -2813,6 +2925,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The accumulated total of a quantity over a region, defined as a limit of finite sums. The Lebesgue version extends the idea to any measure, which unifies sums and integrals.",
    "references": [
+    {
+     "title": "Lecture 18: definite integrals",
+     "authors": "Single Variable Calculus, Fall 2006, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec18/",
+     "covers": "Covers the integral as a limit of Riemann sums, not the Lebesgue version.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Principles of Mathematical Analysis",
      "authors": "Walter Rudin",
@@ -3249,6 +3368,13 @@ window.GRAPH = {
    "summary": "The whole is the sum of its parts: the response to a combination is the combination of the responses. Assuming it makes problems decomposable, which is why it is so often the first model tried.",
    "references": [
     {
+     "title": "Session 3.6 summary: linear transformations and their matrices",
+     "authors": "Linear Algebra, Fall 2011, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6sum/",
+     "covers": "Covers the two conditions that define linearity.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Linear Algebra Done Right",
      "authors": "Sheldon Axler",
      "url": "https://openlibrary.org/works/OL8059441W",
@@ -3298,6 +3424,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A function giving the cost of each act, prediction or estimate when the truth turns out a certain way. It is utility with the sign reversed, and it makes explicit which errors matter most.",
    "references": [
+    {
+     "title": "Class 2",
+     "authors": "Statistical Learning Theory and Applications, Spring 2006, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/resources/class02/",
+     "covers": "Covers loss as the price of a wrong prediction, and common choices.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Statistical Decision Theory and Bayesian Analysis",
      "authors": "James O. Berger",
@@ -3385,6 +3518,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A sequence of decisions in which each act yields a reward and influences the next state. The future depends on the past only through the current state.",
    "references": [
+    {
+     "title": "Lecture 1: introduction to dynamic programming",
+     "authors": "Dynamic Programming and Stochastic Control, Fall 2015, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/resources/mit6_231f15_lec1/",
+     "covers": "Covers states, controls and costs, in place of rewards.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Markov Decision Processes",
      "authors": "Martin L. Puterman",
@@ -3489,6 +3629,13 @@ window.GRAPH = {
    "summary": "A rectangular array of numbers. Once bases are chosen it represents a linear map, and matrix multiplication corresponds to composing maps. It also serves as a plain table of data.",
    "references": [
     {
+     "title": "Session 3.6 summary: linear transformations and their matrices",
+     "authors": "Linear Algebra, Fall 2011, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6sum/",
+     "covers": "Covers how a choice of basis turns a linear map into a matrix.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Introduction to Linear Algebra",
      "authors": "Gilbert Strang",
      "url": "https://openlibrary.org/works/OL3285486W",
@@ -3529,6 +3676,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Four equations describing how electric and magnetic fields arise from charges and currents and from each other. They predict waves travelling at the speed of light, which revealed what light is.",
    "references": [
+    {
+     "title": "Chapter 13: Maxwell's equations and electromagnetic waves",
+     "authors": "Physics II: Electricity and Magnetism, Spring 2007, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/chapte13em_waves/",
+     "covers": "Covers the equations, and light as an electromagnetic wave.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Introduction to Electrodynamics",
      "authors": "David Jeffrey Griffiths",
@@ -4032,6 +4186,13 @@ window.GRAPH = {
    "summary": "Find the input that makes a function as small or as large as possible, possibly under constraints. Many statistical methods amount to choosing an objective and then optimizing it.",
    "references": [
     {
+     "title": "Lecture 1",
+     "authors": "Optimization Methods, Fall 2009, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/resources/mit15_093j_f09_lec01/",
+     "covers": "Covers objectives, constraints and formulation.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Convex Optimization",
      "authors": "Stephen Boyd and Lieven Vandenberghe",
      "url": "https://openlibrary.org/works/OL16921774W",
@@ -4212,6 +4373,13 @@ window.GRAPH = {
    "summary": "A quantity with a value at every point of space and time, such as temperature in a room or the magnetic field around a magnet. Fields replaced the idea of forces acting instantly at a distance.",
    "references": [
     {
+     "title": "Chapter 1: fields",
+     "authors": "Physics II: Electricity and Magnetism, Spring 2007, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/chapter1fields/",
+     "covers": "Covers scalar and vector fields, and action at a distance.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Introduction to Electrodynamics",
      "authors": "David Jeffrey Griffiths",
      "url": "https://openlibrary.org/works/OL1999763W",
@@ -4340,6 +4508,13 @@ window.GRAPH = {
    "summary": "Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail.",
    "references": [
     {
+     "title": "Chapter 4: number theory",
+     "authors": "Mathematics for Computer Science, Fall 2010, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap04/",
+     "covers": "Covers the distribution of primes, open problems and RSA.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "An Introduction to the Theory of Numbers",
      "authors": "G. H. Hardy and Edward M. Wright",
      "url": "https://openlibrary.org/works/OL14856220W",
@@ -4453,6 +4628,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A notation in which computations can be written precisely enough for a machine and readably enough for people. Its concepts shape which solutions come easily to mind.",
    "references": [
+    {
+     "title": "Lecture 1: welcome",
+     "authors": "Introduction to Computer Science and Programming in Python, Fall 2016, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec1/",
+     "covers": "Covers primitives, syntax and semantics.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Structure and Interpretation of Computer Programs",
      "authors": "Harold Abelson, Gerald Jay Sussman and Julie Sussman",
@@ -4594,6 +4776,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A function assigning a number to each outcome of a random experiment. Its distribution records how probability is spread over its values.",
    "references": [
+    {
+     "title": "Chapter 17: random variables and distributions",
+     "authors": "Mathematics for Computer Science, Fall 2010, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap17/",
+     "covers": "Covers the definition of a random variable as a function on outcomes.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Probability and Random Processes",
      "authors": "Geoffrey R. Grimmett and David R. Stirzaker",
@@ -4777,6 +4966,13 @@ window.GRAPH = {
    "summary": "Describe or predict how a response varies with other variables. It can serve prediction or explanation, and the two goals can call for different models.",
    "references": [
     {
+     "title": "Regression",
+     "authors": "Statistics for Applications, Fall 2016, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-7-regression/",
+     "covers": "Covers linear regression and model selection.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "The Elements of Statistical Learning",
      "authors": "Trevor Hastie, Robert Tibshirani and Jerome Friedman",
      "url": "https://openlibrary.org/works/OL4147338W",
@@ -4828,6 +5024,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Store data as tables, that is, as mathematical relations, and state what is wanted, not how to find it. The system then chooses an efficient way to compute the answer.",
    "references": [
+    {
+     "title": "Lecture 1",
+     "authors": "Database Systems, Fall 2010, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec01/",
+     "covers": "Covers declarative querying and data independence.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "A Relational Model of Data for Large Shared Data Banks",
      "authors": "E. F. Codd, Communications of the ACM (1970)",
@@ -4901,6 +5104,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Statements of what a system must do and the limits it must respect. A good requirement can be checked. Many project failures begin with requirements that were wrong or missing.",
    "references": [
+    {
+     "title": "Session 2: requirements definition",
+     "authors": "Fundamentals of Systems Engineering, Fall 2015, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/resources/mit16_842f15_ses2_req/",
+     "covers": "Covers what requirements specify, and the cost of poor ones.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Software Engineering",
      "authors": "Ian Sommerville",
@@ -5417,6 +5627,13 @@ window.GRAPH = {
    "summary": "A family of probability distributions proposed as candidates for the process that generated the data, often indexed by parameters. Conclusions are conditional on the family being adequate.",
    "references": [
     {
+     "title": "Parametric inference",
+     "authors": "Statistics for Applications, Fall 2016, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-2-parametric-inference/",
+     "covers": "Covers the formal definition and what it means to be well specified.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "Statistical Inference",
      "authors": "George Casella and Roger L. Berger",
      "url": "https://openlibrary.org/works/OL4791041W",
@@ -5609,6 +5826,13 @@ window.GRAPH = {
    "summary": "What a thermometer measures: bodies in contact end up sharing the same value, as heat flows from the hotter to the colder. In a gas it reflects the average kinetic energy of the molecules.",
    "references": [
     {
+     "title": "Lecture 1",
+     "authors": "Thermodynamics and Kinetics, Spring 2008, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/resources/5_60_lecture1/",
+     "covers": "Covers thermal equilibrium and the zeroth law, not the kinetic interpretation.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "An Introduction to Thermal Physics",
      "authors": "Daniel V. Schroeder",
      "url": "https://openlibrary.org/works/OL8020011W",
@@ -5729,6 +5953,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Gains in one respect are paid for in another, so the aim is a good balance, not a maximum of everything. Making the exchange explicit is often the most useful part of an analysis.",
    "references": [
+    {
+     "title": "Session 5: concept selection and tradespace exploration",
+     "authors": "Fundamentals of Systems Engineering, Fall 2015, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/resources/mit16_842f15_ses_5_design/",
+     "covers": "Covers comparing designs, and options that cannot improve in one respect without losing in another.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Decisions with Multiple Objectives",
      "authors": "Ralph L. Keeney",
@@ -6013,6 +6244,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set whose elements can be added and scaled under consistent rules. Arrows, lists of numbers, polynomials and functions all qualify, so one theory covers them all.",
    "references": [
+    {
+     "title": "Session 1.5 summary: spaces",
+     "authors": "Linear Algebra, Fall 2011, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-5sum/",
+     "covers": "Covers closure under addition and scaling, and subspaces.",
+     "checked": "2026-12-24"
+    },
     {
      "title": "Linear Algebra Done Right",
      "authors": "Sheldon Axler",

@@ -12,6 +12,11 @@ used_in:
 - to: local-to-global
   why: The local picture is commonly a linear or polynomial approximation.
 references:
+- title: 'Chapter 3: interpolation'
+  authors: Introduction to Numerical Analysis, Spring 2012, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/mit18_330s12_chapter3/
+  covers: Covers one main case, polynomial approximation, and its error.
+  checked: '2026-12-24'
 - title: Approximation Theory and Approximation Practice
   authors: Lloyd N. Trefethen
   url: https://openlibrary.org/works/OL20285964W

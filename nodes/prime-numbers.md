@@ -13,6 +13,11 @@ used_in:
 - to: one-way-function
   why: Multiplying two large primes is easy, while no efficient classical method is known for recovering them from the product.
 references:
+- title: 'Chapter 4: number theory'
+  authors: Mathematics for Computer Science, Fall 2010, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap04/
+  covers: Covers the distribution of primes, open problems and RSA.
+  checked: '2026-12-24'
 - title: An Introduction to the Theory of Numbers
   authors: G. H. Hardy and Edward M. Wright
   url: https://openlibrary.org/works/OL14856220W

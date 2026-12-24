@@ -300,6 +300,7 @@ Designing procedures that solve problems correctly and efficiently, and organisi
 **Start with:** [Algorithm](nodes/algorithm.md) → [Computational Complexity](nodes/computational-complexity.md) → [Recursion](nodes/recursion.md) → [Divide and Conquer](nodes/divide-and-conquer.md) → [Data Structure](nodes/data-structure.md) → [Hash Table](nodes/hash-table.md) → [Graph](nodes/graph.md) → [Graph Search and Shortest Paths](nodes/graph-search.md) → [Dynamic Programming](nodes/dynamic-programming.md) → [Heuristics and Approximation Algorithms](nodes/heuristic.md) → [Randomised Algorithm](nodes/randomized-algorithm.md)
 
 - **[Data Structure](nodes/data-structure.md)** (concept, core)
+  - Reference: [Lecture 2: data structures](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec2/), Introduction to Algorithms, Spring 2020, MIT OpenCourseWare. Covers interfaces, and which operations each structure makes fast. (checked 2026-12-24)
   - Reference: [Introduction to Algorithms](https://openlibrary.org/works/OL4781294W), Thomas H. Cormen, Charles E. Leiserson and Ronald L. Rivest. A standard book on the subject. (exists, contents not compared)
   - `requires` [Algorithm](nodes/algorithm.md): It is judged by the algorithms that operate on it.
   - `embodies` [Trade-off](nodes/trade-off.md): Speed in one operation is paid for in another, or in memory.
@@ -485,6 +486,7 @@ Storing, querying and giving structure to data, so that it stays consistent and 
   - `requires` [Knowledge Representation](nodes/knowledge-representation.md): It is one way to represent knowledge.
   - `addresses` [Knowledge Representation](nodes/knowledge-representation.md): It expresses knowledge as a network of typed relations.
 - **[Relational Model](nodes/relational-model.md)** (concept, core)
+  - Reference: [Lecture 1](https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec01/), Database Systems, Fall 2010, MIT OpenCourseWare. Covers declarative querying and data independence. (checked 2026-12-24)
   - Reference: [A Relational Model of Data for Large Shared Data Banks](https://doi.org/10.1145/362384.362685), E. F. Codd, Communications of the ACM (1970). The original paper. (exists, contents not compared)
   - `requires` [Set](nodes/set.md): A relation is a set of rows.
   - `requires` [Relation](nodes/relation.md): A table is a relation in the mathematical sense.
@@ -514,6 +516,7 @@ The mathematical study of storing and transmitting information. Founded by Shann
   - `analogous_to` [Entropy](nodes/entropy.md): Entropy describes a source on average; this describes a single object.
   - `related_to` (uncomputable for similar reasons) [Undecidability of the Halting Problem](nodes/undecidability.md): A method to compute it would lead to a contradiction much like the halting problem's.
 - **[Entropy](nodes/entropy.md)** (concept, core)
+  - Reference: [Chapter 1: information measures, entropy and divergence](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/resources/mit6_441s16_chapter_1/), Information Theory, Spring 2016, MIT OpenCourseWare. Covers the definition, when it is zero and when it is largest. (checked 2026-12-24)
   - Reference: [A Mathematical Theory of Communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), C. E. Shannon, Bell System Technical Journal (1948). The original paper. (exists, contents not compared)
   - Reference: [Elements of Information Theory](https://openlibrary.org/works/OL21500808W), Thomas M. Cover and Joy A. Thomas. A standard book on the subject. (exists, contents not compared)
   - `requires` [Random Variable](nodes/random-variable.md): It is a property of a random variable's distribution.
@@ -542,6 +545,7 @@ Making systems behave properly even when someone is actively trying to make them
 **Start with:** [Security against Adversaries](nodes/adversarial-security.md) → [One-Way Function](nodes/one-way-function.md) → [Public-Key Cryptography](nodes/public-key-cryptography.md)
 
 - **[Security against Adversaries](nodes/adversarial-security.md)** (problem, core)
+  - Reference: [Lecture 1: introduction, threat models](https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/mit6_858f14_lec1/), Computer Systems Security, Fall 2014, MIT OpenCourseWare. Covers adversaries, threat models and the weakest link. (checked 2026-12-24)
   - Reference: [Security Engineering](https://openlibrary.org/works/OL8229364W), Ross J. Anderson. A standard book on the subject. (exists, contents not compared)
   - `requires` [Requirements and Constraints](nodes/requirement.md): Security is stated as properties that must hold.
   - `specializes` [Strategic Interaction](nodes/strategic-interaction.md): Attacker and defender each respond to what the other may do.
@@ -594,6 +598,7 @@ Expressing computations in languages people can work with, and building large pr
   - `requires` [Requirements and Constraints](nodes/requirement.md): Correctness is relative to a specification.
   - `specializes` [How to Manage Complexity?](nodes/managing-complexity.md): Errors come mostly from interactions no one had in mind.
 - **[Programming Language](nodes/programming-language.md)** (concept, core)
+  - Reference: [Lecture 1: welcome](https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec1/), Introduction to Computer Science and Programming in Python, Fall 2016, MIT OpenCourseWare. Covers primitives, syntax and semantics. (checked 2026-12-24)
   - Reference: [Structure and Interpretation of Computer Programs](https://openlibrary.org/works/OL3267304W), Harold Abelson, Gerald Jay Sussman and Julie Sussman. A standard book on the subject. (exists, contents not compared)
   - `requires` [Algorithm](nodes/algorithm.md): Programs express algorithms.
   - `embodies` [Abstraction](nodes/abstraction.md): It hides the machine's instructions behind more convenient notions.
@@ -633,6 +638,7 @@ The mathematical study of what computers can and cannot do, and with what resour
 **Start with:** [Algorithm](nodes/algorithm.md) → [Turing Machine](nodes/turing-machine.md) → [Church–Turing Thesis](nodes/church-turing-thesis.md) → [Undecidability of the Halting Problem](nodes/undecidability.md) → [Finite Automaton](nodes/finite-automaton.md) → [Computational Complexity](nodes/computational-complexity.md) → [NP-Completeness](nodes/np-completeness.md) → [P versus NP](nodes/p-versus-np.md)
 
 - **[Algorithm](nodes/algorithm.md)** (concept, core)
+  - Reference: [Lecture 1: introduction](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/), Introduction to Algorithms, Spring 2020, MIT OpenCourseWare. Covers problems, algorithms, correctness and efficiency. (checked 2026-12-24)
   - Reference: [Introduction to Algorithms](https://openlibrary.org/works/OL4781294W), Thomas H. Cormen, Charles E. Leiserson and Ronald L. Rivest. A standard book on the subject. (exists, contents not compared)
   - `requires` (helpful) [Function](nodes/function.md): What an algorithm computes can be described as a function.
   - `addresses` [What Can Be Computed?](nodes/what-can-be-computed.md): It is the notion that makes "mechanical solution" concrete.
@@ -797,6 +803,7 @@ Choices made over time, where each one changes the situation and the information
   - `specializes` [Acting Before We Know Enough](nodes/acting-before-knowing.md): Acting is itself the way to find out.
   - `embodies` [Trade-off](nodes/trade-off.md): Immediate gain is exchanged for information.
 - **[Markov Decision Process](nodes/markov-decision-process.md)** (concept, core)
+  - Reference: [Lecture 1: introduction to dynamic programming](https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/resources/mit6_231f15_lec1/), Dynamic Programming and Stochastic Control, Fall 2015, MIT OpenCourseWare. Covers states, controls and costs, in place of rewards. (checked 2026-12-24)
   - Reference: [Markov Decision Processes](https://openlibrary.org/works/OL3904991W), Martin L. Puterman. A standard book on the subject. (exists, contents not compared)
   - `requires` [Decision Problem](nodes/decision-problem.md): It chains decision problems over time.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Transitions are probabilities conditional on state and act.
@@ -811,6 +818,7 @@ Statistics treated as choosing an action from data, with the cost of errors made
 **Start with:** [Loss Function](nodes/loss-function.md) → [Bayes Decision Rule](nodes/bayes-decision-rule.md) → [Minimax Rule](nodes/minimax.md) → [Value of Information](nodes/value-of-information.md)
 
 - **[Loss Function](nodes/loss-function.md)** (concept, core)
+  - Reference: [Class 2](https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/resources/class02/), Statistical Learning Theory and Applications, Spring 2006, MIT OpenCourseWare. Covers loss as the price of a wrong prediction, and common choices. (checked 2026-12-24)
   - Reference: [Statistical Decision Theory and Bayesian Analysis](https://openlibrary.org/works/OL4039298W), James O. Berger. A standard book on the subject. (exists, contents not compared)
   - `requires` [Decision Problem](nodes/decision-problem.md): It assigns a cost to each combination of act and state.
   - `used_in` [Regression](nodes/regression.md): The choice of loss decides the target: squared loss leads to the conditional mean, absolute loss to the conditional median.
@@ -845,6 +853,7 @@ Making systems behave as desired despite disturbances and imperfect knowledge, m
 **Start with:** [Dynamical System](nodes/dynamical-system.md) → [Feedback](nodes/feedback.md) → [Control Problem](nodes/control-problem.md) → [Stability](nodes/stability.md) → [PID Control](nodes/pid-control.md) → [Kalman Filter](nodes/kalman-filter.md) → [Optimal Control](nodes/optimal-control.md)
 
 - **[Feedback](nodes/feedback.md)** (idea, core)
+  - Reference: [Lecture 1](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/resources/mit16_30f10_lec01/), Feedback Control Systems, Fall 2010, MIT OpenCourseWare. Covers closed-loop and open-loop control, disturbances and delay. (checked 2026-12-24)
   - Reference: [Feedback Systems](https://openlibrary.org/works/OL21524220W), Karl Johan Astrom and Richard M. Murray. A standard book on the subject. (exists, contents not compared)
   - `addresses` [Acting Before We Know Enough](nodes/acting-before-knowing.md): It replaces the need to predict everything with the ability to correct.
 - **[Dynamical System](nodes/dynamical-system.md)** (concept, core)
@@ -893,11 +902,13 @@ Turning a need into a specified artefact. It moves back and forth between propos
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): Each part can be understood without understanding the others in full.
   - `analogous_to` [Linearity](nodes/linearity.md): Both let a whole be handled through its parts; linearity does so exactly, modularity by design.
 - **[Requirements and Constraints](nodes/requirement.md)** (concept, core)
+  - Reference: [Session 2: requirements definition](https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/resources/mit16_842f15_ses2_req/), Fundamentals of Systems Engineering, Fall 2015, MIT OpenCourseWare. Covers what requirements specify, and the cost of poor ones. (checked 2026-12-24)
   - Reference: [Software Engineering](https://openlibrary.org/works/OL2960016W), Ian Sommerville. A standard book on the subject. (exists, contents not compared)
 - **[Robustness](nodes/robustness.md)** (idea, standard)
   - `addresses` [Acting Before We Know Enough](nodes/acting-before-knowing.md): It accepts some loss of performance in exchange for less dependence on being right.
   - `related_to` (usually involves) [Trade-off](nodes/trade-off.md): Robustness is often bought with nominal performance or cost.
 - **[Trade-off](nodes/trade-off.md)** (idea, core)
+  - Reference: [Session 5: concept selection and tradespace exploration](https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/resources/mit16_842f15_ses_5_design/), Fundamentals of Systems Engineering, Fall 2015, MIT OpenCourseWare. Covers comparing designs, and options that cannot improve in one respect without losing in another. (checked 2026-12-24)
   - Reference: [Decisions with Multiple Objectives](https://openlibrary.org/works/OL4107460W), Ralph L. Keeney. A standard book on the subject. (exists, contents not compared)
   - `addresses` [What to Do When Aims Conflict?](nodes/competing-aims.md): It reframes conflict as a question of how much of one thing to give up for another.
 - **[Design under Constraints](nodes/design-problem.md)** (problem, core)
@@ -997,6 +1008,7 @@ Understanding how systems fail, how likely this is, and how to prevent or surviv
 **Start with:** [Preventing Failure](nodes/failure-prevention.md) → [Reliability](nodes/reliability.md) → [Risk](nodes/risk.md) → [Safety Factor](nodes/safety-factor.md) → [Redundancy](nodes/redundancy.md) → [Fault Tree Analysis](nodes/fault-tree-analysis.md) → [Root Cause Analysis](nodes/root-cause-analysis.md)
 
 - **[Preventing Failure](nodes/failure-prevention.md)** (problem, core)
+  - Reference: [Accident models, STAMP, systems theory](https://ocw.mit.edu/courses/16-863j-system-safety-spring-2016/resources/mit16_863js16_lecnotes2/), System Safety, Spring 2016, MIT OpenCourseWare. Covers accidents from component failure and from component interaction. (checked 2026-12-24)
   - Reference: [To Engineer Is Human](https://openlibrary.org/works/OL112186W), Henry Petroski. A standard book on the subject. (exists, contents not compared)
   - `requires` [Requirements and Constraints](nodes/requirement.md): Failure means no longer meeting a requirement.
   - `specializes` [Acting Before We Know Enough](nodes/acting-before-knowing.md): Protection must be chosen before the failures it guards against have been observed.
@@ -1166,6 +1178,7 @@ The study of limits and of what is built from them: continuity, derivatives, int
 **Start with:** [Real Numbers](nodes/real-numbers.md) → [Limit](nodes/limit.md) → [Continuity](nodes/continuity.md) → [Derivative](nodes/derivative.md) → [Integral](nodes/integral.md) → [Fundamental Theorem of Calculus](nodes/fundamental-theorem-of-calculus.md) → [Taylor Expansion](nodes/taylor-expansion.md) → [Differential Equation](nodes/differential-equation.md) → [Fourier Analysis](nodes/fourier-analysis.md) → [Convexity](nodes/convexity.md) → [Measure](nodes/measure.md) → [Optimization](nodes/optimization.md) → [Gradient Descent](nodes/gradient-descent.md)
 
 - **[Approximation](nodes/approximation.md)** (idea, core)
+  - Reference: [Chapter 3: interpolation](https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/mit18_330s12_chapter3/), Introduction to Numerical Analysis, Spring 2012, MIT OpenCourseWare. Covers one main case, polynomial approximation, and its error. (checked 2026-12-24)
   - Reference: [Approximation Theory and Approximation Practice](https://openlibrary.org/works/OL20285964W), Lloyd N. Trefethen. A standard book on the subject. (exists, contents not compared)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It trades exactness for a simpler object with controlled error.
   - `used_in` [From Local to Global](nodes/local-to-global.md): The local picture is commonly a linear or polynomial approximation.
@@ -1190,6 +1203,7 @@ The study of limits and of what is built from them: continuity, derivatives, int
   - `requires` [Function](nodes/function.md): Limits are taken of functions and sequences.
   - `embodies` [Approximation](nodes/approximation.md): Its definition states that the error can be made arbitrarily small.
 - **[Optimization](nodes/optimization.md)** (problem, core)
+  - Reference: [Lecture 1](https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/resources/mit15_093j_f09_lec01/), Optimization Methods, Fall 2009, MIT OpenCourseWare. Covers objectives, constraints and formulation. (checked 2026-12-24)
   - Reference: [Convex Optimization](https://openlibrary.org/works/OL16921774W), Stephen Boyd and Lieven Vandenberghe. A standard book on the subject. (exists, contents not compared)
   - `requires` [Function](nodes/function.md): The objective being optimized is a function.
   - `analogous_to` [Principle of Least Action](nodes/least-action.md): Both single out one possibility by comparing the value of a quantity over all of them, although nature is not thereby choosing.
@@ -1199,6 +1213,7 @@ The study of limits and of what is built from them: continuity, derivatives, int
   - `requires` [Limit](nodes/limit.md): The value at a point equals the limit there.
   - `analogous_to` [Stability](nodes/stability.md): Both ask whether small causes have small effects; stability asks it over long times.
 - **[Derivative](nodes/derivative.md)** (concept, core)
+  - Reference: [Lecture 1: derivatives, slope, velocity and rate of change](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec1/), Single Variable Calculus, Fall 2006, MIT OpenCourseWare. Covers the derivative as a limit of slopes, in one dimension. (checked 2026-12-24)
   - Reference: [Principles of Mathematical Analysis](https://openlibrary.org/works/OL1295436W), Walter Rudin. A standard book on the subject. (exists, contents not compared)
   - `requires` [Limit](nodes/limit.md): It is defined as a limit of difference quotients.
   - `requires` (helpful) [Linear Map](nodes/linear-map.md): In several variables the derivative is a linear map.
@@ -1206,12 +1221,14 @@ The study of limits and of what is built from them: continuity, derivatives, int
   - `embodies` [Approximation](nodes/approximation.md): It is an approximation whose error vanishes faster than the step.
   - `embodies` [From Local to Global](nodes/local-to-global.md): It captures the behaviour of a function near one point.
 - **[Integral](nodes/integral.md)** (concept, core)
+  - Reference: [Lecture 18: definite integrals](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec18/), Single Variable Calculus, Fall 2006, MIT OpenCourseWare. Covers the integral as a limit of Riemann sums, not the Lebesgue version. (checked 2026-12-24)
   - Reference: [Principles of Mathematical Analysis](https://openlibrary.org/works/OL1295436W), Walter Rudin. A standard book on the subject. (exists, contents not compared)
   - `requires` [Limit](nodes/limit.md): It is a limit of sums over ever finer pieces.
 - **[Measure](nodes/measure.md)** (concept, detail)
   - `requires` [Set](nodes/set.md): A measure assigns numbers to a family of sets.
   - `requires` [Limit](nodes/limit.md): Countable additivity involves infinite sums.
 - **[Differential Equation](nodes/differential-equation.md)** (concept, core)
+  - Reference: [Session 1 notes: basic examples](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/resources/mit18_03scf11_s1_1text/), Differential Equations, Fall 2011, MIT OpenCourseWare. Covers examples from physics, and general solutions. (checked 2026-12-24)
   - Reference: [Elementary Differential Equations](https://openlibrary.org/works/OL3270759W), William E. Boyce and Richard C. Diprima. A standard book on the subject. (exists, contents not compared)
   - `requires` [Derivative](nodes/derivative.md): The equation involves derivatives of the unknown function.
   - `requires` (helpful) [Integral](nodes/integral.md): Solving simple cases amounts to integration.
@@ -1261,6 +1278,7 @@ The mathematics of separate, countable things: arrangements, networks, orders an
   - `used_in` [Probability Space](nodes/probability-space.md): With equally likely outcomes, a probability is a ratio of two counts.
   - `used_in` [Computational Complexity](nodes/computational-complexity.md): The number of candidate solutions often grows exponentially with the size of the problem.
 - **[Graph](nodes/graph.md)** (concept, core)
+  - Reference: [Chapter 5: graph theory](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/), Mathematics for Computer Science, Fall 2010, MIT OpenCourseWare. Covers the definition of a graph, and directed edges. (checked 2026-12-24)
   - Reference: [Graph Theory](https://openlibrary.org/works/OL20667591W), Reinhard Diestel. A standard book on the subject. (exists, contents not compared)
   - `requires` [Set](nodes/set.md): It is a set of nodes and a set of pairs of nodes.
   - `embodies` [Abstraction](nodes/abstraction.md): It keeps only which things are connected.
@@ -1317,9 +1335,11 @@ The study of vector spaces and the linear maps between them. Its problems are un
 **Start with:** [Vector Space](nodes/vector-space.md) → [Basis and Dimension](nodes/basis.md) → [Linear Map](nodes/linear-map.md) → [Matrix](nodes/matrix.md) → [Systems of Linear Equations](nodes/linear-system.md) → [Determinant](nodes/determinant.md) → [Inner Product](nodes/inner-product.md) → [Eigenvalues and Eigenvectors](nodes/eigenvalues.md) → [Spectral Theorem](nodes/spectral-theorem.md) → [Singular Value Decomposition](nodes/svd.md)
 
 - **[Linearity](nodes/linearity.md)** (idea, core)
+  - Reference: [Session 3.6 summary: linear transformations and their matrices](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6sum/), Linear Algebra, Fall 2011, MIT OpenCourseWare. Covers the two conditions that define linearity. (checked 2026-12-24)
   - Reference: [Linear Algebra Done Right](https://openlibrary.org/works/OL8059441W), Sheldon Axler. A standard book on the subject. (exists, contents not compared)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It lets a problem be split into parts that are solved separately and added back.
 - **[Vector Space](nodes/vector-space.md)** (concept, core)
+  - Reference: [Session 1.5 summary: spaces](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-5sum/), Linear Algebra, Fall 2011, MIT OpenCourseWare. Covers closure under addition and scaling, and subspaces. (checked 2026-12-24)
   - Reference: [Linear Algebra Done Right](https://openlibrary.org/works/OL8059441W), Sheldon Axler. A standard book on the subject. (exists, contents not compared)
   - `requires` [Set](nodes/set.md): A vector space is a set equipped with two operations.
   - `requires` [Function](nodes/function.md): Its operations, addition and scaling, are functions.
@@ -1339,6 +1359,7 @@ The study of vector spaces and the linear maps between them. Its problems are un
   - `specializes` [Structure-Preserving Map](nodes/homomorphism.md): Linear maps are the structure-preserving maps of vector spaces.
   - `embodies` [Linearity](nodes/linearity.md): Its defining equation is linearity itself.
 - **[Eigenvalues and Eigenvectors](nodes/eigenvalues.md)** (concept, core)
+  - Reference: [Session 2.8 summary: eigenvalues and eigenvectors](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-8sum/), Linear Algebra, Fall 2011, MIT OpenCourseWare. Covers the definition, with projections and rotations as examples. (checked 2026-12-24)
   - Reference: [Introduction to Linear Algebra](https://openlibrary.org/works/OL3285486W), Gilbert Strang. A standard book on the subject. (exists, contents not compared)
   - `requires` [Linear Map](nodes/linear-map.md): Eigenvectors are defined by how a linear map acts on them.
   - `requires` (helpful) [Matrix](nodes/matrix.md): They are usually computed from a matrix representation.
@@ -1348,6 +1369,7 @@ The study of vector spaces and the linear maps between them. Its problems are un
   - `used_in` [Markov Chain](nodes/markov-chain.md): The long-run distribution is an eigenvector of the transition matrix with eigenvalue 1.
   - `used_in` [Quantum State](nodes/quantum-state.md): The possible results of a measurement are eigenvalues of an operator.
 - **[Matrix](nodes/matrix.md)** (concept, core)
+  - Reference: [Session 3.6 summary: linear transformations and their matrices](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6sum/), Linear Algebra, Fall 2011, MIT OpenCourseWare. Covers how a choice of basis turns a linear map into a matrix. (checked 2026-12-24)
   - Reference: [Introduction to Linear Algebra](https://openlibrary.org/works/OL3285486W), Gilbert Strang. A standard book on the subject. (exists, contents not compared)
   - `requires` [Linear Map](nodes/linear-map.md): The rules of matrix multiplication make sense as composition of linear maps.
   - `used_in` [Graph](nodes/graph.md): A graph can be stored as an adjacency matrix, whose eigenvalues reveal aspects of its structure.
@@ -1443,6 +1465,7 @@ The study of whole numbers, above all of primes and divisibility. Its questions 
 **Start with:** [Natural Numbers and Integers](nodes/integers.md) → [Prime Numbers](nodes/prime-numbers.md) → [Fundamental Theorem of Arithmetic](nodes/fundamental-theorem-of-arithmetic.md) → [Modular Arithmetic](nodes/modular-arithmetic.md)
 
 - **[Natural Numbers and Integers](nodes/integers.md)** (concept, core)
+  - Reference: [Gödel’s Incompleteness Theorems](https://plato.stanford.edu/entries/goedel-incompleteness/), Panu Raatikainen, Stanford Encyclopedia of Philosophy. Covers Peano arithmetic and why no such system settles every question. (checked 2026-12-24)
   - Reference: [An Introduction to the Theory of Numbers](https://openlibrary.org/works/OL14856220W), G. H. Hardy and Edward M. Wright. A standard book on the subject. (exists, contents not compared)
   - `requires` (helpful) [Set](nodes/set.md): They can be built from sets, though they are learned long before.
   - `related_to` (central example for) [What Are Mathematical Objects?](nodes/mathematical-existence.md): Whether numbers exist independently of us is asked first of all about these.
@@ -1451,6 +1474,7 @@ The study of whole numbers, above all of primes and divisibility. Its questions 
   - `requires` (helpful) [Relation](nodes/relation.md): Having the same remainder is an equivalence relation.
   - `specializes` [Rings and Fields](nodes/rings-and-fields.md): Remainders modulo a number form a ring, and a field when that number is prime.
 - **[Prime Numbers](nodes/prime-numbers.md)** (concept, core)
+  - Reference: [Chapter 4: number theory](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap04/), Mathematics for Computer Science, Fall 2010, MIT OpenCourseWare. Covers the distribution of primes, open problems and RSA. (checked 2026-12-24)
   - Reference: [An Introduction to the Theory of Numbers](https://openlibrary.org/works/OL14856220W), G. H. Hardy and Edward M. Wright. A standard book on the subject. (exists, contents not compared)
   - `requires` [Natural Numbers and Integers](nodes/integers.md): They are defined by divisibility among the integers.
   - `used_in` [One-Way Function](nodes/one-way-function.md): Multiplying two large primes is easy, while no efficient classical method is known for recovering them from the product.
@@ -1479,6 +1503,7 @@ The mathematics of uncertainty. It reasons forward, from a known random mechanis
   - Reference: [An Introduction to Probability Theory and Its Applications](https://openlibrary.org/works/OL146759W), William Feller. A standard book on the subject. (exists, contents not compared)
   - `requires` [Probability Space](nodes/probability-space.md): It is a ratio of probabilities of events.
 - **[Random Variable](nodes/random-variable.md)** (concept, core)
+  - Reference: [Chapter 17: random variables and distributions](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap17/), Mathematics for Computer Science, Fall 2010, MIT OpenCourseWare. Covers the definition of a random variable as a function on outcomes. (checked 2026-12-24)
   - Reference: [Probability and Random Processes](https://openlibrary.org/works/OL4105562W), Geoffrey R. Grimmett and David R. Stirzaker. A standard book on the subject. (exists, contents not compared)
   - `requires` [Probability Space](nodes/probability-space.md): It is defined on the outcomes of a probability space.
   - `specializes` [Function](nodes/function.md): Formally it is a measurable function on outcomes.
@@ -1517,6 +1542,7 @@ The mathematics of uncertainty. It reasons forward, from a known random mechanis
   - `requires` [Random Variable](nodes/random-variable.md): It is the distribution of a random variable.
   - `requires` [Variance and Covariance](nodes/covariance.md): Its parameters are a mean and a variance or covariance matrix.
 - **[Central Limit Theorem](nodes/central-limit-theorem.md)** (result, core)
+  - Reference: [Reading 6b: central limit theorem and the law of large numbers](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class06-prep-b_pdf/), Introduction to Probability and Statistics, Spring 2022, MIT OpenCourseWare. Covers the statement, standardisation and worked examples. (checked 2026-12-24)
   - Reference: [An Introduction to Probability Theory and Its Applications](https://openlibrary.org/works/OL146759W), William Feller. A standard book on the subject. (exists, contents not compared)
   - `requires` [Normal Distribution](nodes/normal-distribution.md): The normal distribution is the limit.
   - `requires` [Variance and Covariance](nodes/covariance.md): The theorem needs finite variance, which sets the scale.
@@ -1971,6 +1997,7 @@ Matter treated as smooth and continuous: how fluids flow, solids deform and heat
 **Start with:** [Continuum Model](nodes/continuum.md) → [Diffusion and Heat Conduction](nodes/diffusion.md) → [Elasticity](nodes/elasticity.md) → [Navier–Stokes Equations](nodes/navier-stokes.md) → [Turbulence](nodes/turbulence.md) → [Reynolds Number](nodes/reynolds-number.md) → [Computational Fluid Dynamics](nodes/computational-fluid-dynamics.md)
 
 - **[Continuum Model](nodes/continuum.md)** (concept, core)
+  - Reference: [Lecture 1](https://ocw.mit.edu/courses/2-20-marine-hydrodynamics-13-021-spring-2005/resources/lecture1/), Marine Hydrodynamics, Spring 2005, MIT OpenCourseWare. Covers the continuum hypothesis and the scales at which it holds. (checked 2026-12-24)
   - Reference: [An Introduction to Fluid Dynamics](https://openlibrary.org/works/OL1345783W), G. K. Batchelor. A standard book on the subject. (exists, contents not compared)
   - `requires` [Field (Physical)](nodes/physical-field.md): Density, velocity and stress become fields.
   - `embodies` [Approximation](nodes/approximation.md): A discrete reality is described as continuous.
@@ -2018,10 +2045,12 @@ Electricity, magnetism and light, described by fields that fill space and carry 
 **Start with:** [Field (Physical)](nodes/physical-field.md) → [Wave](nodes/wave.md) → [Superposition and Interference](nodes/interference.md) → [Maxwell's Equations](nodes/maxwells-equations.md)
 
 - **[Field (Physical)](nodes/physical-field.md)** (concept, core)
+  - Reference: [Chapter 1: fields](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/chapter1fields/), Physics II: Electricity and Magnetism, Spring 2007, MIT OpenCourseWare. Covers scalar and vector fields, and action at a distance. (checked 2026-12-24)
   - Reference: [Introduction to Electrodynamics](https://openlibrary.org/works/OL1999763W), David Jeffrey Griffiths. A standard book on the subject. (exists, contents not compared)
   - `requires` [Function](nodes/function.md): It is a function of position and time.
   - `embodies` [From Local to Global](nodes/local-to-global.md): What happens at a point depends only on its immediate surroundings.
 - **[Maxwell's Equations](nodes/maxwells-equations.md)** (theory, core)
+  - Reference: [Chapter 13: Maxwell's equations and electromagnetic waves](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/chapte13em_waves/), Physics II: Electricity and Magnetism, Spring 2007, MIT OpenCourseWare. Covers the equations, and light as an electromagnetic wave. (checked 2026-12-24)
   - Reference: [Introduction to Electrodynamics](https://openlibrary.org/works/OL1999763W), David Jeffrey Griffiths. A standard book on the subject. (exists, contents not compared)
   - `requires` [Field (Physical)](nodes/physical-field.md): They govern the electric and magnetic fields.
   - `requires` [Differential Equation](nodes/differential-equation.md): They are partial differential equations.
@@ -2130,6 +2159,7 @@ The physics of heat, work and disorder, and its explanation by the behaviour of 
 **Start with:** [Temperature](nodes/temperature.md) → [Energy](nodes/energy.md) → [Second Law of Thermodynamics](nodes/second-law.md) → [Thermodynamic Entropy](nodes/thermodynamic-entropy.md) → [Statistical Mechanics](nodes/statistical-mechanics.md) → [Boltzmann Distribution](nodes/boltzmann-distribution.md) → [Phase Transition](nodes/phase-transition.md) → [Arrow of Time](nodes/arrow-of-time.md)
 
 - **[Temperature](nodes/temperature.md)** (concept, core)
+  - Reference: [Lecture 1](https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/resources/5_60_lecture1/), Thermodynamics and Kinetics, Spring 2008, MIT OpenCourseWare. Covers thermal equilibrium and the zeroth law, not the kinetic interpretation. (checked 2026-12-24)
   - Reference: [An Introduction to Thermal Physics](https://openlibrary.org/works/OL8020011W), Daniel V. Schroeder. A standard book on the subject. (exists, contents not compared)
   - `requires` [Energy](nodes/energy.md): Heat is energy in transfer, driven by a difference of temperature.
   - `embodies` [Emergence](nodes/emergence.md): A single molecule has no temperature.
@@ -2187,6 +2217,7 @@ Learning what causes what, and by how much. Data alone show associations; going 
 **Start with:** [Causation](nodes/causation.md) → [From Association to Causation](nodes/causal-identification.md) → [Confounding](nodes/confounding.md) → [Simpson's Paradox](nodes/simpsons-paradox.md) → [Intervention](nodes/intervention.md) → [Counterfactual](nodes/counterfactual.md) → [Potential Outcomes](nodes/potential-outcomes.md) → [Causal Graph](nodes/causal-graph.md) → [Randomised Experiment](nodes/randomized-experiment.md) → [Back-Door Adjustment](nodes/backdoor-adjustment.md) → [Instrumental Variables](nodes/instrumental-variables.md) → [Causal Discovery](nodes/causal-discovery.md)
 
 - **[Causation](nodes/causation.md)** (concept, core)
+  - Reference: [The Metaphysics of Causation](https://plato.stanford.edu/entries/causation-metaphysics/), J. Dmitri Gallow, Stanford Encyclopedia of Philosophy. Covers what causes relate, difference-making and the competing theories. (checked 2026-12-24)
   - Reference: [Causality](https://openlibrary.org/works/OL4624596W), Judea Pearl. A standard book on the subject. (exists, contents not compared)
   - `addresses` [What Makes Things Happen?](nodes/why-things-happen.md): It is the notion with which the question is usually answered.
 - **[Counterfactual](nodes/counterfactual.md)** (concept, standard)
@@ -2275,6 +2306,7 @@ Drawing conclusions about an unknown process from a sample, together with a stat
   - `addresses` [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): Uncertainty is a degree of belief or plausibility.
   - `challenges` [Frequentism](nodes/frequentism.md): It objects that long-run error rates do not say how plausible a hypothesis is given these data.
 - **[Statistical Model](nodes/statistical-model.md)** (concept, core)
+  - Reference: [Parametric inference](https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-2-parametric-inference/), Statistics for Applications, Fall 2016, MIT OpenCourseWare. Covers the formal definition and what it means to be well specified. (checked 2026-12-24)
   - Reference: [Statistical Inference](https://openlibrary.org/works/OL4791041W), George Casella and Roger L. Berger. A standard book on the subject. (exists, contents not compared)
   - `requires` [Random Variable](nodes/random-variable.md): Data are modelled as realisations of random variables.
 - **[Likelihood](nodes/likelihood.md)** (concept, standard)
@@ -2343,6 +2375,7 @@ Building models from data that are judged mainly by how well they predict or rep
   - `requires` [Vector Space](nodes/vector-space.md): Data points are treated as vectors in a high-dimensional space.
   - `specializes` [Making the Intractable Tractable](nodes/tractability.md): It makes high-dimensional data workable by discarding what matters least.
 - **[Generalization](nodes/generalization.md)** (problem, core)
+  - Reference: [Class 2](https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/resources/class02/), Statistical Learning Theory and Applications, Spring 2006, MIT OpenCourseWare. Covers empirical and expected error, and regularisation. (checked 2026-12-24)
   - Reference: [The Elements of Statistical Learning](https://openlibrary.org/works/OL4147338W), Trevor Hastie, Robert Tibshirani and Jerome Friedman. A standard book on the subject. (exists, contents not compared)
   - `requires` [Statistical Model](nodes/statistical-model.md): It concerns how a fitted model behaves beyond its data.
   - `specializes` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It is the question asked of a model fitted to a limited dataset.
@@ -2360,6 +2393,7 @@ Building models from data that are judged mainly by how well they predict or rep
   - `embodies` [Linearity](nodes/linearity.md): In its basic form the model is linear in its coefficients.
   - `equivalent_to` [Maximum Likelihood](nodes/maximum-likelihood.md): The two agree when errors are independent and normal with constant variance.
 - **[Regression](nodes/regression.md)** (problem, core)
+  - Reference: [Regression](https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-7-regression/), Statistics for Applications, Fall 2016, MIT OpenCourseWare. Covers linear regression and model selection. (checked 2026-12-24)
   - Reference: [The Elements of Statistical Learning](https://openlibrary.org/works/OL4147338W), Trevor Hastie, Robert Tibshirani and Jerome Friedman. A standard book on the subject. (exists, contents not compared)
   - `requires` [Function](nodes/function.md): The target is a function from predictors to a typical response.
   - `requires` [Expectation](nodes/expectation.md): The most common target is the conditional expectation of the response.

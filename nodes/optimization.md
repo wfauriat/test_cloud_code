@@ -21,6 +21,11 @@ analogous_to:
 - to: least-action
   why: Both single out one possibility by comparing the value of a quantity over all of them, although nature is not thereby choosing.
 references:
+- title: Lecture 1
+  authors: Optimization Methods, Fall 2009, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/resources/mit15_093j_f09_lec01/
+  covers: Covers objectives, constraints and formulation.
+  checked: '2026-12-24'
 - title: Convex Optimization
   authors: Stephen Boyd and Lieven Vandenberghe
   url: https://openlibrary.org/works/OL16921774W

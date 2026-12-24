@@ -22,6 +22,11 @@ addresses:
 - to: exploration-exploitation
   why: It gives the formal setting in which the dilemma can be stated and, in principle, solved.
 references:
+- title: 'Lecture 1: introduction to dynamic programming'
+  authors: Dynamic Programming and Stochastic Control, Fall 2015, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/resources/mit6_231f15_lec1/
+  covers: Covers states, controls and costs, in place of rewards.
+  checked: '2026-12-24'
 - title: Markov Decision Processes
   authors: Martin L. Puterman
   url: https://openlibrary.org/works/OL3904991W

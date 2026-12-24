@@ -17,6 +17,11 @@ used_in:
 - to: regression
   why: 'The choice of loss decides the target: squared loss leads to the conditional mean, absolute loss to the conditional median.'
 references:
+- title: Class 2
+  authors: Statistical Learning Theory and Applications, Spring 2006, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/resources/class02/
+  covers: Covers loss as the price of a wrong prediction, and common choices.
+  checked: '2026-12-24'
 - title: Statistical Decision Theory and Bayesian Analysis
   authors: James O. Berger
   url: https://openlibrary.org/works/OL4039298W

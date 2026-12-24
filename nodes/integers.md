@@ -15,6 +15,11 @@ related_to:
   label: central example for
   why: Whether numbers exist independently of us is asked first of all about these.
 references:
+- title: Gödel’s Incompleteness Theorems
+  authors: Panu Raatikainen, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/goedel-incompleteness/
+  covers: Covers Peano arithmetic and why no such system settles every question.
+  checked: '2026-12-24'
 - title: An Introduction to the Theory of Numbers
   authors: G. H. Hardy and Edward M. Wright
   url: https://openlibrary.org/works/OL14856220W
@@ -22,4 +27,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-The counting numbers, together with zero and the negatives. The natural numbers can be described by a few axioms, yet no effective list of axioms settles every question about them.
+The counting numbers, together with zero and the negatives. The natural numbers are usually described by Peano's axioms, yet no effective list of axioms settles every question about them.

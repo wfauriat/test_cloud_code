@@ -20,6 +20,11 @@ embodies:
 - to: local-to-global
   why: It captures the behaviour of a function near one point.
 references:
+- title: 'Lecture 1: derivatives, slope, velocity and rate of change'
+  authors: Single Variable Calculus, Fall 2006, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec1/
+  covers: Covers the derivative as a limit of slopes, in one dimension.
+  checked: '2026-12-24'
 - title: Principles of Mathematical Analysis
   authors: Walter Rudin
   url: https://openlibrary.org/works/OL1295436W
