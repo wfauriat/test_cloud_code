@@ -7,7 +7,6 @@ part_of:
 key_nodes:
 - integers
 - prime-numbers
-- fundamental-theorem-of-arithmetic
 - modular-arithmetic
 ---
 

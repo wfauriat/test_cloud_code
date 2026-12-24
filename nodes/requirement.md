@@ -2,7 +2,7 @@
 id: requirement
 type: concept
 title: Requirements and Constraints
-level: core
+level: standard
 part_of:
 - engineering-design
 references:

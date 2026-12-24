@@ -4,8 +4,8 @@ type: position
 title: Frequentism
 level: core
 part_of:
-- statistical-inference
 - formal-epistemology
+- statistical-inference
 requires:
 - to: probability-space
   strength: essential

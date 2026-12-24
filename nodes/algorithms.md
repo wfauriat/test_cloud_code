@@ -10,7 +10,6 @@ key_nodes:
 - recursion
 - divide-and-conquer
 - data-structure
-- hash-table
 - graph
 - graph-search
 - dynamic-programming

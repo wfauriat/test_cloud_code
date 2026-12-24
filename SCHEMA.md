@@ -12,7 +12,7 @@ how they connect and descend from one another. Breadth and connection matter mor
 
 - A new or suggested topic normally gets 3 to 8 nodes, at the depth of its neighbours.
 - Prefer a node that links several fields to one that refines a single field.
-- Variants, sub-positions and individual authors belong in the summary of a broader node.
+- Variants, sub-positions, individual authors and software belong in the summary of a broader node.
 - A field holds at most 12 core and standard nodes; the checker warns beyond that.
 
 ## Node types
@@ -28,7 +28,6 @@ how they connect and descend from one another. Breadth and connection matter mor
 | `theory` | A body of principles or laws that is proposed, tested, and used to explain a range of facts |
 | `problem` | A question that methods or positions respond to |
 | `method` | A procedure |
-| `tool` | Software |
 
 ## Levels
 
@@ -38,7 +37,7 @@ Every node except fields and questions has a `level`, assigned by judgement:
 |---|---|
 | `core` | A newcomer to the field should meet it first |
 | `standard` | Expected in a normal introduction |
-| `detail` | A refinement, special case, example or tool |
+| `detail` | A refinement, special case or example |
 
 A `core` or `standard` node cannot essentially require a `detail`. Each field that holds
 nodes should have at least one `core` node. How much depends on a node is measured
@@ -68,7 +67,6 @@ Edges are written on the source node and read "source *type* target".
 | `requires` | Target is needed to understand the source; `strength` is `essential` or `helpful` | acyclic |
 | `specializes` | Source is a particular case of the target (including a problem that is one form of a core question) | acyclic |
 | `addresses` | Source responds to a problem or core question | target is a problem or question |
-| `implements` | Tool computes or provides the target | source is a tool |
 | `embodies` | Source expresses an idea or position | target is an idea or position |
 | `supports` | Source gives a reason to accept the target | target is an idea, position or theory |
 | `challenges` | Source gives a reason to doubt the target | target is an idea, position or theory |

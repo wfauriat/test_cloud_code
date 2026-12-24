@@ -8,6 +8,8 @@ part_of:
 addresses:
 - to: tractability
   why: It lets a problem be split into parts that are solved separately and added back.
+- to: whole-and-parts
+  why: It marks the case in which the whole is exactly the sum of its parts.
 references:
 - title: 'Session 3.6 summary: linear transformations and their matrices'
   authors: Linear Algebra, Fall 2011, MIT OpenCourseWare

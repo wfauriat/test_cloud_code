@@ -17,12 +17,12 @@ requires:
 addresses:
 - to: choice-under-uncertainty
   why: It solves sequential decisions under uncertainty.
-embodies:
-- to: modularity
-  why: It splits one long problem into overlapping smaller ones.
 influenced:
 - to: reinforcement-learning
   why: Modern reinforcement learning joined Bellman's equations with learning by trial and error.
+embodies:
+- to: recursion
+  why: Each problem is solved from smaller versions of itself, whose solutions are stored and reused.
 year: 1953
 ---
 

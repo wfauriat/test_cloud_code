@@ -4,9 +4,9 @@ type: concept
 title: Truth
 level: core
 part_of:
+- philosophy-of-language
 - analysis-of-knowledge
 - metaphysics
-- philosophy-of-language
 references:
 - title: Truth
   authors: Michael Glanzberg, Stanford Encyclopedia of Philosophy

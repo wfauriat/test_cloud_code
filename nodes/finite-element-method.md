@@ -31,7 +31,6 @@ embodies:
   why: A complicated domain is treated element by element.
 - to: local-to-global
   why: Simple local solutions are assembled into a global one.
-year: 1956
 ---
 
 Divide a domain into small elements, approximate the solution by simple functions on each, and assemble the pieces into one large system of equations.

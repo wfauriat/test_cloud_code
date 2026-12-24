@@ -17,4 +17,4 @@ embodies:
   why: It describes behaviour over hypothetical repetitions.
 ---
 
-The distribution a statistic would have over repeated samples from the same process. Standard errors are its standard deviations.
+The distribution a statistic would have over repeated samples from the same process. Standard errors are its standard deviations. When it cannot be derived, the bootstrap approximates it by resampling the data.

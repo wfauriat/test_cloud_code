@@ -2,7 +2,7 @@
 id: control-problem
 type: problem
 title: Control Problem
-level: standard
+level: core
 part_of:
 - control-engineering
 requires:
@@ -12,6 +12,12 @@ requires:
 specializes:
 - to: acting-before-knowing
   why: Inputs are chosen before all disturbances are known.
+references:
+- title: Lecture 1
+  authors: Feedback Control Systems, Fall 2010, MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/resources/mit16_30f10_lec01/
+  covers: Covers stabilisation, regulation, tracking and disturbances.
+  checked: '2026-12-24'
 ---
 
 Choose inputs so that a system follows a desired behaviour despite disturbances and an imperfect model.

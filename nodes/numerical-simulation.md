@@ -2,7 +2,7 @@
 id: numerical-simulation
 type: method
 title: Numerical Simulation
-level: core
+level: standard
 part_of:
 - modelling-and-simulation
 requires:
@@ -18,6 +18,9 @@ embodies:
 addresses:
 - to: tractability
   why: It replaces unavailable exact solutions with computed ones.
+used_in:
+- to: turbulence
+  why: Flow simulations model the smallest eddies, since they can rarely be resolved.
 references:
 - title: Computer Simulations in Science
   authors: Eric Winsberg and Ramon Alvarado, Stanford Encyclopedia of Philosophy

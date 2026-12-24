@@ -15,6 +15,8 @@ requires:
 embodies:
 - to: linearity
   why: The restoring force is proportional to the displacement.
+- to: stability
+  why: It describes motion near a stable equilibrium.
 ---
 
 A system pulled back towards equilibrium in proportion to its displacement, like a mass on a spring. Almost anything near a stable equilibrium behaves this way for small disturbances.

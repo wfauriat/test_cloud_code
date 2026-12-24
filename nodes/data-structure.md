@@ -2,7 +2,7 @@
 id: data-structure
 type: concept
 title: Data Structure
-level: core
+level: standard
 part_of:
 - algorithms
 requires:
@@ -27,4 +27,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others.
+A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others. Hash tables and indexes, for example, find items quickly at the cost of extra memory.

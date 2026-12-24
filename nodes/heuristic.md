@@ -22,4 +22,4 @@ analogous_to:
   why: Both settle for good enough because the best is too expensive to find.
 ---
 
-Accept a good solution in place of the best one when finding the best costs too much. Approximation algorithms guarantee how far from optimal they can be; heuristics usually do not.
+Accept a good solution in place of the best one when finding the best costs too much. Approximation algorithms guarantee how far from optimal they can be; heuristics usually do not. Guided search, as in route planning, uses estimates to explore the promising options first.

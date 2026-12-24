@@ -22,6 +22,9 @@ related_to:
 - to: dynamical-system
   label: defines
   why: Given the forces, positions and velocities at one moment determine the motion.
+- to: conservation
+  label: leads to
+  why: The third law implies that the total momentum of an isolated system is constant.
 influenced:
 - to: determinism
   why: Laplace imagined an intelligence able to compute the whole future from the present state and these laws.
@@ -41,4 +44,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Bodies keep their velocity unless a force acts; force equals mass times acceleration, $F=ma$; and every action has an equal and opposite reaction. They fail only at very high speeds, in very strong gravity, or at very small scales.
+Bodies keep their velocity unless a force acts; force equals mass times acceleration, $F=ma$; and every action has an equal and opposite reaction. Momentum, mass times velocity, is conserved when no outside force acts. The laws fail only at very high speeds, in very strong gravity, or at very small scales.

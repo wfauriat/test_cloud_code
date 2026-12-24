@@ -6,7 +6,6 @@ part_of:
 - computer-science
 key_nodes:
 - relational-model
-- database-index
 - transaction
 - knowledge-representation
 - knowledge-graph

@@ -18,8 +18,9 @@ requires:
 addresses:
 - to: parameter-estimation
   why: It gives a general recipe for point estimates.
-equivalent_to:
+related_to:
 - to: kl-divergence
+  label: same as minimising
   why: Maximising likelihood minimises the divergence from the observed distribution to the model.
 ---
 

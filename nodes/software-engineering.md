@@ -8,7 +8,6 @@ part_of:
 key_nodes:
 - programming-language
 - abstraction
-- information-hiding
 - layered-architecture
 - essential-complexity
 - type-system
@@ -16,7 +15,6 @@ key_nodes:
 - program-correctness
 - software-testing
 - formal-verification
-- version-control
 ---
 
 Expressing computations in languages people can work with, and building large programs that stay correct and changeable over time.

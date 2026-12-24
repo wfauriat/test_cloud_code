@@ -4,6 +4,7 @@ type: concept
 title: Dynamical System
 level: core
 part_of:
+- systems-and-complexity
 - control-engineering
 - analysis
 - classical-mechanics

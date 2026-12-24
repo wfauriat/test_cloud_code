@@ -19,9 +19,11 @@ influenced:
 - to: functionalism
   why: The idea that a mind is to the brain as a program is to a machine began with this model.
 - to: stored-program-computer
-  why: Turing's universal machine, which reads its own instructions, was known to the designers of the first computers.
+  why: Turing's universal machine, which reads its own instructions, was known to designers of the first computers, though how much it influenced them is debated.
 - to: machine-intelligence
   why: If all calculation can be mechanised, the next question was whether thinking can.
+- to: computational-complexity
+  why: Time and memory were first measured as steps and tape of this machine.
 year: 1936
 references:
 - title: Turing Machines

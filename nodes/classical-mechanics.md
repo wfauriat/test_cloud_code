@@ -7,7 +7,6 @@ part_of:
 key_nodes:
 - inertial-frame
 - newtons-laws
-- momentum
 - energy
 - gravitation
 - harmonic-oscillator

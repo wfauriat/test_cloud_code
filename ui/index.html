@@ -10,7 +10,7 @@
 --bg:light-dark(#fff,#141517);--panel:light-dark(#f1f2f3,#1d1f22);--ink:light-dark(#141517,#eeeff1);--soft:light-dark(#5a5e64,#a5aab1);--line:light-dark(#cfd2d6,#3b3f45);
 --maths:light-dark(#257de0,#338ced);--stats:light-dark(#f47230,#e76624);--epi:light-dark(#00b894,#00a888);--dec:light-dark(#8a2f9e,#9a45c0);--eng:light-dark(#8a6a00,#786200);--cs:light-dark(#9c1c3a,#c01e63);--phy:light-dark(#0033dd,#3333ff);--none:light-dark(#6d7279,#92979e);
 --a:light-dark(#6a4ce2,#9887ef);--b:light-dark(#f2a600,#d28e05);
---green:light-dark(#008a17,#0aac23);--red:light-dark(#d93637,#eb6263);--pink:light-dark(#c24a80,#e2709f)}
+--green:light-dark(#008a17,#0aac23);--red:light-dark(#d93637,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -83,12 +83,12 @@ for (const id in N) { out[id] = []; inn[id] = []; }
 for (const e of E) { out[e.from].push(e); inn[e.to].push(e); }
 
 // Node types: outline shape. Edge types: colour and dash.
-const NT = {field: ['Field', 'rectangle'], question: ['Core question', 'round-tag'], idea: ['Big idea', 'ellipse'], position: ['Position', 'hexagon'], concept: ['Concept', 'round-rectangle'], result: ['Result', 'cut-rectangle'], theory: ['Theory', 'bottom-round-rectangle'], problem: ['Problem', 'tag'], method: ['Method', 'barrel'], tool: ['Tool', 'concave-hexagon']};
-const SHAPE = {rectangle: '1,1 19,1 19,13 1,13', 'round-tag': '1,1 14,1 19,7 14,13 1,13', hexagon: '5,1 15,1 19,7 15,13 5,13 1,7', 'cut-rectangle': '4,1 16,1 19,4 19,10 16,13 4,13 1,10 1,4', tag: '1,1 14,1 19,7 14,13 1,13', 'concave-hexagon': '1,1 19,1 16,7 19,13 1,13 4,7'};
-const ET = {requires: ['Requires', '--ink', 'solid'], part_of: ['Part of', '--none', 'solid'], specializes: ['Specializes', '--a', 'solid'], addresses: ['Addresses', '--green', 'solid'], embodies: ['Embodies', '--b', 'solid'], supports: ['Supports', '--green', 'dashed'], challenges: ['Challenges', '--red', 'dashed'], limits: ['Limits', '--red', 'dotted'], used_in: ['Used in', '--maths', 'solid'], influenced: ['Influenced', '--maths', 'dashed'], equivalent_to: ['Equivalent to', '--ink', 'dotted'], implements: ['Implements', '--pink', 'dashed'], analogous_to: ['Analogous to', '--maths', 'dotted'], related_to: ['Related to', '--none', 'dotted']};
+const NT = {field: ['Field', 'rectangle'], question: ['Core question', 'round-tag'], idea: ['Big idea', 'ellipse'], position: ['Position', 'hexagon'], concept: ['Concept', 'round-rectangle'], result: ['Result', 'cut-rectangle'], theory: ['Theory', 'bottom-round-rectangle'], problem: ['Problem', 'tag'], method: ['Method', 'barrel']};
+const SHAPE = {rectangle: '1,1 19,1 19,13 1,13', 'round-tag': '1,1 14,1 19,7 14,13 1,13', hexagon: '5,1 15,1 19,7 15,13 5,13 1,7', 'cut-rectangle': '4,1 16,1 19,4 19,10 16,13 4,13 1,10 1,4', tag: '1,1 14,1 19,7 14,13 1,13'};
+const ET = {requires: ['Requires', '--ink', 'solid'], part_of: ['Part of', '--none', 'solid'], specializes: ['Specializes', '--a', 'solid'], addresses: ['Addresses', '--green', 'solid'], embodies: ['Embodies', '--b', 'solid'], supports: ['Supports', '--green', 'dashed'], challenges: ['Challenges', '--red', 'dashed'], limits: ['Limits', '--red', 'dotted'], used_in: ['Used in', '--maths', 'solid'], influenced: ['Influenced', '--maths', 'dashed'], equivalent_to: ['Equivalent to', '--ink', 'dotted'], analogous_to: ['Analogous to', '--maths', 'dotted'], related_to: ['Related to', '--none', 'dotted']};
 const SYM = ['analogous_to', 'equivalent_to']; // no direction
 const VIEWS = {prereq: 'Prerequisites', map: 'Unfold', near: 'Neighbourhood', all: 'Map of fields', line: 'Lineage'};
-const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['specializes', 'addresses', 'implements']], idea: ['Big ideas', ['embodies']]};
+const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['specializes', 'addresses']], idea: ['Big ideas', ['embodies']]};
 // Which connections each view starts with.
 const PRESET = {prereq: ['requires'], map: [], near: Object.keys(ET), all: Object.keys(ET).filter(t => t !== 'part_of'), line: ['influenced']};
 
@@ -186,7 +186,7 @@ const mix = (a, b, t) => css(a.map((x, i) => x * t + b[i] * (1 - t)));
 function size(n) { // wrap the title and measure it
   ctx.font = '500 14px Geist, system-ui, sans-serif';
   const lines = ['']; for (const w of n.title.split(' ')) { const t = (lines.at(-1) + ' ' + w).trim(); if (lines.at(-1) && ctx.measureText(t).width > 125) lines.push(w); else lines[lines.length - 1] = t; }
-  const pad = {ellipse: 44, hexagon: 44, tag: 64, 'round-tag': 64, 'concave-hexagon': 44}[NT[n.type][1]] || 24;
+  const pad = {ellipse: 44, hexagon: 44, tag: 64, 'round-tag': 64}[NT[n.type][1]] || 24;
   return {label: lines.join('\n'), w: Math.max(...lines.map(l => ctx.measureText(l).width)) + pad, h: lines.length * 18 + (n.type === 'idea' ? 24 : 16)};
 }
 const flip = e => e.type === 'requires' || e.type === 'part_of'; // draw foundation -> dependent, whole -> part
@@ -384,7 +384,7 @@ function controls() {
 }
 // Text is escaped first; only *emphasis*, `code` and $formulas$ are rendered.
 const rich = s => s.split(/(\$[^$]+\$)/).map(p => /^\$.*\$$/.test(p) && window.katex ? katex.renderToString(p.slice(1, -1), {throwOnError: false}) : esc(p).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>')).join('');
-const GROUPS = [['Dig down: what it requires', 'out', 'requires'], ['Build up: what requires it', 'in', 'requires'], ['More general', 'out', 'specializes'], ['Particular cases', 'in', 'specializes'], ['Responds to', 'out', 'addresses'], ['Answers and approaches', 'in', 'addresses'], ['Ideas and positions behind it', 'out', 'embodies'], ['Where it shows up', 'in', 'embodies'], ['Supports', 'out', 'supports'], ['Supported by', 'in', 'supports'], ['Argues against', 'out', 'challenges'], ['Challenged by', 'in', 'challenges'], ['Sets a limit to', 'out', 'limits'], ['Limited by', 'in', 'limits'], ['Used in', 'out', 'used_in'], ['Makes use of', 'in', 'used_in'], ['Same as', 'both', 'equivalent_to'], ['Led to', 'out', 'influenced'], ['Came out of', 'in', 'influenced'], ['Implements', 'out', 'implements'], ['Software', 'in', 'implements'], ['Analogous to', 'both', 'analogous_to'], ['Related', 'both', 'related_to'], ['Contains', 'in', 'part_of']];
+const GROUPS = [['Dig down: what it requires', 'out', 'requires'], ['Build up: what requires it', 'in', 'requires'], ['More general', 'out', 'specializes'], ['Particular cases', 'in', 'specializes'], ['Responds to', 'out', 'addresses'], ['Answers and approaches', 'in', 'addresses'], ['Ideas and positions behind it', 'out', 'embodies'], ['Where it shows up', 'in', 'embodies'], ['Supports', 'out', 'supports'], ['Supported by', 'in', 'supports'], ['Argues against', 'out', 'challenges'], ['Challenged by', 'in', 'challenges'], ['Sets a limit to', 'out', 'limits'], ['Limited by', 'in', 'limits'], ['Used in', 'out', 'used_in'], ['Makes use of', 'in', 'used_in'], ['Same as', 'both', 'equivalent_to'], ['Led to', 'out', 'influenced'], ['Came out of', 'in', 'influenced'], ['Analogous to', 'both', 'analogous_to'], ['Related', 'both', 'related_to'], ['Contains', 'in', 'part_of']];
 const within = (id, f) => id === f || chain(id).includes(f);
 function pairSide() {
   const [a, b] = S.pair, es = E.filter(e => crossing(e) && ((within(e.from, a) && within(e.to, b)) || (within(e.from, b) && within(e.to, a))));

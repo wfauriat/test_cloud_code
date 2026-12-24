@@ -6,10 +6,6 @@ level: standard
 part_of:
 - causal-inference
 - metaphysics
-requires:
-- to: causation
-  strength: helpful
-  why: Counterfactuals and causes are often explained through each other.
 used_in:
 - to: causation
   why: On Lewis's account, a cause is roughly something without which the effect would not have occurred.

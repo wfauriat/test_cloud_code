@@ -12,6 +12,10 @@ requires:
 addresses:
 - to: justice
   why: It takes agreement as the test of just institutions.
+influenced:
+- to: justice-as-fairness
+  why: Rawls carried the theory of the social contract to a higher level of abstraction.
+year: 1651
 ---
 
 Political authority is justified because people would agree to it, to escape the disadvantages of having none. Hobbes, Locke and Rousseau disagree on what would be agreed.

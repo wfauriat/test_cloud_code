@@ -18,8 +18,10 @@ embodies:
 used_in:
 - to: dimensionality-reduction
   why: Many methods suppose that data lie near a manifold of low dimension.
+influenced:
 - to: general-relativity
-  why: Space-time is modelled as a curved four-dimensional manifold.
+  why: Einstein found in Riemannian geometry the mathematics his theory needed.
+year: 1854
 ---
 
 A space that looks flat near each point, though it may be curved or closed as a whole, like the surface of the Earth. It is the setting of general relativity.

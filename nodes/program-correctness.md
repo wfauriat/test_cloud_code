@@ -2,7 +2,7 @@
 id: program-correctness
 type: problem
 title: Program Correctness
-level: standard
+level: core
 part_of:
 - software-engineering
 requires:
@@ -15,6 +15,12 @@ requires:
 specializes:
 - to: managing-complexity
   why: Errors come mostly from interactions no one had in mind.
+references:
+- title: The Philosophy of Computer Science
+  authors: Nicola Angius, Giuseppe Primiero and Raymond Turner, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/computer-science/
+  covers: Covers specification, verification and what correctness means.
+  checked: '2026-12-24'
 ---
 
 Does a program do what it should? The question is harder than it looks: the specification may be wrong, the possible inputs are too many to try, and no general algorithm can decide it.

@@ -1,0 +1,37 @@
+---
+id: evolution
+type: idea
+title: Evolution by Natural Selection
+level: core
+part_of:
+- systems-and-complexity
+- philosophy-of-science
+addresses:
+- to: why-things-happen
+  why: It explains apparent purpose by past selection instead of intention.
+related_to:
+- to: emergence
+  label: produces
+  why: Order appears that no individual aimed at.
+- to: optimization
+  label: resembles
+  why: Selection improves fit to an environment, but without a goal, and not always to the best solution.
+- to: exteriorisation
+  label: continued by
+  why: Leroi-Gourhan saw tools as the pursuit of evolution by other means.
+analogous_to:
+- to: reinforcement-learning
+  why: Both keep what succeeded among many trials, one across generations and the other within a lifetime.
+influenced:
+- to: regression
+  why: Galton, stirred by Darwin, devised it to study heredity.
+year: 1859
+references:
+- title: Natural Selection
+  authors: Peter Gildenhuys, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/natural-selection/
+  covers: Covers variation, inheritance and the struggle for existence, and debates about what selection is.
+  checked: '2026-12-24'
+---
+
+Where things vary, pass on their variations, and differ in how well they survive and reproduce, what works spreads. Blind variation and selection can thus produce organs that look designed, with no designer. Darwin found the pattern in living things; it has since been applied, with more or less success, to ideas, techniques and algorithms.

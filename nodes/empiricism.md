@@ -4,7 +4,7 @@ type: position
 title: Empiricism
 level: core
 part_of:
-- sources-of-knowledge
+- analysis-of-knowledge
 requires:
 - to: knowledge
   strength: essential

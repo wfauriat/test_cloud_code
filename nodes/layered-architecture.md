@@ -21,9 +21,9 @@ embodies:
   why: It is a strict form of nested levels.
 - to: trade-off
   why: Clarity and independence are paid for in speed and in indirection.
-supports:
+analogous_to:
 - to: functionalism
-  why: The same program can run on very different hardware, a common analogy for minds and brains.
+  why: The same program can run on very different hardware, as the same mind might on different matter.
 ---
 
 Build a system as a stack in which each layer uses only the services of the one below. In computing: transistors, logic gates, processor, operating system, programming language, application. Each layer can be replaced if its interface is kept, at some cost in performance.

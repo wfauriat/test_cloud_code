@@ -11,6 +11,10 @@ addresses:
 challenges:
 - to: consequentialism
   why: It objects that some things must not be done to a person even for a greater total benefit.
+influenced:
+- to: justice-as-fairness
+  why: Rawls drew on Kant's idea of principles that free and equal persons would give themselves.
+year: 1785
 references:
 - title: Deontological Ethics
   authors: Larry Alexander and Michael Moore, Stanford Encyclopedia of Philosophy

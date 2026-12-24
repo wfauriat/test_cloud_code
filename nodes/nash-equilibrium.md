@@ -21,6 +21,9 @@ addresses:
 equivalent_to:
 - to: minimax
   why: In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones.
+embodies:
+- to: stability
+  why: No one gains by moving away alone, so the situation tends to persist.
 year: 1950
 ---
 

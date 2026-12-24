@@ -156,7 +156,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 37
+   "dependents": 33
   },
   {
    "id": "algorithms",
@@ -170,7 +170,6 @@ window.GRAPH = {
     "recursion",
     "divide-and-conquer",
     "data-structure",
-    "hash-table",
     "graph",
     "graph-search",
     "dynamic-programming",
@@ -207,18 +206,21 @@ window.GRAPH = {
   {
    "id": "analysis-of-knowledge",
    "type": "field",
-   "title": "Analysis of Knowledge",
+   "title": "Knowledge: Nature and Sources",
    "level": null,
    "year": null,
    "key_nodes": [
     "belief",
-    "truth",
     "knowledge",
     "gettier-problem",
-    "reliabilism",
-    "know-how"
+    "rationalism",
+    "empiricism",
+    "a-priori",
+    "skepticism",
+    "know-how",
+    "reliabilism"
    ],
-   "summary": "What knowing is, and how it differs from merely believing something that happens to be true.",
+   "summary": "What knowing is, how it differs from a belief that happens to be true, and whether it comes from reason, from experience, or from both.",
    "references": []
   },
   {
@@ -318,10 +320,8 @@ window.GRAPH = {
     "machine-intelligence",
     "symbolic-ai",
     "connectionism",
-    "heuristic-search",
     "neural-network",
     "backpropagation",
-    "universal-approximation",
     "transformer",
     "language-model",
     "reinforcement-learning",
@@ -341,18 +341,6 @@ window.GRAPH = {
    "summary": "A neural network trained to reproduce its input through a constrained internal representation, which then serves as a learned encoding. Nonlinear layers let it capture curved structure.",
    "references": [],
    "depth": 6,
-   "dependents": 0
-  },
-  {
-   "id": "automatic-differentiation",
-   "type": "method",
-   "title": "Automatic Differentiation",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Compute the derivatives of a program by applying the chain rule to each elementary step. The result is exact up to rounding, unlike finite differences.",
-   "references": [],
-   "depth": 4,
    "dependents": 0
   },
   {
@@ -410,25 +398,13 @@ window.GRAPH = {
    "dependents": 2
   },
   {
-   "id": "backdoor-adjustment",
-   "type": "method",
-   "title": "Back-Door Adjustment",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Compare units that share the same values of suitable common causes, then average over those values. A causal graph shows which variables suffice, and warns that adjusting for the wrong ones can create bias.",
-   "references": [],
-   "depth": 4,
-   "dependents": 0
-  },
-  {
    "id": "backpropagation",
    "type": "method",
    "title": "Backpropagation",
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "Compute how the error of a neural network depends on every weight by passing derivatives backward from output to input. All the derivatives cost only a small multiple of one evaluation of the network.",
+   "summary": "Compute how the error of a neural network depends on every weight by passing derivatives backward from output to input. All the derivatives cost only a small multiple of one evaluation of the network. It is a case of automatic differentiation, which does the same for any program.",
    "references": [],
    "depth": 6,
    "dependents": 0
@@ -482,34 +458,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 3
-  },
-  {
-   "id": "bayesian-epistemology",
-   "type": "position",
-   "title": "Bayesian Epistemology",
-   "level": "core",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Rational belief comes in degrees that should obey the probability axioms and be updated by conditioning on evidence. Evidence confirms a hypothesis when it raises its probability.",
-   "references": [
-    {
-     "title": "Bayesian Epistemology",
-     "authors": "Hanti Lin, Stanford Encyclopedia of Philosophy",
-     "url": "https://plato.stanford.edu/entries/epistemology-bayesian/",
-     "covers": "Covers degrees of belief, conditionalization and confirmation.",
-     "checked": "2026-12-24"
-    },
-    {
-     "title": "Scientific Reasoning: The Bayesian Approach",
-     "authors": "Colin Howson and Peter Urbach",
-     "url": "https://openlibrary.org/works/OL3243877W",
-     "covers": "A standard book on the subject.",
-     "confirmed": "2026-12-24"
-    }
-   ],
-   "depth": 4,
-   "dependents": 0
+   "dependents": 2
   },
   {
    "id": "bayesian-inference",
@@ -545,7 +494,7 @@ window.GRAPH = {
    "level": "core",
    "year": 1926,
    "key_nodes": [],
-   "summary": "Probability expresses a degree of belief or plausibility, so hypotheses and parameters can have probabilities. Learning means updating them by conditioning on data.",
+   "summary": "Probability expresses a degree of belief or plausibility, so hypotheses can have probabilities. Learning means updating them by conditioning on evidence, and evidence confirms a hypothesis when it raises its probability.",
    "references": [
     {
      "title": "Interpretations of Probability",
@@ -555,9 +504,23 @@ window.GRAPH = {
      "checked": "2026-12-24"
     },
     {
+     "title": "Bayesian Epistemology",
+     "authors": "Hanti Lin, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/epistemology-bayesian/",
+     "covers": "Covers degrees of belief, conditionalization and confirmation.",
+     "checked": "2026-12-24"
+    },
+    {
      "title": "An Introduction to Probability and Inductive Logic",
      "authors": "Ian Hacking",
      "url": "https://openlibrary.org/works/OL1888385W",
+     "covers": "A standard book on the subject.",
+     "confirmed": "2026-12-24"
+    },
+    {
+     "title": "Scientific Reasoning: The Bayesian Approach",
+     "authors": "Colin Howson and Peter Urbach",
+     "url": "https://openlibrary.org/works/OL3243877W",
      "covers": "A standard book on the subject.",
      "confirmed": "2026-12-24"
     }
@@ -602,7 +565,7 @@ window.GRAPH = {
    "summary": "The attitude of taking something to be the case. It may be treated as all-or-nothing or as coming in degrees, and the choice shapes later theory.",
    "references": [],
    "depth": 0,
-   "dependents": 17
+   "dependents": 16
   },
   {
    "id": "bells-theorem",
@@ -645,7 +608,7 @@ window.GRAPH = {
    "type": "concept",
    "title": "Boltzmann Distribution",
    "level": "standard",
-   "year": null,
+   "year": 1868,
    "key_nodes": [],
    "summary": "In equilibrium at temperature $T$, a state of energy $E$ has a probability proportional to $e^{-E/kT}$. High-energy states are rare, and become less so as the temperature rises.",
    "references": [],
@@ -662,26 +625,14 @@ window.GRAPH = {
    "summary": "The algebra of true and false under AND, OR and NOT. The same rules describe propositions, sets and switching circuits, which is why logic can be built into hardware.",
    "references": [],
    "depth": 0,
-   "dependents": 4
-  },
-  {
-   "id": "bootstrap",
-   "type": "method",
-   "title": "Bootstrap",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Approximate a sampling distribution by resampling the observed data with replacement and recomputing the statistic. It replaces derivation with computation.",
-   "references": [],
-   "depth": 7,
-   "dependents": 0
+   "dependents": 3
   },
   {
    "id": "bounded-rationality",
    "type": "position",
    "title": "Bounded Rationality",
    "level": "standard",
-   "year": null,
+   "year": 1955,
    "key_nodes": [],
    "summary": "Real agents have limited time, information and computing power, so rationality should be judged within those limits. Simon's notion of satisficing, accepting an option that is good enough, is the classic example.",
    "references": [],
@@ -752,10 +703,10 @@ window.GRAPH = {
    "id": "causal-graph",
    "type": "concept",
    "title": "Causal Graph",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others.",
+   "summary": "A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others. It also shows which variables to adjust for, and which not.",
    "references": [
     {
      "title": "Causal Models",
@@ -773,17 +724,25 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 2
+   "dependents": 1
   },
   {
    "id": "causal-identification",
    "type": "problem",
    "title": "From Association to Causation",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
    "summary": "Determine when a causal effect can be computed from the data available, and under which assumptions. More data of the same kind does not help if the effect is not identified.",
-   "references": [],
+   "references": [
+    {
+     "title": "Causal Models",
+     "authors": "Christopher Hitchcock, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/causal-models/",
+     "covers": "Covers what can and cannot be inferred about causes from probabilities.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 0
   },
@@ -803,7 +762,6 @@ window.GRAPH = {
     "potential-outcomes",
     "causal-graph",
     "randomized-experiment",
-    "backdoor-adjustment",
     "instrumental-variables",
     "causal-discovery"
    ],
@@ -835,13 +793,13 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 13
+   "dependents": 12
   },
   {
    "id": "central-limit-theorem",
    "type": "result",
    "title": "Central Limit Theorem",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "Suitably standardised sums of many independent, identically distributed variables with finite variance become approximately normal, whatever the original distribution.",
@@ -883,7 +841,7 @@ window.GRAPH = {
    "level": "standard",
    "year": 1963,
    "key_nodes": [],
-   "summary": "Behaviour that follows exact rules and yet cannot be predicted for long, because tiny differences in the starting point grow exponentially. Weather is the classic example. Chaos does not require many parts: three variables are enough.",
+   "summary": "Behaviour that follows exact rules and yet cannot be predicted for long, because tiny differences in the starting point grow exponentially. Weather is the classic example. Chaos does not require many parts: in systems that change continuously, three variables are enough.",
    "references": [],
    "depth": 6,
    "dependents": 0
@@ -933,7 +891,6 @@ window.GRAPH = {
    "key_nodes": [
     "inertial-frame",
     "newtons-laws",
-    "momentum",
     "energy",
     "gravitation",
     "harmonic-oscillator",
@@ -947,13 +904,21 @@ window.GRAPH = {
   },
   {
    "id": "coarse-graining",
-   "type": "method",
+   "type": "idea",
    "title": "Coarse-Graining",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
    "summary": "Replace many small-scale details by a few averages that are enough at a larger scale. Temperature and pressure stand for the motion of countless molecules. It works when the discarded detail does not affect the larger scale.",
-   "references": [],
+   "references": [
+    {
+     "title": "Philosophy of Statistical Mechanics",
+     "authors": "Roman Frigg and Charlotte Werndl, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/statphys-statmech/",
+     "covers": "Covers dividing states into cells and describing a system by averages.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 3,
    "dependents": 0
   },
@@ -1045,7 +1010,7 @@ window.GRAPH = {
    "type": "concept",
    "title": "Computational Complexity",
    "level": "core",
-   "year": null,
+   "year": 1965,
    "key_nodes": [],
    "summary": "How the time or memory needed to solve a problem grows with the size of the input. Growth matters more than exact counts: doubling the input may double the work, or square it.",
    "references": [
@@ -1066,18 +1031,6 @@ window.GRAPH = {
    ],
    "depth": 2,
    "dependents": 5
-  },
-  {
-   "id": "computational-fluid-dynamics",
-   "type": "method",
-   "title": "Computational Fluid Dynamics",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Solve the equations of flow numerically on a mesh. Since the smallest eddies can rarely be resolved, their effect is modelled, and the choice of that model matters.",
-   "references": [],
-   "depth": 6,
-   "dependents": 0
   },
   {
    "id": "computer-science",
@@ -1176,7 +1129,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 25
+   "dependents": 23
   },
   {
    "id": "confidence-interval",
@@ -1215,7 +1168,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 3
+   "dependents": 2
   },
   {
    "id": "connectionism",
@@ -1306,9 +1259,7 @@ window.GRAPH = {
     "diffusion",
     "elasticity",
     "navier-stokes",
-    "turbulence",
-    "reynolds-number",
-    "computational-fluid-dynamics"
+    "turbulence"
    ],
    "summary": "Matter treated as smooth and continuous: how fluids flow, solids deform and heat spreads. It is the part of physics engineers use most.",
    "references": []
@@ -1338,7 +1289,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 5
+   "dependents": 3
   },
   {
    "id": "control-dilemma",
@@ -1389,11 +1340,19 @@ window.GRAPH = {
    "id": "control-problem",
    "type": "problem",
    "title": "Control Problem",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
    "summary": "Choose inputs so that a system follows a desired behaviour despite disturbances and an imperfect model.",
-   "references": [],
+   "references": [
+    {
+     "title": "Lecture 1",
+     "authors": "Feedback Control Systems, Fall 2010, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/resources/mit16_30f10_lec01/",
+     "covers": "Covers stabilisation, regulation, tracking and disturbances.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 6,
    "dependents": 3
   },
@@ -1455,7 +1414,7 @@ window.GRAPH = {
    "summary": "Coupling is how strongly parts depend on each other; cohesion is how well the contents of one part belong together. Low coupling with high cohesion keeps the effects of a change local.",
    "references": [],
    "depth": 0,
-   "dependents": 3
+   "dependents": 2
   },
   {
    "id": "covariance",
@@ -1525,7 +1484,6 @@ window.GRAPH = {
    "year": null,
    "key_nodes": [
     "relational-model",
-    "database-index",
     "transaction",
     "knowledge-representation",
     "knowledge-graph"
@@ -1537,10 +1495,10 @@ window.GRAPH = {
    "id": "data-structure",
    "type": "concept",
    "title": "Data Structure",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others.",
+   "summary": "A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others. Hash tables and indexes, for example, find items quickly at the cost of extra memory.",
    "references": [
     {
      "title": "Lecture 2: data structures",
@@ -1558,18 +1516,6 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 2
-  },
-  {
-   "id": "database-index",
-   "type": "method",
-   "title": "Database Index",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "An auxiliary structure, often a balanced tree, that finds matching records without reading the whole table. It speeds up reading and slows down writing.",
-   "references": [],
-   "depth": 2,
    "dependents": 0
   },
   {
@@ -1660,7 +1606,7 @@ window.GRAPH = {
    "type": "position",
    "title": "Deontological Ethics",
    "level": "core",
-   "year": null,
+   "year": 1785,
    "key_nodes": [],
    "summary": "Some acts are required or forbidden whatever their consequences. For Kant, one must act only on principles one could will everyone to follow.",
    "references": [
@@ -1707,7 +1653,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 43
+   "dependents": 38
   },
   {
    "id": "design-optimization",
@@ -1740,18 +1686,6 @@ window.GRAPH = {
    ],
    "depth": 1,
    "dependents": 1
-  },
-  {
-   "id": "determinant",
-   "type": "concept",
-   "title": "Determinant",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A number that gives the factor by which a square matrix scales volumes, with a sign for orientation. It is zero exactly when the matrix cannot be inverted.",
-   "references": [],
-   "depth": 5,
-   "dependents": 0
   },
   {
    "id": "determinism",
@@ -1805,7 +1739,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 31
+   "dependents": 28
   },
   {
    "id": "diffusion",
@@ -1826,10 +1760,10 @@ window.GRAPH = {
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "Use the units of the quantities involved to restrict how they can be related. It often gives the form of a law without solving any equation, and it allows a small model to stand for a large object.",
+   "summary": "Use the units of the quantities involved to restrict how they can be related. It often gives the form of a law without solving any equation, and it allows a small model to stand for a large object. The Reynolds number, which signals whether a flow will be smooth or turbulent, comes from such an argument.",
    "references": [],
    "depth": 0,
-   "dependents": 1
+   "dependents": 0
   },
   {
    "id": "dimensionality-reduction",
@@ -1882,16 +1816,6 @@ window.GRAPH = {
    "references": [],
    "depth": 1,
    "dependents": 0
-  },
-  {
-   "id": "dowhy",
-   "type": "tool",
-   "title": "DoWhy",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "An open-source Python library for causal analysis that asks the user to state assumptions as a graph, then identifies, estimates and tries to refute an effect.",
-   "references": []
   },
   {
    "id": "dualism",
@@ -1966,7 +1890,7 @@ window.GRAPH = {
     }
    ],
    "depth": 5,
-   "dependents": 7
+   "dependents": 6
   },
   {
    "id": "eigenvalues",
@@ -2000,7 +1924,7 @@ window.GRAPH = {
    "type": "concept",
    "title": "Elasticity",
    "level": "standard",
-   "year": 1678,
+   "year": null,
    "key_nodes": [],
    "summary": "How solids deform under load and spring back. For small deformations, stress is proportional to strain, which is the basis of most structural calculations.",
    "references": [],
@@ -2256,7 +2180,6 @@ window.GRAPH = {
    "key_nodes": [
     "analysis-of-knowledge",
     "theory-of-justification",
-    "sources-of-knowledge",
     "formal-epistemology",
     "knowledge",
     "regress-problem",
@@ -2300,7 +2223,7 @@ window.GRAPH = {
    "summary": "A function of the data used to guess an unknown quantity. Because the data are random the estimator is too, so it can be assessed by its bias and variance.",
    "references": [],
    "depth": 5,
-   "dependents": 6
+   "dependents": 5
   },
   {
    "id": "ethics",
@@ -2382,7 +2305,27 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 24
+   "dependents": 23
+  },
+  {
+   "id": "evolution",
+   "type": "idea",
+   "title": "Evolution by Natural Selection",
+   "level": "core",
+   "year": 1859,
+   "key_nodes": [],
+   "summary": "Where things vary, pass on their variations, and differ in how well they survive and reproduce, what works spreads. Blind variation and selection can thus produce organs that look designed, with no designer. Darwin found the pattern in living things; it has since been applied, with more or less success, to ideas, techniques and algorithms.",
+   "references": [
+    {
+     "title": "Natural Selection",
+     "authors": "Peter Gildenhuys, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/natural-selection/",
+     "covers": "Covers variation, inheritance and the struggle for existence, and debates about what selection is.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "expectation",
@@ -2409,7 +2352,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 38
+   "dependents": 37
   },
   {
    "id": "expected-utility-theory",
@@ -2452,7 +2395,7 @@ window.GRAPH = {
   },
   {
    "id": "exteriorisation",
-   "type": "idea",
+   "type": "position",
    "title": "Exteriorisation",
    "level": "standard",
    "year": null,
@@ -2564,16 +2507,6 @@ window.GRAPH = {
    "dependents": 0
   },
   {
-   "id": "fenics",
-   "type": "tool",
-   "title": "FEniCS",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "An open-source platform for solving partial differential equations with finite elements, from a near-mathematical statement of the problem.",
-   "references": []
-  },
-  {
    "id": "finite-automaton",
    "type": "concept",
    "title": "Finite Automaton",
@@ -2590,7 +2523,7 @@ window.GRAPH = {
    "type": "method",
    "title": "Finite Element Method",
    "level": "standard",
-   "year": 1956,
+   "year": null,
    "key_nodes": [],
    "summary": "Divide a domain into small elements, approximate the solution by simple functions on each, and assemble the pieces into one large system of equations.",
    "references": [],
@@ -2634,15 +2567,14 @@ window.GRAPH = {
   {
    "id": "formal-epistemology",
    "type": "field",
-   "title": "Formal Epistemology",
+   "title": "Probability and Rational Belief",
    "level": null,
    "year": null,
    "key_nodes": [
-    "bayesian-epistemology",
-    "dutch-book",
-    "reference-class-problem",
+    "bayesianism",
     "frequentism",
-    "bayesianism"
+    "dutch-book",
+    "reference-class-problem"
    ],
    "summary": "The study of rational belief with mathematical tools, above all probability. It is where epistemology, statistics and decision theory meet.",
    "references": []
@@ -2759,7 +2691,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 152
+   "dependents": 143
   },
   {
    "id": "functionalism",
@@ -2771,18 +2703,6 @@ window.GRAPH = {
    "summary": "Mental states are defined by what they do, that is, by their causal roles, and not by what they are made of. The same mind could then in principle run on different hardware.",
    "references": [],
    "depth": 1,
-   "dependents": 0
-  },
-  {
-   "id": "fundamental-theorem-of-arithmetic",
-   "type": "result",
-   "title": "Fundamental Theorem of Arithmetic",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Every whole number greater than 1 is a product of primes in exactly one way, apart from the order. Primes are thus the building blocks of multiplication.",
-   "references": [],
-   "depth": 2,
    "dependents": 0
   },
   {
@@ -2813,11 +2733,19 @@ window.GRAPH = {
    "id": "general-relativity",
    "type": "theory",
    "title": "General Relativity",
-   "level": "standard",
+   "level": "core",
    "year": 1915,
    "key_nodes": [],
    "summary": "Matter and energy curve space-time, and free bodies follow the straightest possible paths in it: this is what we call gravity. It explains Mercury's orbit, the bending of light and gravitational waves.",
-   "references": [],
+   "references": [
+    {
+     "title": "Early Philosophical Interpretations of General Relativity",
+     "authors": "Thomas A. Ryckman, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/genrel-early/",
+     "covers": "Covers curvature in place of gravitational force, and early interpretations.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 2
   },
@@ -2879,16 +2807,6 @@ window.GRAPH = {
    "dependents": 0
   },
   {
-   "id": "git",
-   "type": "tool",
-   "title": "Git",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A distributed version control system in which every copy holds the full history. It was created in 2005 for the development of the Linux kernel.",
-   "references": []
-  },
-  {
    "id": "gradient-descent",
    "type": "method",
    "title": "Gradient Descent",
@@ -2910,7 +2828,7 @@ window.GRAPH = {
    "summary": "Explore a graph systematically from a starting node, to find what can be reached or the cheapest route. Dijkstra's algorithm always extends the closest unfinished node, which is valid when no edge has negative cost.",
    "references": [],
    "depth": 2,
-   "dependents": 1
+   "dependents": 0
   },
   {
    "id": "graph",
@@ -2937,7 +2855,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 3
+   "dependents": 2
   },
   {
    "id": "gravitation",
@@ -2991,37 +2909,13 @@ window.GRAPH = {
    "dependents": 0
   },
   {
-   "id": "hash-table",
-   "type": "method",
-   "title": "Hash Table",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Compute from each key the place where its value should be stored, so that finding it takes about the same time on average however many items there are.",
-   "references": [],
-   "depth": 2,
-   "dependents": 0
-  },
-  {
-   "id": "heuristic-search",
-   "type": "method",
-   "title": "Heuristic Search",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Look for a solution among a vast number of possibilities, guided by estimates of which are promising. The A* algorithm finds a cheapest path provided its estimates never exceed the true remaining cost.",
-   "references": [],
-   "depth": 3,
-   "dependents": 0
-  },
-  {
    "id": "heuristic",
    "type": "method",
    "title": "Heuristics and Approximation Algorithms",
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "Accept a good solution in place of the best one when finding the best costs too much. Approximation algorithms guarantee how far from optimal they can be; heuristics usually do not.",
+   "summary": "Accept a good solution in place of the best one when finding the best costs too much. Approximation algorithms guarantee how far from optimal they can be; heuristics usually do not. Guided search, as in route planning, uses estimates to explore the promising options first.",
    "references": [],
    "depth": 3,
    "dependents": 0
@@ -3123,7 +3017,7 @@ window.GRAPH = {
    "id": "induction",
    "type": "concept",
    "title": "Induction",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "Inference that goes beyond its premises, typically from observed cases to unobserved ones. Its conclusions can be well supported and still false.",
@@ -3157,18 +3051,6 @@ window.GRAPH = {
    "references": [],
    "depth": 0,
    "dependents": 5
-  },
-  {
-   "id": "information-hiding",
-   "type": "method",
-   "title": "Information Hiding",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Parnas's rule for dividing a system: give each module one design decision that may change, and hide it behind an interface that will not. Others then depend on what the module promises, not on how it works.",
-   "references": [],
-   "depth": 1,
-   "dependents": 0
   },
   {
    "id": "information-theory",
@@ -3248,13 +3130,13 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 4
+   "dependents": 3
   },
   {
    "id": "integral",
    "type": "concept",
    "title": "Integral",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "The accumulated total of a quantity over a region, defined as a limit of finite sums. The Lebesgue version extends the idea to any measure, which unifies sums and integrals.",
@@ -3275,7 +3157,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 43
+   "dependents": 42
   },
   {
    "id": "interference",
@@ -3369,7 +3251,7 @@ window.GRAPH = {
    "type": "position",
    "title": "Justice as Fairness",
    "level": "detail",
-   "year": null,
+   "year": 1971,
    "key_nodes": [],
    "summary": "Rawls's view that just principles are those we would choose without knowing our own place in society. He argues that inequalities must then benefit the least advantaged.",
    "references": [],
@@ -3500,11 +3382,19 @@ window.GRAPH = {
    "id": "knowledge-representation",
    "type": "problem",
    "title": "Knowledge Representation",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
    "summary": "How can what we know be written down so that a machine can use it? Any scheme must choose what kinds of things and relations exist, and those choices shape what can be expressed.",
-   "references": [],
+   "references": [
+    {
+     "title": "Logic-Based Artificial Intelligence",
+     "authors": "Richmond Thomason, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/logic-ai/",
+     "covers": "Covers logic-based representation in artificial intelligence.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 0,
    "dependents": 1
   },
@@ -3695,7 +3585,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 89
+   "dependents": 82
   },
   {
    "id": "linear-algebra",
@@ -3709,7 +3599,6 @@ window.GRAPH = {
     "linear-map",
     "matrix",
     "linear-system",
-    "determinant",
     "inner-product",
     "eigenvalues",
     "spectral-theorem",
@@ -3722,13 +3611,21 @@ window.GRAPH = {
    "id": "linear-map",
    "type": "concept",
    "title": "Linear Map",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
    "summary": "A function between vector spaces satisfying $f(ax+by)=af(x)+bf(y)$. It is fully determined by its action on a basis.",
-   "references": [],
+   "references": [
+    {
+     "title": "Session 3.6 summary: linear transformations and their matrices",
+     "authors": "Linear Algebra, Fall 2011, MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6sum/",
+     "covers": "Covers the definition, and how a basis gives the matrix.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 3,
-   "dependents": 15
+   "dependents": 13
   },
   {
    "id": "linear-system",
@@ -3871,7 +3768,7 @@ window.GRAPH = {
    "type": "concept",
    "title": "Manifold",
    "level": "standard",
-   "year": null,
+   "year": 1854,
    "key_nodes": [],
    "summary": "A space that looks flat near each point, though it may be curved or closed as a whole, like the surface of the Earth. It is the setting of general relativity.",
    "references": [],
@@ -4021,10 +3918,10 @@ window.GRAPH = {
    "id": "matrix",
    "type": "concept",
    "title": "Matrix",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "A rectangular array of numbers. Once bases are chosen it represents a linear map, and matrix multiplication corresponds to composing maps. It also serves as a plain table of data.",
+   "summary": "A rectangular array of numbers. Once bases are chosen it represents a linear map, and multiplying matrices corresponds to composing maps. The determinant of a square matrix tells how it scales volumes, and whether it can be inverted.",
    "references": [
     {
      "title": "Session 3.6 summary: linear transformations and their matrices",
@@ -4042,7 +3939,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 13
+   "dependents": 11
   },
   {
    "id": "maximum-likelihood",
@@ -4100,7 +3997,7 @@ window.GRAPH = {
    "type": "method",
    "title": "Markov Chain Monte Carlo",
    "level": "detail",
-   "year": null,
+   "year": 1953,
    "key_nodes": [],
    "summary": "Draw dependent samples from a distribution that is hard to handle directly, by running a random process whose long-run distribution is the target. It made many realistic Bayesian models computable.",
    "references": [],
@@ -4160,11 +4057,19 @@ window.GRAPH = {
    "id": "measurement-problem",
    "type": "problem",
    "title": "Measurement Problem",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
    "summary": "A state evolves smoothly into a superposition, yet every measurement gives one definite result. When and how does this happen, or does it only appear to?",
-   "references": [],
+   "references": [
+    {
+     "title": "Quantum Mechanics",
+     "authors": "Jenann Ismael, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/qm/",
+     "covers": "Covers the problem and why any account of the theory must face it.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 6,
    "dependents": 2
   },
@@ -4273,7 +4178,7 @@ window.GRAPH = {
    "level": "core",
    "year": null,
    "key_nodes": [],
-   "summary": "Divide a system into parts that interact only through limited, well-defined interfaces. Each part can then be understood, built and changed largely on its own.",
+   "summary": "Divide a system into parts that interact only through limited, well-defined interfaces. Each part can then be understood, built and changed largely on its own. Parnas advised hiding in each part a decision that is likely to change.",
    "references": [
     {
      "title": "Design Rules",
@@ -4284,18 +4189,6 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 0
-  },
-  {
-   "id": "momentum",
-   "type": "concept",
-   "title": "Momentum",
-   "level": "standard",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Mass times velocity. In the absence of external forces its total is conserved, which governs collisions and the thrust of rockets.",
-   "references": [],
-   "depth": 5,
    "dependents": 0
   },
   {
@@ -4332,7 +4225,7 @@ window.GRAPH = {
    "summary": "Newton's second law applied to a viscous fluid. They describe flows from blood to weather, yet it is not known whether smooth solutions always exist in three dimensions.",
    "references": [],
    "depth": 5,
-   "dependents": 3
+   "dependents": 1
   },
   {
    "id": "near-decomposability",
@@ -4365,7 +4258,7 @@ window.GRAPH = {
    "level": "core",
    "year": 1943,
    "key_nodes": [],
-   "summary": "A function built from layers, each combining its inputs linearly and then applying a simple nonlinear function. Its behaviour is determined by many adjustable weights learned from data.",
+   "summary": "A function built from layers, each combining its inputs linearly and then applying a simple nonlinear function. Its behaviour is determined by many adjustable weights learned from data. With enough units it can approximate any continuous function on a bounded region.",
    "references": [
     {
      "title": "Connectionism",
@@ -4383,7 +4276,7 @@ window.GRAPH = {
     }
    ],
    "depth": 5,
-   "dependents": 5
+   "dependents": 4
   },
   {
    "id": "newcombs-problem",
@@ -4404,7 +4297,7 @@ window.GRAPH = {
    "level": "core",
    "year": 1687,
    "key_nodes": [],
-   "summary": "Bodies keep their velocity unless a force acts; force equals mass times acceleration, $F=ma$; and every action has an equal and opposite reaction. They fail only at very high speeds, in very strong gravity, or at very small scales.",
+   "summary": "Bodies keep their velocity unless a force acts; force equals mass times acceleration, $F=ma$; and every action has an equal and opposite reaction. Momentum, mass times velocity, is conserved when no outside force acts. The laws fail only at very high speeds, in very strong gravity, or at very small scales.",
    "references": [
     {
      "title": "Newton’s Philosophiae Naturalis Principia Mathematica",
@@ -4422,7 +4315,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 9
+   "dependents": 6
   },
   {
    "id": "no-free-lunch",
@@ -4441,7 +4334,7 @@ window.GRAPH = {
    "type": "result",
    "title": "Noether's Theorem",
    "level": "standard",
-   "year": null,
+   "year": 1918,
    "key_nodes": [],
    "summary": "Every continuous symmetry of the action corresponds to a conserved quantity. Laws that do not change over time give conservation of energy; laws that are the same everywhere give conservation of momentum.",
    "references": [],
@@ -4452,11 +4345,19 @@ window.GRAPH = {
    "id": "non-euclidean-geometry",
    "type": "concept",
    "title": "Non-Euclidean Geometry",
-   "level": "standard",
+   "level": "core",
    "year": 1829,
    "key_nodes": [],
    "summary": "Consistent geometries in which Euclid's parallel postulate fails. They showed that axioms are choices and not self-evident truths. General relativity later used curved geometry to describe gravity.",
-   "references": [],
+   "references": [
+    {
+     "title": "Nineteenth Century Geometry",
+     "authors": "Roberto Torretti, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/geometry-19th/",
+     "covers": "Covers Lobachevsky, Riemann and the debate over physical space.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 0
   },
@@ -4491,7 +4392,7 @@ window.GRAPH = {
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "A property of the hardest problems whose solutions can be checked quickly. A fast algorithm for any one of them would give a fast algorithm for all. Many scheduling, routing and design problems belong to this class.",
+   "summary": "A property of the hardest problems whose solutions can be checked quickly. A fast algorithm for any one of them would give a fast algorithm for all. Many scheduling, routing and design problems belong to this class. The first shown to belong was deciding whether a logical formula can be made true.",
    "references": [],
    "depth": 3,
    "dependents": 1
@@ -4505,7 +4406,6 @@ window.GRAPH = {
    "key_nodes": [
     "integers",
     "prime-numbers",
-    "fundamental-theorem-of-arithmetic",
     "modular-arithmetic"
    ],
    "summary": "The study of whole numbers, above all of primes and divisibility. Its questions are often easy to state and very hard to answer, and it became practically important through cryptography.",
@@ -4515,7 +4415,7 @@ window.GRAPH = {
    "id": "numerical-simulation",
    "type": "method",
    "title": "Numerical Simulation",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "Solve a model's equations approximately by computer, to observe behaviour that cannot be derived by hand or tested cheaply. It answers questions about the model, and about reality only as far as the model holds.",
@@ -4539,16 +4439,6 @@ window.GRAPH = {
    "dependents": 2
   },
   {
-   "id": "numpy",
-   "type": "tool",
-   "title": "NumPy",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "The standard Python library for numerical arrays, including linear algebra routines. Much of scientific Python builds on it.",
-   "references": []
-  },
-  {
    "id": "one-way-function",
    "type": "concept",
    "title": "One-Way Function",
@@ -4559,36 +4449,6 @@ window.GRAPH = {
    "references": [],
    "depth": 3,
    "dependents": 1
-  },
-  {
-   "id": "openfoam",
-   "type": "tool",
-   "title": "OpenFOAM",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "An open-source C++ toolbox for simulating fluid flow and related processes, mainly with the finite volume method.",
-   "references": []
-  },
-  {
-   "id": "openmdao",
-   "type": "tool",
-   "title": "OpenMDAO",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "An open-source Python framework for optimising designs that combine several coupled disciplines.",
-   "references": []
-  },
-  {
-   "id": "openturns",
-   "type": "tool",
-   "title": "OpenTURNS",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "An open-source library, usable from Python, for treating uncertainties in simulation studies.",
-   "references": []
   },
   {
    "id": "operating-system",
@@ -4675,7 +4535,7 @@ window.GRAPH = {
    "summary": "Given data and a model with unknown parameters, find plausible values for them and say how uncertain they are.",
    "references": [],
    "depth": 4,
-   "dependents": 7
+   "dependents": 6
   },
   {
    "id": "pareto-optimality",
@@ -4858,7 +4718,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 10
+   "dependents": 8
   },
   {
    "id": "physics",
@@ -4967,7 +4827,7 @@ window.GRAPH = {
    "type": "concept",
    "title": "Predicate Logic",
    "level": "standard",
-   "year": null,
+   "year": 1879,
    "key_nodes": [],
    "summary": "A formal language with objects, properties, relations and the quantifiers \"for all\" and \"there exists\". Most of mathematics can be written in it. It is complete: every valid consequence of its premises has a formal proof.",
    "references": [],
@@ -5002,10 +4862,10 @@ window.GRAPH = {
    "id": "prime-numbers",
    "type": "concept",
    "title": "Prime Numbers",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail.",
+   "summary": "Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail. Every whole number above 1 is a product of primes in exactly one way.",
    "references": [
     {
      "title": "Chapter 4: number theory",
@@ -5023,7 +4883,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 1
+   "dependents": 0
   },
   {
    "id": "prisoners-dilemma",
@@ -5062,7 +4922,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 83
+   "dependents": 80
   },
   {
    "id": "probability-theory",
@@ -5117,11 +4977,19 @@ window.GRAPH = {
    "id": "program-correctness",
    "type": "problem",
    "title": "Program Correctness",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
    "summary": "Does a program do what it should? The question is harder than it looks: the specification may be wrong, the possible inputs are too many to try, and no general algorithm can decide it.",
-   "references": [],
+   "references": [
+    {
+     "title": "The Philosophy of Computer Science",
+     "authors": "Nicola Angius, Giuseppe Primiero and Raymond Turner, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/computer-science/",
+     "covers": "Covers specification, verification and what correctness means.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 1,
    "dependents": 2
   },
@@ -5129,7 +4997,7 @@ window.GRAPH = {
    "id": "programming-language",
    "type": "concept",
    "title": "Programming Language",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "A notation in which computations can be written precisely enough for a machine and readably enough for people. Its concepts shape which solutions come easily to mind.",
@@ -5202,16 +5070,6 @@ window.GRAPH = {
    "references": [],
    "depth": 4,
    "dependents": 0
-  },
-  {
-   "id": "pytorch",
-   "type": "tool",
-   "title": "PyTorch",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "An open-source Python library for building and training neural networks, with automatic differentiation and support for graphics processors.",
-   "references": []
   },
   {
    "id": "quantum-computing",
@@ -5307,7 +5165,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 49
+   "dependents": 48
   },
   {
    "id": "randomized-algorithm",
@@ -5405,7 +5263,7 @@ window.GRAPH = {
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "references": [],
    "depth": 1,
-   "dependents": 93
+   "dependents": 86
   },
   {
    "id": "recursion",
@@ -5549,7 +5407,7 @@ window.GRAPH = {
    "id": "relational-model",
    "type": "concept",
    "title": "Relational Model",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "Store data as tables, that is, as mathematical relations, and state what is wanted, not how to find it. The system then chooses an efficient way to compute the answer.",
@@ -5634,7 +5492,7 @@ window.GRAPH = {
    "id": "requirement",
    "type": "concept",
    "title": "Requirements and Constraints",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "Statements of what a system must do and the limits it must respect. A good requirement can be checked. Many project failures begin with requirements that were wrong or missing.",
@@ -5667,18 +5525,6 @@ window.GRAPH = {
    "summary": "Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. Simple controls therefore cannot fully govern a complex system.",
    "references": [],
    "depth": 7,
-   "dependents": 0
-  },
-  {
-   "id": "reynolds-number",
-   "type": "concept",
-   "title": "Reynolds Number",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A dimensionless ratio of inertia to viscosity in a flow. Low values mean smooth flow, high values usually turbulence. Flows of the same shape and Reynolds number behave alike, whatever their size.",
-   "references": [],
-   "depth": 6,
    "dependents": 0
   },
   {
@@ -5775,22 +5621,10 @@ window.GRAPH = {
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "The distribution a statistic would have over repeated samples from the same process. Standard errors are its standard deviations.",
+   "summary": "The distribution a statistic would have over repeated samples from the same process. Standard errors are its standard deviations. When it cannot be derived, the bootstrap approximates it by resampling the data.",
    "references": [],
    "depth": 6,
-   "dependents": 3
-  },
-  {
-   "id": "satisfiability",
-   "type": "problem",
-   "title": "Boolean Satisfiability",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Given a logical formula, is there an assignment of true and false that makes it true? It was the first problem shown to be NP-complete, yet modern solvers handle many very large practical cases.",
-   "references": [],
-   "depth": 1,
-   "dependents": 0
+   "dependents": 2
   },
   {
    "id": "schrodinger-equation",
@@ -5842,16 +5676,6 @@ window.GRAPH = {
    ],
    "depth": 2,
    "dependents": 0
-  },
-  {
-   "id": "scikit-learn",
-   "type": "tool",
-   "title": "scikit-learn",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A Python library offering many statistical learning methods behind one consistent fit/predict interface.",
-   "references": []
   },
   {
    "id": "second-law",
@@ -5945,7 +5769,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 196
+   "dependents": 184
   },
   {
    "id": "shaping-or-shaped",
@@ -6013,7 +5837,7 @@ window.GRAPH = {
    "type": "position",
    "title": "Social Contract",
    "level": "standard",
-   "year": null,
+   "year": 1651,
    "key_nodes": [],
    "summary": "Political authority is justified because people would agree to it, to escape the disadvantages of having none. Hobbes, Locke and Rousseau disagree on what would be agreed.",
    "references": [],
@@ -6029,15 +5853,13 @@ window.GRAPH = {
    "key_nodes": [
     "programming-language",
     "abstraction",
-    "information-hiding",
     "layered-architecture",
     "essential-complexity",
     "type-system",
     "compiler",
     "program-correctness",
     "software-testing",
-    "formal-verification",
-    "version-control"
+    "formal-verification"
    ],
    "summary": "Expressing computations in languages people can work with, and building large programs that stay correct and changeable over time.",
    "references": []
@@ -6053,21 +5875,6 @@ window.GRAPH = {
    "references": [],
    "depth": 2,
    "dependents": 0
-  },
-  {
-   "id": "sources-of-knowledge",
-   "type": "field",
-   "title": "Sources and Limits of Knowledge",
-   "level": null,
-   "year": null,
-   "key_nodes": [
-    "a-priori",
-    "rationalism",
-    "empiricism",
-    "skepticism"
-   ],
-   "summary": "Where knowledge comes from, chiefly reason and experience, and whether there is as much of it as we suppose.",
-   "references": []
   },
   {
    "id": "spacetime",
@@ -6128,36 +5935,24 @@ window.GRAPH = {
    "dependents": 2
   },
   {
-   "id": "sqlite",
-   "type": "tool",
-   "title": "SQLite",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A small open-source relational database that runs inside the application instead of on a server.",
-   "references": []
-  },
-  {
    "id": "stability",
-   "type": "concept",
-   "title": "Stability",
-   "level": "standard",
+   "type": "idea",
+   "title": "Equilibrium and Stability",
+   "level": "core",
    "year": null,
    "key_nodes": [],
-   "summary": "Whether a system returns to, or stays near, an equilibrium after a small disturbance.",
-   "references": [],
-   "depth": 6,
+   "summary": "An equilibrium is a state that lasts when nothing disturbs it; it is stable if small disturbances die out. The same idea describes a pendulum at rest, a gas at uniform temperature, and a situation in which no one gains by acting differently.",
+   "references": [
+    {
+     "title": "Chaos",
+     "authors": "Robert Bishop, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/chaos/",
+     "covers": "Covers fixed points and other attractors; not equilibrium in games or thermodynamics.",
+     "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
    "dependents": 0
-  },
-  {
-   "id": "stan",
-   "type": "tool",
-   "title": "Stan",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A probabilistic programming language: the user writes the model, and Stan samples from its posterior, chiefly with Hamiltonian Monte Carlo.",
-   "references": []
   },
   {
    "id": "statistical-decision-theory",
@@ -6217,11 +6012,19 @@ window.GRAPH = {
    "id": "statistical-mechanics",
    "type": "theory",
    "title": "Statistical Mechanics",
-   "level": "standard",
+   "level": "core",
    "year": 1877,
    "key_nodes": [],
    "summary": "Derive the behaviour of matter in bulk from the probable behaviour of its many particles. Exact knowledge of each particle is neither possible nor needed.",
-   "references": [],
+   "references": [
+    {
+     "title": "Philosophy of Statistical Mechanics",
+     "authors": "Roman Frigg and Charlotte Werndl, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/statphys-statmech/",
+     "covers": "Covers the aims, main frameworks and open questions.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 5,
    "dependents": 1
   },
@@ -6250,7 +6053,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 14
+   "dependents": 13
   },
   {
    "id": "statistics",
@@ -6407,18 +6210,17 @@ window.GRAPH = {
    "key_nodes": [
     "complexity",
     "managing-complexity",
+    "whole-and-parts",
     "hierarchy",
     "near-decomposability",
     "coupling",
     "layered-architecture",
-    "information-hiding",
-    "leaky-abstractions",
-    "essential-complexity",
     "emergence",
+    "dynamical-system",
+    "stability",
     "chaos",
     "coarse-graining",
-    "requisite-variety",
-    "normal-accidents"
+    "evolution"
    ],
    "summary": "The study of wholes made of many interacting parts: how they behave in ways the parts do not, and how people can design and understand them nonetheless. It draws on engineering, computing, physics, biology and the social sciences.",
    "references": []
@@ -6506,7 +6308,7 @@ window.GRAPH = {
    "id": "temperature",
    "type": "concept",
    "title": "Temperature",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "What a thermometer measures: bodies in contact end up sharing the same value, as heat flows from the hotter to the colder. In a gas it reflects the average kinetic energy of the molecules.",
@@ -6591,7 +6393,7 @@ window.GRAPH = {
    "level": "standard",
    "year": 1865,
    "key_nodes": [],
-   "summary": "A measure of how many microscopic arrangements correspond to the same large-scale state: $S=k\\ln W$ when they are equally likely. High entropy means that the visible state says little about the details.",
+   "summary": "Clausius defined it through heat exchanged at a given temperature. Boltzmann explained it as counting how many microscopic arrangements correspond to the same large-scale state: $S=k\\ln W$ when all are equally likely.",
    "references": [],
    "depth": 2,
    "dependents": 0
@@ -6612,7 +6414,7 @@ window.GRAPH = {
    "id": "topological-space",
    "type": "concept",
    "title": "Topological Space",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "A set with a notion of nearness that needs no distances. Two spaces count as the same if one can be deformed into the other continuously, without tearing or gluing.",
@@ -6724,7 +6526,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 43
+   "dependents": 42
   },
   {
    "id": "turbulence",
@@ -6864,11 +6666,19 @@ window.GRAPH = {
    "id": "underdetermination",
    "type": "problem",
    "title": "Underdetermination",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
    "summary": "The available evidence may be compatible with several incompatible theories. Relatedly, a failed prediction does not reveal which of the assumptions behind it is at fault.",
-   "references": [],
+   "references": [
+    {
+     "title": "Underdetermination of Scientific Theory",
+     "authors": "Kyle Stanford, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/scientific-underdetermination/",
+     "covers": "Covers Duhem's argument and rival theories that fit the same evidence.",
+     "checked": "2026-12-24"
+    }
+   ],
    "depth": 2,
    "dependents": 0
   },
@@ -6882,18 +6692,6 @@ window.GRAPH = {
    "summary": "Show that phenomena thought to be separate follow from one set of principles. Falling apples and orbiting planets, or electricity and light, are the great examples.",
    "references": [],
    "depth": 0,
-   "dependents": 0
-  },
-  {
-   "id": "universal-approximation",
-   "type": "result",
-   "title": "Universal Approximation Theorem",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A network with one hidden layer and a suitable activation can approximate any continuous function on a bounded closed region as closely as desired, given enough units. It does not say how many, nor how to find the weights.",
-   "references": [],
-   "depth": 6,
    "dependents": 0
   },
   {
@@ -6972,7 +6770,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 42
+   "dependents": 37
   },
   {
    "id": "verification-and-validation",
@@ -6996,18 +6794,6 @@ window.GRAPH = {
    "summary": "The view, linked to the Vienna Circle, that a non-logical statement is meaningful only if experience could in principle confirm it. It set aside much of metaphysics, but struggled to account for general laws and for its own status.",
    "references": [],
    "depth": 2,
-   "dependents": 0
-  },
-  {
-   "id": "version-control",
-   "type": "method",
-   "title": "Version Control",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Record every change to a set of files, with its author and reason, so that work can be combined, compared and undone.",
-   "references": [],
-   "depth": 0,
    "dependents": 0
   },
   {
@@ -7087,6 +6873,16 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "whole-and-parts",
+   "type": "question",
+   "title": "Is the Whole More than Its Parts?",
+   "level": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "Much of science proceeds by taking things apart. Sometimes knowing the parts and how they are joined is enough; sometimes the whole behaves in ways that knowing the parts did not prepare us for. The question is when each holds, and why.",
+   "references": []
+  },
+  {
    "id": "why-things-happen",
    "type": "question",
    "title": "What Makes Things Happen?",
@@ -7095,23 +6891,13 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "We observe that events go together, but we want to know which ones bring others about. The answer matters for explaining the past, predicting the effect of an action, and assigning responsibility.",
    "references": []
-  },
-  {
-   "id": "z3",
-   "type": "tool",
-   "title": "Z3",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "An open-source solver from Microsoft Research that decides whether logical formulas, including ones about numbers and arrays, can be satisfied.",
-   "references": []
   }
  ],
  "edges": [
   {
    "from": "a-priori",
    "type": "part_of",
-   "to": "sources-of-knowledge",
+   "to": "analysis-of-knowledge",
    "primary": true
   },
   {
@@ -7278,13 +7064,13 @@ window.GRAPH = {
   {
    "from": "algorithm",
    "type": "part_of",
-   "to": "theory-of-computation",
+   "to": "algorithms",
    "primary": true
   },
   {
    "from": "algorithm",
    "type": "part_of",
-   "to": "algorithms",
+   "to": "theory-of-computation",
    "primary": false
   },
   {
@@ -7358,6 +7144,13 @@ window.GRAPH = {
    "to": "control-dilemma",
    "label": "sharp case of",
    "why": "The goals of a system are easiest to change before anyone can see how it will behave at scale."
+  },
+  {
+   "from": "alignment-problem",
+   "type": "related_to",
+   "to": "shaping-or-shaped",
+   "label": "makes urgent",
+   "why": "A capable system may come to steer the aims it was meant to serve."
   },
   {
    "from": "allais-paradox",
@@ -7582,38 +7375,6 @@ window.GRAPH = {
    "why": "A narrow internal layer forces a compact representation."
   },
   {
-   "from": "automatic-differentiation",
-   "type": "part_of",
-   "to": "artificial-intelligence",
-   "primary": true
-  },
-  {
-   "from": "automatic-differentiation",
-   "type": "part_of",
-   "to": "modelling-and-simulation",
-   "primary": false
-  },
-  {
-   "from": "automatic-differentiation",
-   "type": "requires",
-   "to": "derivative",
-   "strength": "essential",
-   "why": "It applies the chain rule."
-  },
-  {
-   "from": "automatic-differentiation",
-   "type": "requires",
-   "to": "algorithm",
-   "strength": "essential",
-   "why": "It transforms one computation into another that yields derivatives."
-  },
-  {
-   "from": "automatic-differentiation",
-   "type": "used_in",
-   "to": "design-optimization",
-   "why": "Gradients of large simulations with respect to many design variables become affordable."
-  },
-  {
    "from": "autonomous-technique",
    "type": "part_of",
    "to": "philosophy-of-technics",
@@ -7683,32 +7444,6 @@ window.GRAPH = {
    "why": "Both rest a body of claims on a base that is not itself derived, though modern axioms are stipulated rather than claimed to be self-evident."
   },
   {
-   "from": "backdoor-adjustment",
-   "type": "part_of",
-   "to": "causal-inference",
-   "primary": true
-  },
-  {
-   "from": "backdoor-adjustment",
-   "type": "requires",
-   "to": "causal-graph",
-   "strength": "essential",
-   "why": "The graph determines which variables to adjust for."
-  },
-  {
-   "from": "backdoor-adjustment",
-   "type": "requires",
-   "to": "confounding",
-   "strength": "essential",
-   "why": "It removes the confounding due to measured variables."
-  },
-  {
-   "from": "backdoor-adjustment",
-   "type": "addresses",
-   "to": "causal-identification",
-   "why": "It recovers an effect from observational data if the graph is right."
-  },
-  {
    "from": "backpropagation",
    "type": "part_of",
    "to": "artificial-intelligence",
@@ -7734,12 +7469,6 @@ window.GRAPH = {
    "to": "gradient-descent",
    "strength": "helpful",
    "why": "The gradients are used to train the network."
-  },
-  {
-   "from": "backpropagation",
-   "type": "specializes",
-   "to": "automatic-differentiation",
-   "why": "It is the reverse mode applied to neural networks."
   },
   {
    "from": "basis",
@@ -7825,64 +7554,6 @@ window.GRAPH = {
    "why": "Ramsey and de Finetti turned Bayes's rule into a theory of rational belief."
   },
   {
-   "from": "bayesian-epistemology",
-   "type": "part_of",
-   "to": "formal-epistemology",
-   "primary": true
-  },
-  {
-   "from": "bayesian-epistemology",
-   "type": "part_of",
-   "to": "philosophy-of-science",
-   "primary": false
-  },
-  {
-   "from": "bayesian-epistemology",
-   "type": "requires",
-   "to": "bayes-theorem",
-   "strength": "essential",
-   "why": "The theorem governs how evidence changes degrees of belief."
-  },
-  {
-   "from": "bayesian-epistemology",
-   "type": "requires",
-   "to": "belief",
-   "strength": "essential",
-   "why": "It is a theory of rational degrees of belief."
-  },
-  {
-   "from": "bayesian-epistemology",
-   "type": "requires",
-   "to": "evidence",
-   "strength": "essential",
-   "why": "It defines confirmation by the effect of evidence."
-  },
-  {
-   "from": "bayesian-epistemology",
-   "type": "specializes",
-   "to": "bayesianism",
-   "why": "It applies the degree-of-belief reading of probability to rational belief in general."
-  },
-  {
-   "from": "bayesian-epistemology",
-   "type": "addresses",
-   "to": "problem-of-induction",
-   "why": "It explains rational updating given priors, though critics reply that the problem moves into the choice of priors."
-  },
-  {
-   "from": "bayesian-epistemology",
-   "type": "challenges",
-   "to": "falsificationism",
-   "why": "It holds that evidence can confirm theories, not only refute them."
-  },
-  {
-   "from": "bayesian-epistemology",
-   "type": "related_to",
-   "to": "expected-utility-theory",
-   "label": "companion theory",
-   "why": "One says how strongly to believe, the other how to act on those beliefs."
-  },
-  {
    "from": "bayesian-inference",
    "type": "part_of",
    "to": "statistical-inference",
@@ -7917,13 +7588,13 @@ window.GRAPH = {
   {
    "from": "bayesianism",
    "type": "part_of",
-   "to": "statistical-inference",
+   "to": "formal-epistemology",
    "primary": true
   },
   {
    "from": "bayesianism",
    "type": "part_of",
-   "to": "formal-epistemology",
+   "to": "statistical-inference",
    "primary": false
   },
   {
@@ -7935,15 +7606,48 @@ window.GRAPH = {
   },
   {
    "from": "bayesianism",
+   "type": "requires",
+   "to": "belief",
+   "strength": "helpful",
+   "why": "It treats belief as a matter of degree."
+  },
+  {
+   "from": "bayesianism",
+   "type": "requires",
+   "to": "bayes-theorem",
+   "strength": "helpful",
+   "why": "The theorem governs how evidence changes degrees of belief."
+  },
+  {
+   "from": "bayesianism",
    "type": "addresses",
    "to": "meaning-of-uncertainty",
    "why": "Uncertainty is a degree of belief or plausibility."
   },
   {
    "from": "bayesianism",
+   "type": "addresses",
+   "to": "problem-of-induction",
+   "why": "It explains rational updating given priors, though critics reply that the problem moves into the choice of priors."
+  },
+  {
+   "from": "bayesianism",
    "type": "challenges",
    "to": "frequentism",
    "why": "It objects that long-run error rates do not say how plausible a hypothesis is given these data."
+  },
+  {
+   "from": "bayesianism",
+   "type": "challenges",
+   "to": "falsificationism",
+   "why": "It holds that evidence can confirm theories, not only refute them."
+  },
+  {
+   "from": "bayesianism",
+   "type": "related_to",
+   "to": "expected-utility-theory",
+   "label": "companion theory",
+   "why": "One says how strongly to believe, the other how to act on those beliefs."
   },
   {
    "from": "beauty",
@@ -8061,6 +7765,13 @@ window.GRAPH = {
    "why": "This result connects gravity, quantum theory and information."
   },
   {
+   "from": "black-hole",
+   "type": "related_to",
+   "to": "quantum-gravity",
+   "label": "main clue to",
+   "why": "That black holes have entropy suggests that gravity has microscopic constituents still unknown."
+  },
+  {
    "from": "boltzmann-distribution",
    "type": "part_of",
    "to": "thermal-physics",
@@ -8085,6 +7796,12 @@ window.GRAPH = {
    "type": "used_in",
    "to": "neural-network",
    "why": "The softmax function that turns a network's outputs into probabilities has the same form."
+  },
+  {
+   "from": "boltzmann-distribution",
+   "type": "influenced",
+   "to": "mcmc",
+   "why": "The Metropolis algorithm was devised to sample the states of a physical system at a given temperature."
   },
   {
    "from": "boltzmann-distribution",
@@ -8139,31 +7856,6 @@ window.GRAPH = {
    "why": "Predicate logic adds objects, relations and quantifiers to propositional reasoning."
   },
   {
-   "from": "bootstrap",
-   "type": "part_of",
-   "to": "statistical-inference",
-   "primary": true
-  },
-  {
-   "from": "bootstrap",
-   "type": "requires",
-   "to": "sampling-distribution",
-   "strength": "essential",
-   "why": "The sampling distribution is what it approximates."
-  },
-  {
-   "from": "bootstrap",
-   "type": "addresses",
-   "to": "parameter-estimation",
-   "why": "It supplies standard errors and intervals for estimates."
-  },
-  {
-   "from": "bootstrap",
-   "type": "embodies",
-   "to": "approximation",
-   "why": "The observed sample stands in for the unknown population."
-  },
-  {
    "from": "bounded-rationality",
    "type": "part_of",
    "to": "rational-choice",
@@ -8196,8 +7888,9 @@ window.GRAPH = {
   },
   {
    "from": "bounded-rationality",
-   "type": "analogous_to",
+   "type": "related_to",
    "to": "tractability",
+   "label": "same constraint",
    "why": "Both begin from the fact that exact solutions are often out of reach."
   },
   {
@@ -8435,12 +8128,6 @@ window.GRAPH = {
   {
    "from": "causal-identification",
    "type": "specializes",
-   "to": "finite-vantage-point",
-   "why": "What we observe is only part of what we need: never what would have happened otherwise."
-  },
-  {
-   "from": "causal-identification",
-   "type": "specializes",
    "to": "underdetermination",
    "why": "Different causal structures can produce the same observed distribution."
   },
@@ -8604,6 +8291,13 @@ window.GRAPH = {
    "type": "challenges",
    "to": "symbolic-ai",
    "why": "It argues that manipulating symbols does not give them meaning."
+  },
+  {
+   "from": "chinese-room",
+   "type": "related_to",
+   "to": "meaning",
+   "label": "turns on",
+   "why": "It asks whether handling symbols correctly is enough for them to mean something."
   },
   {
    "from": "choice-under-uncertainty",
@@ -8885,37 +8579,6 @@ window.GRAPH = {
    "to": "tractability",
    "label": "gives a precise sense to",
    "why": "Polynomial growth is the usual formal stand-in for tractable."
-  },
-  {
-   "from": "computational-fluid-dynamics",
-   "type": "part_of",
-   "to": "continuum-physics",
-   "primary": true
-  },
-  {
-   "from": "computational-fluid-dynamics",
-   "type": "part_of",
-   "to": "modelling-and-simulation",
-   "primary": false
-  },
-  {
-   "from": "computational-fluid-dynamics",
-   "type": "requires",
-   "to": "navier-stokes",
-   "strength": "essential",
-   "why": "These are the equations solved."
-  },
-  {
-   "from": "computational-fluid-dynamics",
-   "type": "specializes",
-   "to": "numerical-simulation",
-   "why": "It is numerical simulation applied to flows."
-  },
-  {
-   "from": "computational-fluid-dynamics",
-   "type": "addresses",
-   "to": "turbulence",
-   "why": "It gives usable, though approximate, predictions of turbulent flows."
   },
   {
    "from": "computer-systems",
@@ -9376,13 +9039,6 @@ window.GRAPH = {
   },
   {
    "from": "counterfactual",
-   "type": "requires",
-   "to": "causation",
-   "strength": "helpful",
-   "why": "Counterfactuals and causes are often explained through each other."
-  },
-  {
-   "from": "counterfactual",
    "type": "used_in",
    "to": "causation",
    "why": "On Lewis's account, a cause is roughly something without which the effect would not have occurred."
@@ -9567,6 +9223,12 @@ window.GRAPH = {
    "why": "Zero, positive and negative constant curvature correspond to the classical geometries."
   },
   {
+   "from": "curvature",
+   "type": "used_in",
+   "to": "general-relativity",
+   "why": "Gravity is described as the curvature of space-time."
+  },
+  {
    "from": "data-compression",
    "type": "part_of",
    "to": "information-theory",
@@ -9591,6 +9253,13 @@ window.GRAPH = {
    "to": "generalization",
    "label": "linked to",
    "why": "Finding a short description of data requires finding its regularities, which is also what learning needs."
+  },
+  {
+   "from": "data-compression",
+   "type": "related_to",
+   "to": "kolmogorov-complexity",
+   "label": "bounded by",
+   "why": "No method can describe an object more briefly than its shortest description."
   },
   {
    "from": "data-management",
@@ -9622,32 +9291,6 @@ window.GRAPH = {
    "type": "embodies",
    "to": "abstraction",
    "why": "Its users need only its operations, not its internal layout."
-  },
-  {
-   "from": "database-index",
-   "type": "part_of",
-   "to": "data-management",
-   "primary": true
-  },
-  {
-   "from": "database-index",
-   "type": "requires",
-   "to": "data-structure",
-   "strength": "essential",
-   "why": "It is a data structure kept alongside the data."
-  },
-  {
-   "from": "database-index",
-   "type": "requires",
-   "to": "relational-model",
-   "strength": "helpful",
-   "why": "It is most commonly used to speed up queries on tables."
-  },
-  {
-   "from": "database-index",
-   "type": "embodies",
-   "to": "trade-off",
-   "why": "Faster reads are paid for with slower writes and extra storage."
   },
   {
    "from": "decision-problem",
@@ -9705,6 +9348,12 @@ window.GRAPH = {
    "type": "challenges",
    "to": "consequentialism",
    "why": "It objects that some things must not be done to a person even for a greater total benefit."
+  },
+  {
+   "from": "deontology",
+   "type": "influenced",
+   "to": "justice-as-fairness",
+   "why": "Rawls drew on Kant's idea of principles that free and equal persons would give themselves."
   },
   {
    "from": "derivative",
@@ -9820,25 +9469,6 @@ window.GRAPH = {
    "type": "specializes",
    "to": "acting-before-knowing",
    "why": "Commitments are made before the behaviour of the artefact is fully known."
-  },
-  {
-   "from": "determinant",
-   "type": "part_of",
-   "to": "linear-algebra",
-   "primary": true
-  },
-  {
-   "from": "determinant",
-   "type": "requires",
-   "to": "matrix",
-   "strength": "essential",
-   "why": "It is computed from a square matrix."
-  },
-  {
-   "from": "determinant",
-   "type": "used_in",
-   "to": "linear-system",
-   "why": "A nonzero determinant means that the system has exactly one solution."
   },
   {
    "from": "determinism",
@@ -9990,6 +9620,12 @@ window.GRAPH = {
   },
   {
    "from": "dimensional-analysis",
+   "type": "used_in",
+   "to": "turbulence",
+   "why": "The Reynolds number tells when turbulence is to be expected."
+  },
+  {
+   "from": "dimensional-analysis",
    "type": "related_to",
    "to": "dimensionality-reduction",
    "label": "serves as",
@@ -10110,31 +9746,6 @@ window.GRAPH = {
    "why": "Dynamic programming is preferred when the smaller problems overlap, so that their solutions can be reused."
   },
   {
-   "from": "dowhy",
-   "type": "part_of",
-   "to": "causal-inference",
-   "primary": true
-  },
-  {
-   "from": "dowhy",
-   "type": "implements",
-   "to": "backdoor-adjustment",
-   "why": "It finds valid adjustment sets from a graph and estimates effects with them."
-  },
-  {
-   "from": "dowhy",
-   "type": "implements",
-   "to": "instrumental-variables",
-   "why": "It can identify and estimate effects using instruments."
-  },
-  {
-   "from": "dowhy",
-   "type": "related_to",
-   "to": "falsificationism",
-   "label": "in the spirit of",
-   "why": "Its refutation step deliberately tries to break an estimate."
-  },
-  {
    "from": "dualism",
    "type": "part_of",
    "to": "philosophy-of-mind",
@@ -10201,7 +9812,7 @@ window.GRAPH = {
   {
    "from": "dutch-book",
    "type": "supports",
-   "to": "bayesian-epistemology",
+   "to": "bayesianism",
    "why": "It supports the claim that rational degrees of belief obey probability."
   },
   {
@@ -10251,8 +9862,8 @@ window.GRAPH = {
   {
    "from": "dynamic-programming",
    "type": "embodies",
-   "to": "modularity",
-   "why": "It splits one long problem into overlapping smaller ones."
+   "to": "recursion",
+   "why": "Each problem is solved from smaller versions of itself, whose solutions are stored and reused."
   },
   {
    "from": "dynamic-programming",
@@ -10263,8 +9874,14 @@ window.GRAPH = {
   {
    "from": "dynamical-system",
    "type": "part_of",
-   "to": "control-engineering",
+   "to": "systems-and-complexity",
    "primary": true
+  },
+  {
+   "from": "dynamical-system",
+   "type": "part_of",
+   "to": "control-engineering",
+   "primary": false
   },
   {
    "from": "dynamical-system",
@@ -10311,13 +9928,6 @@ window.GRAPH = {
    "to": "matrix",
    "strength": "helpful",
    "why": "They are usually computed from a matrix representation."
-  },
-  {
-   "from": "eigenvalues",
-   "type": "requires",
-   "to": "determinant",
-   "strength": "helpful",
-   "why": "They are the roots of the characteristic polynomial, defined by a determinant."
   },
   {
    "from": "eigenvalues",
@@ -10384,7 +9994,7 @@ window.GRAPH = {
   },
   {
    "from": "elasticity",
-   "type": "influenced",
+   "type": "used_in",
    "to": "finite-element-method",
    "why": "The method was developed largely to calculate how structures deform."
   },
@@ -10409,8 +10019,8 @@ window.GRAPH = {
   {
    "from": "emergence",
    "type": "addresses",
-   "to": "why-things-happen",
-   "why": "It points to interactions, and not only to components, as what needs explaining."
+   "to": "whole-and-parts",
+   "why": "It names the cases in which the whole surprises us."
   },
   {
    "from": "emergence",
@@ -10446,6 +10056,12 @@ window.GRAPH = {
   },
   {
    "from": "emergentism",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "It answers yes: each level has laws of its own."
+  },
+  {
+   "from": "emergentism",
    "type": "embodies",
    "to": "emergence",
    "why": "It takes emergence to be a real feature of the world or of our knowledge of it."
@@ -10459,7 +10075,7 @@ window.GRAPH = {
   {
    "from": "empiricism",
    "type": "part_of",
-   "to": "sources-of-knowledge",
+   "to": "analysis-of-knowledge",
    "primary": true
   },
   {
@@ -10608,6 +10224,12 @@ window.GRAPH = {
    "to": "quantum-state",
    "strength": "essential",
    "why": "It is a property of joint states."
+  },
+  {
+   "from": "entanglement",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "It is the clearest physical case of a whole not made of separate states of its parts."
   },
   {
    "from": "entanglement",
@@ -10789,15 +10411,15 @@ window.GRAPH = {
   },
   {
    "from": "euclidean-geometry",
-   "type": "supports",
-   "to": "rationalism",
-   "why": "It seemed to be knowledge of the world obtained by reason alone."
+   "type": "influenced",
+   "to": "axiomatic-method",
+   "why": "Hilbert's axioms for geometry in 1899 rebuilt Euclid's example and set the modern standard for the method."
   },
   {
    "from": "euclidean-geometry",
    "type": "influenced",
-   "to": "axiomatic-method",
-   "why": "Hilbert's axioms for geometry in 1899 rebuilt Euclid's example and set the modern standard for the method."
+   "to": "rationalism",
+   "why": "It was the model of certain knowledge reached by reason alone."
   },
   {
    "from": "euler-characteristic",
@@ -10849,6 +10471,57 @@ window.GRAPH = {
    "to": "truth",
    "strength": "essential",
    "why": "Evidence is an indication that something is true or false."
+  },
+  {
+   "from": "evolution",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "evolution",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "evolution",
+   "type": "addresses",
+   "to": "why-things-happen",
+   "why": "It explains apparent purpose by past selection instead of intention."
+  },
+  {
+   "from": "evolution",
+   "type": "influenced",
+   "to": "regression",
+   "why": "Galton, stirred by Darwin, devised it to study heredity."
+  },
+  {
+   "from": "evolution",
+   "type": "analogous_to",
+   "to": "reinforcement-learning",
+   "why": "Both keep what succeeded among many trials, one across generations and the other within a lifetime."
+  },
+  {
+   "from": "evolution",
+   "type": "related_to",
+   "to": "emergence",
+   "label": "produces",
+   "why": "Order appears that no individual aimed at."
+  },
+  {
+   "from": "evolution",
+   "type": "related_to",
+   "to": "optimization",
+   "label": "resembles",
+   "why": "Selection improves fit to an environment, but without a goal, and not always to the best solution."
+  },
+  {
+   "from": "evolution",
+   "type": "related_to",
+   "to": "exteriorisation",
+   "label": "continued by",
+   "why": "Leroi-Gourhan saw tools as the pursuit of evolution by other means."
   },
   {
    "from": "expectation",
@@ -11106,24 +10779,6 @@ window.GRAPH = {
    "why": "It replaces the need to predict everything with the ability to correct."
   },
   {
-   "from": "fenics",
-   "type": "part_of",
-   "to": "modelling-and-simulation",
-   "primary": true
-  },
-  {
-   "from": "fenics",
-   "type": "implements",
-   "to": "finite-element-method",
-   "why": "It assembles and solves finite element systems from a variational formulation."
-  },
-  {
-   "from": "fenics",
-   "type": "implements",
-   "to": "differential-equation",
-   "why": "It targets partial differential equations."
-  },
-  {
    "from": "finite-automaton",
    "type": "part_of",
    "to": "theory-of-computation",
@@ -11245,6 +10900,12 @@ window.GRAPH = {
    "to": "metric-space",
    "strength": "helpful",
    "why": "Banach's version is stated for complete metric spaces."
+  },
+  {
+   "from": "fixed-point-theorem",
+   "type": "embodies",
+   "to": "stability",
+   "why": "A fixed point is a state that the process leaves unchanged."
   },
   {
    "from": "fixed-point-theorem",
@@ -11494,13 +11155,13 @@ window.GRAPH = {
   {
    "from": "frequentism",
    "type": "part_of",
-   "to": "statistical-inference",
+   "to": "formal-epistemology",
    "primary": true
   },
   {
    "from": "frequentism",
    "type": "part_of",
-   "to": "formal-epistemology",
+   "to": "statistical-inference",
    "primary": false
   },
   {
@@ -11592,32 +11253,6 @@ window.GRAPH = {
    "to": "technical-artefact",
    "label": "borrows from",
    "why": "The idea that one function can be realised in many materials is familiar from tools and machines."
-  },
-  {
-   "from": "fundamental-theorem-of-arithmetic",
-   "type": "part_of",
-   "to": "number-theory",
-   "primary": true
-  },
-  {
-   "from": "fundamental-theorem-of-arithmetic",
-   "type": "requires",
-   "to": "prime-numbers",
-   "strength": "essential",
-   "why": "It concerns factorisation into primes."
-  },
-  {
-   "from": "fundamental-theorem-of-arithmetic",
-   "type": "requires",
-   "to": "mathematical-induction",
-   "strength": "helpful",
-   "why": "The existence of a factorisation is commonly proved by induction."
-  },
-  {
-   "from": "fundamental-theorem-of-arithmetic",
-   "type": "analogous_to",
-   "to": "modularity",
-   "why": "A whole is described completely by independent basic parts."
   },
   {
    "from": "fundamental-theorem-of-calculus",
@@ -11766,18 +11401,6 @@ window.GRAPH = {
    "type": "specializes",
    "to": "knowledge-or-luck",
    "why": "It shows that being justified and right can still be a matter of luck."
-  },
-  {
-   "from": "git",
-   "type": "part_of",
-   "to": "software-engineering",
-   "primary": true
-  },
-  {
-   "from": "git",
-   "type": "implements",
-   "to": "version-control",
-   "why": "It records snapshots of a project and merges parallel lines of work."
   },
   {
    "from": "gradient-descent",
@@ -11958,68 +11581,10 @@ window.GRAPH = {
    "why": "The restoring force is proportional to the displacement."
   },
   {
-   "from": "hash-table",
-   "type": "part_of",
-   "to": "algorithms",
-   "primary": true
-  },
-  {
-   "from": "hash-table",
-   "type": "requires",
-   "to": "data-structure",
-   "strength": "essential",
-   "why": "It is a data structure for looking up values by key."
-  },
-  {
-   "from": "hash-table",
-   "type": "requires",
-   "to": "function",
-   "strength": "essential",
-   "why": "A hash function maps keys to positions."
-  },
-  {
-   "from": "hash-table",
+   "from": "harmonic-oscillator",
    "type": "embodies",
-   "to": "trade-off",
-   "why": "It spends memory, and gives up ordering, to gain speed."
-  },
-  {
-   "from": "hash-table",
-   "type": "used_in",
-   "to": "git",
-   "why": "Git stores and finds objects by a hash of their content."
-  },
-  {
-   "from": "hash-table",
-   "type": "related_to",
-   "to": "one-way-function",
-   "label": "related tool",
-   "why": "Cryptographic hash functions are a stricter relative, also required to resist deliberate attack."
-  },
-  {
-   "from": "heuristic-search",
-   "type": "part_of",
-   "to": "artificial-intelligence",
-   "primary": true
-  },
-  {
-   "from": "heuristic-search",
-   "type": "requires",
-   "to": "graph-search",
-   "strength": "essential",
-   "why": "It extends graph search with estimates of the remaining cost."
-  },
-  {
-   "from": "heuristic-search",
-   "type": "addresses",
-   "to": "tractability",
-   "why": "Good estimates avoid exploring most of the possibilities."
-  },
-  {
-   "from": "heuristic-search",
-   "type": "embodies",
-   "to": "symbolic-ai",
-   "why": "Reasoning is treated as search through a space of symbolic states."
+   "to": "stability",
+   "why": "It describes motion near a stable equilibrium."
   },
   {
    "from": "heuristic",
@@ -12202,12 +11767,6 @@ window.GRAPH = {
   },
   {
    "from": "incompleteness-theorems",
-   "type": "limits",
-   "to": "integers",
-   "why": "Arithmetic of the natural numbers is the standard case in which some truths escape any given axiom system."
-  },
-  {
-   "from": "incompleteness-theorems",
    "type": "influenced",
    "to": "turing-machine",
    "why": "Turing took up Gödel's device of representing statements and rules as numbers."
@@ -12263,50 +11822,6 @@ window.GRAPH = {
    "type": "embodies",
    "to": "invariance",
    "why": "It is the first principle of relativity, due to Galileo."
-  },
-  {
-   "from": "information-hiding",
-   "type": "part_of",
-   "to": "software-engineering",
-   "primary": true
-  },
-  {
-   "from": "information-hiding",
-   "type": "part_of",
-   "to": "systems-and-complexity",
-   "primary": false
-  },
-  {
-   "from": "information-hiding",
-   "type": "requires",
-   "to": "coupling",
-   "strength": "essential",
-   "why": "Its purpose is to reduce what modules must know of each other."
-  },
-  {
-   "from": "information-hiding",
-   "type": "addresses",
-   "to": "managing-complexity",
-   "why": "A change stays inside one module."
-  },
-  {
-   "from": "information-hiding",
-   "type": "embodies",
-   "to": "modularity",
-   "why": "It gives a criterion for where to draw the boundaries."
-  },
-  {
-   "from": "information-hiding",
-   "type": "embodies",
-   "to": "abstraction",
-   "why": "An interface states what matters to the user and nothing more."
-  },
-  {
-   "from": "information-hiding",
-   "type": "related_to",
-   "to": "data-structure",
-   "label": "classic case",
-   "why": "An abstract data type offers operations while hiding its representation."
   },
   {
    "from": "information-theory",
@@ -12405,8 +11920,8 @@ window.GRAPH = {
   {
    "from": "instrumentalism",
    "type": "analogous_to",
-   "to": "statistical-learning",
-   "why": "Judging models by prediction rather than truth is a similar stance, though practitioners need not hold it about science generally."
+   "to": "cross-validation",
+   "why": "Both judge a theory or model by its predictions, leaving its truth aside."
   },
   {
    "from": "integers",
@@ -12747,12 +12262,6 @@ window.GRAPH = {
   },
   {
    "from": "kalman-filter",
-   "type": "specializes",
-   "to": "gaussian-process",
-   "why": "A linear system driven by Gaussian noise is a Gaussian process with a structure that allows fast updating."
-  },
-  {
-   "from": "kalman-filter",
    "type": "addresses",
    "to": "finite-vantage-point",
    "why": "It infers a hidden state from partial, noisy measurements."
@@ -12762,6 +12271,13 @@ window.GRAPH = {
    "type": "embodies",
    "to": "feedback",
    "why": "The prediction error corrects the next estimate."
+  },
+  {
+   "from": "kalman-filter",
+   "type": "related_to",
+   "to": "gaussian-process",
+   "label": "efficient method for one kind of",
+   "why": "A linear system driven by Gaussian noise is a Gaussian process, and the filter updates it quickly."
   },
   {
    "from": "kl-divergence",
@@ -13042,6 +12558,12 @@ window.GRAPH = {
   },
   {
    "from": "lagrangian-mechanics",
+   "type": "influenced",
+   "to": "noethers-theorem",
+   "why": "Her theorem concerns symmetries of the action."
+  },
+  {
+   "from": "lagrangian-mechanics",
    "type": "equivalent_to",
    "to": "newtons-laws",
    "why": "For ordinary mechanical systems it predicts the same motion."
@@ -13085,6 +12607,13 @@ window.GRAPH = {
    "to": "machine-intelligence",
    "label": "renewed",
    "why": "Conversational systems have made Turing's question practical."
+  },
+  {
+   "from": "language-model",
+   "type": "related_to",
+   "to": "shaping-or-shaped",
+   "label": "new case of",
+   "why": "Tools that write also influence how people write and think."
   },
   {
    "from": "law-of-large-numbers",
@@ -13181,9 +12710,9 @@ window.GRAPH = {
   },
   {
    "from": "layered-architecture",
-   "type": "supports",
+   "type": "analogous_to",
    "to": "functionalism",
-   "why": "The same program can run on very different hardware, a common analogy for minds and brains."
+   "why": "The same program can run on very different hardware, as the same mind might on different matter."
   },
   {
    "from": "leaky-abstractions",
@@ -13424,6 +12953,12 @@ window.GRAPH = {
    "why": "It lets a problem be split into parts that are solved separately and added back."
   },
   {
+   "from": "linearity",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "It marks the case in which the whole is exactly the sum of its parts."
+  },
+  {
    "from": "local-to-global",
    "type": "part_of",
    "to": "analysis",
@@ -13563,9 +13098,9 @@ window.GRAPH = {
   },
   {
    "from": "manifold",
-   "type": "used_in",
+   "type": "influenced",
    "to": "general-relativity",
-   "why": "Space-time is modelled as a curved four-dimensional manifold."
+   "why": "Einstein found in Riemannian geometry the mathematics his theory needed."
   },
   {
    "from": "many-worlds",
@@ -13816,8 +13351,9 @@ window.GRAPH = {
   },
   {
    "from": "maximum-likelihood",
-   "type": "equivalent_to",
+   "type": "related_to",
    "to": "kl-divergence",
+   "label": "same as minimising",
    "why": "Maximising likelihood minimises the divergence from the observed distribution to the model."
   },
   {
@@ -13848,15 +13384,16 @@ window.GRAPH = {
   },
   {
    "from": "maxwells-demon",
-   "type": "specializes",
-   "to": "what-are-laws",
-   "why": "It tests how general the second law is."
+   "type": "challenges",
+   "to": "second-law",
+   "why": "It describes a seeming way round the law, until the cost of information is counted."
   },
   {
    "from": "maxwells-demon",
-   "type": "limits",
+   "type": "related_to",
    "to": "stored-program-computer",
-   "why": "Landauer's principle gives a minimum heat for erasing a bit."
+   "label": "lesson for",
+   "why": "Resolving the puzzle showed that erasing information has a minimum cost in heat."
   },
   {
    "from": "maxwells-equations",
@@ -13942,12 +13479,6 @@ window.GRAPH = {
    "why": "It avoids computing the normalising constant of the posterior."
   },
   {
-   "from": "mcmc",
-   "type": "used_in",
-   "to": "boltzmann-distribution",
-   "why": "The Metropolis algorithm was devised to sample the states of a physical system at a given temperature."
-  },
-  {
    "from": "meaning",
    "type": "part_of",
    "to": "philosophy-of-language",
@@ -13979,6 +13510,12 @@ window.GRAPH = {
    "to": "limit",
    "strength": "essential",
    "why": "Countable additivity involves infinite sums."
+  },
+  {
+   "from": "measure",
+   "type": "used_in",
+   "to": "integral",
+   "why": "Integrals can be defined with respect to any measure."
   },
   {
    "from": "measurement-problem",
@@ -14181,25 +13718,6 @@ window.GRAPH = {
    "why": "Both let a whole be handled through its parts; linearity does so exactly, modularity by design."
   },
   {
-   "from": "momentum",
-   "type": "part_of",
-   "to": "classical-mechanics",
-   "primary": true
-  },
-  {
-   "from": "momentum",
-   "type": "requires",
-   "to": "newtons-laws",
-   "strength": "essential",
-   "why": "Force is the rate at which momentum changes."
-  },
-  {
-   "from": "momentum",
-   "type": "embodies",
-   "to": "conservation",
-   "why": "The total for an isolated system is constant."
-  },
-  {
    "from": "monte-carlo",
    "type": "part_of",
    "to": "modelling-and-simulation",
@@ -14285,6 +13803,12 @@ window.GRAPH = {
   },
   {
    "from": "nash-equilibrium",
+   "type": "embodies",
+   "to": "stability",
+   "why": "No one gains by moving away alone, so the situation tends to persist."
+  },
+  {
+   "from": "nash-equilibrium",
    "type": "equivalent_to",
    "to": "minimax",
    "why": "In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones."
@@ -14340,6 +13864,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "managing-complexity",
    "why": "It says when a complex system can be understood part by part."
+  },
+  {
+   "from": "near-decomposability",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "It says when parts can be studied almost separately."
   },
   {
    "from": "near-decomposability",
@@ -14526,6 +14056,13 @@ window.GRAPH = {
    "why": "Given the forces, positions and velocities at one moment determine the motion."
   },
   {
+   "from": "newtons-laws",
+   "type": "related_to",
+   "to": "conservation",
+   "label": "leads to",
+   "why": "The third law implies that the total momentum of an isolated system is constant."
+  },
+  {
    "from": "no-free-lunch",
    "type": "part_of",
    "to": "artificial-intelligence",
@@ -14622,15 +14159,15 @@ window.GRAPH = {
   },
   {
    "from": "non-euclidean-geometry",
-   "type": "used_in",
-   "to": "general-relativity",
-   "why": "Curved geometry had been developed by mathematicians decades earlier."
+   "type": "influenced",
+   "to": "axiomatic-method",
+   "why": "Axioms came to be seen as definitions of a structure instead of evident truths."
   },
   {
    "from": "non-euclidean-geometry",
    "type": "influenced",
-   "to": "axiomatic-method",
-   "why": "Axioms came to be seen as definitions of a structure instead of evident truths."
+   "to": "manifold",
+   "why": "Riemann extended curved geometry to spaces of any dimension."
   },
   {
    "from": "non-euclidean-geometry",
@@ -14761,22 +14298,10 @@ window.GRAPH = {
    "why": "Continuous equations are replaced by finite computations."
   },
   {
-   "from": "numpy",
-   "type": "part_of",
-   "to": "linear-algebra",
-   "primary": true
-  },
-  {
-   "from": "numpy",
-   "type": "implements",
-   "to": "least-squares",
-   "why": "Through `numpy.linalg.lstsq`."
-  },
-  {
-   "from": "numpy",
-   "type": "implements",
-   "to": "svd",
-   "why": "Through `numpy.linalg.svd`."
+   "from": "numerical-simulation",
+   "type": "used_in",
+   "to": "turbulence",
+   "why": "Flow simulations model the smallest eddies, since they can rarely be resolved."
   },
   {
    "from": "one-way-function",
@@ -14804,73 +14329,6 @@ window.GRAPH = {
    "to": "p-versus-np",
    "label": "existence would settle",
    "why": "If one-way functions exist, then P is not equal to NP."
-  },
-  {
-   "from": "openfoam",
-   "type": "part_of",
-   "to": "continuum-physics",
-   "primary": true
-  },
-  {
-   "from": "openfoam",
-   "type": "part_of",
-   "to": "modelling-and-simulation",
-   "primary": false
-  },
-  {
-   "from": "openfoam",
-   "type": "implements",
-   "to": "computational-fluid-dynamics",
-   "why": "It provides solvers, turbulence models and mesh tools."
-  },
-  {
-   "from": "openfoam",
-   "type": "implements",
-   "to": "navier-stokes",
-   "why": "Its solvers cover many incompressible and compressible forms of the equations."
-  },
-  {
-   "from": "openmdao",
-   "type": "part_of",
-   "to": "engineering-design",
-   "primary": true
-  },
-  {
-   "from": "openmdao",
-   "type": "implements",
-   "to": "design-optimization",
-   "why": "It connects models and drives gradient-based and other optimisers."
-  },
-  {
-   "from": "openmdao",
-   "type": "related_to",
-   "to": "modularity",
-   "label": "built around",
-   "why": "A problem is assembled from separate components."
-  },
-  {
-   "from": "openturns",
-   "type": "part_of",
-   "to": "modelling-and-simulation",
-   "primary": true
-  },
-  {
-   "from": "openturns",
-   "type": "part_of",
-   "to": "reliability-engineering",
-   "primary": false
-  },
-  {
-   "from": "openturns",
-   "type": "implements",
-   "to": "monte-carlo",
-   "why": "It estimates probabilities and moments by simulation."
-  },
-  {
-   "from": "openturns",
-   "type": "implements",
-   "to": "surrogate-model",
-   "why": "It provides polynomial chaos expansions and Gaussian process models."
   },
   {
    "from": "operating-system",
@@ -15061,8 +14519,8 @@ window.GRAPH = {
   {
    "from": "parallel-computing",
    "type": "used_in",
-   "to": "computational-fluid-dynamics",
-   "why": "Large flow simulations run on thousands of processors."
+   "to": "numerical-simulation",
+   "why": "Large simulations run on thousands of processors."
   },
   {
    "from": "parameter-estimation",
@@ -15168,12 +14626,6 @@ window.GRAPH = {
   },
   {
    "from": "pca",
-   "type": "specializes",
-   "to": "autoencoder",
-   "why": "With linear layers and squared error, an optimal autoencoder spans the PCA subspace, though not necessarily its individual axes."
-  },
-  {
-   "from": "pca",
    "type": "addresses",
    "to": "dimensionality-reduction",
    "why": "It keeps the directions of greatest variance."
@@ -15183,6 +14635,12 @@ window.GRAPH = {
    "type": "embodies",
    "to": "linearity",
    "why": "It only considers linear projections."
+  },
+  {
+   "from": "pca",
+   "type": "equivalent_to",
+   "to": "autoencoder",
+   "why": "With linear layers and squared error, an optimal autoencoder spans the same subspace as PCA, though not necessarily along the same axes."
   },
   {
    "from": "phase-transition",
@@ -15514,6 +14972,18 @@ window.GRAPH = {
   },
   {
    "from": "predicate-logic",
+   "type": "influenced",
+   "to": "formalism",
+   "why": "The new logic made it possible to write whole theories as formal systems."
+  },
+  {
+   "from": "predicate-logic",
+   "type": "influenced",
+   "to": "verificationism",
+   "why": "The Vienna Circle used it to analyse the meaning of scientific statements."
+  },
+  {
+   "from": "predicate-logic",
    "type": "related_to",
    "to": "incompleteness-theorems",
    "label": "not contradicted by",
@@ -15764,6 +15234,13 @@ window.GRAPH = {
    "why": "The semantics of a program can be defined exactly, unlike that of ordinary language."
   },
   {
+   "from": "programming-language",
+   "type": "related_to",
+   "to": "shaping-or-shaped",
+   "label": "small case of",
+   "why": "The languages we design go on to shape how we frame problems."
+  },
+  {
    "from": "proof",
    "type": "part_of",
    "to": "logic-and-foundations",
@@ -15858,30 +15335,6 @@ window.GRAPH = {
    "type": "addresses",
    "to": "adversarial-security",
    "why": "It protects confidentiality and authenticity over open networks."
-  },
-  {
-   "from": "pytorch",
-   "type": "part_of",
-   "to": "artificial-intelligence",
-   "primary": true
-  },
-  {
-   "from": "pytorch",
-   "type": "implements",
-   "to": "automatic-differentiation",
-   "why": "It records operations and computes gradients in reverse mode."
-  },
-  {
-   "from": "pytorch",
-   "type": "implements",
-   "to": "backpropagation",
-   "why": "Calling `backward()` computes the gradients of a loss."
-  },
-  {
-   "from": "pytorch",
-   "type": "implements",
-   "to": "gradient-descent",
-   "why": "Its `torch.optim` module provides stochastic gradient descent and variants."
   },
   {
    "from": "quantum-computing",
@@ -16092,7 +15545,7 @@ window.GRAPH = {
   {
    "from": "rationalism",
    "type": "part_of",
-   "to": "sources-of-knowledge",
+   "to": "analysis-of-knowledge",
    "primary": true
   },
   {
@@ -16188,6 +15641,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "scientific-explanation",
    "why": "It answers: explain a thing by its components and their laws."
+  },
+  {
+   "from": "reductionism",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "It answers no: the parts and their laws are enough, at least in principle."
   },
   {
    "from": "reductionism",
@@ -16495,6 +15954,12 @@ window.GRAPH = {
   },
   {
    "from": "reliabilism",
+   "type": "addresses",
+   "to": "gettier-problem",
+   "why": "A reliable process is offered as what lucky true beliefs lack."
+  },
+  {
+   "from": "reliabilism",
    "type": "analogous_to",
    "to": "frequentism",
    "why": "Both judge a particular result by the long-run performance of the procedure that produced it."
@@ -16562,32 +16027,6 @@ window.GRAPH = {
    "type": "addresses",
    "to": "managing-complexity",
    "why": "One must either increase the variety of responses or reduce the variety to be faced."
-  },
-  {
-   "from": "reynolds-number",
-   "type": "part_of",
-   "to": "continuum-physics",
-   "primary": true
-  },
-  {
-   "from": "reynolds-number",
-   "type": "requires",
-   "to": "navier-stokes",
-   "strength": "essential",
-   "why": "It appears when the equations are written without units."
-  },
-  {
-   "from": "reynolds-number",
-   "type": "requires",
-   "to": "dimensional-analysis",
-   "strength": "essential",
-   "why": "It is the main dimensionless group for viscous flow."
-  },
-  {
-   "from": "reynolds-number",
-   "type": "used_in",
-   "to": "turbulence",
-   "why": "Turbulence usually sets in above a threshold that depends on the geometry."
   },
   {
    "from": "rings-and-fields",
@@ -16796,32 +16235,6 @@ window.GRAPH = {
    "why": "It describes behaviour over hypothetical repetitions."
   },
   {
-   "from": "satisfiability",
-   "type": "part_of",
-   "to": "theory-of-computation",
-   "primary": true
-  },
-  {
-   "from": "satisfiability",
-   "type": "requires",
-   "to": "boolean-algebra",
-   "strength": "essential",
-   "why": "The formula is a Boolean expression."
-  },
-  {
-   "from": "satisfiability",
-   "type": "requires",
-   "to": "np-completeness",
-   "strength": "helpful",
-   "why": "It is the original example of an NP-complete problem."
-  },
-  {
-   "from": "satisfiability",
-   "type": "specializes",
-   "to": "what-can-be-computed",
-   "why": "It is a standard case of a problem easy to check but apparently hard to solve in general."
-  },
-  {
    "from": "schrodinger-equation",
    "type": "part_of",
    "to": "quantum-physics",
@@ -16945,30 +16358,6 @@ window.GRAPH = {
    "why": "It argues that predictive success would be surprising if theories were not roughly true."
   },
   {
-   "from": "scikit-learn",
-   "type": "part_of",
-   "to": "statistical-learning",
-   "primary": true
-  },
-  {
-   "from": "scikit-learn",
-   "type": "implements",
-   "to": "pca",
-   "why": "Through `sklearn.decomposition.PCA`."
-  },
-  {
-   "from": "scikit-learn",
-   "type": "implements",
-   "to": "least-squares",
-   "why": "Through `sklearn.linear_model.LinearRegression`."
-  },
-  {
-   "from": "scikit-learn",
-   "type": "implements",
-   "to": "cross-validation",
-   "why": "Through `sklearn.model_selection`."
-  },
-  {
    "from": "second-law",
    "type": "part_of",
    "to": "thermal-physics",
@@ -17000,6 +16389,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "what-are-laws",
    "why": "It is a law of tendency, resting on overwhelming probability instead of strict necessity."
+  },
+  {
+   "from": "second-law",
+   "type": "embodies",
+   "to": "stability",
+   "why": "Isolated systems tend to an equilibrium of maximum entropy."
   },
   {
    "from": "security",
@@ -17080,7 +16475,7 @@ window.GRAPH = {
   {
    "from": "skepticism",
    "type": "part_of",
-   "to": "sources-of-knowledge",
+   "to": "analysis-of-knowledge",
    "primary": true
   },
   {
@@ -17160,6 +16555,12 @@ window.GRAPH = {
    "why": "It takes agreement as the test of just institutions."
   },
   {
+   "from": "social-contract",
+   "type": "influenced",
+   "to": "justice-as-fairness",
+   "why": "Rawls carried the theory of the social contract to a higher level of abstraction."
+  },
+  {
    "from": "software-engineering",
    "type": "part_of",
    "to": "computer-science",
@@ -17195,12 +16596,6 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "falsificationism",
    "why": "A passed test does not prove the program right, while one failed test proves it wrong."
-  },
-  {
-   "from": "sources-of-knowledge",
-   "type": "part_of",
-   "to": "epistemology",
-   "primary": true
   },
   {
    "from": "spacetime",
@@ -17300,67 +16695,37 @@ window.GRAPH = {
    "why": "The finite-dimensional statement concerns symmetric matrices."
   },
   {
-   "from": "sqlite",
+   "from": "stability",
    "type": "part_of",
-   "to": "data-management",
+   "to": "systems-and-complexity",
    "primary": true
-  },
-  {
-   "from": "sqlite",
-   "type": "implements",
-   "to": "database-index",
-   "why": "It stores tables and indexes as B-trees."
-  },
-  {
-   "from": "sqlite",
-   "type": "implements",
-   "to": "transaction",
-   "why": "Its transactions are atomic even if the program or system crashes."
   },
   {
    "from": "stability",
    "type": "part_of",
    "to": "control-engineering",
-   "primary": true
+   "primary": false
   },
   {
    "from": "stability",
    "type": "requires",
    "to": "dynamical-system",
-   "strength": "essential",
-   "why": "It is a property of an equilibrium of a system."
+   "strength": "helpful",
+   "why": "Stability is usually studied as a property of such systems."
   },
   {
    "from": "stability",
    "type": "requires",
    "to": "limit",
-   "strength": "essential",
-   "why": "Asymptotic stability is a statement about long-run convergence."
+   "strength": "helpful",
+   "why": "Returning to equilibrium is a statement about long-run behaviour."
   },
   {
    "from": "stability",
-   "type": "requires",
-   "to": "eigenvalues",
-   "strength": "helpful",
-   "why": "For linear systems, eigenvalues decide it."
-  },
-  {
-   "from": "stan",
-   "type": "part_of",
-   "to": "statistical-inference",
-   "primary": true
-  },
-  {
-   "from": "stan",
-   "type": "implements",
-   "to": "mcmc",
-   "why": "Its main sampler is an adaptive Hamiltonian Monte Carlo method."
-  },
-  {
-   "from": "stan",
-   "type": "implements",
-   "to": "bayesian-inference",
-   "why": "It produces posterior samples for a model written by the user."
+   "type": "related_to",
+   "to": "feedback",
+   "label": "obtained by",
+   "why": "Correcting deviations is the usual way to make an unstable state stable."
   },
   {
    "from": "statistical-decision-theory",
@@ -17434,9 +16799,21 @@ window.GRAPH = {
   },
   {
    "from": "statistical-mechanics",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "It shows how properties of the whole can be derived from countless parts."
+  },
+  {
+   "from": "statistical-mechanics",
    "type": "embodies",
    "to": "emergence",
    "why": "Properties of matter arise that no particle has."
+  },
+  {
+   "from": "statistical-mechanics",
+   "type": "embodies",
+   "to": "coarse-graining",
+   "why": "A few averages stand for an immense number of microscopic states."
   },
   {
    "from": "statistical-mechanics",
@@ -17874,9 +17251,8 @@ window.GRAPH = {
   },
   {
    "from": "temperature",
-   "type": "related_to",
+   "type": "embodies",
    "to": "coarse-graining",
-   "label": "classic result of",
    "why": "One number summarises the motion of countless molecules."
   },
   {
@@ -18067,19 +17443,19 @@ window.GRAPH = {
   {
    "from": "truth",
    "type": "part_of",
-   "to": "analysis-of-knowledge",
+   "to": "philosophy-of-language",
    "primary": true
   },
   {
    "from": "truth",
    "type": "part_of",
-   "to": "metaphysics",
+   "to": "analysis-of-knowledge",
    "primary": false
   },
   {
    "from": "truth",
    "type": "part_of",
-   "to": "philosophy-of-language",
+   "to": "metaphysics",
    "primary": false
   },
   {
@@ -18163,13 +17539,19 @@ window.GRAPH = {
    "from": "turing-machine",
    "type": "influenced",
    "to": "stored-program-computer",
-   "why": "Turing's universal machine, which reads its own instructions, was known to the designers of the first computers."
+   "why": "Turing's universal machine, which reads its own instructions, was known to designers of the first computers, though how much it influenced them is debated."
   },
   {
    "from": "turing-machine",
    "type": "influenced",
    "to": "machine-intelligence",
    "why": "If all calculation can be mechanised, the next question was whether thinking can."
+  },
+  {
+   "from": "turing-machine",
+   "type": "influenced",
+   "to": "computational-complexity",
+   "why": "Time and memory were first measured as steps and tape of this machine."
   },
   {
    "from": "type-system",
@@ -18366,12 +17748,6 @@ window.GRAPH = {
   },
   {
    "from": "underdetermination",
-   "type": "limits",
-   "to": "quantum-gravity",
-   "why": "With little decisive evidence, several approaches remain open."
-  },
-  {
-   "from": "underdetermination",
    "type": "related_to",
    "to": "truth-or-usefulness",
    "label": "sharpens",
@@ -18407,32 +17783,6 @@ window.GRAPH = {
    "to": "parsimony",
    "label": "pursued for",
    "why": "Fewer independent principles are preferred, other things being equal."
-  },
-  {
-   "from": "universal-approximation",
-   "type": "part_of",
-   "to": "artificial-intelligence",
-   "primary": true
-  },
-  {
-   "from": "universal-approximation",
-   "type": "requires",
-   "to": "neural-network",
-   "strength": "essential",
-   "why": "It describes what neural networks can represent."
-  },
-  {
-   "from": "universal-approximation",
-   "type": "requires",
-   "to": "limit",
-   "strength": "essential",
-   "why": "It is a statement about arbitrarily close approximation."
-  },
-  {
-   "from": "universal-approximation",
-   "type": "embodies",
-   "to": "approximation",
-   "why": "It guarantees that a small enough error is attainable."
   },
   {
    "from": "unsolvability-of-the-quintic",
@@ -18591,12 +17941,6 @@ window.GRAPH = {
   },
   {
    "from": "verification-and-validation",
-   "type": "used_in",
-   "to": "computational-fluid-dynamics",
-   "why": "Mesh and turbulence model must both be checked before results are trusted."
-  },
-  {
-   "from": "verification-and-validation",
    "type": "analogous_to",
    "to": "cross-validation",
    "why": "Both judge a model against data that were not used to build it."
@@ -18604,13 +17948,13 @@ window.GRAPH = {
   {
    "from": "verificationism",
    "type": "part_of",
-   "to": "philosophy-of-science",
+   "to": "philosophy-of-language",
    "primary": true
   },
   {
    "from": "verificationism",
    "type": "part_of",
-   "to": "philosophy-of-language",
+   "to": "philosophy-of-science",
    "primary": false
   },
   {
@@ -18644,31 +17988,6 @@ window.GRAPH = {
    "type": "influenced",
    "to": "falsificationism",
    "why": "Popper worked out his criterion in debate with the Vienna Circle."
-  },
-  {
-   "from": "version-control",
-   "type": "part_of",
-   "to": "software-engineering",
-   "primary": true
-  },
-  {
-   "from": "version-control",
-   "type": "requires",
-   "to": "graph",
-   "strength": "helpful",
-   "why": "The history in Git is a directed acyclic graph of versions."
-  },
-  {
-   "from": "version-control",
-   "type": "addresses",
-   "to": "managing-complexity",
-   "why": "It keeps parallel work by many people coherent."
-  },
-  {
-   "from": "version-control",
-   "type": "used_in",
-   "to": "prototyping",
-   "why": "Experiments cost little when any change can be undone."
   },
   {
    "from": "virtue-ethics",
@@ -18733,6 +18052,12 @@ window.GRAPH = {
    "why": "Nash generalised the theory of games that von Neumann and Morgenstern had founded."
   },
   {
+   "from": "von-neumann-morgenstern",
+   "type": "influenced",
+   "to": "bounded-rationality",
+   "why": "Simon proposed his view as a more realistic alternative to this ideal."
+  },
+  {
    "from": "wave",
    "type": "part_of",
    "to": "electromagnetism",
@@ -18764,24 +18089,6 @@ window.GRAPH = {
    "to": "harmonic-oscillator",
    "strength": "helpful",
    "why": "Each point of a simple wave oscillates in this way."
-  },
-  {
-   "from": "z3",
-   "type": "part_of",
-   "to": "software-engineering",
-   "primary": true
-  },
-  {
-   "from": "z3",
-   "type": "implements",
-   "to": "formal-verification",
-   "why": "Verification tools use it to discharge the conditions that make a program correct."
-  },
-  {
-   "from": "z3",
-   "type": "implements",
-   "to": "satisfiability",
-   "why": "It decides satisfiability modulo theories, which adds arithmetic and other theories to Boolean logic."
   }
  ]
 };

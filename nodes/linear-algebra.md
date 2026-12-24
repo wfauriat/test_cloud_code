@@ -10,7 +10,6 @@ key_nodes:
 - linear-map
 - matrix
 - linear-system
-- determinant
 - inner-product
 - eigenvalues
 - spectral-theorem

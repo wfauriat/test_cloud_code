@@ -2,7 +2,7 @@
 id: causal-graph
 type: concept
 title: Causal Graph
-level: core
+level: standard
 part_of:
 - causal-inference
 requires:
@@ -38,4 +38,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others.
+A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others. It also shows which variables to adjust for, and which not.

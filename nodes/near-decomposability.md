@@ -19,6 +19,8 @@ embodies:
 addresses:
 - to: managing-complexity
   why: It says when a complex system can be understood part by part.
+- to: whole-and-parts
+  why: It says when parts can be studied almost separately.
 ---
 
 Simon's observation that many lasting systems consist of parts whose internal interactions are much stronger than those between them. In the short run each part behaves almost on its own; in the long run only their overall states matter to one another.

@@ -7,7 +7,6 @@ part_of:
 key_nodes:
 - analysis-of-knowledge
 - theory-of-justification
-- sources-of-knowledge
 - formal-epistemology
 - knowledge
 - regress-problem

@@ -21,6 +21,8 @@ supports:
 influenced:
 - to: nash-equilibrium
   why: Nash generalised the theory of games that von Neumann and Morgenstern had founded.
+- to: bounded-rationality
+  why: Simon proposed his view as a more realistic alternative to this ideal.
 year: 1944
 ---
 

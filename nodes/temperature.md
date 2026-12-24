@@ -2,20 +2,18 @@
 id: temperature
 type: concept
 title: Temperature
-level: core
+level: standard
 part_of:
 - thermal-physics
 requires:
 - to: energy
   strength: essential
   why: Heat is energy in transfer, driven by a difference of temperature.
-related_to:
-- to: coarse-graining
-  label: classic result of
-  why: One number summarises the motion of countless molecules.
 embodies:
 - to: emergence
   why: A single molecule has no temperature.
+- to: coarse-graining
+  why: One number summarises the motion of countless molecules.
 references:
 - title: Lecture 1
   authors: Thermodynamics and Kinetics, Spring 2008, MIT OpenCourseWare

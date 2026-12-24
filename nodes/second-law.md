@@ -18,6 +18,9 @@ requires:
 addresses:
 - to: what-are-laws
   why: It is a law of tendency, resting on overwhelming probability instead of strict necessity.
+embodies:
+- to: stability
+  why: Isolated systems tend to an equilibrium of maximum entropy.
 references:
 - title: Thermodynamic Asymmetry in Time
   authors: Craig Callender, Stanford Encyclopedia of Philosophy

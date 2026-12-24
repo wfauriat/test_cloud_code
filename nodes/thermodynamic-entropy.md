@@ -18,4 +18,4 @@ influenced:
 year: 1865
 ---
 
-A measure of how many microscopic arrangements correspond to the same large-scale state: $S=k\ln W$ when they are equally likely. High entropy means that the visible state says little about the details.
+Clausius defined it through heat exchanged at a given temperature. Boltzmann explained it as counting how many microscopic arrangements correspond to the same large-scale state: $S=k\ln W$ when all are equally likely.

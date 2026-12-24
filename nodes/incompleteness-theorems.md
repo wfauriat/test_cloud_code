@@ -18,8 +18,6 @@ requires:
 limits:
 - to: axiomatic-method
   why: They show that no single such system can settle every arithmetical question.
-- to: integers
-  why: Arithmetic of the natural numbers is the standard case in which some truths escape any given axiom system.
 addresses:
 - to: ultimate-grounds
   why: They limit how far a formal system can serve as a complete, self-certifying foundation.

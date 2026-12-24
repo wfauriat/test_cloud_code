@@ -19,6 +19,9 @@ related_to:
 - to: machine-intelligence
   label: renewed
   why: Conversational systems have made Turing's question practical.
+- to: shaping-or-shaped
+  label: new case of
+  why: Tools that write also influence how people write and think.
 year: 1951
 ---
 

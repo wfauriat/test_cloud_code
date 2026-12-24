@@ -6,13 +6,13 @@ level: core
 part_of:
 - systems-and-complexity
 - philosophy-of-science
-addresses:
-- to: why-things-happen
-  why: It points to interactions, and not only to components, as what needs explaining.
 related_to:
 - to: near-decomposability
   label: flourishes without
   why: Where interactions between parts are strong, the parts studied alone reveal little about the whole.
+addresses:
+- to: whole-and-parts
+  why: It names the cases in which the whole surprises us.
 references:
 - title: Emergent Properties
   authors: Timothy O’Connor, Stanford Encyclopedia of Philosophy

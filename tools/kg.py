@@ -14,8 +14,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-TYPES = {"field", "question", "idea", "position", "concept", "result", "theory", "problem", "method", "tool"}
-CONTENT = TYPES - {"field", "question", "tool"}
+TYPES = {"field", "question", "idea", "position", "concept", "result", "theory", "problem", "method"}
+CONTENT = TYPES - {"field", "question"}
 CROSS_CUTTING = {"field", "question"}  # entry points that need no parent field
 # edge type -> (allowed source types, allowed target types)
 EDGES = {
@@ -23,15 +23,14 @@ EDGES = {
     "requires": (CONTENT, CONTENT),
     "specializes": (CONTENT, CONTENT | {"question"}),
     "addresses": (CONTENT, {"problem", "question"}),
-    "implements": ({"tool"}, CONTENT - {"idea", "position"}),
     "embodies": (CONTENT, {"idea", "position"}),
     "supports": (CONTENT, {"idea", "position", "theory"}),
     "challenges": (CONTENT, {"idea", "position", "theory"}),
     "limits": (CONTENT, CONTENT),
-    "used_in": (CONTENT, CONTENT | {"tool"}),
+    "used_in": (CONTENT, CONTENT),
     "influenced": (CONTENT, CONTENT),
     "equivalent_to": (CONTENT, CONTENT),
-    "analogous_to": (TYPES - {"tool"}, TYPES - {"tool"}),
+    "analogous_to": (CONTENT, CONTENT),
     "related_to": (TYPES, TYPES),
 }
 SYMMETRIC = ("analogous_to", "equivalent_to")  # recorded on one side only

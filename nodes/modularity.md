@@ -23,4 +23,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Divide a system into parts that interact only through limited, well-defined interfaces. Each part can then be understood, built and changed largely on its own.
+Divide a system into parts that interact only through limited, well-defined interfaces. Each part can then be understood, built and changed largely on its own. Parnas advised hiding in each part a decision that is likely to change.

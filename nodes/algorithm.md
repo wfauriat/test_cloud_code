@@ -4,8 +4,8 @@ type: concept
 title: Algorithm
 level: core
 part_of:
-- theory-of-computation
 - algorithms
+- theory-of-computation
 requires:
 - to: function
   strength: helpful

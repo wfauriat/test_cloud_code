@@ -27,6 +27,8 @@ equivalent_to:
 influenced:
 - to: schrodinger-equation
   why: Schrödinger started from Hamilton's form of mechanics.
+- to: noethers-theorem
+  why: Her theorem concerns symmetries of the action.
 year: 1788
 ---
 

@@ -23,6 +23,7 @@ related_to:
 - to: tractability
   label: gives a precise sense to
   why: Polynomial growth is the usual formal stand-in for tractable.
+year: 1965
 references:
 - title: Computational Complexity Theory
   authors: Walter Dean, Stanford Encyclopedia of Philosophy

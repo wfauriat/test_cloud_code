@@ -4,8 +4,8 @@ type: position
 title: Verificationism
 level: detail
 part_of:
-- philosophy-of-science
 - philosophy-of-language
+- philosophy-of-science
 requires:
 - to: meaning
   strength: essential

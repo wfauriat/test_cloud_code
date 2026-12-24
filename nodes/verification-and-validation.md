@@ -18,9 +18,6 @@ addresses:
 analogous_to:
 - to: cross-validation
   why: Both judge a model against data that were not used to build it.
-used_in:
-- to: computational-fluid-dynamics
-  why: Mesh and turbulence model must both be checked before results are trusted.
 ---
 
 Verification asks whether the equations are solved correctly; validation asks whether they are the right equations for the intended use. A simulation can pass the first and fail the second.

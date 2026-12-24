@@ -2,7 +2,7 @@
 id: topological-space
 type: concept
 title: Topological Space
-level: core
+level: standard
 part_of:
 - geometry-and-topology
 requires:

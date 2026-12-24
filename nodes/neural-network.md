@@ -33,4 +33,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-A function built from layers, each combining its inputs linearly and then applying a simple nonlinear function. Its behaviour is determined by many adjustable weights learned from data.
+A function built from layers, each combining its inputs linearly and then applying a simple nonlinear function. Its behaviour is determined by many adjustable weights learned from data. With enough units it can approximate any continuous function on a bounded region.

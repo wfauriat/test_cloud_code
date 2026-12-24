@@ -17,9 +17,11 @@ addresses:
 challenges:
 - to: expected-utility-theory
   why: It objects that maximising demands knowledge and computation that no real agent has.
-analogous_to:
+related_to:
 - to: tractability
+  label: same constraint
   why: Both begin from the fact that exact solutions are often out of reach.
+year: 1955
 ---
 
 Real agents have limited time, information and computing power, so rationality should be judged within those limits. Simon's notion of satisficing, accepting an option that is good enough, is the classic example.

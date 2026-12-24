@@ -2,7 +2,7 @@
 id: underdetermination
 type: problem
 title: Underdetermination
-level: standard
+level: core
 part_of:
 - philosophy-of-science
 requires:
@@ -30,8 +30,12 @@ limits:
   why: Several graphs can imply exactly the same independences.
 - to: agent-based-model
   why: Reproducing a pattern does not show that the assumed rules are the real ones.
-- to: quantum-gravity
-  why: With little decisive evidence, several approaches remain open.
+references:
+- title: Underdetermination of Scientific Theory
+  authors: Kyle Stanford, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/scientific-underdetermination/
+  covers: Covers Duhem's argument and rival theories that fit the same evidence.
+  checked: '2026-12-24'
 ---
 
 The available evidence may be compatible with several incompatible theories. Relatedly, a failed prediction does not reveal which of the assumptions behind it is at fault.

@@ -2,7 +2,7 @@
 id: programming-language
 type: concept
 title: Programming Language
-level: core
+level: standard
 part_of:
 - software-engineering
 requires:
@@ -16,6 +16,9 @@ related_to:
 - to: meaning
   label: gives a precise case of
   why: The semantics of a program can be defined exactly, unlike that of ordinary language.
+- to: shaping-or-shaped
+  label: small case of
+  why: The languages we design go on to shape how we frame problems.
 references:
 - title: 'Lecture 1: welcome'
   authors: Introduction to Computer Science and Programming in Python, Fall 2016, MIT OpenCourseWare

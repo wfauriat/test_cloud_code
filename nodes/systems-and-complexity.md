@@ -9,18 +9,17 @@ part_of:
 key_nodes:
 - complexity
 - managing-complexity
+- whole-and-parts
 - hierarchy
 - near-decomposability
 - coupling
 - layered-architecture
-- information-hiding
-- leaky-abstractions
-- essential-complexity
 - emergence
+- dynamical-system
+- stability
 - chaos
 - coarse-graining
-- requisite-variety
-- normal-accidents
+- evolution
 ---
 
 The study of wholes made of many interacting parts: how they behave in ways the parts do not, and how people can design and understand them nonetheless. It draws on engineering, computing, physics, biology and the social sciences.

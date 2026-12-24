@@ -21,9 +21,9 @@ addresses:
 embodies:
 - to: linearity
   why: It only considers linear projections.
-specializes:
+equivalent_to:
 - to: autoencoder
-  why: With linear layers and squared error, an optimal autoencoder spans the PCA subspace, though not necessarily its individual axes.
+  why: With linear layers and squared error, an optimal autoencoder spans the same subspace as PCA, though not necessarily along the same axes.
 ---
 
 Find orthogonal directions along which centred data vary most, and keep the first few. Equivalently, find the subspace with the smallest squared reconstruction error.

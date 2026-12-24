@@ -2,7 +2,7 @@
 id: prime-numbers
 type: concept
 title: Prime Numbers
-level: core
+level: standard
 part_of:
 - number-theory
 requires:
@@ -25,4 +25,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail.
+Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail. Every whole number above 1 is a product of primes in exactly one way.

@@ -13,6 +13,8 @@ requires:
 addresses:
 - to: scientific-explanation
   why: 'It answers: each level needs its own explanations.'
+- to: whole-and-parts
+  why: 'It answers yes: each level has laws of its own.'
 embodies:
 - to: emergence
   why: It takes emergence to be a real feature of the world or of our knowledge of it.

@@ -18,6 +18,8 @@ addresses:
   why: It answers that a reliable process is what a lucky guess lacks.
 - to: regress-problem
   why: Justification can come from a process, not only from further reasons.
+- to: gettier-problem
+  why: A reliable process is offered as what lucky true beliefs lack.
 analogous_to:
 - to: frequentism
   why: Both judge a particular result by the long-run performance of the procedure that produced it.

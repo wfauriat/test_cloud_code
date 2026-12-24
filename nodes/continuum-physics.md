@@ -11,8 +11,6 @@ key_nodes:
 - elasticity
 - navier-stokes
 - turbulence
-- reynolds-number
-- computational-fluid-dynamics
 ---
 
 Matter treated as smooth and continuous: how fluids flow, solids deform and heat spreads. It is the part of physics engineers use most.

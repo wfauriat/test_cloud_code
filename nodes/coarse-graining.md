@@ -1,8 +1,8 @@
 ---
 id: coarse-graining
-type: method
+type: idea
 title: Coarse-Graining
-level: standard
+level: core
 part_of:
 - systems-and-complexity
 - modelling-and-simulation
@@ -27,6 +27,12 @@ analogous_to:
 used_in:
 - to: continuum
   why: Averaging over many molecules yields smooth density, velocity and temperature.
+references:
+- title: Philosophy of Statistical Mechanics
+  authors: Roman Frigg and Charlotte Werndl, Stanford Encyclopedia of Philosophy
+  url: https://plato.stanford.edu/entries/statphys-statmech/
+  covers: Covers dividing states into cells and describing a system by averages.
+  checked: '2026-12-24'
 ---
 
 Replace many small-scale details by a few averages that are enough at a larger scale. Temperature and pressure stand for the motion of countless molecules. It works when the discarded detail does not affect the larger scale.

@@ -21,6 +21,7 @@ specializes:
 challenges:
 - to: consequentialism
   why: It objects that maximising a total ignores how it is shared out.
+year: 1971
 ---
 
 Rawls's view that just principles are those we would choose without knowing our own place in society. He argues that inequalities must then benefit the least advantaged.

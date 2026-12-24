@@ -1,6 +1,6 @@
 ---
 id: exteriorisation
-type: idea
+type: position
 title: Exteriorisation
 level: standard
 part_of:

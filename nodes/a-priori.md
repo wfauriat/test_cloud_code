@@ -4,7 +4,7 @@ type: concept
 title: A Priori and A Posteriori
 level: standard
 part_of:
-- sources-of-knowledge
+- analysis-of-knowledge
 requires:
 - to: justification
   strength: essential

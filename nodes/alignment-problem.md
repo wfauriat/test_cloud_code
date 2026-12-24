@@ -23,6 +23,9 @@ related_to:
 - to: control-dilemma
   label: sharp case of
   why: The goals of a system are easiest to change before anyone can see how it will behave at scale.
+- to: shaping-or-shaped
+  label: makes urgent
+  why: A capable system may come to steer the aims it was meant to serve.
 ---
 
 Make a capable system pursue what we actually want. Stated objectives are usually incomplete, and a strong optimiser can satisfy the letter of an objective while defeating its purpose.

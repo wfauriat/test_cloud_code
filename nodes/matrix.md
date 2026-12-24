@@ -2,7 +2,7 @@
 id: matrix
 type: concept
 title: Matrix
-level: core
+level: standard
 part_of:
 - linear-algebra
 requires:
@@ -25,4 +25,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-A rectangular array of numbers. Once bases are chosen it represents a linear map, and matrix multiplication corresponds to composing maps. It also serves as a plain table of data.
+A rectangular array of numbers. Once bases are chosen it represents a linear map, and multiplying matrices corresponds to composing maps. The determinant of a square matrix tells how it scales volumes, and whether it can be inverted.

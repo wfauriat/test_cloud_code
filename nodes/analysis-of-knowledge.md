@@ -1,16 +1,19 @@
 ---
 id: analysis-of-knowledge
 type: field
-title: Analysis of Knowledge
+title: 'Knowledge: Nature and Sources'
 part_of:
 - epistemology
 key_nodes:
 - belief
-- truth
 - knowledge
 - gettier-problem
-- reliabilism
+- rationalism
+- empiricism
+- a-priori
+- skepticism
 - know-how
+- reliabilism
 ---
 
-What knowing is, and how it differs from merely believing something that happens to be true.
+What knowing is, how it differs from a belief that happens to be true, and whether it comes from reason, from experience, or from both.

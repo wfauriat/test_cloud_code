@@ -13,6 +13,8 @@ requires:
 addresses:
 - to: scientific-explanation
   why: 'It answers: explain a thing by its components and their laws.'
+- to: whole-and-parts
+  why: 'It answers no: the parts and their laws are enough, at least in principle.'
 challenges:
 - to: emergentism
   why: It holds that apparently new properties only reflect our limited ability to calculate.

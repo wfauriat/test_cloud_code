@@ -15,7 +15,6 @@ key_nodes:
 - potential-outcomes
 - causal-graph
 - randomized-experiment
-- backdoor-adjustment
 - instrumental-variables
 - causal-discovery
 ---
