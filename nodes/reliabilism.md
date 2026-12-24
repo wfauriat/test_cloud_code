@@ -17,10 +17,10 @@ addresses:
   why: It answers that a reliable process is what a lucky guess lacks.
 - to: regress-problem
   why: Justification can come from a process, not only from further reasons.
-related_to:
+analogous_to:
 - to: frequentism
-  label: structural analogy
   why: Both judge a particular result by the long-run performance of the procedure that produced it.
+related_to:
 - to: reference-class-problem
   label: faces a version of
   why: A belief belongs to many process types, each with its own reliability.

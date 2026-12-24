@@ -8,9 +8,8 @@ requires:
 - to: deduction
   strength: essential
   why: Accepting only what follows from axioms presupposes a notion of valid deduction.
-related_to:
+analogous_to:
 - to: foundationalism
-  label: structural analogy
   why: Both rest a body of claims on a base that is not itself derived, though modern axioms are stipulated rather than claimed to be self-evident.
 addresses:
 - to: ultimate-grounds

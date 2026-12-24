@@ -2150,9 +2150,8 @@ window.GRAPH = {
   },
   {
    "from": "aesthetic-judgement",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "is-ought-problem",
-   "label": "parallel difficulty",
    "why": "Both ask how evaluative claims can be supported when facts alone seem insufficient."
   },
   {
@@ -2342,9 +2341,8 @@ window.GRAPH = {
   },
   {
    "from": "axiomatic-method",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "foundationalism",
-   "label": "structural analogy",
    "why": "Both rest a body of claims on a base that is not itself derived, though modern axioms are stipulated rather than claimed to be self-evident."
   },
   {
@@ -2969,9 +2967,8 @@ window.GRAPH = {
   },
   {
    "from": "consequentialism",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "expected-utility-theory",
-   "label": "shares structure with",
    "why": "Both rank acts by their outcomes, but one concerns the good overall and the other an agent's own preferences."
   },
   {
@@ -3079,9 +3076,8 @@ window.GRAPH = {
   },
   {
    "from": "cross-validation",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "falsificationism",
-   "label": "partial analogy",
    "why": "Both test claims on cases that were not used to construct them."
   },
   {
@@ -3265,9 +3261,8 @@ window.GRAPH = {
   },
   {
    "from": "determinism",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "dynamical-system",
-   "label": "mathematical counterpart",
    "why": "A differential equation with unique solutions is a model of deterministic evolution."
   },
   {
@@ -3394,17 +3389,16 @@ window.GRAPH = {
   },
   {
    "from": "dutch-book",
-   "type": "related_to",
-   "to": "bayesian-epistemology",
-   "label": "argument for",
-   "why": "It supports the claim that rational degrees of belief obey probability."
+   "type": "analogous_to",
+   "to": "von-neumann-morgenstern",
+   "why": "One ties coherence of belief to probability, the other coherence of preference to expected utility."
   },
   {
    "from": "dutch-book",
    "type": "related_to",
-   "to": "von-neumann-morgenstern",
-   "label": "parallel argument",
-   "why": "One ties coherence of belief to probability, the other coherence of preference to expected utility."
+   "to": "bayesian-epistemology",
+   "label": "argument for",
+   "why": "It supports the claim that rational degrees of belief obey probability."
   },
   {
    "from": "dynamic-programming",
@@ -3799,9 +3793,8 @@ window.GRAPH = {
   },
   {
    "from": "fault-tree-analysis",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "causal-graph",
-   "label": "kindred structure",
    "why": "Both represent how causes combine to produce an effect; a fault tree does so with logical gates and a single end event."
   },
   {
@@ -4067,9 +4060,8 @@ window.GRAPH = {
   },
   {
    "from": "functionalism",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "modularity",
-   "label": "shared theme",
    "why": "Both describe a component by its role and connections, not by its internal make-up."
   },
   {
@@ -4093,9 +4085,8 @@ window.GRAPH = {
   },
   {
    "from": "generalization",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "problem-of-induction",
-   "label": "operational counterpart",
    "why": "Both ask what entitles us to go from observed cases to unobserved ones; learning theory answers under assumptions about how data arise."
   },
   {
@@ -4182,9 +4173,8 @@ window.GRAPH = {
   },
   {
    "from": "hypothesis-testing",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "falsificationism",
-   "label": "partial analogy",
    "why": "Both put hypotheses at risk of rejection, but tests reject only probabilistically and usually target a null rather than the theory of interest."
   },
   {
@@ -4326,9 +4316,8 @@ window.GRAPH = {
   },
   {
    "from": "instrumentalism",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "statistical-learning",
-   "label": "kindred attitude",
    "why": "Judging models by prediction rather than truth is a similar stance, though practitioners need not hold it about science generally."
   },
   {
@@ -4711,17 +4700,16 @@ window.GRAPH = {
   },
   {
    "from": "law-of-large-numbers",
-   "type": "related_to",
-   "to": "frequentism",
-   "label": "motivates",
-   "why": "It connects probabilities with long-run frequencies, though it already presupposes probability and so cannot define it."
+   "type": "analogous_to",
+   "to": "induction",
+   "why": "It licenses generalising from samples, but only once a stable random mechanism is assumed."
   },
   {
    "from": "law-of-large-numbers",
    "type": "related_to",
-   "to": "induction",
-   "label": "formal counterpart",
-   "why": "It licenses generalising from samples, but only once a stable random mechanism is assumed."
+   "to": "frequentism",
+   "label": "motivates",
+   "why": "It connects probabilities with long-run frequencies, though it already presupposes probability and so cannot define it."
   },
   {
    "from": "least-squares",
@@ -5150,9 +5138,8 @@ window.GRAPH = {
   },
   {
    "from": "minimax",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "justice-as-fairness",
-   "label": "analogous rule",
    "why": "Rawls argues that behind the veil of ignorance one would choose by the worst position, much as maximin does."
   },
   {
@@ -5175,9 +5162,8 @@ window.GRAPH = {
   },
   {
    "from": "modularity",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "linearity",
-   "label": "kindred idea",
    "why": "Both let a whole be handled through its parts; linearity does so exactly, modularity by design."
   },
   {
@@ -5452,9 +5438,8 @@ window.GRAPH = {
   },
   {
    "from": "optimal-control",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "markov-decision-process",
-   "label": "same structure",
    "why": "Both optimise a sequence of actions acting on an evolving state."
   },
   {
@@ -5958,9 +5943,8 @@ window.GRAPH = {
   },
   {
    "from": "prototyping",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "falsificationism",
-   "label": "partial analogy",
    "why": "A prototype exposes a design idea to possible failure, though the aim is a working artefact, not a true theory."
   },
   {
@@ -6016,17 +6000,16 @@ window.GRAPH = {
   },
   {
    "from": "randomized-experiment",
-   "type": "related_to",
-   "to": "hypothesis-testing",
-   "label": "justifies",
-   "why": "Random assignment itself can supply the distribution needed for a test."
+   "type": "analogous_to",
+   "to": "verification-and-validation",
+   "why": "Both must ask whether a result holds outside the conditions that were tested."
   },
   {
    "from": "randomized-experiment",
    "type": "related_to",
-   "to": "verification-and-validation",
-   "label": "shared concern",
-   "why": "Both must ask whether a result holds outside the conditions that were tested."
+   "to": "hypothesis-testing",
+   "label": "justifies",
+   "why": "Random assignment itself can supply the distribution needed for a test."
   },
   {
    "from": "rational-choice",
@@ -6272,9 +6255,8 @@ window.GRAPH = {
   },
   {
    "from": "reliabilism",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "frequentism",
-   "label": "structural analogy",
    "why": "Both judge a particular result by the long-run performance of the procedure that produced it."
   },
   {
@@ -7152,9 +7134,8 @@ window.GRAPH = {
   },
   {
    "from": "verification-and-validation",
-   "type": "related_to",
+   "type": "analogous_to",
    "to": "cross-validation",
-   "label": "shared principle",
    "why": "Both judge a model against data that were not used to build it."
   },
   {

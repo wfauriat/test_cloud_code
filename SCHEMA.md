@@ -32,6 +32,7 @@ Edges are written on the source node and read "source *type* target".
 | `implements` | Tool provides a method | tool → method |
 | `embodies` | Source expresses an idea or position | target is an idea or position |
 | `challenges` | Source argues against the target | target is an idea or position |
+| `analogous_to` | The two share a structure or pattern without one deriving from the other; `why` says what is shared | symmetric, recorded on one side only |
 | `related_to` | Anything else worth recording | needs a `label` |
 
 Every edge except `part_of` has a one-sentence `why`. If it cannot be written, drop the edge.

@@ -11,10 +11,10 @@ requires:
 addresses:
 - to: why-things-happen
   why: It answers that each state results entirely from earlier ones and the laws.
-related_to:
+analogous_to:
 - to: dynamical-system
-  label: mathematical counterpart
   why: A differential equation with unique solutions is a model of deterministic evolution.
+related_to:
 - to: meaning-of-uncertainty
   label: bears on
   why: If the world is deterministic, uncertainty about it reflects ignorance, not chance.

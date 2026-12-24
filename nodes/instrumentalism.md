@@ -11,9 +11,8 @@ requires:
 challenges:
 - to: scientific-realism
   why: It points out that successful past theories were later abandoned.
-related_to:
+analogous_to:
 - to: statistical-learning
-  label: kindred attitude
   why: Judging models by prediction rather than truth is a similar stance, though practitioners need not hold it about science generally.
 addresses:
 - to: truth-or-usefulness

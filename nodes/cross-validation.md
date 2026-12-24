@@ -13,9 +13,8 @@ addresses:
   why: It detects overfitting and helps choose between models.
 - to: truth-or-usefulness
   why: It judges a model purely by predictive performance, leaving its truth aside.
-related_to:
+analogous_to:
 - to: falsificationism
-  label: partial analogy
   why: Both test claims on cases that were not used to construct them.
 ---
 

@@ -306,7 +306,7 @@ Statistics treated as choosing an action from data, with the cost of errors made
   - `requires` [Loss Function](nodes/loss-function.md): It compares acts by their maximum loss.
   - `addresses` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): It gives a rule when no probabilities are trusted.
   - `embodies` [Robustness](nodes/robustness.md): It guarantees a level of performance across all the states considered.
-  - `related_to` (analogous rule) [Justice as Fairness](nodes/justice-as-fairness.md): Rawls argues that behind the veil of ignorance one would choose by the worst position, much as maximin does.
+  - `analogous_to` [Justice as Fairness](nodes/justice-as-fairness.md): Rawls argues that behind the veil of ignorance one would choose by the worst position, much as maximin does.
 - **[Bayes Decision Rule](nodes/bayes-decision-rule.md)** (method)
   - `requires` [Loss Function](nodes/loss-function.md): The rule minimises expected loss.
   - `requires` [Bayesian Inference](nodes/bayesian-inference.md): The expectation is taken over a posterior.
@@ -355,7 +355,7 @@ Making systems behave as desired despite disturbances and imperfect knowledge, m
   - `requires` (helpful) [Dynamic Programming](nodes/dynamic-programming.md): Dynamic programming is one of its two classical approaches.
   - `addresses` [Control Problem](nodes/control-problem.md): It selects the best input according to the stated cost.
   - `embodies` [Trade-off](nodes/trade-off.md): The cost weighs performance against effort.
-  - `related_to` (same structure) [Markov Decision Process](nodes/markov-decision-process.md): Both optimise a sequence of actions acting on an evolving state.
+  - `analogous_to` [Markov Decision Process](nodes/markov-decision-process.md): Both optimise a sequence of actions acting on an evolving state.
 - **[PID Control](nodes/pid-control.md)** (method)
   - `requires` [Control Problem](nodes/control-problem.md): It is a solution to a control problem.
   - `requires` [Derivative](nodes/derivative.md): One term uses the rate of change of the error.
@@ -371,7 +371,7 @@ Turning a need into a specified artefact. It moves back and forth between propos
 
 - **[Modularity](nodes/modularity.md)** (idea)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It replaces one large problem with several smaller, nearly independent ones.
-  - `related_to` (kindred idea) [Linearity](nodes/linearity.md): Both let a whole be handled through its parts; linearity does so exactly, modularity by design.
+  - `analogous_to` [Linearity](nodes/linearity.md): Both let a whole be handled through its parts; linearity does so exactly, modularity by design.
 - **[Requirements and Constraints](nodes/requirement.md)** (concept)
 - **[Robustness](nodes/robustness.md)** (idea)
   - `addresses` [Acting Before We Know Enough](nodes/acting-before-knowing.md): It accepts some loss of performance in exchange for less dependence on being right.
@@ -391,7 +391,7 @@ Turning a need into a specified artefact. It moves back and forth between propos
   - `requires` [Design under Constraints](nodes/design-problem.md): It is a way of working through a design problem.
   - `addresses` [Design under Constraints](nodes/design-problem.md): It reveals flaws and missing requirements early.
   - `embodies` [Feedback](nodes/feedback.md): Each test result shapes the next version.
-  - `related_to` (partial analogy) [Falsificationism](nodes/falsificationism.md): A prototype exposes a design idea to possible failure, though the aim is a working artefact, not a true theory.
+  - `analogous_to` [Falsificationism](nodes/falsificationism.md): A prototype exposes a design idea to possible failure, though the aim is a working artefact, not a true theory.
 - **[Design Optimization](nodes/design-optimization.md)** (method)
   - `requires` [Optimization](nodes/optimization.md): It casts design as an optimization problem.
   - `requires` [Requirements and Constraints](nodes/requirement.md): Requirements become constraints and objectives.
@@ -448,7 +448,7 @@ Building mathematical and computational stand-ins for physical systems, and esta
   - `requires` [Numerical Simulation](nodes/numerical-simulation.md): It assesses simulations and the models behind them.
   - `requires` [Evidence](nodes/evidence.md): Validation compares predictions with experimental evidence.
   - `addresses` [True, or Merely Useful?](nodes/truth-or-usefulness.md): It replaces "is the model true?" with "is it accurate enough for this purpose?"
-  - `related_to` (shared principle) [Cross-Validation](nodes/cross-validation.md): Both judge a model against data that were not used to build it.
+  - `analogous_to` [Cross-Validation](nodes/cross-validation.md): Both judge a model against data that were not used to build it.
   - `related_to` (exposed to) [Underdetermination](nodes/underdetermination.md): Agreement with limited tests does not show that the model is right elsewhere.
 - **[FEniCS](nodes/fenics.md)** (tool)
   - `implements` [Finite Element Method](nodes/finite-element-method.md): It assembles and solves finite element systems from a variational formulation.
@@ -481,7 +481,7 @@ Understanding how systems fail, how likely this is, and how to prevent or surviv
   - `requires` [Deduction](nodes/deduction.md): Gates express logical relations between events.
   - `addresses` [Preventing Failure](nodes/failure-prevention.md): It reveals critical combinations and single points of failure.
   - `embodies` [Modularity](nodes/modularity.md): A system failure is broken down into simpler events.
-  - `related_to` (kindred structure) [Causal Graph](nodes/causal-graph.md): Both represent how causes combine to produce an effect; a fault tree does so with logical gates and a single end event.
+  - `analogous_to` [Causal Graph](nodes/causal-graph.md): Both represent how causes combine to produce an effect; a fault tree does so with logical gates and a single end event.
 - **[Redundancy](nodes/redundancy.md)** (method)
   - `requires` [Reliability](nodes/reliability.md): It aims to raise system reliability.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Its benefit depends on whether failures are independent.
@@ -591,7 +591,7 @@ The part of mathematics that examines its own basis: what a valid inference is, 
 - **[Axiomatic Method](nodes/axiomatic-method.md)** (idea)
   - `requires` [Deduction](nodes/deduction.md): Accepting only what follows from axioms presupposes a notion of valid deduction.
   - `addresses` [What Can Everything Else Rest On?](nodes/ultimate-grounds.md): It answers by stipulation: state the starting points openly and claim only what follows from them.
-  - `related_to` (structural analogy) [Foundationalism](nodes/foundationalism.md): Both rest a body of claims on a base that is not itself derived, though modern axioms are stipulated rather than claimed to be self-evident.
+  - `analogous_to` [Foundationalism](nodes/foundationalism.md): Both rest a body of claims on a base that is not itself derived, though modern axioms are stipulated rather than claimed to be self-evident.
 - **[Proof](nodes/proof.md)** (concept)
   - `requires` [Deduction](nodes/deduction.md): Each step of a proof must be a valid deduction.
   - `embodies` [Axiomatic Method](nodes/axiomatic-method.md): A proof establishes its conclusion relative to explicit starting assumptions.
@@ -635,8 +635,8 @@ The mathematics of uncertainty. It reasons forward, from a known random mechanis
   - `requires` [Expectation](nodes/expectation.md): The expectation is what the average converges to.
   - `requires` [Limit](nodes/limit.md): The statement is one of convergence.
   - `addresses` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It shows when averages of growing samples settle on the true expectation.
+  - `analogous_to` [Induction](nodes/induction.md): It licenses generalising from samples, but only once a stable random mechanism is assumed.
   - `related_to` (motivates) [Frequentism](nodes/frequentism.md): It connects probabilities with long-run frequencies, though it already presupposes probability and so cannot define it.
-  - `related_to` (formal counterpart) [Induction](nodes/induction.md): It licenses generalising from samples, but only once a stable random mechanism is assumed.
 - **[Normal Distribution](nodes/normal-distribution.md)** (concept)
   - `requires` [Random Variable](nodes/random-variable.md): It is the distribution of a random variable.
   - `requires` [Variance and Covariance](nodes/covariance.md): Its parameters are a mean and a variance or covariance matrix.
@@ -663,7 +663,7 @@ The study of beauty, art and taste. Covered here in outline.
   - `related_to` (claimed of) [Proof](nodes/proof.md): Mathematicians often call a proof beautiful when it is short, surprising and revealing.
 - **[Is Taste Subjective?](nodes/aesthetic-judgement.md)** (problem)
   - `requires` [Beauty](nodes/beauty.md): Judgements of beauty are the central case.
-  - `related_to` (parallel difficulty) [Is–Ought Problem](nodes/is-ought-problem.md): Both ask how evaluative claims can be supported when facts alone seem insufficient.
+  - `analogous_to` [Is–Ought Problem](nodes/is-ought-problem.md): Both ask how evaluative claims can be supported when facts alone seem insufficient.
 
 #### [Epistemology](nodes/epistemology.md)
 
@@ -689,7 +689,7 @@ What knowing is, and how it differs from merely believing something that happens
   - `requires` [Truth](nodes/truth.md): Reliability is a tendency to produce true beliefs.
   - `addresses` [Telling Knowledge from Luck](nodes/knowledge-or-luck.md): It answers that a reliable process is what a lucky guess lacks.
   - `addresses` [Regress Problem](nodes/regress-problem.md): Justification can come from a process, not only from further reasons.
-  - `related_to` (structural analogy) [Frequentism](nodes/frequentism.md): Both judge a particular result by the long-run performance of the procedure that produced it.
+  - `analogous_to` [Frequentism](nodes/frequentism.md): Both judge a particular result by the long-run performance of the procedure that produced it.
   - `related_to` (faces a version of) [Reference Class Problem](nodes/reference-class-problem.md): A belief belongs to many process types, each with its own reliability.
 - **[Gettier Problem](nodes/gettier-problem.md)** (problem)
   - `requires` [Knowledge](nodes/knowledge.md): It is an objection to the justified-true-belief analysis.
@@ -704,8 +704,8 @@ The study of rational belief with mathematical tools, above all probability. It 
 - **[Dutch Book Theorem](nodes/dutch-book.md)** (result)
   - `requires` [Probability Space](nodes/probability-space.md): It concerns violations of the probability axioms.
   - `requires` [Belief](nodes/belief.md): It takes betting rates as a measure of degrees of belief.
+  - `analogous_to` [Von Neumann–Morgenstern Theorem](nodes/von-neumann-morgenstern.md): One ties coherence of belief to probability, the other coherence of preference to expected utility.
   - `related_to` (argument for) [Bayesian Epistemology](nodes/bayesian-epistemology.md): It supports the claim that rational degrees of belief obey probability.
-  - `related_to` (parallel argument) [Von Neumann–Morgenstern Theorem](nodes/von-neumann-morgenstern.md): One ties coherence of belief to probability, the other coherence of preference to expected utility.
 - **[Reference Class Problem](nodes/reference-class-problem.md)** (problem)
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Each choice of group gives a different conditional probability.
   - `specializes` [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): It asks what probability means for a single case.
@@ -779,7 +779,7 @@ What is good, what is right, and what kind of claims these are. Covered here in 
 - **[Consequentialism](nodes/consequentialism.md)** (position)
   - `addresses` [What Ought We to Do?](nodes/what-ought-we-do.md): It answers: bring about the best outcome.
   - `challenges` [Deontological Ethics](nodes/deontology.md): It asks how it could be right to follow a rule when that makes things worse.
-  - `related_to` (shares structure with) [Expected Utility Theory](nodes/expected-utility-theory.md): Both rank acts by their outcomes, but one concerns the good overall and the other an agent's own preferences.
+  - `analogous_to` [Expected Utility Theory](nodes/expected-utility-theory.md): Both rank acts by their outcomes, but one concerns the good overall and the other an agent's own preferences.
 - **[Deontological Ethics](nodes/deontology.md)** (position)
   - `addresses` [What Ought We to Do?](nodes/what-ought-we-do.md): It answers: respect duties and the rights of persons.
   - `challenges` [Consequentialism](nodes/consequentialism.md): It objects that some things must not be done to a person even for a greater total benefit.
@@ -801,7 +801,7 @@ The study of what exists and of its most general features, such as causation, po
 - **[Determinism](nodes/determinism.md)** (position)
   - `requires` (helpful) [Causation](nodes/causation.md): It is often expressed as every event having a sufficient cause.
   - `addresses` [What Makes Things Happen?](nodes/why-things-happen.md): It answers that each state results entirely from earlier ones and the laws.
-  - `related_to` (mathematical counterpart) [Dynamical System](nodes/dynamical-system.md): A differential equation with unique solutions is a model of deterministic evolution.
+  - `analogous_to` [Dynamical System](nodes/dynamical-system.md): A differential equation with unique solutions is a model of deterministic evolution.
   - `related_to` (bears on) [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): If the world is deterministic, uncertainty about it reflects ignorance, not chance.
 - **[Free Will](nodes/free-will.md)** (problem)
   - `requires` [Determinism](nodes/determinism.md): The classic form of the problem arises from determinism.
@@ -868,7 +868,7 @@ What minds are, and how thought and experience relate to the physical world. Cov
   - `requires` [Causation](nodes/causation.md): Mental states are characterised by their causes and effects.
   - `addresses` [Mind–Body Problem](nodes/mind-body-problem.md): It answers that minds are a matter of organisation.
   - `challenges` [Dualism](nodes/dualism.md): It accounts for the mental without a separate kind of substance.
-  - `related_to` (shared theme) [Modularity](nodes/modularity.md): Both describe a component by its role and connections, not by its internal make-up.
+  - `analogous_to` [Modularity](nodes/modularity.md): Both describe a component by its role and connections, not by its internal make-up.
 
 #### [Philosophy of Science](nodes/philosophy-of-science.md)
 
@@ -890,7 +890,7 @@ Epistemology applied to science: how evidence supports theories, what distinguis
   - `addresses` [True, or Merely Useful?](nodes/truth-or-usefulness.md): It answers that usefulness is all we need to claim.
   - `addresses` [What Is There?](nodes/what-exists.md): It answers that success with a theory does not commit us to its unobservable entities.
   - `challenges` [Scientific Realism](nodes/scientific-realism.md): It points out that successful past theories were later abandoned.
-  - `related_to` (kindred attitude) [Statistical Learning](nodes/statistical-learning.md): Judging models by prediction rather than truth is a similar stance, though practitioners need not hold it about science generally.
+  - `analogous_to` [Statistical Learning](nodes/statistical-learning.md): Judging models by prediction rather than truth is a similar stance, though practitioners need not hold it about science generally.
 - **[Demarcation Problem](nodes/demarcation-problem.md)** (problem)
   - `requires` [Evidence](nodes/evidence.md): Proposed criteria mostly concern how claims relate to evidence.
 - **[Induction](nodes/induction.md)** (concept)
@@ -1009,8 +1009,8 @@ Learning what causes what, and by how much. Data alone show associations; going 
   - `requires` [Confounding](nodes/confounding.md): Randomisation is a way of removing confounding.
   - `requires` [Intervention](nodes/intervention.md): The experimenter sets the treatment.
   - `addresses` [From Association to Causation](nodes/causal-identification.md): It makes a simple comparison of groups causally meaningful.
+  - `analogous_to` [Verification and Validation](nodes/verification-and-validation.md): Both must ask whether a result holds outside the conditions that were tested.
   - `related_to` (justifies) [Hypothesis Testing](nodes/hypothesis-testing.md): Random assignment itself can supply the distribution needed for a test.
-  - `related_to` (shared concern) [Verification and Validation](nodes/verification-and-validation.md): Both must ask whether a result holds outside the conditions that were tested.
 - **[Potential Outcomes](nodes/potential-outcomes.md)** (concept)
   - `requires` [Counterfactual](nodes/counterfactual.md): The unobserved outcomes are counterfactual.
   - `requires` [Random Variable](nodes/random-variable.md): Potential outcomes are treated as random variables.
@@ -1085,7 +1085,7 @@ Drawing conclusions about an unknown process from a sample, together with a stat
   - `requires` [Sampling Distribution](nodes/sampling-distribution.md): Surprise is judged against the statistic's distribution under the null.
   - `addresses` [Telling Knowledge from Luck](nodes/knowledge-or-luck.md): It asks whether a pattern in data could easily have arisen by chance.
   - `embodies` [Frequentism](nodes/frequentism.md): It controls error rates over repeated use.
-  - `related_to` (partial analogy) [Falsificationism](nodes/falsificationism.md): Both put hypotheses at risk of rejection, but tests reject only probabilistically and usually target a null rather than the theory of interest.
+  - `analogous_to` [Falsificationism](nodes/falsificationism.md): Both put hypotheses at risk of rejection, but tests reject only probabilistically and usually target a null rather than the theory of interest.
   - `related_to` (can be read as) [Loss Function](nodes/loss-function.md): Balancing the two kinds of error is implicitly a decision about their relative costs.
 - **[Stan](nodes/stan.md)** (tool)
   - `implements` [Markov Chain Monte Carlo](nodes/mcmc.md): Its main sampler is an adaptive Hamiltonian Monte Carlo method.
@@ -1103,7 +1103,7 @@ Building models from data that are judged mainly by how well they predict or rep
 - **[Generalization](nodes/generalization.md)** (problem)
   - `requires` [Statistical Model](nodes/statistical-model.md): It concerns how a fitted model behaves beyond its data.
   - `specializes` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It is the question asked of a model fitted to a limited dataset.
-  - `related_to` (operational counterpart) [Problem of Induction](nodes/problem-of-induction.md): Both ask what entitles us to go from observed cases to unobserved ones; learning theory answers under assumptions about how data arise.
+  - `analogous_to` [Problem of Induction](nodes/problem-of-induction.md): Both ask what entitles us to go from observed cases to unobserved ones; learning theory answers under assumptions about how data arise.
 - **[Autoencoder](nodes/autoencoder.md)** (method)
   - `requires` [Gradient Descent](nodes/gradient-descent.md): It is trained by gradient-based optimization.
   - `requires` [Function](nodes/function.md): Encoder and decoder are parametrised functions that are composed.
@@ -1114,7 +1114,7 @@ Building models from data that are judged mainly by how well they predict or rep
   - `requires` [Generalization](nodes/generalization.md): Performance on new cases is what it estimates.
   - `addresses` [Generalization](nodes/generalization.md): It detects overfitting and helps choose between models.
   - `addresses` [True, or Merely Useful?](nodes/truth-or-usefulness.md): It judges a model purely by predictive performance, leaving its truth aside.
-  - `related_to` (partial analogy) [Falsificationism](nodes/falsificationism.md): Both test claims on cases that were not used to construct them.
+  - `analogous_to` [Falsificationism](nodes/falsificationism.md): Both test claims on cases that were not used to construct them.
 - **[Least Squares](nodes/least-squares.md)** (method)
   - `requires` [Inner Product](nodes/inner-product.md): The solution is an orthogonal projection.
   - `requires` [Matrix](nodes/matrix.md): The problem and its solution are expressed with matrices.

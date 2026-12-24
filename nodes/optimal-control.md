@@ -20,9 +20,8 @@ addresses:
 embodies:
 - to: trade-off
   why: The cost weighs performance against effort.
-related_to:
+analogous_to:
 - to: markov-decision-process
-  label: same structure
   why: Both optimise a sequence of actions acting on an evolving state.
 ---
 

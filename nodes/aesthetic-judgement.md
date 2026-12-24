@@ -8,9 +8,8 @@ requires:
 - to: beauty
   strength: essential
   why: Judgements of beauty are the central case.
-related_to:
+analogous_to:
 - to: is-ought-problem
-  label: parallel difficulty
   why: Both ask how evaluative claims can be supported when facts alone seem insufficient.
 ---
 

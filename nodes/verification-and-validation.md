@@ -14,10 +14,10 @@ requires:
 addresses:
 - to: truth-or-usefulness
   why: It replaces "is the model true?" with "is it accurate enough for this purpose?"
-related_to:
+analogous_to:
 - to: cross-validation
-  label: shared principle
   why: Both judge a model against data that were not used to build it.
+related_to:
 - to: underdetermination
   label: exposed to
   why: Agreement with limited tests does not show that the model is right elsewhere.

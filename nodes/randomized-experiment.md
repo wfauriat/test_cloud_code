@@ -19,8 +19,8 @@ related_to:
 - to: hypothesis-testing
   label: justifies
   why: Random assignment itself can supply the distribution needed for a test.
+analogous_to:
 - to: verification-and-validation
-  label: shared concern
   why: Both must ask whether a result holds outside the conditions that were tested.
 ---
 

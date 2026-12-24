@@ -14,9 +14,8 @@ addresses:
 embodies:
 - to: robustness
   why: It guarantees a level of performance across all the states considered.
-related_to:
+analogous_to:
 - to: justice-as-fairness
-  label: analogous rule
   why: Rawls argues that behind the veil of ignorance one would choose by the worst position, much as maximin does.
 ---
 

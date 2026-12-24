@@ -17,9 +17,8 @@ addresses:
 challenges:
 - to: dualism
   why: It accounts for the mental without a separate kind of substance.
-related_to:
+analogous_to:
 - to: modularity
-  label: shared theme
   why: Both describe a component by its role and connections, not by its internal make-up.
 ---
 

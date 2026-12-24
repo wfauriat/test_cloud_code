@@ -8,9 +8,8 @@ requires:
 - to: statistical-model
   strength: essential
   why: It concerns how a fitted model behaves beyond its data.
-related_to:
+analogous_to:
 - to: problem-of-induction
-  label: operational counterpart
   why: Both ask what entitles us to go from observed cases to unobserved ones; learning theory answers under assumptions about how data arise.
 specializes:
 - to: finite-vantage-point

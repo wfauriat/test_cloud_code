@@ -15,8 +15,8 @@ related_to:
 - to: bayesian-epistemology
   label: argument for
   why: It supports the claim that rational degrees of belief obey probability.
+analogous_to:
 - to: von-neumann-morgenstern
-  label: parallel argument
   why: One ties coherence of belief to probability, the other coherence of preference to expected utility.
 ---
 

@@ -15,8 +15,8 @@ related_to:
 - to: frequentism
   label: motivates
   why: It connects probabilities with long-run frequencies, though it already presupposes probability and so cannot define it.
+analogous_to:
 - to: induction
-  label: formal counterpart
   why: It licenses generalising from samples, but only once a stable random mechanism is assumed.
 addresses:
 - to: finite-vantage-point

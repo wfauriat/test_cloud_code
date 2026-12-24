@@ -17,9 +17,8 @@ addresses:
 embodies:
 - to: modularity
   why: A system failure is broken down into simpler events.
-related_to:
+analogous_to:
 - to: causal-graph
-  label: kindred structure
   why: Both represent how causes combine to produce an effect; a fault tree does so with logical gates and a single end event.
 ---
 

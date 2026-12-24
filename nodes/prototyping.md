@@ -14,9 +14,8 @@ addresses:
 embodies:
 - to: feedback
   why: Each test result shapes the next version.
-related_to:
+analogous_to:
 - to: falsificationism
-  label: partial analogy
   why: A prototype exposes a design idea to possible failure, though the aim is a working artefact, not a true theory.
 ---
 

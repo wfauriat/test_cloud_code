@@ -26,6 +26,7 @@ EDGES = {
     "implements": ({"tool"}, {"method"}),
     "embodies": (CONTENT, {"idea", "position"}),
     "challenges": (CONTENT, {"idea", "position"}),
+    "analogous_to": (TYPES - {"tool"}, TYPES - {"tool"}),
     "related_to": (TYPES, TYPES),
 }
 ACYCLIC = ("part_of", "requires", "specializes")
@@ -112,6 +113,10 @@ def check(nodes, edges, errors):
     for (a, k, b), count in Counter((e["from"], e["type"], e["to"]) for e in edges).items():
         if count > 1:
             errors.append(f"{a} -{k}-> {b}: duplicate edge")
+    analogies = {(e["from"], e["to"]) for e in edges if e["type"] == "analogous_to"}
+    for a, b in analogies:
+        if a < b and (b, a) in analogies:
+            errors.append(f"{a} -analogous_to- {b}: symmetric, so record it on one side only")
     neighbours = {n: set() for n in nodes}
     for e in edges:
         a, kind, b = e["from"], e["type"], e["to"]

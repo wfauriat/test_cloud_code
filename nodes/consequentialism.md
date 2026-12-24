@@ -10,9 +10,8 @@ addresses:
 challenges:
 - to: deontology
   why: It asks how it could be right to follow a rule when that makes things worse.
-related_to:
+analogous_to:
 - to: expected-utility-theory
-  label: shares structure with
   why: Both rank acts by their outcomes, but one concerns the good overall and the other an agent's own preferences.
 ---
 

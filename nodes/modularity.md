@@ -7,9 +7,8 @@ part_of:
 addresses:
 - to: tractability
   why: It replaces one large problem with several smaller, nearly independent ones.
-related_to:
+analogous_to:
 - to: linearity
-  label: kindred idea
   why: Both let a whole be handled through its parts; linearity does so exactly, modularity by design.
 ---
 
