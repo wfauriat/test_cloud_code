@@ -4,9 +4,12 @@ type: idea
 title: Modularity
 part_of:
 - engineering-design
+- software-engineering
 addresses:
 - to: tractability
   why: It replaces one large problem with several smaller, nearly independent ones.
+- to: managing-complexity
+  why: Each part can be understood without understanding the others in full.
 analogous_to:
 - to: linearity
   why: Both let a whole be handled through its parts; linearity does so exactly, modularity by design.

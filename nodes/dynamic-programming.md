@@ -5,6 +5,7 @@ title: Dynamic Programming
 part_of:
 - sequential-decisions
 - control-engineering
+- algorithms
 requires:
 - to: optimization
   strength: essential

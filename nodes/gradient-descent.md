@@ -5,6 +5,7 @@ title: Gradient Descent
 part_of:
 - analysis
 - statistical-learning
+- artificial-intelligence
 requires:
 - to: derivative
   strength: essential

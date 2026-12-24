@@ -1,0 +1,22 @@
+---
+id: network-protocol
+type: concept
+title: Layered Network Protocols
+part_of:
+- computer-systems
+requires:
+- to: graph
+  strength: helpful
+  why: A network is a graph through which messages are routed.
+embodies:
+- to: modularity
+  why: Layers interact only through fixed interfaces.
+- to: abstraction
+  why: Each layer hides how the one below delivers messages.
+related_to:
+- to: feedback
+  label: relies on
+  why: TCP adjusts its sending rate according to signs of congestion.
+---
+
+Agreed rules for exchanging messages between machines. The internet stacks them in layers, each relying only on the one below, so that a new application does not require a new network.

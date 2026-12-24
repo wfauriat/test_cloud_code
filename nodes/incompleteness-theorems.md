@@ -18,6 +18,9 @@ related_to:
 - to: axiomatic-method
   label: limits
   why: They show that no single such system can settle every arithmetical question.
+- to: undecidability
+  label: closely tied to
+  why: A complete, consistent and effectively axiomatised arithmetic would yield a procedure to decide halting, which cannot exist.
 addresses:
 - to: ultimate-grounds
   why: They limit how far a formal system can serve as a complete, self-certifying foundation.

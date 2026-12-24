@@ -1,0 +1,16 @@
+---
+id: relational-model
+type: concept
+title: Relational Model
+part_of:
+- data-management
+requires:
+- to: set
+  strength: essential
+  why: A relation is a set of rows.
+embodies:
+- to: abstraction
+  why: Queries do not depend on how the data are stored.
+---
+
+Store data as tables, that is, as mathematical relations, and state what is wanted, not how to find it. The system then chooses an efficient way to compute the answer.

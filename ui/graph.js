@@ -10,11 +10,29 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "abstraction",
+   "type": "idea",
+   "title": "Abstraction",
+   "key_nodes": [],
+   "summary": "Ignore the details that do not matter for the purpose at hand, and work with what remains. A good abstraction can be used without knowing what lies beneath, although hidden details sometimes leak through.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "acting-before-knowing",
    "type": "question",
    "title": "Acting Before We Know Enough",
    "key_nodes": [],
    "summary": "Decisions rarely wait for certainty. A bridge must be built, a treatment chosen or a system controlled while important facts remain unknown. The question is what makes such a choice a good one, given that a good choice can still turn out badly."
+  },
+  {
+   "id": "adversarial-security",
+   "type": "problem",
+   "title": "Security against Adversaries",
+   "key_nodes": [],
+   "summary": "Keep a system safe from someone who looks for its weakest point. Unlike accidents, attacks adapt to the defence, so average behaviour offers little comfort.",
+   "depth": 1,
+   "supports": 1
   },
   {
    "id": "aesthetic-judgement",
@@ -34,6 +52,43 @@ window.GRAPH = {
     "aesthetic-judgement"
    ],
    "summary": "The study of beauty, art and taste. Covered here in outline."
+  },
+  {
+   "id": "algorithm",
+   "type": "concept",
+   "title": "Algorithm",
+   "key_nodes": [],
+   "summary": "A finite, unambiguous procedure that turns an input into an output step by step. The same function can be computed by many algorithms with very different costs.",
+   "depth": 0,
+   "supports": 36
+  },
+  {
+   "id": "algorithms",
+   "type": "field",
+   "title": "Algorithms and Data Structures",
+   "key_nodes": [
+    "algorithm",
+    "computational-complexity",
+    "recursion",
+    "divide-and-conquer",
+    "data-structure",
+    "hash-table",
+    "graph",
+    "graph-search",
+    "dynamic-programming",
+    "heuristic",
+    "randomized-algorithm"
+   ],
+   "summary": "Designing procedures that solve problems correctly and efficiently, and organising data so that they can."
+  },
+  {
+   "id": "alignment-problem",
+   "type": "problem",
+   "title": "Alignment Problem",
+   "key_nodes": [],
+   "summary": "Make a capable system pursue what we actually want. Stated objectives are usually incomplete, and a strong optimiser can satisfy the letter of an objective while defeating its purpose.",
+   "depth": 3,
+   "supports": 0
   },
   {
    "id": "allais-paradox",
@@ -101,12 +156,41 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "artificial-intelligence",
+   "type": "field",
+   "title": "Artificial Intelligence",
+   "key_nodes": [
+    "machine-intelligence",
+    "symbolic-ai",
+    "connectionism",
+    "heuristic-search",
+    "neural-network",
+    "backpropagation",
+    "universal-approximation",
+    "transformer",
+    "language-model",
+    "reinforcement-learning",
+    "no-free-lunch",
+    "alignment-problem"
+   ],
+   "summary": "Building systems that perform tasks thought to require intelligence. It has moved between explicit reasoning with symbols and learning from data, and often combines them."
+  },
+  {
    "id": "autoencoder",
    "type": "method",
    "title": "Autoencoder",
    "key_nodes": [],
    "summary": "A neural network trained to reproduce its input through a constrained internal representation, which then serves as a learned encoding. Nonlinear layers let it capture curved structure.",
-   "depth": 5,
+   "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "automatic-differentiation",
+   "type": "method",
+   "title": "Automatic Differentiation",
+   "key_nodes": [],
+   "summary": "Compute the derivatives of a program by applying the chain rule to each elementary step. The result is exact up to rounding, unlike finite differences.",
+   "depth": 4,
    "supports": 0
   },
   {
@@ -125,6 +209,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Compare units that share the same values of suitable common causes, then average over those values. A causal graph shows which variables suffice, and warns that adjusting for the wrong ones can create bias.",
    "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "backpropagation",
+   "type": "method",
+   "title": "Backpropagation",
+   "key_nodes": [],
+   "summary": "Compute how the error of a neural network depends on every weight by passing derivatives backward from output to input. All the derivatives cost only a small multiple of one evaluation of the network.",
+   "depth": 6,
    "supports": 0
   },
   {
@@ -200,6 +293,15 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "boolean-algebra",
+   "type": "concept",
+   "title": "Boolean Algebra",
+   "key_nodes": [],
+   "summary": "The algebra of true and false under AND, OR and NOT. The same rules describe propositions, sets and switching circuits, which is why logic can be built into hardware.",
+   "depth": 0,
+   "supports": 4
+  },
+  {
    "id": "bootstrap",
    "type": "method",
    "title": "Bootstrap",
@@ -215,6 +317,24 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Real agents have limited time, information and computing power, so rationality should be judged within those limits. Simon's notion of satisficing, accepting an option that is good enough, is the classic example.",
    "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "caching",
+   "type": "method",
+   "title": "Caching",
+   "key_nodes": [],
+   "summary": "Keep copies of data likely to be needed again in a place that is faster to reach. It works because programs tend to reuse recent data. The difficulty is knowing when a copy is out of date.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "cap-theorem",
+   "type": "result",
+   "title": "CAP Theorem",
+   "key_nodes": [],
+   "summary": "When a network splits, a distributed data store cannot both answer every request and guarantee that every answer is up to date. Designers must choose which to give up while the split lasts.",
+   "depth": 1,
    "supports": 0
   },
   {
@@ -283,13 +403,40 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "channel-capacity",
+   "type": "result",
+   "title": "Shannon's Noisy-Channel Theorem",
+   "key_nodes": [],
+   "summary": "Every noisy channel has a capacity. Below that rate, messages can be sent with as little error as desired; above it, they cannot. The surprise was that noise limits speed, not reliability.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "chinese-room",
+   "type": "problem",
+   "title": "Chinese Room Argument",
+   "key_nodes": [],
+   "summary": "Searle imagines someone who follows rules to answer questions in Chinese without understanding a word. He concludes that running a program is not enough for understanding. Critics reply that the whole system might understand.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "choice-under-uncertainty",
    "type": "problem",
    "title": "Choice under Uncertainty",
    "key_nodes": [],
    "summary": "Choose an act when its outcome depends on something unknown. It is common to separate risk, where probabilities are available, from deeper uncertainty, where they are not.",
    "depth": 3,
-   "supports": 6
+   "supports": 7
+  },
+  {
+   "id": "church-turing-thesis",
+   "type": "position",
+   "title": "Church–Turing Thesis",
+   "key_nodes": [],
+   "summary": "Every function that can be computed by an effective procedure can be computed by a Turing machine. It cannot be proved, since it links an informal idea to a formal one, but every serious proposal so far has agreed with it.",
+   "depth": 2,
+   "supports": 0
   },
   {
    "id": "coherentism",
@@ -322,13 +469,74 @@ window.GRAPH = {
    "summary": "Cheaper or safer, faster or more accurate, my interest or yours: improving one thing often worsens another. The question is how to choose when no option is best in every respect, and who decides what counts for how much."
   },
   {
+   "id": "compiler",
+   "type": "concept",
+   "title": "Compiler",
+   "key_nodes": [],
+   "summary": "A program that translates programs from one language to another, usually towards the machine, while preserving their meaning and often improving their speed.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "computational-complexity",
+   "type": "concept",
+   "title": "Computational Complexity",
+   "key_nodes": [],
+   "summary": "How the time or memory needed to solve a problem grows with the size of the input. Growth matters more than exact counts: doubling the input may double the work, or square it.",
+   "depth": 2,
+   "supports": 5
+  },
+  {
+   "id": "computer-science",
+   "type": "field",
+   "title": "Computer Science",
+   "key_nodes": [
+    "theory-of-computation",
+    "algorithms",
+    "information-theory",
+    "software-engineering",
+    "computer-systems",
+    "data-management",
+    "security",
+    "artificial-intelligence",
+    "abstraction"
+   ],
+   "summary": "The study of computation: what can be computed, at what cost, and how to build systems that do it reliably. It is part mathematics, part engineering, and increasingly an experimental science of the systems it creates."
+  },
+  {
+   "id": "computer-systems",
+   "type": "field",
+   "title": "Computer Systems",
+   "key_nodes": [
+    "stored-program-computer",
+    "floating-point",
+    "caching",
+    "operating-system",
+    "concurrency",
+    "parallel-computing",
+    "network-protocol",
+    "distributed-consensus",
+    "cap-theorem"
+   ],
+   "summary": "The machines and basic software on which programs run, from processors to networks of computers."
+  },
+  {
+   "id": "concurrency",
+   "type": "problem",
+   "title": "Concurrency",
+   "key_nodes": [],
+   "summary": "Coordinate activities that overlap in time and share data. Results can depend on tiny differences in timing, so errors may appear rarely and be hard to reproduce.",
+   "depth": 1,
+   "supports": 3
+  },
+  {
    "id": "conditional-probability",
    "type": "concept",
    "title": "Conditional Probability",
    "key_nodes": [],
    "summary": "The probability of $A$ given that $B$ occurred: $P(A\\mid B)=P(A\\cap B)/P(B)$ when $P(B)>0$. It describes how information changes probabilities, and it defines independence as the absence of change.",
    "depth": 2,
-   "supports": 19
+   "supports": 22
   },
   {
    "id": "confidence-interval",
@@ -347,6 +555,15 @@ window.GRAPH = {
    "summary": "A common cause of two variables makes them associated even if neither affects the other. Hot weather raises both ice cream sales and drownings.",
    "depth": 3,
    "supports": 3
+  },
+  {
+   "id": "connectionism",
+   "type": "position",
+   "title": "Connectionism",
+   "key_nodes": [],
+   "summary": "Intelligence emerges from many simple connected units whose connections are adjusted by experience. It underlies today's deep learning, which is powerful but hard to interpret.",
+   "depth": 6,
+   "supports": 0
   },
   {
    "id": "consequentialism",
@@ -409,13 +626,62 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "curry-howard",
+   "type": "result",
+   "title": "Curry–Howard Correspondence",
+   "key_nodes": [],
+   "summary": "Propositions correspond to types, and proofs to programs. Checking a proof and checking the types of a program become the same activity, on which modern proof assistants rely.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "data-compression",
+   "type": "problem",
+   "title": "Data Compression",
+   "key_nodes": [],
+   "summary": "Represent data with fewer bits, exactly or with an acceptable loss. Entropy sets the limit: no lossless code can use fewer bits per symbol on average than the entropy of the source.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "data-management",
+   "type": "field",
+   "title": "Data and Knowledge Management",
+   "key_nodes": [
+    "relational-model",
+    "database-index",
+    "transaction",
+    "knowledge-representation",
+    "knowledge-graph"
+   ],
+   "summary": "Storing, querying and giving structure to data, so that it stays consistent and can be found again."
+  },
+  {
+   "id": "data-structure",
+   "type": "concept",
+   "title": "Data Structure",
+   "key_nodes": [],
+   "summary": "A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others.",
+   "depth": 1,
+   "supports": 2
+  },
+  {
+   "id": "database-index",
+   "type": "method",
+   "title": "Database Index",
+   "key_nodes": [],
+   "summary": "An auxiliary structure, often a balanced tree, that finds matching records without reading the whole table. It speeds up reading and slows down writing.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "decision-problem",
    "type": "concept",
    "title": "Decision Problem",
    "key_nodes": [],
    "summary": "A set of available acts, a set of possible states of the world, and an outcome for each pair. Writing a choice this way separates what we control, what we do not, and what we care about.",
    "depth": 2,
-   "supports": 22
+   "supports": 23
   },
   {
    "id": "decision-theory",
@@ -438,7 +704,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Inference in which true premises guarantee a true conclusion. The guarantee has a price: in an important sense, the conclusion says nothing beyond what the premises already contained.",
    "depth": 1,
-   "supports": 8
+   "supports": 12
   },
   {
    "id": "demarcation-problem",
@@ -465,7 +731,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The best linear approximation to a function near a point. In one dimension this is the slope; in several it is a linear map, represented by the Jacobian.",
    "depth": 3,
-   "supports": 13
+   "supports": 15
   },
   {
    "id": "design-optimization",
@@ -510,6 +776,24 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Represent high-dimensional data with fewer variables while keeping the structure that matters. Methods differ mainly in what they count as structure.",
    "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "distributed-consensus",
+   "type": "problem",
+   "title": "Distributed Consensus",
+   "key_nodes": [],
+   "summary": "Get several machines to agree on a value although some may fail and messages may be delayed or lost. In a fully asynchronous system no deterministic protocol can guarantee termination if even one machine may crash.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "divide-and-conquer",
+   "type": "method",
+   "title": "Divide and Conquer",
+   "key_nodes": [],
+   "summary": "Split a problem into independent smaller ones of the same kind, solve each, and combine the results. Merge sort and the fast Fourier transform work this way.",
+   "depth": 1,
    "supports": 0
   },
   {
@@ -606,6 +890,15 @@ window.GRAPH = {
    "summary": "The disciplined creation of things that must work in the real world, under limits of cost, time, safety and knowledge. It uses science wherever it can, but judges its models by whether they are adequate for a purpose, and it must often act before the science is complete."
   },
   {
+   "id": "entropy",
+   "type": "concept",
+   "title": "Entropy",
+   "key_nodes": [],
+   "summary": "The average uncertainty of a random variable, $H(X)=-\\sum_x p(x)\\log_2 p(x)$, in bits. It is largest when all outcomes are equally likely and zero when the outcome is certain.",
+   "depth": 5,
+   "supports": 3
+  },
+  {
    "id": "epistemology",
    "type": "field",
    "title": "Epistemology",
@@ -620,6 +913,15 @@ window.GRAPH = {
     "rationalism"
    ],
    "summary": "The philosophical study of knowledge: what it is, what justifies belief, and how far it can extend. It is organised by problems and competing positions more than by accumulated results."
+  },
+  {
+   "id": "error-correcting-code",
+   "type": "method",
+   "title": "Error-Correcting Codes",
+   "key_nodes": [],
+   "summary": "Add structured redundancy to a message so that errors can be detected and corrected. Used in storage, mobile communication and deep-space transmission.",
+   "depth": 2,
+   "supports": 0
   },
   {
    "id": "estimator",
@@ -659,7 +961,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The probability-weighted average of a random variable. It is linear even when the variables are dependent, which accounts for much of its usefulness.",
    "depth": 4,
-   "supports": 29
+   "supports": 35
   },
   {
    "id": "expected-utility-theory",
@@ -677,7 +979,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Use the option that looks best so far, or try another to learn more? Pure exploitation can lock in a poor choice, while pure exploration never benefits from what it learns.",
    "depth": 4,
-   "supports": 0
+   "supports": 1
   },
   {
    "id": "failure-prevention",
@@ -723,6 +1025,15 @@ window.GRAPH = {
    "summary": "An open-source platform for solving partial differential equations with finite elements, from a near-mathematical statement of the problem."
   },
   {
+   "id": "finite-automaton",
+   "type": "concept",
+   "title": "Finite Automaton",
+   "key_nodes": [],
+   "summary": "A machine with a fixed number of states that moves between them as it reads input. It is weaker than a Turing machine because its memory is bounded, but questions about it can be answered mechanically.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "finite-element-method",
    "type": "method",
    "title": "Finite Element Method",
@@ -739,6 +1050,15 @@ window.GRAPH = {
    "summary": "We only ever see a limited sample of the world, from a particular position, yet we want conclusions that reach beyond it. Philosophy asks whether this can be justified at all. Statistics asks how to do it well, and at what risk of error."
   },
   {
+   "id": "floating-point",
+   "type": "concept",
+   "title": "Floating-Point Arithmetic",
+   "key_nodes": [],
+   "summary": "Real numbers represented with a fixed number of digits and a movable point. Most results are rounded, so ordinary rules such as associativity can fail, and small errors can sometimes grow large.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "formal-epistemology",
    "type": "field",
    "title": "Formal Epistemology",
@@ -750,6 +1070,15 @@ window.GRAPH = {
     "bayesianism"
    ],
    "summary": "The study of rational belief with mathematical tools, above all probability. It is where epistemology, statistics and decision theory meet."
+  },
+  {
+   "id": "formal-verification",
+   "type": "method",
+   "title": "Formal Verification",
+   "key_nodes": [],
+   "summary": "Prove mathematically that a program or circuit meets its specification. It gives the strongest assurance available, at a high cost, and only with respect to the specification and model used.",
+   "depth": 3,
+   "supports": 0
   },
   {
    "id": "formalism",
@@ -794,7 +1123,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A rule assigning to each element of one set exactly one element of another. Linear maps, random variables, estimators and predictive models are all functions.",
    "depth": 1,
-   "supports": 73
+   "supports": 95
   },
   {
    "id": "functionalism",
@@ -812,7 +1141,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Ensure that a model performs well on new cases, not only on the data used to fit it. Failure through fitting noise is called overfitting.",
    "depth": 4,
-   "supports": 1
+   "supports": 2
   },
   {
    "id": "gettier-problem",
@@ -824,6 +1153,13 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "git",
+   "type": "tool",
+   "title": "Git",
+   "key_nodes": [],
+   "summary": "A distributed version control system in which every copy holds the full history. It was created in 2005 for the development of the Linux kernel."
+  },
+  {
    "id": "gradient-descent",
    "type": "method",
    "title": "Gradient Descent",
@@ -831,6 +1167,51 @@ window.GRAPH = {
    "summary": "Repeatedly step in the direction in which the objective decreases fastest. It is simple and scales well, but on non-convex problems it need not reach a global minimum.",
    "depth": 4,
    "supports": 1
+  },
+  {
+   "id": "graph-search",
+   "type": "method",
+   "title": "Graph Search and Shortest Paths",
+   "key_nodes": [],
+   "summary": "Explore a graph systematically from a starting node, to find what can be reached or the cheapest route. Dijkstra's algorithm always extends the closest unfinished node, which is valid when no edge has negative cost.",
+   "depth": 2,
+   "supports": 1
+  },
+  {
+   "id": "graph",
+   "type": "concept",
+   "title": "Graph",
+   "key_nodes": [],
+   "summary": "A set of nodes joined by edges, with or without direction. It describes anything made of things and relations between them: roads, networks, dependencies, or this knowledge graph.",
+   "depth": 1,
+   "supports": 3
+  },
+  {
+   "id": "hash-table",
+   "type": "method",
+   "title": "Hash Table",
+   "key_nodes": [],
+   "summary": "Compute from each key the place where its value should be stored, so that finding it takes about the same time on average however many items there are.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "heuristic-search",
+   "type": "method",
+   "title": "Heuristic Search",
+   "key_nodes": [],
+   "summary": "Look for a solution among a vast number of possibilities, guided by estimates of which are promising. The A* algorithm finds a cheapest path provided its estimates never exceed the true remaining cost.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "heuristic",
+   "type": "method",
+   "title": "Heuristics and Approximation Algorithms",
+   "key_nodes": [],
+   "summary": "Accept a good solution in place of the best one when finding the best costs too much. Approximation algorithms guarantee how far from optimal they can be; heuristics usually do not.",
+   "depth": 3,
+   "supports": 0
   },
   {
    "id": "hypothesis-testing",
@@ -860,13 +1241,27 @@ window.GRAPH = {
    "supports": 2
   },
   {
+   "id": "information-theory",
+   "type": "field",
+   "title": "Information Theory",
+   "key_nodes": [
+    "entropy",
+    "data-compression",
+    "channel-capacity",
+    "error-correcting-code",
+    "kl-divergence",
+    "kolmogorov-complexity"
+   ],
+   "summary": "The mathematical study of storing and transmitting information. Founded by Shannon, it measures information by how much uncertainty is removed, leaving meaning aside."
+  },
+  {
    "id": "inner-product",
    "type": "concept",
    "title": "Inner Product",
    "key_nodes": [],
    "summary": "An operation taking two vectors to a number, giving a vector space lengths, angles and orthogonality. It is what makes projection onto a closest point possible.",
    "depth": 3,
-   "supports": 4
+   "supports": 5
   },
   {
    "id": "instrumental-variables",
@@ -893,7 +1288,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The accumulated total of a quantity over a region, defined as a limit of finite sums. The Lebesgue version extends the idea to any measure, which unifies sums and integrals.",
    "depth": 3,
-   "supports": 32
+   "supports": 38
   },
   {
    "id": "intervention",
@@ -977,11 +1372,38 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "kl-divergence",
+   "type": "concept",
+   "title": "Kullback–Leibler Divergence",
+   "key_nodes": [],
+   "summary": "A measure of how far one distribution is from another: the extra bits needed, on average, when data from one are coded as if they came from the other. It is not symmetric, so it is not a distance.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "knowledge-graph",
+   "type": "concept",
+   "title": "Knowledge Graph",
+   "key_nodes": [],
+   "summary": "Knowledge stored as entities joined by typed relations. It is flexible and easy to walk through, but only as sound as its choice of types and the care taken over each link. What you are exploring is one.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "knowledge-or-luck",
    "type": "question",
    "title": "Telling Knowledge from Luck",
    "key_nodes": [],
    "summary": "Being right is not enough, since one can be right by accident. The question is what separates a well-founded conclusion from a fortunate guess, or a real pattern from a coincidence."
+  },
+  {
+   "id": "knowledge-representation",
+   "type": "problem",
+   "title": "Knowledge Representation",
+   "key_nodes": [],
+   "summary": "How can what we know be written down so that a machine can use it? Any scheme must choose what kinds of things and relations exist, and those choices shape what can be expressed.",
+   "depth": 0,
+   "supports": 1
   },
   {
    "id": "knowledge",
@@ -993,12 +1415,30 @@ window.GRAPH = {
    "supports": 4
   },
   {
+   "id": "kolmogorov-complexity",
+   "type": "concept",
+   "title": "Kolmogorov Complexity",
+   "key_nodes": [],
+   "summary": "The length of the shortest program that produces a given object. An object is random, in this sense, if nothing shorter than itself describes it. No algorithm can compute it in general.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "kuhn-paradigms",
    "type": "position",
    "title": "Kuhn's Paradigms",
    "key_nodes": [],
    "summary": "Science normally works within a shared framework that defines good questions and answers. Accumulating anomalies can lead to a revolution that replaces the framework, and with it part of the standards of judgement.",
    "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "language-model",
+   "type": "concept",
+   "title": "Language Model",
+   "key_nodes": [],
+   "summary": "A model that assigns probabilities to text, typically by predicting the next word or fragment from what precedes. Large ones acquire wide abilities, but fluent output is not a guarantee of truth.",
+   "depth": 3,
    "supports": 0
   },
   {
@@ -1035,7 +1475,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The value a sequence or function approaches as closely as desired. It replaces vague talk of the infinitely small with a precise statement about errors.",
    "depth": 2,
-   "supports": 44
+   "supports": 53
   },
   {
    "id": "linear-algebra",
@@ -1059,7 +1499,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A function between vector spaces satisfying $f(ax+by)=af(x)+bf(y)$. It is fully determined by its action on a basis.",
    "depth": 3,
-   "supports": 7
+   "supports": 13
   },
   {
    "id": "linearity",
@@ -1094,13 +1534,29 @@ window.GRAPH = {
    "supports": 3
   },
   {
+   "id": "machine-intelligence",
+   "type": "problem",
+   "title": "Can Machines Think?",
+   "key_nodes": [],
+   "summary": "Turing proposed to replace the question with a test: can a machine converse so that a judge cannot tell it from a person? Whether passing would show understanding, or only its imitation, remains disputed.",
+   "depth": 1,
+   "supports": 3
+  },
+  {
+   "id": "managing-complexity",
+   "type": "question",
+   "title": "How Do We Build What No One Can Fully Grasp?",
+   "key_nodes": [],
+   "summary": "Large systems contain more detail than any person can hold in mind. They can still be built, understood and changed if that detail is organised well. The question is how to divide, hide and layer it, and what goes wrong when this fails."
+  },
+  {
    "id": "markov-decision-process",
    "type": "concept",
    "title": "Markov Decision Process",
    "key_nodes": [],
    "summary": "A sequence of decisions in which each act yields a reward and influences the next state. The future depends on the past only through the current state.",
    "depth": 5,
-   "supports": 0
+   "supports": 1
   },
   {
    "id": "mathematical-existence",
@@ -1142,7 +1598,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A rectangular array of numbers. Once bases are chosen it represents a linear map, and matrix multiplication corresponds to composing maps. It also serves as a plain table of data.",
    "depth": 4,
-   "supports": 5
+   "supports": 11
   },
   {
    "id": "maximum-likelihood",
@@ -1262,6 +1718,24 @@ window.GRAPH = {
    "supports": 1
   },
   {
+   "id": "network-protocol",
+   "type": "concept",
+   "title": "Layered Network Protocols",
+   "key_nodes": [],
+   "summary": "Agreed rules for exchanging messages between machines. The internet stacks them in layers, each relying only on the one below, so that a new application does not require a new network.",
+   "depth": 0,
+   "supports": 2
+  },
+  {
+   "id": "neural-network",
+   "type": "concept",
+   "title": "Neural Network",
+   "key_nodes": [],
+   "summary": "A function built from layers, each combining its inputs linearly and then applying a simple nonlinear function. Its behaviour is determined by many adjustable weights learned from data.",
+   "depth": 5,
+   "supports": 5
+  },
+  {
    "id": "newcombs-problem",
    "type": "problem",
    "title": "Newcomb's Problem",
@@ -1271,12 +1745,30 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "no-free-lunch",
+   "type": "result",
+   "title": "No Free Lunch Theorem",
+   "key_nodes": [],
+   "summary": "Averaged over all possible problems, every learning algorithm does equally well on unseen cases. Success therefore depends on assumptions that match the problems actually met.",
+   "depth": 5,
+   "supports": 0
+  },
+  {
    "id": "normal-distribution",
    "type": "concept",
    "title": "Normal Distribution",
    "key_nodes": [],
    "summary": "The bell-shaped distribution determined by its mean and variance. It appears as the limit of many standardised sums, and it makes many calculations tractable.",
    "depth": 6,
+   "supports": 1
+  },
+  {
+   "id": "np-completeness",
+   "type": "concept",
+   "title": "NP-Completeness",
+   "key_nodes": [],
+   "summary": "A property of the hardest problems whose solutions can be checked quickly. A fast algorithm for any one of them would give a fast algorithm for all. Many scheduling, routing and design problems belong to this class.",
+   "depth": 3,
    "supports": 1
   },
   {
@@ -1296,6 +1788,15 @@ window.GRAPH = {
    "summary": "The standard Python library for numerical arrays, including linear algebra routines. Much of scientific Python builds on it."
   },
   {
+   "id": "one-way-function",
+   "type": "concept",
+   "title": "One-Way Function",
+   "key_nodes": [],
+   "summary": "A function that is easy to compute but infeasible to reverse. Several candidates are in daily use, but no one has proved that such functions exist.",
+   "depth": 3,
+   "supports": 1
+  },
+  {
    "id": "openmdao",
    "type": "tool",
    "title": "OpenMDAO",
@@ -1308,6 +1809,15 @@ window.GRAPH = {
    "title": "OpenTURNS",
    "key_nodes": [],
    "summary": "An open-source library, usable from Python, for treating uncertainties in simulation studies."
+  },
+  {
+   "id": "operating-system",
+   "type": "concept",
+   "title": "Operating System",
+   "key_nodes": [],
+   "summary": "The software that shares a machine's processor, memory and devices among programs, and gives each the impression of having the machine to itself.",
+   "depth": 2,
+   "supports": 0
   },
   {
    "id": "optimal-control",
@@ -1325,7 +1835,25 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Find the input that makes a function as small or as large as possible, possibly under constraints. Many statistical methods amount to choosing an objective and then optimizing it.",
    "depth": 2,
-   "supports": 7
+   "supports": 8
+  },
+  {
+   "id": "p-versus-np",
+   "type": "problem",
+   "title": "P versus NP",
+   "key_nodes": [],
+   "summary": "If a solution can be checked quickly, can it also be found quickly? Most researchers believe not, but no proof is known.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "parallel-computing",
+   "type": "method",
+   "title": "Parallel Computing",
+   "key_nodes": [],
+   "summary": "Use many processors at once to solve a problem faster. Amdahl's law sets the limit: the part that cannot be shared out bounds the total speed-up for a problem of fixed size.",
+   "depth": 2,
+   "supports": 0
   },
   {
    "id": "parameter-estimation",
@@ -1508,7 +2036,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set of outcomes, a family of events, and a measure assigning each event a probability, with total 1. Kolmogorov's axioms fix how probabilities behave without saying what they mean.",
    "depth": 1,
-   "supports": 59
+   "supports": 67
   },
   {
    "id": "probability-theory",
@@ -1536,13 +2064,31 @@ window.GRAPH = {
    "supports": 1
   },
   {
+   "id": "program-correctness",
+   "type": "problem",
+   "title": "Program Correctness",
+   "key_nodes": [],
+   "summary": "Does a program do what it should? The question is harder than it looks: the specification may be wrong, the possible inputs are too many to try, and no general algorithm can decide it.",
+   "depth": 1,
+   "supports": 2
+  },
+  {
+   "id": "programming-language",
+   "type": "concept",
+   "title": "Programming Language",
+   "key_nodes": [],
+   "summary": "A notation in which computations can be written precisely enough for a machine and readably enough for people. Its concepts shape which solutions come easily to mind.",
+   "depth": 1,
+   "supports": 3
+  },
+  {
    "id": "proof",
    "type": "concept",
    "title": "Proof",
    "key_nodes": [],
    "summary": "A finite chain of valid deductions from axioms or established results to a conclusion. It is the standard of justification specific to mathematics.",
    "depth": 2,
-   "supports": 2
+   "supports": 5
   },
   {
    "id": "prototyping",
@@ -1554,13 +2100,38 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "public-key-cryptography",
+   "type": "method",
+   "title": "Public-Key Cryptography",
+   "key_nodes": [],
+   "summary": "Use a pair of keys: one published for encrypting, one kept secret for decrypting. Two people can then communicate privately without having shared a secret beforehand. It also makes digital signatures possible.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "pytorch",
+   "type": "tool",
+   "title": "PyTorch",
+   "key_nodes": [],
+   "summary": "An open-source Python library for building and training neural networks, with automatic differentiation and support for graphics processors."
+  },
+  {
    "id": "random-variable",
    "type": "concept",
    "title": "Random Variable",
    "key_nodes": [],
    "summary": "A function assigning a number to each outcome of a random experiment. Its distribution records how probability is spread over its values.",
    "depth": 2,
-   "supports": 38
+   "supports": 44
+  },
+  {
+   "id": "randomized-algorithm",
+   "type": "method",
+   "title": "Randomised Algorithm",
+   "key_nodes": [],
+   "summary": "Make random choices during the computation, to be fast or simple with high probability whatever the input. Repeating the run can make the chance of error as small as desired.",
+   "depth": 2,
+   "supports": 0
   },
   {
    "id": "randomized-experiment",
@@ -1604,7 +2175,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "depth": 1,
-   "supports": 45
+   "supports": 55
+  },
+  {
+   "id": "recursion",
+   "type": "idea",
+   "title": "Recursion",
+   "key_nodes": [],
+   "summary": "Define or solve something in terms of smaller instances of itself, down to a case simple enough to settle directly. It lets a finite description cover unlimited cases.",
+   "depth": 0,
+   "supports": 0
   },
   {
    "id": "redundancy",
@@ -1652,6 +2232,24 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "reinforcement-learning",
+   "type": "method",
+   "title": "Reinforcement Learning",
+   "key_nodes": [],
+   "summary": "Learn how to act by trying actions and observing rewards, without being told the right answer. It has mastered board games, but often needs a great deal of experience and a carefully chosen reward.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "relational-model",
+   "type": "concept",
+   "title": "Relational Model",
+   "key_nodes": [],
+   "summary": "Store data as tables, that is, as mathematical relations, and state what is wanted, not how to find it. The system then chooses an efficient way to compute the answer.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
    "id": "reliabilism",
    "type": "position",
    "title": "Reliabilism",
@@ -1691,7 +2289,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Statements of what a system must do and the limits it must respect. A good requirement can be checked. Many project failures begin with requirements that were wrong or missing.",
    "depth": 0,
-   "supports": 9
+   "supports": 14
   },
   {
    "id": "risk-aversion",
@@ -1748,6 +2346,15 @@ window.GRAPH = {
    "supports": 3
   },
   {
+   "id": "satisfiability",
+   "type": "problem",
+   "title": "Boolean Satisfiability",
+   "key_nodes": [],
+   "summary": "Given a logical formula, is there an assignment of true and false that makes it true? It was the first problem shown to be NP-complete, yet modern solvers handle many very large practical cases.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
    "id": "scientific-explanation",
    "type": "problem",
    "title": "Scientific Explanation",
@@ -1773,6 +2380,17 @@ window.GRAPH = {
    "summary": "A Python library offering many statistical learning methods behind one consistent fit/predict interface."
   },
   {
+   "id": "security",
+   "type": "field",
+   "title": "Security and Cryptography",
+   "key_nodes": [
+    "adversarial-security",
+    "one-way-function",
+    "public-key-cryptography"
+   ],
+   "summary": "Making systems behave properly even when someone is actively trying to make them fail."
+  },
+  {
    "id": "sequential-decisions",
    "type": "field",
    "title": "Sequential Decisions",
@@ -1790,7 +2408,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A collection of objects determined entirely by its members. Most modern mathematics can be encoded in terms of sets, which makes them a common base language.",
    "depth": 0,
-   "supports": 102
+   "supports": 132
   },
   {
    "id": "simpsons-paradox",
@@ -1820,6 +2438,31 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "software-engineering",
+   "type": "field",
+   "title": "Programming and Software Engineering",
+   "key_nodes": [
+    "programming-language",
+    "abstraction",
+    "type-system",
+    "compiler",
+    "program-correctness",
+    "software-testing",
+    "formal-verification",
+    "version-control"
+   ],
+   "summary": "Expressing computations in languages people can work with, and building large programs that stay correct and changeable over time."
+  },
+  {
+   "id": "software-testing",
+   "type": "method",
+   "title": "Software Testing",
+   "key_nodes": [],
+   "summary": "Run a program on chosen inputs and compare the results with what is expected. Dijkstra's remark still holds: testing can show the presence of bugs, never their absence.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "sources-of-knowledge",
    "type": "field",
    "title": "Sources and Limits of Knowledge",
@@ -1839,6 +2482,13 @@ window.GRAPH = {
    "summary": "Every real symmetric matrix has an orthonormal basis of eigenvectors with real eigenvalues, so $A=Q\\Lambda Q^\\top$. In that basis the map is pure independent scaling.",
    "depth": 5,
    "supports": 2
+  },
+  {
+   "id": "sqlite",
+   "type": "tool",
+   "title": "SQLite",
+   "key_nodes": [],
+   "summary": "A small open-source relational database that runs inside the application instead of on a server."
   },
   {
    "id": "stability",
@@ -1908,7 +2558,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A family of probability distributions proposed as candidates for the process that generated the data, often indexed by parameters. Conclusions are conditional on the family being adequate.",
    "depth": 3,
-   "supports": 13
+   "supports": 14
   },
   {
    "id": "statistics",
@@ -1923,6 +2573,15 @@ window.GRAPH = {
     "bayesianism"
    ],
    "summary": "The discipline of learning from data under uncertainty. It reasons backward, from observed outcomes to the mechanism that may have produced them. It uses mathematics throughout, but its central question, what data entitle us to conclude, is epistemological."
+  },
+  {
+   "id": "stored-program-computer",
+   "type": "concept",
+   "title": "Stored-Program Computer",
+   "key_nodes": [],
+   "summary": "A machine that keeps its instructions in the same memory as its data, so that changing the program changes what the machine does. Nearly all computers descend from this design.",
+   "depth": 1,
+   "supports": 2
   },
   {
    "id": "strategic-interaction",
@@ -1950,6 +2609,31 @@ window.GRAPH = {
    "summary": "Every real matrix factors as $A=U\\Sigma V^\\top$: rotate or reflect, scale, then rotate or reflect again. Keeping only the largest singular values gives a best low-rank approximation in the least-squares sense.",
    "depth": 6,
    "supports": 0
+  },
+  {
+   "id": "symbolic-ai",
+   "type": "position",
+   "title": "Symbolic AI",
+   "key_nodes": [],
+   "summary": "Intelligence consists in manipulating symbols according to rules, so it can be built from explicit knowledge and logical inference. It is transparent and precise, but brittle outside the situations foreseen.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "theory-of-computation",
+   "type": "field",
+   "title": "Theory of Computation",
+   "key_nodes": [
+    "algorithm",
+    "turing-machine",
+    "church-turing-thesis",
+    "undecidability",
+    "finite-automaton",
+    "computational-complexity",
+    "np-completeness",
+    "p-versus-np"
+   ],
+   "summary": "The mathematical study of what computers can and cannot do, and with what resources, independently of any particular machine."
   },
   {
    "id": "theory-of-justification",
@@ -1982,6 +2666,24 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "transaction",
+   "type": "concept",
+   "title": "Transaction",
+   "key_nodes": [],
+   "summary": "A group of operations that takes effect entirely or not at all, even if the system crashes halfway or others are working on the same data.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "transformer",
+   "type": "method",
+   "title": "Transformer",
+   "key_nodes": [],
+   "summary": "A neural network architecture in which each element of a sequence weighs all the others by relevance, a mechanism called attention. It processes sequences in parallel and is the basis of current language models.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
    "id": "truth-or-usefulness",
    "type": "question",
    "title": "True, or Merely Useful?",
@@ -1995,7 +2697,25 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The property a statement has when things are as it says. That is roughly the correspondence view; coherence, pragmatic and deflationary accounts compete with it.",
    "depth": 0,
-   "supports": 33
+   "supports": 37
+  },
+  {
+   "id": "turing-machine",
+   "type": "concept",
+   "title": "Turing Machine",
+   "key_nodes": [],
+   "summary": "An idealised computer: a finite set of rules reading and writing symbols on an unlimited tape. Despite its simplicity, no known realistic model of computation can compute more functions.",
+   "depth": 1,
+   "supports": 3
+  },
+  {
+   "id": "type-system",
+   "type": "concept",
+   "title": "Type System",
+   "key_nodes": [],
+   "summary": "Rules that classify the values in a program and reject operations that make no sense, such as adding a number to a customer. Many errors are thus caught before the program runs.",
+   "depth": 2,
+   "supports": 1
   },
   {
    "id": "ultimate-grounds",
@@ -2014,12 +2734,30 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "undecidability",
+   "type": "result",
+   "title": "Undecidability of the Halting Problem",
+   "key_nodes": [],
+   "summary": "No algorithm can decide, for every program and input, whether the program will eventually stop. Many other questions about program behaviour are undecidable as a consequence.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
    "id": "underdetermination",
    "type": "problem",
    "title": "Underdetermination",
    "key_nodes": [],
    "summary": "The available evidence may be compatible with several incompatible theories. Relatedly, a failed prediction does not reveal which of the assumptions behind it is at fault.",
    "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "universal-approximation",
+   "type": "result",
+   "title": "Universal Approximation Theorem",
+   "key_nodes": [],
+   "summary": "A network with one hidden layer and a suitable activation can approximate any continuous function on a bounded closed region as closely as desired, given enough units. It does not say how many, nor how to find the weights.",
+   "depth": 6,
    "supports": 0
   },
   {
@@ -2047,7 +2785,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set whose elements can be added and scaled under consistent rules. Arrows, lists of numbers, polynomials and functions all qualify, so one theory covers them all.",
    "depth": 2,
-   "supports": 10
+   "supports": 16
   },
   {
    "id": "verification-and-validation",
@@ -2065,6 +2803,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The view, linked to the Vienna Circle, that a non-logical statement is meaningful only if experience could in principle confirm it. It set aside much of metaphysics, but struggled to account for general laws and for its own status.",
    "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "version-control",
+   "type": "method",
+   "title": "Version Control",
+   "key_nodes": [],
+   "summary": "Record every change to a set of files, with its author and reason, so that work can be combined, compared and undone.",
+   "depth": 0,
    "supports": 0
   },
   {
@@ -2086,6 +2833,13 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "what-can-be-computed",
+   "type": "question",
+   "title": "What Can Be Computed?",
+   "key_nodes": [],
+   "summary": "Some problems have a mechanical solution, some have one that would take longer than the age of the universe, and some provably have none. The question is where these boundaries lie, and whether thought itself falls inside them."
+  },
+  {
    "id": "what-exists",
    "type": "question",
    "title": "What Is There?",
@@ -2105,6 +2859,13 @@ window.GRAPH = {
    "title": "What Makes Things Happen?",
    "key_nodes": [],
    "summary": "We observe that events go together, but we want to know which ones bring others about. The answer matters for explaining the past, predicting the effect of an action, and assigning responsibility."
+  },
+  {
+   "id": "z3",
+   "type": "tool",
+   "title": "Z3",
+   "key_nodes": [],
+   "summary": "An open-source solver from Microsoft Research that decides whether logical formulas, including ones about numbers and arrays, can be satisfied."
   }
  ],
  "edges": [
@@ -2136,6 +2897,71 @@ window.GRAPH = {
    "why": "Rationalists hold that some a priori knowledge is substantive."
   },
   {
+   "from": "abstraction",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "abstraction",
+   "type": "part_of",
+   "to": "mathematics",
+   "primary": false
+  },
+  {
+   "from": "abstraction",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It limits how much must be kept in mind at once."
+  },
+  {
+   "from": "abstraction",
+   "type": "related_to",
+   "to": "modularity",
+   "label": "complements",
+   "why": "Modularity divides a system into parts; abstraction decides what each part shows to the others."
+  },
+  {
+   "from": "abstraction",
+   "type": "related_to",
+   "to": "axiomatic-method",
+   "label": "shared by",
+   "why": "Defining objects by their properties alone is abstraction carried out systematically."
+  },
+  {
+   "from": "adversarial-security",
+   "type": "part_of",
+   "to": "security",
+   "primary": true
+  },
+  {
+   "from": "adversarial-security",
+   "type": "requires",
+   "to": "requirement",
+   "strength": "essential",
+   "why": "Security is stated as properties that must hold."
+  },
+  {
+   "from": "adversarial-security",
+   "type": "specializes",
+   "to": "strategic-interaction",
+   "why": "Attacker and defender each respond to what the other may do."
+  },
+  {
+   "from": "adversarial-security",
+   "type": "related_to",
+   "to": "failure-prevention",
+   "label": "harder relative of",
+   "why": "Failures occur by chance, while attacks are chosen."
+  },
+  {
+   "from": "adversarial-security",
+   "type": "related_to",
+   "to": "minimax",
+   "label": "calls for",
+   "why": "Designing against the worst case is natural when an opponent chooses the case."
+  },
+  {
    "from": "aesthetic-judgement",
    "type": "part_of",
    "to": "aesthetics",
@@ -2159,6 +2985,83 @@ window.GRAPH = {
    "type": "part_of",
    "to": "philosophy",
    "primary": true
+  },
+  {
+   "from": "algorithm",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "algorithm",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": false
+  },
+  {
+   "from": "algorithm",
+   "type": "requires",
+   "to": "function",
+   "strength": "helpful",
+   "why": "What an algorithm computes can be described as a function."
+  },
+  {
+   "from": "algorithm",
+   "type": "addresses",
+   "to": "what-can-be-computed",
+   "why": "It is the notion that makes \"mechanical solution\" concrete."
+  },
+  {
+   "from": "algorithm",
+   "type": "related_to",
+   "to": "proof",
+   "label": "constructive cousin",
+   "why": "A constructive proof that something exists contains a method for finding it."
+  },
+  {
+   "from": "algorithms",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": true
+  },
+  {
+   "from": "alignment-problem",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "alignment-problem",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "alignment-problem",
+   "type": "requires",
+   "to": "optimization",
+   "strength": "essential",
+   "why": "The difficulty comes from optimising an imperfect objective."
+  },
+  {
+   "from": "alignment-problem",
+   "type": "requires",
+   "to": "utility",
+   "strength": "helpful",
+   "why": "What we want is often modelled as a utility or reward function."
+  },
+  {
+   "from": "alignment-problem",
+   "type": "specializes",
+   "to": "what-ought-we-do",
+   "why": "It requires saying which values a system should serve."
+  },
+  {
+   "from": "alignment-problem",
+   "type": "related_to",
+   "to": "requirement",
+   "label": "extreme case of",
+   "why": "A requirement that is wrong or incomplete is met faithfully, with bad results."
   },
   {
    "from": "allais-paradox",
@@ -2281,10 +3184,22 @@ window.GRAPH = {
    "why": "It derives an impossibility from stated conditions."
   },
   {
+   "from": "artificial-intelligence",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": true
+  },
+  {
    "from": "autoencoder",
    "type": "part_of",
    "to": "statistical-learning",
    "primary": true
+  },
+  {
+   "from": "autoencoder",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": false
   },
   {
    "from": "autoencoder",
@@ -2309,6 +3224,13 @@ window.GRAPH = {
   },
   {
    "from": "autoencoder",
+   "type": "requires",
+   "to": "neural-network",
+   "strength": "essential",
+   "why": "It is a neural network trained to reproduce its input."
+  },
+  {
+   "from": "autoencoder",
    "type": "addresses",
    "to": "dimensionality-reduction",
    "why": "A narrow internal layer forces a compact representation."
@@ -2319,6 +3241,39 @@ window.GRAPH = {
    "to": "pca",
    "label": "generalizes",
    "why": "With linear layers and squared error, an optimal autoencoder spans the PCA subspace, though not necessarily its individual axes."
+  },
+  {
+   "from": "automatic-differentiation",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "automatic-differentiation",
+   "type": "part_of",
+   "to": "modelling-and-simulation",
+   "primary": false
+  },
+  {
+   "from": "automatic-differentiation",
+   "type": "requires",
+   "to": "derivative",
+   "strength": "essential",
+   "why": "It applies the chain rule."
+  },
+  {
+   "from": "automatic-differentiation",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "It transforms one computation into another that yields derivatives."
+  },
+  {
+   "from": "automatic-differentiation",
+   "type": "related_to",
+   "to": "design-optimization",
+   "label": "enables",
+   "why": "Gradients of large simulations with respect to many design variables become affordable."
   },
   {
    "from": "axiomatic-method",
@@ -2370,6 +3325,39 @@ window.GRAPH = {
    "type": "addresses",
    "to": "causal-identification",
    "why": "It recovers an effect from observational data if the graph is right."
+  },
+  {
+   "from": "backpropagation",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "backpropagation",
+   "type": "requires",
+   "to": "neural-network",
+   "strength": "essential",
+   "why": "It computes the gradients of a network's error."
+  },
+  {
+   "from": "backpropagation",
+   "type": "requires",
+   "to": "derivative",
+   "strength": "essential",
+   "why": "It is an organised use of the chain rule."
+  },
+  {
+   "from": "backpropagation",
+   "type": "requires",
+   "to": "gradient-descent",
+   "strength": "helpful",
+   "why": "The gradients are used to train the network."
+  },
+  {
+   "from": "backpropagation",
+   "type": "specializes",
+   "to": "automatic-differentiation",
+   "why": "It is the reverse mode applied to neural networks."
   },
   {
    "from": "bayes-decision-rule",
@@ -2595,6 +3583,38 @@ window.GRAPH = {
    "why": "Reducing one source of error often raises the other."
   },
   {
+   "from": "boolean-algebra",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": true
+  },
+  {
+   "from": "boolean-algebra",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": false
+  },
+  {
+   "from": "boolean-algebra",
+   "type": "requires",
+   "to": "truth",
+   "strength": "helpful",
+   "why": "Its values are usually read as true and false."
+  },
+  {
+   "from": "boolean-algebra",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "One set of laws covers logic, sets and circuits."
+  },
+  {
+   "from": "boolean-algebra",
+   "type": "related_to",
+   "to": "deduction",
+   "label": "algebraic form of",
+   "why": "Propositional inference can be carried out as calculation."
+  },
+  {
    "from": "bootstrap",
    "type": "part_of",
    "to": "statistical-inference",
@@ -2652,6 +3672,70 @@ window.GRAPH = {
    "why": "Both begin from the fact that exact solutions are often out of reach."
   },
   {
+   "from": "caching",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "caching",
+   "type": "requires",
+   "to": "stored-program-computer",
+   "strength": "essential",
+   "why": "It bridges the gap in speed between processor and memory."
+  },
+  {
+   "from": "caching",
+   "type": "embodies",
+   "to": "trade-off",
+   "why": "It exchanges space and simplicity for speed."
+  },
+  {
+   "from": "caching",
+   "type": "related_to",
+   "to": "dynamic-programming",
+   "label": "shared trick",
+   "why": "Both store results to avoid computing or fetching them again."
+  },
+  {
+   "from": "cap-theorem",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "cap-theorem",
+   "type": "part_of",
+   "to": "data-management",
+   "primary": false
+  },
+  {
+   "from": "cap-theorem",
+   "type": "requires",
+   "to": "distributed-consensus",
+   "strength": "helpful",
+   "why": "Both concern agreement in the presence of failures."
+  },
+  {
+   "from": "cap-theorem",
+   "type": "requires",
+   "to": "network-protocol",
+   "strength": "essential",
+   "why": "It concerns systems whose messages may be lost."
+  },
+  {
+   "from": "cap-theorem",
+   "type": "addresses",
+   "to": "competing-aims",
+   "why": "It shows that two desirable guarantees cannot be had together during a split."
+  },
+  {
+   "from": "cap-theorem",
+   "type": "embodies",
+   "to": "trade-off",
+   "why": "Consistency is exchanged against availability."
+  },
+  {
    "from": "causal-discovery",
    "type": "part_of",
    "to": "causal-inference",
@@ -2703,6 +3787,13 @@ window.GRAPH = {
    "to": "conditional-probability",
    "strength": "essential",
    "why": "The graph implies conditional independences."
+  },
+  {
+   "from": "causal-graph",
+   "type": "requires",
+   "to": "graph",
+   "strength": "helpful",
+   "why": "It is a directed graph without cycles."
   },
   {
    "from": "causal-graph",
@@ -2826,6 +3917,64 @@ window.GRAPH = {
    "why": "In practice it is used as an approximation for finite samples."
   },
   {
+   "from": "channel-capacity",
+   "type": "part_of",
+   "to": "information-theory",
+   "primary": true
+  },
+  {
+   "from": "channel-capacity",
+   "type": "requires",
+   "to": "entropy",
+   "strength": "essential",
+   "why": "Capacity is defined through entropies of input and output."
+  },
+  {
+   "from": "channel-capacity",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "A noisy channel is described by conditional probabilities."
+  },
+  {
+   "from": "channel-capacity",
+   "type": "requires",
+   "to": "law-of-large-numbers",
+   "strength": "helpful",
+   "why": "The standard proof relies on long sequences behaving typically."
+  },
+  {
+   "from": "chinese-room",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": true
+  },
+  {
+   "from": "chinese-room",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": false
+  },
+  {
+   "from": "chinese-room",
+   "type": "requires",
+   "to": "machine-intelligence",
+   "strength": "essential",
+   "why": "It is an objection to the claim that a program could understand."
+  },
+  {
+   "from": "chinese-room",
+   "type": "challenges",
+   "to": "functionalism",
+   "why": "It describes the right behaviour, apparently without understanding."
+  },
+  {
+   "from": "chinese-room",
+   "type": "challenges",
+   "to": "symbolic-ai",
+   "why": "It argues that manipulating symbols does not give them meaning."
+  },
+  {
    "from": "choice-under-uncertainty",
    "type": "part_of",
    "to": "rational-choice",
@@ -2850,6 +3999,25 @@ window.GRAPH = {
    "type": "specializes",
    "to": "acting-before-knowing",
    "why": "It is the question in its general formal version."
+  },
+  {
+   "from": "church-turing-thesis",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "church-turing-thesis",
+   "type": "requires",
+   "to": "turing-machine",
+   "strength": "essential",
+   "why": "It equates effective computation with what this machine can do."
+  },
+  {
+   "from": "church-turing-thesis",
+   "type": "addresses",
+   "to": "what-can-be-computed",
+   "why": "It answers that all reasonable models set the same limit."
   },
   {
    "from": "coherentism",
@@ -2881,6 +4049,110 @@ window.GRAPH = {
    "type": "part_of",
    "to": "decision-theory",
    "primary": true
+  },
+  {
+   "from": "compiler",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "compiler",
+   "type": "requires",
+   "to": "programming-language",
+   "strength": "essential",
+   "why": "It translates between languages."
+  },
+  {
+   "from": "compiler",
+   "type": "requires",
+   "to": "finite-automaton",
+   "strength": "helpful",
+   "why": "The first stage, splitting text into words, is commonly based on automata."
+  },
+  {
+   "from": "compiler",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "It lets programmers ignore the target machine."
+  },
+  {
+   "from": "computational-complexity",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "computational-complexity",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": false
+  },
+  {
+   "from": "computational-complexity",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "It measures the resources algorithms use."
+  },
+  {
+   "from": "computational-complexity",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "Cost is expressed as a function of input size."
+  },
+  {
+   "from": "computational-complexity",
+   "type": "requires",
+   "to": "limit",
+   "strength": "helpful",
+   "why": "Asymptotic notation describes behaviour for large inputs."
+  },
+  {
+   "from": "computational-complexity",
+   "type": "addresses",
+   "to": "what-can-be-computed",
+   "why": "It separates what is computable in principle from what is feasible."
+  },
+  {
+   "from": "computational-complexity",
+   "type": "related_to",
+   "to": "tractability",
+   "label": "gives a precise sense to",
+   "why": "Polynomial growth is the usual formal stand-in for tractable."
+  },
+  {
+   "from": "computer-systems",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": true
+  },
+  {
+   "from": "concurrency",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "concurrency",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "Several algorithms run at the same time and interact."
+  },
+  {
+   "from": "concurrency",
+   "type": "requires",
+   "to": "operating-system",
+   "strength": "helpful",
+   "why": "Operating systems are where the problem was first met in earnest."
+  },
+  {
+   "from": "concurrency",
+   "type": "specializes",
+   "to": "managing-complexity",
+   "why": "The number of possible interleavings quickly exceeds what anyone can examine."
   },
   {
    "from": "conditional-probability",
@@ -2946,6 +4218,51 @@ window.GRAPH = {
    "to": "conditional-probability",
    "strength": "essential",
    "why": "It is a reason why conditioning differs from intervening."
+  },
+  {
+   "from": "connectionism",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "connectionism",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": false
+  },
+  {
+   "from": "connectionism",
+   "type": "requires",
+   "to": "machine-intelligence",
+   "strength": "essential",
+   "why": "It is a view of how machine intelligence can be achieved."
+  },
+  {
+   "from": "connectionism",
+   "type": "requires",
+   "to": "neural-network",
+   "strength": "essential",
+   "why": "Networks of simple units are its central model."
+  },
+  {
+   "from": "connectionism",
+   "type": "addresses",
+   "to": "machine-intelligence",
+   "why": "It answers: through learning in networks of simple units."
+  },
+  {
+   "from": "connectionism",
+   "type": "challenges",
+   "to": "symbolic-ai",
+   "why": "It objects that most of what we know cannot be written down as rules."
+  },
+  {
+   "from": "connectionism",
+   "type": "related_to",
+   "to": "empiricism",
+   "label": "affinity with",
+   "why": "Both stress learning from experience, although networks also depend on built-in structure."
   },
   {
    "from": "consequentialism",
@@ -3079,6 +4396,123 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "falsificationism",
    "why": "Both test claims on cases that were not used to construct them."
+  },
+  {
+   "from": "curry-howard",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "curry-howard",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": false
+  },
+  {
+   "from": "curry-howard",
+   "type": "requires",
+   "to": "type-system",
+   "strength": "essential",
+   "why": "One side of the correspondence is a system of types."
+  },
+  {
+   "from": "curry-howard",
+   "type": "requires",
+   "to": "proof",
+   "strength": "essential",
+   "why": "The other side is a system of proofs."
+  },
+  {
+   "from": "curry-howard",
+   "type": "related_to",
+   "to": "intuitionism",
+   "label": "natural home in",
+   "why": "The basic correspondence is with constructive logic, in which a proof of existence provides an example."
+  },
+  {
+   "from": "data-compression",
+   "type": "part_of",
+   "to": "information-theory",
+   "primary": true
+  },
+  {
+   "from": "data-compression",
+   "type": "requires",
+   "to": "entropy",
+   "strength": "essential",
+   "why": "Entropy gives the best achievable average length."
+  },
+  {
+   "from": "data-compression",
+   "type": "related_to",
+   "to": "dimensionality-reduction",
+   "label": "kindred problem",
+   "why": "Both look for a shorter representation that keeps what matters."
+  },
+  {
+   "from": "data-compression",
+   "type": "related_to",
+   "to": "generalization",
+   "label": "linked to",
+   "why": "Finding a short description of data requires finding its regularities, which is also what learning needs."
+  },
+  {
+   "from": "data-management",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": true
+  },
+  {
+   "from": "data-structure",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": true
+  },
+  {
+   "from": "data-structure",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "It is judged by the algorithms that operate on it."
+  },
+  {
+   "from": "data-structure",
+   "type": "embodies",
+   "to": "trade-off",
+   "why": "Speed in one operation is paid for in another, or in memory."
+  },
+  {
+   "from": "data-structure",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "Its users need only its operations, not its internal layout."
+  },
+  {
+   "from": "database-index",
+   "type": "part_of",
+   "to": "data-management",
+   "primary": true
+  },
+  {
+   "from": "database-index",
+   "type": "requires",
+   "to": "data-structure",
+   "strength": "essential",
+   "why": "It is a data structure kept alongside the data."
+  },
+  {
+   "from": "database-index",
+   "type": "requires",
+   "to": "relational-model",
+   "strength": "helpful",
+   "why": "It is most commonly used to speed up queries on tables."
+  },
+  {
+   "from": "database-index",
+   "type": "embodies",
+   "to": "trade-off",
+   "why": "Faster reads are paid for with slower writes and extra storage."
   },
   {
    "from": "decision-problem",
@@ -3318,6 +4752,78 @@ window.GRAPH = {
    "why": "It makes high-dimensional data workable by discarding what matters least."
   },
   {
+   "from": "distributed-consensus",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "distributed-consensus",
+   "type": "requires",
+   "to": "concurrency",
+   "strength": "essential",
+   "why": "The machines act at the same time without a common clock."
+  },
+  {
+   "from": "distributed-consensus",
+   "type": "requires",
+   "to": "network-protocol",
+   "strength": "essential",
+   "why": "They can communicate only by exchanging messages."
+  },
+  {
+   "from": "distributed-consensus",
+   "type": "specializes",
+   "to": "acting-before-knowing",
+   "why": "Each machine must act without being sure of the state of the others."
+  },
+  {
+   "from": "distributed-consensus",
+   "type": "related_to",
+   "to": "redundancy",
+   "label": "needed for",
+   "why": "Replicated copies are useful only if they can be kept in agreement."
+  },
+  {
+   "from": "divide-and-conquer",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": true
+  },
+  {
+   "from": "divide-and-conquer",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "It is a pattern for designing algorithms."
+  },
+  {
+   "from": "divide-and-conquer",
+   "type": "requires",
+   "to": "computational-complexity",
+   "strength": "helpful",
+   "why": "Its benefit shows in how the cost grows with input size."
+  },
+  {
+   "from": "divide-and-conquer",
+   "type": "embodies",
+   "to": "recursion",
+   "why": "Each part is solved by the same method."
+  },
+  {
+   "from": "divide-and-conquer",
+   "type": "embodies",
+   "to": "modularity",
+   "why": "The parts are solved independently."
+  },
+  {
+   "from": "divide-and-conquer",
+   "type": "related_to",
+   "to": "dynamic-programming",
+   "label": "contrasts with",
+   "why": "Dynamic programming is preferred when the smaller problems overlap, so that their solutions can be reused."
+  },
+  {
    "from": "dowhy",
    "type": "part_of",
    "to": "causal-inference",
@@ -3410,6 +4916,12 @@ window.GRAPH = {
    "from": "dynamic-programming",
    "type": "part_of",
    "to": "control-engineering",
+   "primary": false
+  },
+  {
+   "from": "dynamic-programming",
+   "type": "part_of",
+   "to": "algorithms",
    "primary": false
   },
   {
@@ -3536,10 +5048,69 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "entropy",
+   "type": "part_of",
+   "to": "information-theory",
+   "primary": true
+  },
+  {
+   "from": "entropy",
+   "type": "requires",
+   "to": "random-variable",
+   "strength": "essential",
+   "why": "It is a property of a random variable's distribution."
+  },
+  {
+   "from": "entropy",
+   "type": "requires",
+   "to": "expectation",
+   "strength": "essential",
+   "why": "It is the expected value of $-\\log_2 p(X)$."
+  },
+  {
+   "from": "entropy",
+   "type": "related_to",
+   "to": "meaning-of-uncertainty",
+   "label": "quantifies",
+   "why": "It measures how much uncertainty a distribution contains, without deciding what probabilities mean."
+  },
+  {
    "from": "epistemology",
    "type": "part_of",
    "to": "philosophy",
    "primary": true
+  },
+  {
+   "from": "error-correcting-code",
+   "type": "part_of",
+   "to": "information-theory",
+   "primary": true
+  },
+  {
+   "from": "error-correcting-code",
+   "type": "requires",
+   "to": "channel-capacity",
+   "strength": "helpful",
+   "why": "The theorem states what the best codes can achieve."
+  },
+  {
+   "from": "error-correcting-code",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "A code is a mapping from messages to longer codewords."
+  },
+  {
+   "from": "error-correcting-code",
+   "type": "embodies",
+   "to": "robustness",
+   "why": "The message survives a limited amount of damage."
+  },
+  {
+   "from": "error-correcting-code",
+   "type": "analogous_to",
+   "to": "redundancy",
+   "why": "Both add more than is strictly needed so that partial failure can be tolerated."
   },
   {
    "from": "estimator",
@@ -3781,6 +5352,13 @@ window.GRAPH = {
   },
   {
    "from": "fault-tree-analysis",
+   "type": "requires",
+   "to": "boolean-algebra",
+   "strength": "helpful",
+   "why": "A fault tree is a Boolean expression of its basic events."
+  },
+  {
+   "from": "fault-tree-analysis",
    "type": "addresses",
    "to": "failure-prevention",
    "why": "It reveals critical combinations and single points of failure."
@@ -3827,6 +5405,39 @@ window.GRAPH = {
    "to": "differential-equation",
    "label": "solves",
    "why": "It targets partial differential equations."
+  },
+  {
+   "from": "finite-automaton",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "finite-automaton",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "It is defined by finite sets of states and symbols."
+  },
+  {
+   "from": "finite-automaton",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "A transition function gives the next state."
+  },
+  {
+   "from": "finite-automaton",
+   "type": "analogous_to",
+   "to": "dynamical-system",
+   "why": "Both consist of a state and a rule for its evolution; here the states and steps are discrete and driven by input."
+  },
+  {
+   "from": "finite-automaton",
+   "type": "related_to",
+   "to": "turing-machine",
+   "label": "weaker model than",
+   "why": "Adding an unlimited tape to a finite control gives a Turing machine."
   },
   {
    "from": "finite-element-method",
@@ -3881,10 +5492,82 @@ window.GRAPH = {
    "why": "A complicated domain is treated element by element."
   },
   {
+   "from": "finite-element-method",
+   "type": "related_to",
+   "to": "parallel-computing",
+   "label": "drives demand for",
+   "why": "Large meshes are divided among many processors that exchange data at their boundaries."
+  },
+  {
+   "from": "floating-point",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "floating-point",
+   "type": "part_of",
+   "to": "modelling-and-simulation",
+   "primary": false
+  },
+  {
+   "from": "floating-point",
+   "type": "requires",
+   "to": "real-numbers",
+   "strength": "essential",
+   "why": "It is a finite approximation of the real numbers."
+  },
+  {
+   "from": "floating-point",
+   "type": "embodies",
+   "to": "approximation",
+   "why": "Nearly every operation involves rounding."
+  },
+  {
+   "from": "floating-point",
+   "type": "related_to",
+   "to": "numerical-simulation",
+   "label": "limits the accuracy of",
+   "why": "Rounding errors add to those of the model and the discretisation."
+  },
+  {
    "from": "formal-epistemology",
    "type": "part_of",
    "to": "epistemology",
    "primary": true
+  },
+  {
+   "from": "formal-verification",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "formal-verification",
+   "type": "requires",
+   "to": "program-correctness",
+   "strength": "essential",
+   "why": "It establishes correctness with respect to a specification."
+  },
+  {
+   "from": "formal-verification",
+   "type": "requires",
+   "to": "proof",
+   "strength": "essential",
+   "why": "The guarantee is a mathematical proof."
+  },
+  {
+   "from": "formal-verification",
+   "type": "addresses",
+   "to": "program-correctness",
+   "why": "It covers all inputs, not only those tried."
+  },
+  {
+   "from": "formal-verification",
+   "type": "related_to",
+   "to": "verification-and-validation",
+   "label": "covers only the first half of",
+   "why": "Proving that the specification is met does not show that it was the right specification."
   },
   {
    "from": "formalism",
@@ -4109,6 +5792,25 @@ window.GRAPH = {
    "why": "It shows that being justified and right can still be a matter of luck."
   },
   {
+   "from": "git",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "git",
+   "type": "implements",
+   "to": "version-control",
+   "why": "It records snapshots of a project and merges parallel lines of work."
+  },
+  {
+   "from": "git",
+   "type": "related_to",
+   "to": "hash-table",
+   "label": "shares a technique with",
+   "why": "Objects are stored and found by a hash of their content."
+  },
+  {
    "from": "gradient-descent",
    "type": "part_of",
    "to": "analysis",
@@ -4118,6 +5820,12 @@ window.GRAPH = {
    "from": "gradient-descent",
    "type": "part_of",
    "to": "statistical-learning",
+   "primary": false
+  },
+  {
+   "from": "gradient-descent",
+   "type": "part_of",
+   "to": "artificial-intelligence",
    "primary": false
   },
   {
@@ -4145,6 +5853,154 @@ window.GRAPH = {
    "type": "embodies",
    "to": "approximation",
    "why": "Each step trusts a local linear approximation."
+  },
+  {
+   "from": "graph-search",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": true
+  },
+  {
+   "from": "graph-search",
+   "type": "requires",
+   "to": "graph",
+   "strength": "essential",
+   "why": "It explores the nodes and edges of a graph."
+  },
+  {
+   "from": "graph-search",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "It is a family of algorithms."
+  },
+  {
+   "from": "graph-search",
+   "type": "related_to",
+   "to": "dynamic-programming",
+   "label": "same principle",
+   "why": "Shortest paths contain shortest sub-paths, which is the property dynamic programming relies on."
+  },
+  {
+   "from": "graph",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": true
+  },
+  {
+   "from": "graph",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "It is a set of nodes and a set of pairs of nodes."
+  },
+  {
+   "from": "graph",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "It keeps only which things are connected."
+  },
+  {
+   "from": "graph",
+   "type": "related_to",
+   "to": "matrix",
+   "label": "represented by",
+   "why": "A graph can be stored as an adjacency matrix, whose eigenvalues reveal aspects of its structure."
+  },
+  {
+   "from": "hash-table",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": true
+  },
+  {
+   "from": "hash-table",
+   "type": "requires",
+   "to": "data-structure",
+   "strength": "essential",
+   "why": "It is a data structure for looking up values by key."
+  },
+  {
+   "from": "hash-table",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "A hash function maps keys to positions."
+  },
+  {
+   "from": "hash-table",
+   "type": "embodies",
+   "to": "trade-off",
+   "why": "It spends memory, and gives up ordering, to gain speed."
+  },
+  {
+   "from": "hash-table",
+   "type": "related_to",
+   "to": "one-way-function",
+   "label": "related tool",
+   "why": "Cryptographic hash functions are a stricter relative, also required to resist deliberate attack."
+  },
+  {
+   "from": "heuristic-search",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "heuristic-search",
+   "type": "requires",
+   "to": "graph-search",
+   "strength": "essential",
+   "why": "It extends graph search with estimates of the remaining cost."
+  },
+  {
+   "from": "heuristic-search",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "Good estimates avoid exploring most of the possibilities."
+  },
+  {
+   "from": "heuristic-search",
+   "type": "embodies",
+   "to": "symbolic-ai",
+   "why": "Reasoning is treated as search through a space of symbolic states."
+  },
+  {
+   "from": "heuristic",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": true
+  },
+  {
+   "from": "heuristic",
+   "type": "requires",
+   "to": "computational-complexity",
+   "strength": "essential",
+   "why": "They are used when exact solutions are too costly."
+  },
+  {
+   "from": "heuristic",
+   "type": "addresses",
+   "to": "optimization",
+   "why": "They give usable solutions to hard optimization problems."
+  },
+  {
+   "from": "heuristic",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "They exchange optimality for speed."
+  },
+  {
+   "from": "heuristic",
+   "type": "embodies",
+   "to": "approximation",
+   "why": "The answer is close to the best, not equal to it."
+  },
+  {
+   "from": "heuristic",
+   "type": "analogous_to",
+   "to": "bounded-rationality",
+   "why": "Both settle for good enough because the best is too expensive to find."
   },
   {
    "from": "hypothesis-testing",
@@ -4225,6 +6081,13 @@ window.GRAPH = {
    "why": "They show that no single such system can settle every arithmetical question."
   },
   {
+   "from": "incompleteness-theorems",
+   "type": "related_to",
+   "to": "undecidability",
+   "label": "closely tied to",
+   "why": "A complete, consistent and effectively axiomatised arithmetic would yield a procedure to decide halting, which cannot exist."
+  },
+  {
    "from": "induction",
    "type": "part_of",
    "to": "philosophy-of-science",
@@ -4243,6 +6106,18 @@ window.GRAPH = {
    "to": "deduction",
    "strength": "helpful",
    "why": "It is usually introduced by contrast with deduction."
+  },
+  {
+   "from": "information-theory",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": true
+  },
+  {
+   "from": "information-theory",
+   "type": "part_of",
+   "to": "probability-theory",
+   "primary": false
   },
   {
    "from": "inner-product",
@@ -4615,6 +6490,104 @@ window.GRAPH = {
    "why": "The prediction error corrects the next estimate."
   },
   {
+   "from": "kl-divergence",
+   "type": "part_of",
+   "to": "information-theory",
+   "primary": true
+  },
+  {
+   "from": "kl-divergence",
+   "type": "requires",
+   "to": "entropy",
+   "strength": "essential",
+   "why": "It extends entropy to the comparison of two distributions."
+  },
+  {
+   "from": "kl-divergence",
+   "type": "requires",
+   "to": "expectation",
+   "strength": "essential",
+   "why": "It is an expected log-ratio of probabilities."
+  },
+  {
+   "from": "kl-divergence",
+   "type": "related_to",
+   "to": "loss-function",
+   "label": "used as",
+   "why": "The cross-entropy loss used to train classifiers differs from it only by a term that does not depend on the model."
+  },
+  {
+   "from": "knowledge-graph",
+   "type": "part_of",
+   "to": "data-management",
+   "primary": true
+  },
+  {
+   "from": "knowledge-graph",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": false
+  },
+  {
+   "from": "knowledge-graph",
+   "type": "requires",
+   "to": "graph",
+   "strength": "essential",
+   "why": "It is a graph with labelled nodes and edges."
+  },
+  {
+   "from": "knowledge-graph",
+   "type": "requires",
+   "to": "knowledge-representation",
+   "strength": "essential",
+   "why": "It is one way to represent knowledge."
+  },
+  {
+   "from": "knowledge-graph",
+   "type": "addresses",
+   "to": "knowledge-representation",
+   "why": "It expresses knowledge as a network of typed relations."
+  },
+  {
+   "from": "knowledge-graph",
+   "type": "related_to",
+   "to": "symbolic-ai",
+   "label": "descends from",
+   "why": "Semantic networks were an early form of explicit knowledge in AI."
+  },
+  {
+   "from": "knowledge-representation",
+   "type": "part_of",
+   "to": "data-management",
+   "primary": true
+  },
+  {
+   "from": "knowledge-representation",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": false
+  },
+  {
+   "from": "knowledge-representation",
+   "type": "requires",
+   "to": "knowledge",
+   "strength": "helpful",
+   "why": "What is to be represented is, roughly, what someone knows."
+  },
+  {
+   "from": "knowledge-representation",
+   "type": "specializes",
+   "to": "managing-complexity",
+   "why": "Knowledge must be organised before it can be searched or combined."
+  },
+  {
+   "from": "knowledge-representation",
+   "type": "related_to",
+   "to": "what-exists",
+   "label": "echoes",
+   "why": "Computer scientists borrowed the word \"ontology\" for a formal list of the kinds of things a system recognises."
+  },
+  {
    "from": "knowledge",
    "type": "part_of",
    "to": "analysis-of-knowledge",
@@ -4640,6 +6613,39 @@ window.GRAPH = {
    "to": "justification",
    "strength": "essential",
    "why": "Justification is meant to separate knowledge from lucky true belief."
+  },
+  {
+   "from": "kolmogorov-complexity",
+   "type": "part_of",
+   "to": "information-theory",
+   "primary": true
+  },
+  {
+   "from": "kolmogorov-complexity",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": false
+  },
+  {
+   "from": "kolmogorov-complexity",
+   "type": "requires",
+   "to": "turing-machine",
+   "strength": "essential",
+   "why": "Programs are run on a fixed universal machine."
+  },
+  {
+   "from": "kolmogorov-complexity",
+   "type": "related_to",
+   "to": "undecidability",
+   "label": "uncomputable for similar reasons",
+   "why": "A method to compute it would lead to a contradiction much like the halting problem's."
+  },
+  {
+   "from": "kolmogorov-complexity",
+   "type": "related_to",
+   "to": "entropy",
+   "label": "individual counterpart of",
+   "why": "Entropy describes a source on average; this describes a single object."
   },
   {
    "from": "kuhn-paradigms",
@@ -4671,6 +6677,47 @@ window.GRAPH = {
    "type": "challenges",
    "to": "scientific-realism",
    "why": "Repeated changes of framework make steady progress towards truth less obvious."
+  },
+  {
+   "from": "language-model",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "language-model",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "It estimates the probability of the next element given the context."
+  },
+  {
+   "from": "language-model",
+   "type": "requires",
+   "to": "transformer",
+   "strength": "helpful",
+   "why": "Current large models are mostly built on this architecture."
+  },
+  {
+   "from": "language-model",
+   "type": "related_to",
+   "to": "entropy",
+   "label": "began with",
+   "why": "Shannon estimated the entropy of English by predicting its next letter."
+  },
+  {
+   "from": "language-model",
+   "type": "related_to",
+   "to": "knowledge-or-luck",
+   "label": "raises anew",
+   "why": "It may state something true without anything that clearly counts as a justification."
+  },
+  {
+   "from": "language-model",
+   "type": "related_to",
+   "to": "machine-intelligence",
+   "label": "renewed",
+   "why": "Conversational systems have made Turing's question practical."
   },
   {
    "from": "law-of-large-numbers",
@@ -4891,6 +6938,45 @@ window.GRAPH = {
    "why": "Minimising expected loss and maximising expected utility are the same rule."
   },
   {
+   "from": "machine-intelligence",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "machine-intelligence",
+   "type": "part_of",
+   "to": "philosophy-of-mind",
+   "primary": false
+  },
+  {
+   "from": "machine-intelligence",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "The machines in question carry out algorithms."
+  },
+  {
+   "from": "machine-intelligence",
+   "type": "requires",
+   "to": "mind-body-problem",
+   "strength": "helpful",
+   "why": "The answer depends on what one takes minds to be."
+  },
+  {
+   "from": "machine-intelligence",
+   "type": "specializes",
+   "to": "what-can-be-computed",
+   "why": "It asks whether thought is a form of computation."
+  },
+  {
+   "from": "machine-intelligence",
+   "type": "related_to",
+   "to": "functionalism",
+   "label": "favoured by",
+   "why": "If minds are defined by what they do, a suitable program could have one."
+  },
+  {
    "from": "markov-decision-process",
    "type": "part_of",
    "to": "sequential-decisions",
@@ -5020,6 +7106,13 @@ window.GRAPH = {
    "type": "addresses",
    "to": "parameter-estimation",
    "why": "It gives a general recipe for point estimates."
+  },
+  {
+   "from": "maximum-likelihood",
+   "type": "related_to",
+   "to": "kl-divergence",
+   "label": "equivalent to minimising",
+   "why": "Maximising likelihood minimises the divergence from the observed distribution to the model."
   },
   {
    "from": "mcmc",
@@ -5156,9 +7249,21 @@ window.GRAPH = {
   },
   {
    "from": "modularity",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": false
+  },
+  {
+   "from": "modularity",
    "type": "addresses",
    "to": "tractability",
    "why": "It replaces one large problem with several smaller, nearly independent ones."
+  },
+  {
+   "from": "modularity",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "Each part can be understood without understanding the others in full."
   },
   {
    "from": "modularity",
@@ -5245,6 +7350,70 @@ window.GRAPH = {
    "why": "In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones."
   },
   {
+   "from": "network-protocol",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "network-protocol",
+   "type": "requires",
+   "to": "graph",
+   "strength": "helpful",
+   "why": "A network is a graph through which messages are routed."
+  },
+  {
+   "from": "network-protocol",
+   "type": "embodies",
+   "to": "modularity",
+   "why": "Layers interact only through fixed interfaces."
+  },
+  {
+   "from": "network-protocol",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "Each layer hides how the one below delivers messages."
+  },
+  {
+   "from": "network-protocol",
+   "type": "related_to",
+   "to": "feedback",
+   "label": "relies on",
+   "why": "TCP adjusts its sending rate according to signs of congestion."
+  },
+  {
+   "from": "neural-network",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "neural-network",
+   "type": "part_of",
+   "to": "statistical-learning",
+   "primary": false
+  },
+  {
+   "from": "neural-network",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "It is a composition of simple functions."
+  },
+  {
+   "from": "neural-network",
+   "type": "requires",
+   "to": "matrix",
+   "strength": "essential",
+   "why": "Each layer multiplies its input by a matrix of weights."
+  },
+  {
+   "from": "neural-network",
+   "type": "addresses",
+   "to": "regression",
+   "why": "It provides a very flexible family of functions to fit."
+  },
+  {
    "from": "newcombs-problem",
    "type": "part_of",
    "to": "rational-choice",
@@ -5284,6 +7453,44 @@ window.GRAPH = {
    "why": "Treating the act as an intervention favours taking both boxes; conditioning on it favours one."
   },
   {
+   "from": "no-free-lunch",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "no-free-lunch",
+   "type": "part_of",
+   "to": "statistical-learning",
+   "primary": false
+  },
+  {
+   "from": "no-free-lunch",
+   "type": "requires",
+   "to": "generalization",
+   "strength": "essential",
+   "why": "It concerns performance on unseen cases."
+  },
+  {
+   "from": "no-free-lunch",
+   "type": "requires",
+   "to": "expectation",
+   "strength": "essential",
+   "why": "Performance is averaged over problems."
+  },
+  {
+   "from": "no-free-lunch",
+   "type": "addresses",
+   "to": "finite-vantage-point",
+   "why": "It shows that data alone, without assumptions, do not favour any prediction."
+  },
+  {
+   "from": "no-free-lunch",
+   "type": "analogous_to",
+   "to": "problem-of-induction",
+   "why": "Both show that nothing follows about unseen cases without some assumption linking them to the seen ones."
+  },
+  {
    "from": "normal-distribution",
    "type": "part_of",
    "to": "probability-theory",
@@ -5302,6 +7509,26 @@ window.GRAPH = {
    "to": "covariance",
    "strength": "essential",
    "why": "Its parameters are a mean and a variance or covariance matrix."
+  },
+  {
+   "from": "np-completeness",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "np-completeness",
+   "type": "requires",
+   "to": "computational-complexity",
+   "strength": "essential",
+   "why": "It is a classification by computational cost."
+  },
+  {
+   "from": "np-completeness",
+   "type": "related_to",
+   "to": "optimization",
+   "label": "limits",
+   "why": "Many discrete optimization problems have NP-complete decision versions, so no fast exact method is known."
   },
   {
    "from": "numerical-simulation",
@@ -5355,6 +7582,33 @@ window.GRAPH = {
    "why": "Through `numpy.linalg.svd`."
   },
   {
+   "from": "one-way-function",
+   "type": "part_of",
+   "to": "security",
+   "primary": true
+  },
+  {
+   "from": "one-way-function",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "It is a function with a particular computational property."
+  },
+  {
+   "from": "one-way-function",
+   "type": "requires",
+   "to": "computational-complexity",
+   "strength": "essential",
+   "why": "\"Easy\" and \"infeasible\" refer to computational cost."
+  },
+  {
+   "from": "one-way-function",
+   "type": "related_to",
+   "to": "p-versus-np",
+   "label": "existence would settle",
+   "why": "If one-way functions exist, then P is not equal to NP."
+  },
+  {
    "from": "openmdao",
    "type": "part_of",
    "to": "engineering-design",
@@ -5396,6 +7650,31 @@ window.GRAPH = {
    "type": "implements",
    "to": "surrogate-model",
    "why": "It provides polynomial chaos expansions and Gaussian process models."
+  },
+  {
+   "from": "operating-system",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "operating-system",
+   "type": "requires",
+   "to": "stored-program-computer",
+   "strength": "essential",
+   "why": "It manages the resources of such a machine."
+  },
+  {
+   "from": "operating-system",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "Programs need not know about each other or about the hardware."
+  },
+  {
+   "from": "operating-system",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "Files and processes hide the details of disks and processors."
   },
   {
    "from": "optimal-control",
@@ -5474,6 +7753,64 @@ window.GRAPH = {
    "to": "decision-problem",
    "label": "shared form",
    "why": "Choosing the best act becomes optimization once every act has a single score."
+  },
+  {
+   "from": "p-versus-np",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "p-versus-np",
+   "type": "requires",
+   "to": "np-completeness",
+   "strength": "essential",
+   "why": "Settling it for one NP-complete problem settles it for all."
+  },
+  {
+   "from": "p-versus-np",
+   "type": "specializes",
+   "to": "what-can-be-computed",
+   "why": "It asks where the boundary of feasible computation lies."
+  },
+  {
+   "from": "p-versus-np",
+   "type": "related_to",
+   "to": "public-key-cryptography",
+   "label": "stakes for",
+   "why": "If every problem in NP were efficiently solvable in practice, current public-key systems would be insecure."
+  },
+  {
+   "from": "parallel-computing",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "parallel-computing",
+   "type": "part_of",
+   "to": "modelling-and-simulation",
+   "primary": false
+  },
+  {
+   "from": "parallel-computing",
+   "type": "requires",
+   "to": "concurrency",
+   "strength": "essential",
+   "why": "Parallel tasks must be coordinated."
+  },
+  {
+   "from": "parallel-computing",
+   "type": "requires",
+   "to": "divide-and-conquer",
+   "strength": "helpful",
+   "why": "Work must first be divided into parts that are nearly independent."
+  },
+  {
+   "from": "parallel-computing",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "It brings larger problems within reach without changing how their cost grows."
   },
   {
    "from": "parameter-estimation",
@@ -5556,6 +7893,13 @@ window.GRAPH = {
    "to": "beauty",
    "label": "often confused with",
    "why": "Simple theories are often called elegant, and whether elegance is any guide to truth is disputed."
+  },
+  {
+   "from": "parsimony",
+   "type": "related_to",
+   "to": "kolmogorov-complexity",
+   "label": "made precise by",
+   "why": "The length of the shortest description gives one formal, though uncomputable, measure of simplicity."
   },
   {
    "from": "pca",
@@ -5891,6 +8235,65 @@ window.GRAPH = {
    "why": "If knowledge comes from experience, our beliefs about the unobserved need a warrant that experience alone seems not to give."
   },
   {
+   "from": "program-correctness",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "program-correctness",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "What is judged is the behaviour of an algorithm as implemented."
+  },
+  {
+   "from": "program-correctness",
+   "type": "requires",
+   "to": "requirement",
+   "strength": "essential",
+   "why": "Correctness is relative to a specification."
+  },
+  {
+   "from": "program-correctness",
+   "type": "specializes",
+   "to": "managing-complexity",
+   "why": "Errors come mostly from interactions no one had in mind."
+  },
+  {
+   "from": "program-correctness",
+   "type": "related_to",
+   "to": "undecidability",
+   "label": "limited by",
+   "why": "Non-trivial questions about what programs compute are undecidable in general."
+  },
+  {
+   "from": "programming-language",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "programming-language",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "Programs express algorithms."
+  },
+  {
+   "from": "programming-language",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "It hides the machine's instructions behind more convenient notions."
+  },
+  {
+   "from": "programming-language",
+   "type": "related_to",
+   "to": "meaning",
+   "label": "gives a precise case of",
+   "why": "The semantics of a program can be defined exactly, unlike that of ordinary language."
+  },
+  {
    "from": "proof",
    "type": "part_of",
    "to": "logic-and-foundations",
@@ -5948,6 +8351,56 @@ window.GRAPH = {
    "why": "A prototype exposes a design idea to possible failure, though the aim is a working artefact, not a true theory."
   },
   {
+   "from": "public-key-cryptography",
+   "type": "part_of",
+   "to": "security",
+   "primary": true
+  },
+  {
+   "from": "public-key-cryptography",
+   "type": "requires",
+   "to": "one-way-function",
+   "strength": "essential",
+   "why": "It relies on operations that are hard to reverse without the secret key."
+  },
+  {
+   "from": "public-key-cryptography",
+   "type": "requires",
+   "to": "adversarial-security",
+   "strength": "essential",
+   "why": "It is designed to resist an eavesdropper."
+  },
+  {
+   "from": "public-key-cryptography",
+   "type": "addresses",
+   "to": "adversarial-security",
+   "why": "It protects confidentiality and authenticity over open networks."
+  },
+  {
+   "from": "pytorch",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "pytorch",
+   "type": "implements",
+   "to": "automatic-differentiation",
+   "why": "It records operations and computes gradients in reverse mode."
+  },
+  {
+   "from": "pytorch",
+   "type": "implements",
+   "to": "backpropagation",
+   "why": "Calling `backward()` computes the gradients of a loss."
+  },
+  {
+   "from": "pytorch",
+   "type": "implements",
+   "to": "gradient-descent",
+   "why": "Its `torch.optim` module provides stochastic gradient descent and variants."
+  },
+  {
    "from": "random-variable",
    "type": "part_of",
    "to": "probability-theory",
@@ -5965,6 +8418,33 @@ window.GRAPH = {
    "type": "specializes",
    "to": "function",
    "why": "Formally it is a measurable function on outcomes."
+  },
+  {
+   "from": "randomized-algorithm",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": true
+  },
+  {
+   "from": "randomized-algorithm",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "It is an algorithm with access to randomness."
+  },
+  {
+   "from": "randomized-algorithm",
+   "type": "requires",
+   "to": "probability-space",
+   "strength": "essential",
+   "why": "Its guarantees are stated as probabilities."
+  },
+  {
+   "from": "randomized-algorithm",
+   "type": "related_to",
+   "to": "monte-carlo",
+   "label": "includes",
+   "why": "Monte Carlo estimation is a randomised algorithm for numerical quantities."
   },
   {
    "from": "randomized-experiment",
@@ -6061,6 +8541,31 @@ window.GRAPH = {
    "to": "set",
    "strength": "essential",
    "why": "The reals are built as, or axiomatised on, a set."
+  },
+  {
+   "from": "recursion",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": true
+  },
+  {
+   "from": "recursion",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": false
+  },
+  {
+   "from": "recursion",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "It reduces a problem to smaller versions of the same problem."
+  },
+  {
+   "from": "recursion",
+   "type": "related_to",
+   "to": "undecidability",
+   "label": "also the source of",
+   "why": "The ability of programs to refer to programs is what makes the halting argument possible."
   },
   {
    "from": "redundancy",
@@ -6214,6 +8719,77 @@ window.GRAPH = {
    "type": "embodies",
    "to": "empiricism",
    "why": "It admits only what experience can show."
+  },
+  {
+   "from": "reinforcement-learning",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "reinforcement-learning",
+   "type": "part_of",
+   "to": "sequential-decisions",
+   "primary": false
+  },
+  {
+   "from": "reinforcement-learning",
+   "type": "requires",
+   "to": "markov-decision-process",
+   "strength": "essential",
+   "why": "This is its usual formal setting."
+  },
+  {
+   "from": "reinforcement-learning",
+   "type": "requires",
+   "to": "exploration-exploitation",
+   "strength": "essential",
+   "why": "A learner must balance trying and using."
+  },
+  {
+   "from": "reinforcement-learning",
+   "type": "requires",
+   "to": "dynamic-programming",
+   "strength": "helpful",
+   "why": "Many of its algorithms approximate dynamic programming from samples."
+  },
+  {
+   "from": "reinforcement-learning",
+   "type": "addresses",
+   "to": "exploration-exploitation",
+   "why": "It provides practical strategies for the dilemma."
+  },
+  {
+   "from": "reinforcement-learning",
+   "type": "embodies",
+   "to": "feedback",
+   "why": "Behaviour is adjusted according to its observed results."
+  },
+  {
+   "from": "reinforcement-learning",
+   "type": "related_to",
+   "to": "optimal-control",
+   "label": "learning counterpart of",
+   "why": "Both seek the best actions over time; here the dynamics need not be known in advance."
+  },
+  {
+   "from": "relational-model",
+   "type": "part_of",
+   "to": "data-management",
+   "primary": true
+  },
+  {
+   "from": "relational-model",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "A relation is a set of rows."
+  },
+  {
+   "from": "relational-model",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "Queries do not depend on how the data are stored."
   },
   {
    "from": "reliabilism",
@@ -6487,6 +9063,32 @@ window.GRAPH = {
    "why": "It describes behaviour over hypothetical repetitions."
   },
   {
+   "from": "satisfiability",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "satisfiability",
+   "type": "requires",
+   "to": "boolean-algebra",
+   "strength": "essential",
+   "why": "The formula is a Boolean expression."
+  },
+  {
+   "from": "satisfiability",
+   "type": "requires",
+   "to": "np-completeness",
+   "strength": "helpful",
+   "why": "It is the original example of an NP-complete problem."
+  },
+  {
+   "from": "satisfiability",
+   "type": "specializes",
+   "to": "what-can-be-computed",
+   "why": "It is a standard case of a problem easy to check but apparently hard to solve in general."
+  },
+  {
    "from": "scientific-explanation",
    "type": "part_of",
    "to": "philosophy-of-science",
@@ -6586,6 +9188,12 @@ window.GRAPH = {
    "type": "implements",
    "to": "cross-validation",
    "why": "Through `sklearn.model_selection`."
+  },
+  {
+   "from": "security",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": true
   },
   {
    "from": "sequential-decisions",
@@ -6692,6 +9300,43 @@ window.GRAPH = {
    "why": "Mutual restraint benefits everyone, yet without enforcement each is tempted to defect."
   },
   {
+   "from": "software-engineering",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": true
+  },
+  {
+   "from": "software-engineering",
+   "type": "part_of",
+   "to": "engineering",
+   "primary": false
+  },
+  {
+   "from": "software-testing",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "software-testing",
+   "type": "requires",
+   "to": "program-correctness",
+   "strength": "essential",
+   "why": "It looks for violations of correctness."
+  },
+  {
+   "from": "software-testing",
+   "type": "addresses",
+   "to": "program-correctness",
+   "why": "It finds errors cheaply, without proving that none remain."
+  },
+  {
+   "from": "software-testing",
+   "type": "analogous_to",
+   "to": "falsificationism",
+   "why": "A passed test does not prove the program right, while one failed test proves it wrong."
+  },
+  {
    "from": "sources-of-knowledge",
    "type": "part_of",
    "to": "epistemology",
@@ -6723,6 +9368,25 @@ window.GRAPH = {
    "to": "matrix",
    "strength": "essential",
    "why": "The finite-dimensional statement concerns symmetric matrices."
+  },
+  {
+   "from": "sqlite",
+   "type": "part_of",
+   "to": "data-management",
+   "primary": true
+  },
+  {
+   "from": "sqlite",
+   "type": "implements",
+   "to": "database-index",
+   "why": "It stores tables and indexes as B-trees."
+  },
+  {
+   "from": "sqlite",
+   "type": "related_to",
+   "to": "transaction",
+   "label": "supports",
+   "why": "Its transactions are atomic even if the program or system crashes."
   },
   {
    "from": "stability",
@@ -6794,6 +9458,12 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "statistical-learning",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": false
+  },
+  {
    "from": "statistical-model",
    "type": "part_of",
    "to": "statistical-inference",
@@ -6818,6 +9488,33 @@ window.GRAPH = {
    "to": "underdetermination",
    "label": "exposed to",
    "why": "Different models can fit the same data equally well."
+  },
+  {
+   "from": "stored-program-computer",
+   "type": "part_of",
+   "to": "computer-systems",
+   "primary": true
+  },
+  {
+   "from": "stored-program-computer",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "It carries out algorithms given as instructions."
+  },
+  {
+   "from": "stored-program-computer",
+   "type": "requires",
+   "to": "boolean-algebra",
+   "strength": "essential",
+   "why": "Its circuits compute Boolean functions."
+  },
+  {
+   "from": "stored-program-computer",
+   "type": "related_to",
+   "to": "turing-machine",
+   "label": "practical counterpart of",
+   "why": "A universal Turing machine likewise reads a description of the machine to imitate, but has unlimited memory."
   },
   {
    "from": "strategic-interaction",
@@ -6909,6 +9606,50 @@ window.GRAPH = {
    "why": "Truncating it gives optimal low-rank approximations."
   },
   {
+   "from": "symbolic-ai",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "symbolic-ai",
+   "type": "requires",
+   "to": "machine-intelligence",
+   "strength": "essential",
+   "why": "It is a view of how machine intelligence can be achieved."
+  },
+  {
+   "from": "symbolic-ai",
+   "type": "requires",
+   "to": "deduction",
+   "strength": "essential",
+   "why": "Its reasoning is modelled on logical inference."
+  },
+  {
+   "from": "symbolic-ai",
+   "type": "addresses",
+   "to": "machine-intelligence",
+   "why": "It answers: through explicit reasoning over symbols."
+  },
+  {
+   "from": "symbolic-ai",
+   "type": "challenges",
+   "to": "connectionism",
+   "why": "It objects that networks lack explicit structure, which makes systematic reasoning hard to guarantee or explain."
+  },
+  {
+   "from": "theory-of-computation",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": true
+  },
+  {
+   "from": "theory-of-computation",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": false
+  },
+  {
    "from": "theory-of-justification",
    "type": "part_of",
    "to": "epistemology",
@@ -6933,6 +9674,58 @@ window.GRAPH = {
    "why": "It reframes conflict as a question of how much of one thing to give up for another."
   },
   {
+   "from": "transaction",
+   "type": "part_of",
+   "to": "data-management",
+   "primary": true
+  },
+  {
+   "from": "transaction",
+   "type": "requires",
+   "to": "concurrency",
+   "strength": "essential",
+   "why": "It protects against interference between simultaneous operations."
+  },
+  {
+   "from": "transaction",
+   "type": "addresses",
+   "to": "concurrency",
+   "why": "It lets each user reason as if working alone."
+  },
+  {
+   "from": "transaction",
+   "type": "embodies",
+   "to": "robustness",
+   "why": "A failure leaves the data in a consistent state."
+  },
+  {
+   "from": "transformer",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "transformer",
+   "type": "requires",
+   "to": "neural-network",
+   "strength": "essential",
+   "why": "It is a neural network architecture."
+  },
+  {
+   "from": "transformer",
+   "type": "requires",
+   "to": "inner-product",
+   "strength": "essential",
+   "why": "Relevance is computed with inner products between vectors."
+  },
+  {
+   "from": "transformer",
+   "type": "related_to",
+   "to": "parallel-computing",
+   "label": "well suited to",
+   "why": "All positions can be processed at the same time during training."
+  },
+  {
    "from": "truth",
    "type": "part_of",
    "to": "analysis-of-knowledge",
@@ -6949,6 +9742,65 @@ window.GRAPH = {
    "type": "part_of",
    "to": "philosophy-of-language",
    "primary": false
+  },
+  {
+   "from": "turing-machine",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "turing-machine",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "It is a precise model of what following an algorithm means."
+  },
+  {
+   "from": "turing-machine",
+   "type": "requires",
+   "to": "set",
+   "strength": "helpful",
+   "why": "Its states, symbols and rules are given as finite sets."
+  },
+  {
+   "from": "turing-machine",
+   "type": "addresses",
+   "to": "what-can-be-computed",
+   "why": "It gives a definite meaning to \"computable\"."
+  },
+  {
+   "from": "turing-machine",
+   "type": "related_to",
+   "to": "functionalism",
+   "label": "inspired",
+   "why": "The idea that a mind is to the brain as a program is to a machine began with this model."
+  },
+  {
+   "from": "type-system",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "type-system",
+   "type": "requires",
+   "to": "programming-language",
+   "strength": "essential",
+   "why": "It is part of the definition of a language."
+  },
+  {
+   "from": "type-system",
+   "type": "requires",
+   "to": "set",
+   "strength": "helpful",
+   "why": "A type can be pictured, to a first approximation, as a set of values."
+  },
+  {
+   "from": "type-system",
+   "type": "addresses",
+   "to": "program-correctness",
+   "why": "It rules out whole classes of errors automatically."
   },
   {
    "from": "uncertainty-quantification",
@@ -6983,6 +9835,39 @@ window.GRAPH = {
    "to": "parameter-estimation",
    "label": "inverse direction",
    "why": "Calibration infers uncertain inputs from outputs; propagation goes from inputs to outputs."
+  },
+  {
+   "from": "undecidability",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": true
+  },
+  {
+   "from": "undecidability",
+   "type": "requires",
+   "to": "turing-machine",
+   "strength": "essential",
+   "why": "The result is stated and proved for a precise model of computation."
+  },
+  {
+   "from": "undecidability",
+   "type": "requires",
+   "to": "proof",
+   "strength": "essential",
+   "why": "It is a proof by contradiction that a general decider would refute itself."
+  },
+  {
+   "from": "undecidability",
+   "type": "addresses",
+   "to": "what-can-be-computed",
+   "why": "It exhibits a well-defined problem that no algorithm solves."
+  },
+  {
+   "from": "undecidability",
+   "type": "related_to",
+   "to": "church-turing-thesis",
+   "label": "made general by",
+   "why": "The thesis extends the result from Turing machines to every effective method."
   },
   {
    "from": "underdetermination",
@@ -7021,6 +9906,32 @@ window.GRAPH = {
    "to": "truth-or-usefulness",
    "label": "sharpens",
    "why": "If evidence cannot single out one theory, it is harder to say that the chosen one is true."
+  },
+  {
+   "from": "universal-approximation",
+   "type": "part_of",
+   "to": "artificial-intelligence",
+   "primary": true
+  },
+  {
+   "from": "universal-approximation",
+   "type": "requires",
+   "to": "neural-network",
+   "strength": "essential",
+   "why": "It describes what neural networks can represent."
+  },
+  {
+   "from": "universal-approximation",
+   "type": "requires",
+   "to": "limit",
+   "strength": "essential",
+   "why": "It is a statement about arbitrarily close approximation."
+  },
+  {
+   "from": "universal-approximation",
+   "type": "embodies",
+   "to": "approximation",
+   "why": "It guarantees that a small enough error is attainable."
   },
   {
    "from": "utility",
@@ -7185,6 +10096,32 @@ window.GRAPH = {
    "why": "It extends the empiricist demand from knowledge to meaning."
   },
   {
+   "from": "version-control",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "version-control",
+   "type": "requires",
+   "to": "graph",
+   "strength": "helpful",
+   "why": "The history in Git is a directed acyclic graph of versions."
+  },
+  {
+   "from": "version-control",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It keeps parallel work by many people coherent."
+  },
+  {
+   "from": "version-control",
+   "type": "related_to",
+   "to": "prototyping",
+   "label": "makes safe",
+   "why": "Experiments cost little when any change can be undone."
+  },
+  {
    "from": "virtue-ethics",
    "type": "part_of",
    "to": "ethics",
@@ -7240,6 +10177,25 @@ window.GRAPH = {
    "to": "expected-utility-theory",
    "label": "main support for",
    "why": "It shifts the debate from the rule itself to whether its axioms are compelling."
+  },
+  {
+   "from": "z3",
+   "type": "part_of",
+   "to": "software-engineering",
+   "primary": true
+  },
+  {
+   "from": "z3",
+   "type": "implements",
+   "to": "formal-verification",
+   "why": "Verification tools use it to discharge the conditions that make a program correct."
+  },
+  {
+   "from": "z3",
+   "type": "related_to",
+   "to": "satisfiability",
+   "label": "extends",
+   "why": "It decides satisfiability modulo theories, which adds arithmetic and other theories to Boolean logic."
   }
  ]
 };

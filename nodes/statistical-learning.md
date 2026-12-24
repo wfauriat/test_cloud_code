@@ -4,6 +4,7 @@ type: field
 title: Statistical Learning
 part_of:
 - statistics
+- artificial-intelligence
 key_nodes:
 - regression
 - least-squares

@@ -4,6 +4,7 @@ type: method
 title: Autoencoder
 part_of:
 - statistical-learning
+- artificial-intelligence
 requires:
 - to: gradient-descent
   strength: essential
@@ -14,6 +15,9 @@ requires:
 - to: pca
   strength: helpful
   why: PCA is the linear reference case that makes the idea intuitive.
+- to: neural-network
+  strength: essential
+  why: It is a neural network trained to reproduce its input.
 addresses:
 - to: dimensionality-reduction
   why: A narrow internal layer forces a compact representation.

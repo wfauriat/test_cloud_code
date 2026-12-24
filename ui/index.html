@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Knowledge graph explorer</title>
-<meta name="claude:search" content="Interactive knowledge graph of core concepts in mathematics, statistics, philosophy, decision theory and engineering. See how fields are linked on a map, compare what two topics require, unfold fields, core questions or big ideas, and walk from node to node. A node diagram sits beside a reading panel with summaries and suggested next steps. Also a concept map or prerequisite tree.">
+<meta name="claude:search" content="Interactive knowledge graph of core concepts in mathematics, statistics, philosophy, decision theory, engineering and computer science. See how fields are linked on a map, compare what two topics require, unfold fields, core questions or big ideas, and walk from node to node. A node diagram sits beside a reading panel with summaries and suggested next steps. Also a concept map or prerequisite tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#141517);--panel:light-dark(#f1f2f3,#1d1f22);--ink:light-dark(#141517,#eeeff1);--soft:light-dark(#5a5e64,#a5aab1);--line:light-dark(#cfd2d6,#3b3f45);
---maths:light-dark(#257de0,#338ced);--stats:light-dark(#f47230,#e76624);--epi:light-dark(#00b894,#00a888);--dec:light-dark(#8a2f9e,#a040b0);--eng:light-dark(#8a6a00,#75600a);--none:light-dark(#6d7279,#92979e);
+--maths:light-dark(#257de0,#338ced);--stats:light-dark(#f47230,#e76624);--epi:light-dark(#00b894,#00a888);--dec:light-dark(#8a2f9e,#9a45c0);--eng:light-dark(#8a6a00,#786200);--cs:light-dark(#9c1c3a,#c01e63);--none:light-dark(#6d7279,#92979e);
 --a:light-dark(#6a4ce2,#9887ef);--b:light-dark(#f2a600,#d28e05);
 --green:light-dark(#008a17,#0aac23);--red:light-dark(#d93637,#eb6263);--pink:light-dark(#c24a80,#e2709f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -90,12 +90,12 @@ const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['spe
 // Which connections each view starts with.
 const PRESET = {prereq: ['requires'], map: [], near: Object.keys(ET), all: Object.keys(ET).filter(t => t !== 'part_of')};
 
-const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['philosophy'], picked: false, level: 'field', inside: '', min: 3, pair: null, hops: 1, hideN: [], hideD: [], showE: ['requires'], dir: 'TB', trail: ['pca']};
+const S = {view: 'prereq', sel: 'pca', a: 'pca', b: 'bayesian-inference', helpful: false, direct: true, lens: 'field', open: ['computer-science'], picked: false, level: 'field', inside: '', min: 3, pair: null, hops: 1, hideN: [], hideD: [], showE: ['requires'], dir: 'TB', trail: ['pca']};
 let cy = null, split = 64;
 
 const parent = id => out[id].find(e => e.primary)?.to;
 const chain = id => { const c = []; for (let p = parent(id); p; p = parent(p)) c.unshift(p); return c; };
-const DOM = {mathematics: 'maths', statistics: 'stats', philosophy: 'epi', 'decision-theory': 'dec', engineering: 'eng'};
+const DOM = {mathematics: 'maths', statistics: 'stats', philosophy: 'epi', 'decision-theory': 'dec', engineering: 'eng', 'computer-science': 'cs'};
 const home = id => chain(id)[0] || id;
 const domain = id => DOM[home(id)] || 'none';
 const hidden = id => S.hideN.includes(N[id].type) || S.hideD.includes(home(id));
@@ -187,7 +187,8 @@ function draw() {
     {selector: 'edge', style: {width: 1.5, 'line-color': 'data(col)', 'line-style': 'data(dash)', 'target-arrow-color': 'data(col)', 'source-arrow-color': 'data(col)', 'target-arrow-shape': 'data(arrow)', 'source-arrow-shape': 'data(tail)', 'arrow-scale': .9, 'curve-style': 'bezier', opacity: 'data(op)'}},
     {selector: '.helpful', style: {'line-style': 'dashed'}},
     {selector: '.bundle', style: {width: 'data(wide)', 'curve-style': 'straight'}},
-    {selector: '.count, .bundle.hot', style: {label: 'data(n)', color: css(ink), 'font-size': 14, 'font-weight': 600, 'font-family': 'Geist, system-ui, sans-serif', 'text-background-color': css(bg), 'text-background-opacity': 1, 'text-background-padding': 3}},
+    {selector: '.bundle.hot[!off]', style: {label: 'data(n)'}}, {selector: '.count[off]', style: {'source-label': 'data(n)', 'source-text-offset': 'data(off)'}},
+    {selector: '.count, .bundle.hot', style: { color: css(ink), 'font-size': 14, 'font-weight': 600, 'font-family': 'Geist, system-ui, sans-serif', 'text-background-color': css(bg), 'text-background-opacity': 1, 'text-background-padding': 3}},
     {selector: '.dim', style: {opacity: .18}},
     {selector: 'edge.hot', style: {opacity: .9}}, {selector: 'edge.hot[!wide]', style: {width: 3}},
     {selector: 'node.sel', style: {'border-width': 4, 'border-color': css(ink)}}]});
@@ -209,11 +210,14 @@ function arrange() {
   if (!cy.nodes().length) return;
   const ring = S.view === 'near';
   if (ring) { const d = {[S.sel]: 9}; cy.layout({name: 'concentric', concentric: n => { if (!(n.id() in d)) d[n.id()] = cy.$id(S.sel).closedNeighborhood().contains(n) ? 5 : 1; return d[n.id()]; }, levelWidth: () => 1, minNodeSpacing: 18, avoidOverlap: true, animate: false, padding: 24}).run(); }
-  else if (S.view === 'all' && S.level === 'domain') cy.layout({name: 'circle', padding: 60, animate: false}).run();
+  else if (S.view === 'all' && S.level === 'domain') {
+    cy.layout({name: 'circle', padding: 60, animate: false}).run();
+    cy.edges().forEach(e => { const a = e.source().position(), b = e.target().position(); e.data("off", .3 * Math.hypot(a.x - b.x, a.y - b.y)); }); // off-centre, so crossing lines keep separate numbers
+  }
   else if (S.view === 'all' && S.level === 'field' && S.inside) ringLayout();
   else if (S.view === 'all' && S.level === 'field') fieldLayout();
   else if (S.view === 'all') { // force layout, seeded by domain so it is the same every time
-    const at = {maths: [-700, 0], stats: [-150, 450], epi: [-150, -500], dec: [450, -300], eng: [650, 350], none: [0, 0]};
+    const at = {maths: [-700, 0], stats: [-150, 450], epi: [-150, -500], dec: [450, -300], eng: [650, 350], cs: [650, -50], none: [0, 0]};
     cy.nodes().forEach((n, i) => { const [x, y] = at[domain(n.id())], r = 45 * Math.sqrt(i + 1); n.position({x: x + r * Math.cos(i * 2.4), y: y + r * Math.sin(i * 2.4)}); });
     cy.layout({name: 'cose', randomize: false, animate: false, fit: false, nodeRepulsion: () => 90000, idealEdgeLength: () => 90, nodeOverlap: 40, gravity: 1.2, numIter: 1500}).run();
     const bb = cy.nodes().boundingBox(), wide = cy.width() > cy.height();
@@ -224,8 +228,8 @@ function arrange() {
   fit();
 }
 function fieldLayout() { // force layout: links (hidden weak ones too) and a shared domain pull fields together
-  const at = {maths: 0, stats: 1, eng: 2, dec: 3, epi: 4}, ids = cy.nodes().map(n => n.id()), n = ids.length, k = 1 / Math.sqrt(n), w = {};
-  const P = ids.map((id, i) => { const t = at[domain(id)] * 1.257 + i * .11; return [.35 * Math.cos(t) + .004 * i, .35 * Math.sin(t)]; });
+  const at = {maths: 0, stats: 1, eng: 2, dec: 3, epi: 4, cs: 5}, ids = cy.nodes().map(n => n.id()), n = ids.length, k = 1 / Math.sqrt(n), w = {};
+  const P = ids.map((id, i) => { const t = at[domain(id)] * 1.047 + i * .11; return [.35 * Math.cos(t) + .004 * i, .35 * Math.sin(t)]; });
   shown.all.forEach(b => { w[b.p + '|' + b.q] = Math.min(1.2, .12 * b.es.length); });
   for (let step = 0; step < 400; step++) {
     const F = P.map(([x, y]) => [-x * .25, -y * .25]);
@@ -357,7 +361,7 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.go) go(d.go);
   else if (d.view) setView(d.view);
-  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['philosophy'] : roots().slice(0, 2); refresh(); }
+  else if (d.lens) { S.lens = d.lens; S.open = S.lens === 'field' ? ['computer-science'] : roots().slice(0, 2); refresh(); }
   else if (d.level) { S.level = d.level; S.inside = ''; S.picked = false; S.pair = null; refresh(); }
   else if ('shut' in d) { S.inside = ''; S.pair = null; refresh(); }
   else if (d.pair) { S.pair = d.pair.split('|'); side(); save(); }

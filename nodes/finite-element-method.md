@@ -25,6 +25,10 @@ embodies:
   why: The error can usually be reduced by refining the mesh.
 - to: modularity
   why: A complicated domain is treated element by element.
+related_to:
+- to: parallel-computing
+  label: drives demand for
+  why: Large meshes are divided among many processors that exchange data at their boundaries.
 ---
 
 Divide a domain into small elements, approximate the solution by simple functions on each, and assemble the pieces into one large system of equations.

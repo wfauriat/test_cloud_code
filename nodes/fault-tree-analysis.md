@@ -11,6 +11,9 @@ requires:
 - to: deduction
   strength: essential
   why: Gates express logical relations between events.
+- to: boolean-algebra
+  strength: helpful
+  why: A fault tree is a Boolean expression of its basic events.
 addresses:
 - to: failure-prevention
   why: It reveals critical combinations and single points of failure.

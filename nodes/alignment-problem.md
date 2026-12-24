@@ -1,0 +1,24 @@
+---
+id: alignment-problem
+type: problem
+title: Alignment Problem
+part_of:
+- artificial-intelligence
+- ethics
+requires:
+- to: optimization
+  strength: essential
+  why: The difficulty comes from optimising an imperfect objective.
+- to: utility
+  strength: helpful
+  why: What we want is often modelled as a utility or reward function.
+specializes:
+- to: what-ought-we-do
+  why: It requires saying which values a system should serve.
+related_to:
+- to: requirement
+  label: extreme case of
+  why: A requirement that is wrong or incomplete is met faithfully, with bad results.
+---
+
+Make a capable system pursue what we actually want. Stated objectives are usually incomplete, and a strong optimiser can satisfy the letter of an objective while defeating its purpose.

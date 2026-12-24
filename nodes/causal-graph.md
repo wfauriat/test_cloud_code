@@ -11,6 +11,9 @@ requires:
 - to: conditional-probability
   strength: essential
   why: The graph implies conditional independences.
+- to: graph
+  strength: helpful
+  why: It is a directed graph without cycles.
 addresses:
 - to: causal-identification
   why: It shows whether, and by which adjustment, an effect can be identified.

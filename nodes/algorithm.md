@@ -1,0 +1,21 @@
+---
+id: algorithm
+type: concept
+title: Algorithm
+part_of:
+- theory-of-computation
+- algorithms
+requires:
+- to: function
+  strength: helpful
+  why: What an algorithm computes can be described as a function.
+addresses:
+- to: what-can-be-computed
+  why: It is the notion that makes "mechanical solution" concrete.
+related_to:
+- to: proof
+  label: constructive cousin
+  why: A constructive proof that something exists contains a method for finding it.
+---
+
+A finite, unambiguous procedure that turns an input into an output step by step. The same function can be computed by many algorithms with very different costs.
