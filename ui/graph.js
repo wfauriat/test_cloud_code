@@ -7,6 +7,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A claim is known a priori if its justification does not depend on experience, and a posteriori if it does. The distinction concerns how something is justified, not how it was first learned.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -24,7 +25,8 @@ window.GRAPH = {
     "unsolvability-of-the-quintic",
     "category"
    ],
-   "summary": "The study of operations and the laws they obey, whatever the objects are. The same few structures appear in numbers, symmetries, polynomials and codes."
+   "summary": "The study of operations and the laws they obey, whatever the objects are. The same few structures appear in numbers, symmetries, polynomials and codes.",
+   "references": []
   },
   {
    "id": "abstraction",
@@ -33,6 +35,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Ignore the details that do not matter for the purpose at hand, and work with what remains. A good abstraction can be used without knowing what lies beneath, although hidden details sometimes leak through.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -42,7 +45,8 @@ window.GRAPH = {
    "title": "Acting Before We Know Enough",
    "level": null,
    "key_nodes": [],
-   "summary": "Decisions rarely wait for certainty. A bridge must be built, a treatment chosen or a system controlled while important facts remain unknown. The question is what makes such a choice a good one, given that a good choice can still turn out badly."
+   "summary": "Decisions rarely wait for certainty. A bridge must be built, a treatment chosen or a system controlled while important facts remain unknown. The question is what makes such a choice a good one, given that a good choice can still turn out badly.",
+   "references": []
   },
   {
    "id": "adversarial-security",
@@ -51,6 +55,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Keep a system safe from someone who looks for its weakest point. Unlike accidents, attacks adapt to the defence, so average behaviour offers little comfort.",
+   "references": [],
    "depth": 1,
    "dependents": 1
   },
@@ -61,6 +66,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Judgements of beauty seem to express personal feeling, yet we argue about them as if some were better than others. The question is what, if anything, could make them correct.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -73,7 +79,8 @@ window.GRAPH = {
     "beauty",
     "aesthetic-judgement"
    ],
-   "summary": "The study of beauty, art and taste. Covered here in outline."
+   "summary": "The study of beauty, art and taste. Covered here in outline.",
+   "references": []
   },
   {
    "id": "agent-based-model",
@@ -82,6 +89,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Simulate many individuals that follow simple rules, and observe what happens overall. It is suited to systems with no convenient equations, but many different rules may produce the same pattern.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -92,6 +100,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A finite, unambiguous procedure that turns an input into an output step by step. The same function can be computed by many algorithms with very different costs.",
+   "references": [],
    "depth": 0,
    "dependents": 37
   },
@@ -113,7 +122,8 @@ window.GRAPH = {
     "heuristic",
     "randomized-algorithm"
    ],
-   "summary": "Designing procedures that solve problems correctly and efficiently, and organising data so that they can."
+   "summary": "Designing procedures that solve problems correctly and efficiently, and organising data so that they can.",
+   "references": []
   },
   {
    "id": "alignment-problem",
@@ -122,6 +132,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Make a capable system pursue what we actually want. Stated objectives are usually incomplete, and a strong optimiser can satisfy the letter of an objective while defeating its purpose.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -132,6 +143,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A pair of choices in which many people prefer options that no single expected-utility function can justify together. The pattern violates the independence axiom.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -147,7 +159,8 @@ window.GRAPH = {
     "gettier-problem",
     "reliabilism"
    ],
-   "summary": "What knowing is, and how it differs from merely believing something that happens to be true."
+   "summary": "What knowing is, and how it differs from merely believing something that happens to be true.",
+   "references": []
   },
   {
    "id": "analysis",
@@ -169,7 +182,8 @@ window.GRAPH = {
     "optimization",
     "gradient-descent"
    ],
-   "summary": "The study of limits and of what is built from them: continuity, derivatives, integrals and measure. It makes reasoning about the continuous and the infinitely small rigorous."
+   "summary": "The study of limits and of what is built from them: continuity, derivatives, integrals and measure. It makes reasoning about the continuous and the infinitely small rigorous.",
+   "references": []
   },
   {
    "id": "applicability-of-mathematics",
@@ -178,6 +192,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Why does mathematics, often developed with no application in mind, describe the physical world so well? Wigner spoke of its \"unreasonable effectiveness\".",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -188,6 +203,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Replace an intractable object with a simpler one while controlling the error. Limits, derivatives, numerical methods and large-sample statistics all follow this pattern.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -198,6 +214,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The basic laws work almost equally well in both directions of time, yet eggs break and never reassemble. The second law describes the asymmetry; explaining it seems to require that the universe began in a state of very low entropy.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -208,6 +225,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "With three or more options, no rule for combining rankings can meet a short list of reasonable-looking conditions at once, one of which is that no single person dictates the result.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -230,7 +248,8 @@ window.GRAPH = {
     "no-free-lunch",
     "alignment-problem"
    ],
-   "summary": "Building systems that perform tasks thought to require intelligence. It has moved between explicit reasoning with symbols and learning from data, and often combines them."
+   "summary": "Building systems that perform tasks thought to require intelligence. It has moved between explicit reasoning with symbols and learning from data, and often combines them.",
+   "references": []
   },
   {
    "id": "autoencoder",
@@ -239,6 +258,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A neural network trained to reproduce its input through a constrained internal representation, which then serves as a learned encoding. Nonlinear layers let it capture curved structure.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -249,6 +269,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Compute the derivatives of a program by applying the chain rule to each elementary step. The result is exact up to rounding, unlike finite differences.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -259,6 +280,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "State a few assumptions explicitly, then accept only what can be deduced from them. This separates the question of whether a conclusion follows from the question of whether the assumptions are true.",
+   "references": [],
    "depth": 2,
    "dependents": 2
   },
@@ -269,6 +291,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Compare units that share the same values of suitable common causes, then average over those values. A causal graph shows which variables suffice, and warns that adjusting for the wrong ones can create bias.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -279,6 +302,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Compute how the error of a neural network depends on every weight by passing derivatives backward from output to input. All the derivatives cost only a small multiple of one evaluation of the network.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -289,6 +313,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A smallest set of vectors from which every other can be built in exactly one way. The number needed is the dimension. Choosing a good basis often makes a problem easy.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -299,6 +324,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Choose the act that minimises expected loss under the posterior distribution. It keeps two inputs apart: what the data say, and what the errors cost.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -309,6 +335,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "$P(H\\mid E)=P(E\\mid H)P(H)/P(E)$: it reverses the direction of conditioning. As mathematics it is uncontroversial. Dispute begins over whether hypotheses may be given probabilities.",
+   "references": [],
    "depth": 3,
    "dependents": 3
   },
@@ -319,6 +346,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Rational belief comes in degrees that should obey the probability axioms and be updated by conditioning on evidence. Evidence confirms a hypothesis when it raises its probability.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -329,6 +357,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Combine a prior over parameters with the likelihood to obtain a posterior distribution. Estimates, intervals and predictions are all read from that posterior.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -339,6 +368,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Probability expresses a degree of belief or plausibility, so hypotheses and parameters can have probabilities. Learning means updating them by conditioning on data.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -349,6 +379,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A quality that gives pleasure or commands attention for its own sake. Accounts locate it in the object, in the observer, or in the relation between them.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -359,6 +390,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The attitude of taking something to be the case. It may be treated as all-or-nothing or as coming in degrees, and the choice shapes later theory.",
+   "references": [],
    "depth": 0,
    "dependents": 15
   },
@@ -369,6 +401,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "No theory in which results are fixed in advance by local properties can reproduce all the predictions of quantum physics. Experiments agree with quantum physics, given modest assumptions such as freely chosen settings.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -379,6 +412,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -389,6 +423,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A region from which nothing, not even light, can escape. Predicted by general relativity and since observed, black holes are expected to have an entropy proportional to their surface area.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -399,6 +434,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "In equilibrium at temperature $T$, a state of energy $E$ has a probability proportional to $e^{-E/kT}$. High-energy states are rare, and become less so as the temperature rises.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -409,6 +445,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The algebra of true and false under AND, OR and NOT. The same rules describe propositions, sets and switching circuits, which is why logic can be built into hardware.",
+   "references": [],
    "depth": 0,
    "dependents": 4
   },
@@ -419,6 +456,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Approximate a sampling distribution by resampling the observed data with replacement and recomputing the statistic. It replaces derivation with computation.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -429,6 +467,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Real agents have limited time, information and computing power, so rationality should be judged within those limits. Simon's notion of satisficing, accepting an option that is good enough, is the classic example.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -439,6 +478,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Keep copies of data likely to be needed again in a place that is faster to reach. It works because programs tend to reuse recent data. The difficulty is knowing when a copy is out of date.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -449,6 +489,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "The set of all subsets of a set is always larger than the set itself, even if it is infinite. So there are infinitely many sizes of infinity, and no list can contain all real numbers.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -459,6 +500,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "When a network splits, a distributed data store cannot both answer every request and guarantee that every answer is up to date. Designers must choose which to give up while the split lasts.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -469,6 +511,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A collection of objects and of composable arrows between them. The theory studies objects only through their relations to others, and shows when constructions in different fields are the same.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -479,6 +522,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Search for causal graphs compatible with the independences found in data. In general this yields a class of equivalent graphs, not a single one, and it depends on strong assumptions.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -489,6 +533,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others.",
+   "references": [],
    "depth": 3,
    "dependents": 2
   },
@@ -499,6 +544,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Determine when a causal effect can be computed from the data available, and under which assumptions. More data of the same kind does not help if the effect is not identified.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -521,7 +567,8 @@ window.GRAPH = {
     "instrumental-variables",
     "causal-discovery"
    ],
-   "summary": "Learning what causes what, and by how much. Data alone show associations; going further needs either an experiment or explicit assumptions about how the data came about."
+   "summary": "Learning what causes what, and by how much. Data alone show associations; going further needs either an experiment or explicit assumptions about how the data came about.",
+   "references": []
   },
   {
    "id": "causation",
@@ -530,6 +577,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The relation in which one thing brings about or makes a difference to another. It is directional, unlike association, and there is no agreed definition.",
+   "references": [],
    "depth": 0,
    "dependents": 13
   },
@@ -540,6 +588,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Suitably standardised sums of many independent, identically distributed variables with finite variance become approximately normal, whatever the original distribution.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -550,6 +599,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Every noisy channel has a capacity. Below that rate, messages can be sent with as little error as desired; above it, they cannot. The surprise was that noise limits speed, not reliability.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -560,6 +610,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Behaviour that follows exact rules and yet cannot be predicted for long, because tiny differences in the starting point grow exponentially. Weather is the classic example. Chaos does not require many parts: three variables are enough.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -570,6 +621,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Searle imagines someone who follows rules to answer questions in Chinese without understanding a word. He concludes that running a program is not enough for understanding. Critics reply that the whole system might understand.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -580,6 +632,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Choose an act when its outcome depends on something unknown. It is common to separate risk, where probabilities are available, from deeper uncertainty, where they are not.",
+   "references": [],
    "depth": 3,
    "dependents": 7
   },
@@ -590,6 +643,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Every function that can be computed by an effective procedure can be computed by a Turing machine. It cannot be proved, since it links an informal idea to a formal one, but every serious proposal so far has agreed with it.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -610,7 +664,8 @@ window.GRAPH = {
     "noethers-theorem",
     "three-body-problem"
    ],
-   "summary": "How bodies move and why, at everyday scales and speeds. It is the oldest part of modern physics and the source of many of its methods."
+   "summary": "How bodies move and why, at everyday scales and speeds. It is the oldest part of modern physics and the source of many of its methods.",
+   "references": []
   },
   {
    "id": "coarse-graining",
@@ -619,6 +674,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Replace many small-scale details by a few averages that are enough at a larger scale. Temperature and pressure stand for the motion of countless molecules. It works when the discarded detail does not affect the larger scale.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -629,6 +685,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Beliefs are justified by how well they fit together, not by resting on a privileged base. The difficulty is that well-made fictions are coherent too.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -645,7 +702,8 @@ window.GRAPH = {
     "preference-aggregation",
     "arrows-theorem"
    ],
-   "summary": "Choice involving several agents: how they act in response to one another, and how their preferences can be combined."
+   "summary": "Choice involving several agents: how they act in response to one another, and how their preferences can be combined.",
+   "references": []
   },
   {
    "id": "competing-aims",
@@ -653,7 +711,8 @@ window.GRAPH = {
    "title": "What to Do When Aims Conflict?",
    "level": null,
    "key_nodes": [],
-   "summary": "Cheaper or safer, faster or more accurate, my interest or yours: improving one thing often worsens another. The question is how to choose when no option is best in every respect, and who decides what counts for how much."
+   "summary": "Cheaper or safer, faster or more accurate, my interest or yours: improving one thing often worsens another. The question is how to choose when no option is best in every respect, and who decides what counts for how much.",
+   "references": []
   },
   {
    "id": "compiler",
@@ -662,6 +721,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A program that translates programs from one language to another, usually towards the machine, while preserving their meaning and often improving their speed.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -672,6 +732,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Numbers of the form $a+bi$ with $i^2=-1$, pictured as points in a plane. Multiplying by one rotates and scales, and every non-constant polynomial has a root among them.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -682,6 +743,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What makes a system hard to describe, predict or change. The word covers different things: the number of parts, the density of their interactions, the length of the shortest description, or the cost of computing an answer. There is no single accepted measure.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -692,6 +754,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "How the time or memory needed to solve a problem grows with the size of the input. Growth matters more than exact counts: doubling the input may double the work, or square it.",
+   "references": [],
    "depth": 2,
    "dependents": 5
   },
@@ -702,6 +765,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Solve the equations of flow numerically on a mesh. Since the smallest eddies can rarely be resolved, their effect is modelled, and the choice of that model matters.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -721,7 +785,8 @@ window.GRAPH = {
     "artificial-intelligence",
     "abstraction"
    ],
-   "summary": "The study of computation: what can be computed, at what cost, and how to build systems that do it reliably. It is part mathematics, part engineering, and increasingly an experimental science of the systems it creates."
+   "summary": "The study of computation: what can be computed, at what cost, and how to build systems that do it reliably. It is part mathematics, part engineering, and increasingly an experimental science of the systems it creates.",
+   "references": []
   },
   {
    "id": "computer-systems",
@@ -739,7 +804,8 @@ window.GRAPH = {
     "distributed-consensus",
     "cap-theorem"
    ],
-   "summary": "The machines and basic software on which programs run, from processors to networks of computers."
+   "summary": "The machines and basic software on which programs run, from processors to networks of computers.",
+   "references": []
   },
   {
    "id": "concurrency",
@@ -748,6 +814,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Coordinate activities that overlap in time and share data. Results can depend on tiny differences in timing, so errors may appear rarely and be hard to reproduce.",
+   "references": [],
    "depth": 1,
    "dependents": 3
   },
@@ -758,6 +825,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The probability of $A$ given that $B$ occurred: $P(A\\mid B)=P(A\\cap B)/P(B)$ when $P(B)>0$. It describes how information changes probabilities, and it defines independence as the absence of change.",
+   "references": [],
    "depth": 2,
    "dependents": 25
   },
@@ -768,6 +836,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A procedure producing intervals that contain the true value in a stated proportion of repeated samples. The 95% belongs to the procedure, not to any single computed interval.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -778,6 +847,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A common cause of two variables makes them associated even if neither affects the other. Hot weather raises both ice cream sales and drownings.",
+   "references": [],
    "depth": 3,
    "dependents": 3
   },
@@ -788,6 +858,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Intelligence emerges from many simple connected units whose connections are adjusted by experience. It underlies today's deep learning, which is powerful but hard to interpret.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -798,6 +869,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Acts are right or wrong according to their consequences. Utilitarianism, its best-known form, tells us to produce the greatest total well-being.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -808,6 +880,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Some quantities, such as energy, momentum and electric charge, never change in total, whatever happens in an isolated system. One can then draw conclusions about a process without following its details.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -818,6 +891,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Small changes in the input produce small changes in the output, with no jumps. It is what makes measured or approximate inputs usable at all.",
+   "references": [],
    "depth": 3,
    "dependents": 4
   },
@@ -835,7 +909,8 @@ window.GRAPH = {
     "reynolds-number",
     "computational-fluid-dynamics"
    ],
-   "summary": "Matter treated as smooth and continuous: how fluids flow, solids deform and heat spreads. It is the part of physics engineers use most."
+   "summary": "Matter treated as smooth and continuous: how fluids flow, solids deform and heat spreads. It is the part of physics engineers use most.",
+   "references": []
   },
   {
    "id": "continuum",
@@ -844,6 +919,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Treat matter as if it filled space smoothly, ignoring its molecules. The model holds when the scales of interest are much larger than the distance between molecular collisions.",
+   "references": [],
    "depth": 3,
    "dependents": 5
   },
@@ -861,7 +937,8 @@ window.GRAPH = {
     "kalman-filter",
     "optimal-control"
    ],
-   "summary": "Making systems behave as desired despite disturbances and imperfect knowledge, mainly by measuring what they do and correcting it."
+   "summary": "Making systems behave as desired despite disturbances and imperfect knowledge, mainly by measuring what they do and correcting it.",
+   "references": []
   },
   {
    "id": "control-problem",
@@ -870,6 +947,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Choose inputs so that a system follows a desired behaviour despite disturbances and an imperfect model.",
+   "references": [],
    "depth": 6,
    "dependents": 3
   },
@@ -880,6 +958,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A set is convex if it contains the segment between any two of its points; a function is convex if its graph never rises above its chords. Convex problems have no misleading local minima.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -890,6 +969,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A family of views linked to Bohr and Heisenberg: the theory predicts the results of measurements, and it makes no sense to ask what properties a system has apart from them.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -900,6 +980,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A claim about what would have happened had things been different. Such claims underlie judgements of cause, blame and regret, but can never be observed directly.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -910,6 +991,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Determine how many arrangements satisfy given conditions without listing them. The numbers often grow explosively, which is why exhaustive search so quickly becomes impossible.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -920,6 +1002,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Coupling is how strongly parts depend on each other; cohesion is how well the contents of one part belong together. Low coupling with high cohesion keeps the effects of a change local.",
+   "references": [],
    "depth": 0,
    "dependents": 3
   },
@@ -930,6 +1013,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Variance measures spread around the mean; covariance measures how two variables vary together linearly. For several variables they form a symmetric matrix.",
+   "references": [],
    "depth": 5,
    "dependents": 6
   },
@@ -940,6 +1024,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Repeatedly fit on part of the data and evaluate on the held-out rest. It estimates predictive performance without needing a new sample.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -950,6 +1035,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Propositions correspond to types, and proofs to programs. Checking a proof and checking the types of a program become the same activity, on which modern proof assistants rely.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -960,6 +1046,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "How far a space departs from flatness. Gauss showed that a surface's curvature can be measured from within it, with no reference to an outside space.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -970,6 +1057,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Represent data with fewer bits, exactly or with an acceptable loss. Entropy sets the limit: no lossless code can use fewer bits per symbol on average than the entropy of the source.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -985,7 +1073,8 @@ window.GRAPH = {
     "knowledge-representation",
     "knowledge-graph"
    ],
-   "summary": "Storing, querying and giving structure to data, so that it stays consistent and can be found again."
+   "summary": "Storing, querying and giving structure to data, so that it stays consistent and can be found again.",
+   "references": []
   },
   {
    "id": "data-structure",
@@ -994,6 +1083,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A way of organising data in memory so that certain operations are fast. Every choice favours some operations at the expense of others.",
+   "references": [],
    "depth": 1,
    "dependents": 2
   },
@@ -1004,6 +1094,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "An auxiliary structure, often a balanced tree, that finds matching records without reading the whole table. It speeds up reading and slows down writing.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1014,6 +1105,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set of available acts, a set of possible states of the world, and an outcome for each pair. Writing a choice this way separates what we control, what we do not, and what we care about.",
+   "references": [],
    "depth": 2,
    "dependents": 23
   },
@@ -1030,7 +1122,8 @@ window.GRAPH = {
     "collective-choice",
     "trade-off"
    ],
-   "summary": "The study of how choices are made, and how they should be, when outcomes are uncertain or aims conflict. It joins probability, which describes what may happen, to a representation of what is wanted. It has a normative side (what is rational) and a descriptive one (what people do)."
+   "summary": "The study of how choices are made, and how they should be, when outcomes are uncertain or aims conflict. It joins probability, which describes what may happen, to a representation of what is wanted. It has a normative side (what is rational) and a descriptive one (what people do).",
+   "references": []
   },
   {
    "id": "deduction",
@@ -1039,6 +1132,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Inference in which true premises guarantee a true conclusion. The guarantee has a price: in an important sense, the conclusion says nothing beyond what the premises already contained.",
+   "references": [],
    "depth": 1,
    "dependents": 15
   },
@@ -1049,6 +1143,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "What distinguishes science from non-science and pseudoscience? Many philosophers now doubt that a single criterion exists.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1059,6 +1154,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Some acts are required or forbidden whatever their consequences. For Kant, one must act only on principles one could will everyone to follow.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -1069,6 +1165,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The best linear approximation to a function near a point. In one dimension this is the slope; in several it is a linear map, represented by the Jacobian.",
+   "references": [],
    "depth": 3,
    "dependents": 43
   },
@@ -1079,6 +1176,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Describe a design by variables, state an objective and constraints, and search for the best combination numerically. The result is only as good as the model and the objective chosen.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1089,6 +1187,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Find an artefact that meets its requirements within the limits of physics, cost and time. Usually many solutions exist, and the problem itself becomes clearer as solutions are tried.",
+   "references": [],
    "depth": 1,
    "dependents": 1
   },
@@ -1099,6 +1198,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A number that gives the factor by which a square matrix scales volumes, with a sign for orientation. It is zero exactly when the matrix cannot be inverted.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -1109,6 +1209,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The complete state of the world at one time, together with the laws, fixes everything that follows. Some interpretations of quantum mechanics reject this and others preserve it.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -1119,6 +1220,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "An equation relating an unknown function to its derivatives. Most physical laws take this form: they say how things change, and solving the equation tells what happens.",
+   "references": [],
    "depth": 4,
    "dependents": 31
   },
@@ -1129,6 +1231,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Differences even out: heat, ink or a smell spreads from where there is more to where there is less. On the small scale it results from countless random movements.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -1139,6 +1242,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Use the units of the quantities involved to restrict how they can be related. It often gives the form of a law without solving any equation, and it allows a small model to stand for a large object.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -1149,6 +1253,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Represent high-dimensional data with fewer variables while keeping the structure that matters. Methods differ mainly in what they count as structure.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1164,7 +1269,8 @@ window.GRAPH = {
     "recursion",
     "graph"
    ],
-   "summary": "The mathematics of separate, countable things: arrangements, networks, orders and steps. It provides much of the mathematical language of computer science."
+   "summary": "The mathematics of separate, countable things: arrangements, networks, orders and steps. It provides much of the mathematical language of computer science.",
+   "references": []
   },
   {
    "id": "distributed-consensus",
@@ -1173,6 +1279,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Get several machines to agree on a value although some may fail and messages may be delayed or lost. In a fully asynchronous system no deterministic protocol can guarantee termination if even one machine may crash.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1183,6 +1290,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Split a problem into independent smaller ones of the same kind, solve each, and combine the results. Merge sort and the fast Fourier transform work this way.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -1192,7 +1300,8 @@ window.GRAPH = {
    "title": "DoWhy",
    "level": "detail",
    "key_nodes": [],
-   "summary": "An open-source Python library for causal analysis that asks the user to state assumptions as a graph, then identifies, estimates and tries to refute an effect."
+   "summary": "An open-source Python library for causal analysis that asks the user to state assumptions as a graph, then identifies, estimates and tries to refute an effect.",
+   "references": []
   },
   {
    "id": "dualism",
@@ -1201,6 +1310,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Mind and matter are fundamentally different. It does justice to the distinctiveness of experience, but must explain how the two interact.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -1211,6 +1321,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Two descriptions of the same thing, or of a matched pair, such that questions about one become questions about the other. A hard problem on one side is sometimes easy on the other.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -1221,6 +1332,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "If someone's betting rates violate the probability axioms, a set of bets can be built that they accept as fair and yet are certain to lose on. Whether this shows a flaw in belief, or only in betting, is debated.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1231,6 +1343,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Solve a sequential problem by working back from the end: the best plan from any state uses the best plan from the state that follows. Its cost grows quickly with the number of state variables.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1241,6 +1354,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A system described by a state and a rule for how that state evolves. Even simple deterministic rules can produce behaviour that is unpredictable in practice.",
+   "references": [],
    "depth": 5,
    "dependents": 7
   },
@@ -1251,6 +1365,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Directions that a linear map only stretches: $Av=\\lambda v$ with $v\\neq 0$. They reveal how the map acts when repeated or decomposed.",
+   "references": [],
    "depth": 4,
    "dependents": 3
   },
@@ -1261,6 +1376,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "How solids deform under load and spring back. For small deformations, stress is proportional to strain, which is the basis of most structural calculations.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -1275,7 +1391,8 @@ window.GRAPH = {
     "interference",
     "maxwells-equations"
    ],
-   "summary": "Electricity, magnetism and light, described by fields that fill space and carry waves."
+   "summary": "Electricity, magnetism and light, described by fields that fill space and carry waves.",
+   "references": []
   },
   {
    "id": "emergence",
@@ -1284,6 +1401,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A whole shows orderly behaviour that none of its parts has and that is not evident from them: flocks, traffic jams, temperature. Whether such behaviour is only hard to deduce, or truly not deducible, divides the weak and strong versions of the idea.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -1294,6 +1412,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Each level of organisation has laws and concepts of its own that cannot usefully, or for some cannot even in principle, be replaced by those of the level below. Anderson summed up the moderate version as \"more is different\".",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -1304,6 +1423,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Substantive knowledge of the world comes from experience. Its classic difficulties are mathematics, which seems independent of experience, and induction, which goes beyond it.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -1314,6 +1434,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A quantity that takes many forms, such as motion, height, heat or mass, and can be converted between them, but whose total in an isolated system never changes.",
+   "references": [],
    "depth": 0,
    "dependents": 14
   },
@@ -1332,7 +1453,8 @@ window.GRAPH = {
     "pareto-optimality",
     "safety-factor"
    ],
-   "summary": "Turning a need into a specified artefact. It moves back and forth between proposing solutions and learning what the problem really requires."
+   "summary": "Turning a need into a specified artefact. It moves back and forth between proposing solutions and learning what the problem really requires.",
+   "references": []
   },
   {
    "id": "engineering",
@@ -1350,7 +1472,8 @@ window.GRAPH = {
     "feedback",
     "robustness"
    ],
-   "summary": "The disciplined creation of things that must work in the real world, under limits of cost, time, safety and knowledge. It uses science wherever it can, but judges its models by whether they are adequate for a purpose, and it must often act before the science is complete."
+   "summary": "The disciplined creation of things that must work in the real world, under limits of cost, time, safety and knowledge. It uses science wherever it can, but judges its models by whether they are adequate for a purpose, and it must often act before the science is complete.",
+   "references": []
   },
   {
    "id": "entanglement",
@@ -1359,6 +1482,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Two systems can share a state that is not made of separate states for each. Measurements on them are then correlated however far apart they are, though this cannot be used to send a message.",
+   "references": [],
    "depth": 4,
    "dependents": 2
   },
@@ -1369,6 +1493,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The average uncertainty of a random variable, $H(X)=-\\sum_x p(x)\\log_2 p(x)$, in bits. It is largest when all outcomes are equally likely and zero when the outcome is certain.",
+   "references": [],
    "depth": 5,
    "dependents": 3
   },
@@ -1387,7 +1512,8 @@ window.GRAPH = {
     "empiricism",
     "rationalism"
    ],
-   "summary": "The philosophical study of knowledge: what it is, what justifies belief, and how far it can extend. It is organised by problems and competing positions more than by accumulated results."
+   "summary": "The philosophical study of knowledge: what it is, what justifies belief, and how far it can extend. It is organised by problems and competing positions more than by accumulated results.",
+   "references": []
   },
   {
    "id": "error-correcting-code",
@@ -1396,6 +1522,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Add structured redundancy to a message so that errors can be detected and corrected. Used in storage, mobile communication and deep-space transmission.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1406,6 +1533,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Brooks's distinction between the difficulty that belongs to the problem itself and the difficulty added by our tools and choices. Better tools remove the second kind only, so he expected no single invention to transform productivity.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -1416,6 +1544,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A function of the data used to guess an unknown quantity. Because the data are random the estimator is too, so it can be assessed by its bias and variance.",
+   "references": [],
    "depth": 5,
    "dependents": 6
   },
@@ -1431,7 +1560,8 @@ window.GRAPH = {
     "deontology",
     "virtue-ethics"
    ],
-   "summary": "What is good, what is right, and what kind of claims these are. Covered here in outline, with its links to decision theory."
+   "summary": "What is good, what is right, and what kind of claims these are. Covered here in outline, with its links to decision theory.",
+   "references": []
   },
   {
    "id": "euclidean-geometry",
@@ -1440,6 +1570,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The geometry of flat space, derived by Euclid from a handful of postulates. For two thousand years it was the model of certain knowledge.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -1450,6 +1581,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "For any convex polyhedron, vertices minus edges plus faces equals 2. The number depends only on the topology of the surface, and takes other values for shapes with holes.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -1460,6 +1592,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Whatever bears on whether a claim is true. How observations support general theories, and how strongly, is the subject of confirmation theory.",
+   "references": [],
    "depth": 1,
    "dependents": 21
   },
@@ -1470,6 +1603,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The probability-weighted average of a random variable. It is linear even when the variables are dependent, which accounts for much of its usefulness.",
+   "references": [],
    "depth": 4,
    "dependents": 38
   },
@@ -1480,6 +1614,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A rational agent chooses the act with the highest probability-weighted average utility. It is the standard normative account, and a contested description of actual behaviour.",
+   "references": [],
    "depth": 5,
    "dependents": 4
   },
@@ -1490,6 +1625,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Use the option that looks best so far, or try another to learn more? Pure exploitation can lock in a poor choice, while pure exploration never benefits from what it learns.",
+   "references": [],
    "depth": 4,
    "dependents": 1
   },
@@ -1500,6 +1636,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Keep a system from causing harm or ceasing to work, including through combinations of events that no one has seen together. Absence of past failures is limited evidence of safety.",
+   "references": [],
    "depth": 1,
    "dependents": 2
   },
@@ -1510,6 +1647,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Popper's view that theories cannot be confirmed, only exposed to tests they might fail. A claim is scientific if some possible observation could refute it.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -1520,6 +1658,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Start from an unwanted event and work back through the combinations of causes that could produce it, linked by AND and OR gates. With probabilities for the basic events, the top event's probability can be computed.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1530,6 +1669,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Use the observed result of an action to adjust the next one. It can correct for errors that were never predicted, but delayed or excessive correction can destabilise a system.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -1539,7 +1679,8 @@ window.GRAPH = {
    "title": "FEniCS",
    "level": "detail",
    "key_nodes": [],
-   "summary": "An open-source platform for solving partial differential equations with finite elements, from a near-mathematical statement of the problem."
+   "summary": "An open-source platform for solving partial differential equations with finite elements, from a near-mathematical statement of the problem.",
+   "references": []
   },
   {
    "id": "finite-automaton",
@@ -1548,6 +1689,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A machine with a fixed number of states that moves between them as it reads input. It is weaker than a Turing machine because its memory is bounded, but questions about it can be answered mechanically.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1558,6 +1700,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Divide a domain into small elements, approximate the solution by simple functions on each, and assemble the pieces into one large system of equations.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -1567,7 +1710,8 @@ window.GRAPH = {
    "title": "Concluding from a Finite Vantage Point",
    "level": null,
    "key_nodes": [],
-   "summary": "We only ever see a limited sample of the world, from a particular position, yet we want conclusions that reach beyond it. Philosophy asks whether this can be justified at all. Statistics asks how to do it well, and at what risk of error."
+   "summary": "We only ever see a limited sample of the world, from a particular position, yet we want conclusions that reach beyond it. Philosophy asks whether this can be justified at all. Statistics asks how to do it well, and at what risk of error.",
+   "references": []
   },
   {
    "id": "fixed-point-theorem",
@@ -1576,6 +1720,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Conditions under which some point is left unmoved by a function, $f(x)=x$. Banach's version finds it by repetition when the function brings points closer together; Brouwer's guarantees one for continuous functions from a ball to itself.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -1586,6 +1731,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Real numbers represented with a fixed number of digits and a movable point. Most results are rounded, so ordinary rules such as associativity can fail, and small errors can sometimes grow large.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1601,7 +1747,8 @@ window.GRAPH = {
     "frequentism",
     "bayesianism"
    ],
-   "summary": "The study of rational belief with mathematical tools, above all probability. It is where epistemology, statistics and decision theory meet."
+   "summary": "The study of rational belief with mathematical tools, above all probability. It is where epistemology, statistics and decision theory meet.",
+   "references": []
   },
   {
    "id": "formal-verification",
@@ -1610,6 +1757,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Prove mathematically that a program or circuit meets its specification. It gives the strongest assurance available, at a high cost, and only with respect to the specification and model used.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1620,6 +1768,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Mathematics is the study of what follows from stated rules, without commitment to objects behind the symbols. Hilbert's related programme sought to prove such systems consistent by elementary means.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1630,6 +1779,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Some beliefs are justified without support from others, and all remaining justification rests on them. The difficulty is to say which beliefs these are and why.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -1640,6 +1790,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Decompose a function into pure oscillations of different frequencies. Many problems about signals, heat or vibration become simple in this description.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -1650,6 +1801,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "If our actions follow from earlier causes, in what sense are they up to us? Compatibilists hold that freedom and determinism can coexist, while incompatibilists deny it.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -1660,6 +1812,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Probability is a long-run relative frequency, so it applies to repeatable events and not to fixed hypotheses. Methods are judged by how they would perform over repeated samples.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1670,6 +1823,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A rule assigning to each element of one set exactly one element of another. Linear maps, random variables, estimators and predictive models are all functions.",
+   "references": [],
    "depth": 1,
    "dependents": 151
   },
@@ -1680,6 +1834,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Mental states are defined by what they do, that is, by their causal roles, and not by what they are made of. The same mind could then in principle run on different hardware.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -1690,6 +1845,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Every whole number greater than 1 is a product of primes in exactly one way, apart from the order. Primes are thus the building blocks of multiplication.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1700,6 +1856,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Differentiation and integration undo each other: accumulating a rate of change gives back the total change. It turns the calculation of areas into the search for antiderivatives.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -1710,6 +1867,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A probability distribution over functions such that the values at any finite set of points are jointly normal. It predicts between observations and says how uncertain each prediction is.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -1720,6 +1878,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Matter and energy curve space-time, and free bodies follow the straightest possible paths in it: this is what we call gravity. It explains Mercury's orbit, the bending of light and gravitational waves.",
+   "references": [],
    "depth": 5,
    "dependents": 2
   },
@@ -1730,6 +1889,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Ensure that a model performs well on new cases, not only on the data used to fit it. Failure through fitting noise is called overfitting.",
+   "references": [],
    "depth": 4,
    "dependents": 2
   },
@@ -1747,7 +1907,8 @@ window.GRAPH = {
     "curvature",
     "euler-characteristic"
    ],
-   "summary": "The study of space: geometry deals with lengths, angles and curvature, topology with what survives continuous deformation."
+   "summary": "The study of space: geometry deals with lengths, angles and curvature, topology with what survives continuous deformation.",
+   "references": []
   },
   {
    "id": "gettier-problem",
@@ -1756,6 +1917,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Cases in which a belief is justified and true, yet true only by luck, so that it does not seem to be knowledge. They show that the traditional analysis is incomplete.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -1765,7 +1927,8 @@ window.GRAPH = {
    "title": "Git",
    "level": "detail",
    "key_nodes": [],
-   "summary": "A distributed version control system in which every copy holds the full history. It was created in 2005 for the development of the Linux kernel."
+   "summary": "A distributed version control system in which every copy holds the full history. It was created in 2005 for the development of the Linux kernel.",
+   "references": []
   },
   {
    "id": "gradient-descent",
@@ -1774,6 +1937,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Repeatedly step in the direction in which the objective decreases fastest. It is simple and scales well, but on non-convex problems it need not reach a global minimum.",
+   "references": [],
    "depth": 4,
    "dependents": 1
   },
@@ -1784,6 +1948,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Explore a graph systematically from a starting node, to find what can be reached or the cheapest route. Dijkstra's algorithm always extends the closest unfinished node, which is valid when no edge has negative cost.",
+   "references": [],
    "depth": 2,
    "dependents": 1
   },
@@ -1794,6 +1959,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set of nodes joined by edges, with or without direction. It describes anything made of things and relations between them: roads, networks, dependencies, or this knowledge graph.",
+   "references": [],
    "depth": 1,
    "dependents": 3
   },
@@ -1804,6 +1970,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Any two masses attract with a force proportional to their product and inversely proportional to the square of their distance. The same law governs falling objects and planets.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -1814,6 +1981,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set with one operation that is associative, has a neutral element, and can always be undone. Whole numbers under addition and the rotations of an object are examples.",
+   "references": [],
    "depth": 2,
    "dependents": 4
   },
@@ -1824,6 +1992,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A system pulled back towards equilibrium in proportion to its displacement, like a mass on a spring. Almost anything near a stable equilibrium behaves this way for small disturbances.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -1834,6 +2003,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Compute from each key the place where its value should be stored, so that finding it takes about the same time on average however many items there are.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -1844,6 +2014,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Look for a solution among a vast number of possibilities, guided by estimates of which are promising. The A* algorithm finds a cheapest path provided its estimates never exceed the true remaining cost.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1854,6 +2025,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Accept a good solution in place of the best one when finding the best costs too much. Approximation algorithms guarantee how far from optimal they can be; heuristics usually do not.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1864,6 +2036,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Organise a system as levels within levels, each with its own vocabulary, so that one can work at a single level at a time. Cells form tissues and organs; circuits support instructions, languages and applications.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -1874,6 +2047,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A function between two structures that respects their operations. If it can be reversed, the two are the same as far as the theory is concerned, whatever they are made of.",
+   "references": [],
    "depth": 2,
    "dependents": 1
   },
@@ -1884,6 +2058,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Measure how surprising the data would be if a null hypothesis were true, and reject it if they are surprising enough. A p-value is not the probability that the null is true.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -1894,6 +2069,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Any consistent, effectively axiomatised system able to express enough arithmetic contains statements it can neither prove nor refute. Such a system also cannot prove its own consistency. Truth and provability therefore come apart.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -1904,6 +2080,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Inference that goes beyond its premises, typically from observed cases to unobserved ones. Its conclusions can be well supported and still false.",
+   "references": [],
    "depth": 2,
    "dependents": 2
   },
@@ -1914,6 +2091,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A point of view in which a body left alone moves in a straight line at constant speed. The laws of mechanics are the same in all such frames, so no experiment inside a smoothly moving ship reveals its motion.",
+   "references": [],
    "depth": 0,
    "dependents": 5
   },
@@ -1924,6 +2102,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Parnas's rule for dividing a system: give each module one design decision that may change, and hide it behind an interface that will not. Others then depend on what the module promises, not on how it works.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -1940,7 +2119,8 @@ window.GRAPH = {
     "kl-divergence",
     "kolmogorov-complexity"
    ],
-   "summary": "The mathematical study of storing and transmitting information. Founded by Shannon, it measures information by how much uncertainty is removed, leaving meaning aside."
+   "summary": "The mathematical study of storing and transmitting information. Founded by Shannon, it measures information by how much uncertainty is removed, leaving meaning aside.",
+   "references": []
   },
   {
    "id": "inner-product",
@@ -1949,6 +2129,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "An operation taking two vectors to a number, giving a vector space lengths, angles and orthogonality. It is what makes projection onto a closest point possible.",
+   "references": [],
    "depth": 3,
    "dependents": 6
   },
@@ -1959,6 +2140,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Use a variable that shifts the treatment, affects the outcome only through it, and shares no common cause with the outcome. It then acts like a natural experiment, even when some confounders are unmeasured.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -1969,6 +2151,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Theories are tools for organising and predicting observations, and need not be read as true descriptions of unobservable reality.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -1979,6 +2162,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The counting numbers, together with zero and the negatives. The natural numbers can be described by a few axioms, yet no effective list of axioms settles every question about them.",
+   "references": [],
    "depth": 0,
    "dependents": 4
   },
@@ -1989,6 +2173,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The accumulated total of a quantity over a region, defined as a limit of finite sums. The Lebesgue version extends the idea to any measure, which unifies sums and integrals.",
+   "references": [],
    "depth": 3,
    "dependents": 43
   },
@@ -1999,6 +2184,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Waves that meet add up, reinforcing each other in some places and cancelling in others. Young's double-slit experiment used this to show that light behaves as a wave.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2009,6 +2195,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Setting a variable from outside instead of observing the value it takes. Pearl writes $P(Y\\mid do(X=x))$, which in general differs from $P(Y\\mid X=x)$.",
+   "references": [],
    "depth": 3,
    "dependents": 2
   },
@@ -2019,6 +2206,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A cause is something that could be manipulated to change its effect. This matches experimental practice, though critics object that the notion of manipulation is itself causal.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -2029,6 +2217,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Mathematical objects are mental constructions, so to claim that something exists is to be able to construct it. This leads to rejecting the general use of the law of excluded middle.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -2039,6 +2228,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Understand something by finding what stays the same when other things change. Symmetries in mathematics and physics, and laws that hold across conditions, are all of this kind.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -2049,6 +2239,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Hume's observation that statements about what ought to be do not follow from statements about what is. A purely factual argument for a value seems to need a value among its premises.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2059,6 +2250,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Rawls's view that just principles are those we would choose without knowing our own place in society. He argues that inequalities must then benefit the least advantaged.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -2069,6 +2261,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "How should benefits, burdens and power be distributed among people with competing claims? Equality, need, merit and liberty each suggest a different answer.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -2079,6 +2272,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What makes a belief reasonable to hold, as opposed to a lucky guess. Internalists require that the reasons be accessible to the believer; externalists may require only a reliable process.",
+   "references": [],
    "depth": 2,
    "dependents": 12
   },
@@ -2089,6 +2283,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Track a hidden, changing state by alternating prediction from a model with correction from noisy measurements. Each source is weighted according to its uncertainty.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2099,6 +2294,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A measure of how far one distribution is from another: the extra bits needed, on average, when data from one are coded as if they came from the other. It is not symmetric, so it is not a distance.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2109,6 +2305,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Knowledge stored as entities joined by typed relations. It is flexible and easy to walk through, but only as sound as its choice of types and the care taken over each link. What you are exploring is one.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2118,7 +2315,8 @@ window.GRAPH = {
    "title": "Telling Knowledge from Luck",
    "level": null,
    "key_nodes": [],
-   "summary": "Being right is not enough, since one can be right by accident. The question is what separates a well-founded conclusion from a fortunate guess, or a real pattern from a coincidence."
+   "summary": "Being right is not enough, since one can be right by accident. The question is what separates a well-founded conclusion from a fortunate guess, or a real pattern from a coincidence.",
+   "references": []
   },
   {
    "id": "knowledge-representation",
@@ -2127,6 +2325,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "How can what we know be written down so that a machine can use it? Any scheme must choose what kinds of things and relations exist, and those choices shape what can be expressed.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -2137,6 +2336,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Traditionally analysed as justified true belief. That analysis is now widely regarded as insufficient, and there is no agreed replacement.",
+   "references": [],
    "depth": 3,
    "dependents": 4
   },
@@ -2147,6 +2347,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "The length of the shortest program that produces a given object. An object is random, in this sense, if nothing shorter than itself describes it. No algorithm can compute it in general.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2157,6 +2358,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Science normally works within a shared framework that defines good questions and answers. Accumulating anomalies can lead to a revolution that replaces the framework, and with it part of the standards of judgement.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2167,6 +2369,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Describe a system by energies instead of forces, in whatever coordinates are convenient, and derive the equations of motion from the principle of least action. The Hamiltonian form leads directly to quantum theory.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -2177,6 +2380,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A model that assigns probabilities to text, typically by predicting the next word or fragment from what precedes. Large ones acquire wide abilities, but fluent output is not a guarantee of truth.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -2187,6 +2391,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The average of many independent, identically distributed observations converges to their expectation, when that expectation is finite. It links theoretical averages to long-run observed ones.",
+   "references": [],
    "depth": 5,
    "dependents": 2
   },
@@ -2197,6 +2402,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Build a system as a stack in which each layer uses only the services of the one below. In computing: transistors, logic gates, processor, operating system, programming language, application. Each layer can be replaced if its interface is kept, at some cost in performance.",
+   "references": [],
    "depth": 0,
    "dependents": 1
   },
@@ -2207,6 +2413,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "What a layer hides sometimes shows through: a remote file is suddenly slow, a rounding error changes a result. Using a layer then requires understanding the one below, which is just what it was meant to avoid.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -2217,6 +2424,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Among all conceivable paths between two states, the one actually followed makes a quantity called the action stationary, often a minimum. Much of fundamental physics can be stated in this form.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -2227,6 +2435,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Choose coefficients that minimise the sum of squared residuals. Geometrically, the fitted values are the orthogonal projection of the response onto the span of the predictors.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -2237,6 +2446,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The probability or density of the observed data, regarded as a function of the parameters. It ranks parameter values by how well they predicted the data, and it is not a probability distribution over them.",
+   "references": [],
    "depth": 4,
    "dependents": 3
   },
@@ -2247,6 +2457,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The value a sequence or function approaches as closely as desired. It replaces vague talk of the infinitely small with a precise statement about errors.",
+   "references": [],
    "depth": 2,
    "dependents": 89
   },
@@ -2267,7 +2478,8 @@ window.GRAPH = {
     "spectral-theorem",
     "svd"
    ],
-   "summary": "The study of vector spaces and the linear maps between them. Its problems are unusually tractable, so much of applied mathematics works by reducing a harder question to a linear one."
+   "summary": "The study of vector spaces and the linear maps between them. Its problems are unusually tractable, so much of applied mathematics works by reducing a harder question to a linear one.",
+   "references": []
   },
   {
    "id": "linear-map",
@@ -2276,6 +2488,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A function between vector spaces satisfying $f(ax+by)=af(x)+bf(y)$. It is fully determined by its action on a basis.",
+   "references": [],
    "depth": 3,
    "dependents": 15
   },
@@ -2286,6 +2499,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Find the values that satisfy several linear equations at once. Gaussian elimination solves them systematically, and a large share of scientific computing ends in this problem.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -2296,6 +2510,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The whole is the sum of its parts: the response to a combination is the combination of the responses. Assuming it makes problems decomposable, which is why it is so often the first model tried.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -2306,6 +2521,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Study something near each point, where it is simple, then assemble the pieces into knowledge of the whole. The assembly is where the difficulty lies, since things that look alike locally can differ globally.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -2326,7 +2542,8 @@ window.GRAPH = {
     "cantors-theorem",
     "incompleteness-theorems"
    ],
-   "summary": "The part of mathematics that examines its own basis: what a valid inference is, what objects are built from, and what formal systems can and cannot prove. It is also the closest neighbour of epistemology."
+   "summary": "The part of mathematics that examines its own basis: what a valid inference is, what objects are built from, and what formal systems can and cannot prove. It is also the closest neighbour of epistemology.",
+   "references": []
   },
   {
    "id": "loss-function",
@@ -2335,6 +2552,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A function giving the cost of each act, prediction or estimate when the truth turns out a certain way. It is utility with the sign reversed, and it makes explicit which errors matter most.",
+   "references": [],
    "depth": 3,
    "dependents": 3
   },
@@ -2345,6 +2563,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Turing proposed to replace the question with a test: can a machine converse so that a judge cannot tell it from a person? Whether passing would show understanding, or only its imitation, remains disputed.",
+   "references": [],
    "depth": 1,
    "dependents": 3
   },
@@ -2354,7 +2573,8 @@ window.GRAPH = {
    "title": "How to Manage Complexity?",
    "level": null,
    "key_nodes": [],
-   "summary": "Large systems contain more detail than anyone can hold in mind, yet they can be built, understood and changed if that detail is well organised. The main strategies are to hide detail (abstraction), to divide it (modularity), to stack it in levels (hierarchy), and to look from further away (coarse-graining). Each has a cost: something is always hidden that may one day matter."
+   "summary": "Large systems contain more detail than anyone can hold in mind, yet they can be built, understood and changed if that detail is well organised. The main strategies are to hide detail (abstraction), to divide it (modularity), to stack it in levels (hierarchy), and to look from further away (coarse-graining). Each has a cost: something is always hidden that may one day matter.",
+   "references": []
   },
   {
    "id": "manifold",
@@ -2363,6 +2583,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A space that looks flat near each point, though it may be curved or closed as a whole, like the surface of the Earth. It is the setting of general relativity.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -2373,6 +2594,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Everett's view that the state never collapses: every result occurs, each in its own branch of the universe. It keeps the equations simple, but must explain what probability then means.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -2383,6 +2605,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A random process whose next step depends only on where it is now, not on how it got there. Under mild conditions it settles into a long-run distribution that does not depend on the start.",
+   "references": [],
    "depth": 4,
    "dependents": 1
   },
@@ -2393,6 +2616,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A sequence of decisions in which each act yields a reward and influences the next state. The future depends on the past only through the current state.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -2403,6 +2627,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "We say that infinitely many primes exist, yet no one meets a number in space or time. Either such objects exist in some special way, or this talk must be understood differently.",
+   "references": [],
    "depth": 0,
    "dependents": 3
   },
@@ -2413,6 +2638,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Prove a statement for all natural numbers by proving it for the first, and proving that it passes from each number to the next. Despite the name, it is a form of deduction.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -2423,6 +2649,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A simplified description of a system in mathematical terms, built for a purpose. What it leaves out matters as much as what it includes.",
+   "references": [],
    "depth": 2,
    "dependents": 8
   },
@@ -2444,7 +2671,8 @@ window.GRAPH = {
     "abstraction",
     "invariance"
    ],
-   "summary": "The study of abstract structures and what follows from their definitions. Claims are settled by proof rather than observation, so results are certain relative to their axioms. Here it supplies the language in which probability, statistics and parts of epistemology are stated."
+   "summary": "The study of abstract structures and what follows from their definitions. Claims are settled by proof rather than observation, so results are certain relative to their axioms. Here it supplies the language in which probability, statistics and parts of epistemology are stated.",
+   "references": []
   },
   {
    "id": "matrix",
@@ -2453,6 +2681,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A rectangular array of numbers. Once bases are chosen it represents a linear map, and matrix multiplication corresponds to composing maps. It also serves as a plain table of data.",
+   "references": [],
    "depth": 4,
    "dependents": 13
   },
@@ -2463,6 +2692,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Choose the parameter values under which the observed data are most probable. Under regularity conditions the estimates are consistent and asymptotically normal.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2473,6 +2703,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Imagine a tiny being that sorts fast molecules from slow ones, apparently defeating the second law. The accepted resolution is that it must store information, and erasing that information costs entropy.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -2483,6 +2714,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Four equations describing how electric and magnetic fields arise from charges and currents and from each other. They predict waves travelling at the speed of light, which revealed what light is.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -2493,6 +2725,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Draw dependent samples from a distribution that is hard to handle directly, by running a random process whose long-run distribution is the target. It made many realistic Bayesian models computable.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2502,7 +2735,8 @@ window.GRAPH = {
    "title": "What Does Uncertainty Mean?",
    "level": null,
    "key_nodes": [],
-   "summary": "The rules of probability are widely shared, but what a probability is a probability *of* is disputed: frequencies in the world, or degrees of belief. The answer shapes which statistical statements make sense."
+   "summary": "The rules of probability are widely shared, but what a probability is a probability *of* is disputed: frequencies in the world, or degrees of belief. The answer shapes which statistical statements make sense.",
+   "references": []
   },
   {
    "id": "meaning",
@@ -2511,6 +2745,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What a word or sentence conveys, and how it relates to things in the world. Accounts explain it through reference, truth conditions, or the way expressions are used.",
+   "references": [],
    "depth": 1,
    "dependents": 1
   },
@@ -2521,6 +2756,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A consistent way of assigning size to sets, with the size of countably many disjoint pieces adding up. Length, area and probability are all measures.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -2531,6 +2767,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A state evolves smoothly into a superposition, yet every measurement gives one definite result. When and how does this happen, or does it only appear to?",
+   "references": [],
    "depth": 6,
    "dependents": 2
   },
@@ -2546,7 +2783,8 @@ window.GRAPH = {
     "determinism",
     "free-will"
    ],
-   "summary": "The study of what exists and of its most general features, such as causation, possibility and time. Covered here mainly where it touches science."
+   "summary": "The study of what exists and of its most general features, such as causation, possibility and time. Covered here mainly where it touches science.",
+   "references": []
   },
   {
    "id": "metric-space",
@@ -2555,6 +2793,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A set with a distance between any two points, obeying a few natural rules. The points may be locations, functions, texts or images, so ideas about closeness apply to all of them.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2565,6 +2804,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "How do thought and conscious experience relate to the brain and the physical world? Explaining why there is experience at all is often considered the hardest part.",
+   "references": [],
    "depth": 0,
    "dependents": 2
   },
@@ -2575,6 +2815,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Choose the act whose worst possible outcome is least bad. It needs no probabilities, at the price of being guided by scenarios that may be very unlikely.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -2593,7 +2834,8 @@ window.GRAPH = {
     "monte-carlo",
     "surrogate-model"
    ],
-   "summary": "Building mathematical and computational stand-ins for physical systems, and establishing how far they can be trusted."
+   "summary": "Building mathematical and computational stand-ins for physical systems, and establishing how far they can be trusted.",
+   "references": []
   },
   {
    "id": "modular-arithmetic",
@@ -2602,6 +2844,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Arithmetic with remainders, in which numbers wrap around as on a clock. It turns questions about infinitely many integers into questions about finitely many classes.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -2612,6 +2855,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Divide a system into parts that interact only through limited, well-defined interfaces. Each part can then be understood, built and changed largely on its own.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -2622,6 +2866,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Mass times velocity. In the absence of external forces its total is conserved, which governs collisions and the thrust of rockets.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -2632,6 +2877,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Estimate a quantity by random sampling: draw inputs, compute, and average. The error shrinks like $1/\\sqrt{n}$ when the variance is finite, a rate that does not depend on the number of input variables.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2642,6 +2888,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A combination of strategies in which no one gains by changing their own alone. Every finite game has one if randomised strategies are allowed, but it need not be good for anyone.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -2652,6 +2899,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Newton's second law applied to a viscous fluid. They describe flows from blood to weather, yet it is not known whether smooth solutions always exist in three dimensions.",
+   "references": [],
    "depth": 5,
    "dependents": 3
   },
@@ -2662,6 +2910,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Simon's observation that many lasting systems consist of parts whose internal interactions are much stronger than those between them. In the short run each part behaves almost on its own; in the long run only their overall states matter to one another.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -2672,6 +2921,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Agreed rules for exchanging messages between machines. The internet stacks them in layers, each relying only on the one below, so that a new application does not require a new network.",
+   "references": [],
    "depth": 0,
    "dependents": 2
   },
@@ -2682,6 +2932,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A function built from layers, each combining its inputs linearly and then applying a simple nonlinear function. Its behaviour is determined by many adjustable weights learned from data.",
+   "references": [],
    "depth": 5,
    "dependents": 5
   },
@@ -2692,6 +2943,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A very reliable predictor has filled a box with a fortune only if it foresaw that you would leave a second, visible prize behind. Should you take both boxes? Your choice is evidence about the contents, but does not cause them.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2702,6 +2954,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Bodies keep their velocity unless a force acts; force equals mass times acceleration, $F=ma$; and every action has an equal and opposite reaction. They fail only at very high speeds, in very strong gravity, or at very small scales.",
+   "references": [],
    "depth": 4,
    "dependents": 9
   },
@@ -2712,6 +2965,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Averaged over all possible problems, every learning algorithm does equally well on unseen cases. Success therefore depends on assumptions that match the problems actually met.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -2722,6 +2976,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Every continuous symmetry of the action corresponds to a conserved quantity. Laws that do not change over time give conservation of energy; laws that are the same everywhere give conservation of momentum.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2732,6 +2987,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Consistent geometries in which Euclid's parallel postulate fails. They showed that axioms are choices and not self-evident truths. General relativity later used curved geometry to describe gravity.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -2742,6 +2998,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Perrow's thesis that in systems both tightly coupled and interactively complex, serious accidents are to be expected, however careful the operators. Added safety devices may even create new unforeseen interactions.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2752,6 +3009,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The bell-shaped distribution determined by its mean and variance. It appears as the limit of many standardised sums, and it makes many calculations tractable.",
+   "references": [],
    "depth": 6,
    "dependents": 2
   },
@@ -2762,6 +3020,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A property of the hardest problems whose solutions can be checked quickly. A fast algorithm for any one of them would give a fast algorithm for all. Many scheduling, routing and design problems belong to this class.",
+   "references": [],
    "depth": 3,
    "dependents": 1
   },
@@ -2776,7 +3035,8 @@ window.GRAPH = {
     "fundamental-theorem-of-arithmetic",
     "modular-arithmetic"
    ],
-   "summary": "The study of whole numbers, above all of primes and divisibility. Its questions are often easy to state and very hard to answer, and it became practically important through cryptography."
+   "summary": "The study of whole numbers, above all of primes and divisibility. Its questions are often easy to state and very hard to answer, and it became practically important through cryptography.",
+   "references": []
   },
   {
    "id": "numerical-simulation",
@@ -2785,6 +3045,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Solve a model's equations approximately by computer, to observe behaviour that cannot be derived by hand or tested cheaply. It answers questions about the model, and about reality only as far as the model holds.",
+   "references": [],
    "depth": 5,
    "dependents": 2
   },
@@ -2794,7 +3055,8 @@ window.GRAPH = {
    "title": "NumPy",
    "level": "detail",
    "key_nodes": [],
-   "summary": "The standard Python library for numerical arrays, including linear algebra routines. Much of scientific Python builds on it."
+   "summary": "The standard Python library for numerical arrays, including linear algebra routines. Much of scientific Python builds on it.",
+   "references": []
   },
   {
    "id": "one-way-function",
@@ -2803,6 +3065,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A function that is easy to compute but infeasible to reverse. Several candidates are in daily use, but no one has proved that such functions exist.",
+   "references": [],
    "depth": 3,
    "dependents": 1
   },
@@ -2812,7 +3075,8 @@ window.GRAPH = {
    "title": "OpenFOAM",
    "level": "detail",
    "key_nodes": [],
-   "summary": "An open-source C++ toolbox for simulating fluid flow and related processes, mainly with the finite volume method."
+   "summary": "An open-source C++ toolbox for simulating fluid flow and related processes, mainly with the finite volume method.",
+   "references": []
   },
   {
    "id": "openmdao",
@@ -2820,7 +3084,8 @@ window.GRAPH = {
    "title": "OpenMDAO",
    "level": "detail",
    "key_nodes": [],
-   "summary": "An open-source Python framework for optimising designs that combine several coupled disciplines."
+   "summary": "An open-source Python framework for optimising designs that combine several coupled disciplines.",
+   "references": []
   },
   {
    "id": "openturns",
@@ -2828,7 +3093,8 @@ window.GRAPH = {
    "title": "OpenTURNS",
    "level": "detail",
    "key_nodes": [],
-   "summary": "An open-source library, usable from Python, for treating uncertainties in simulation studies."
+   "summary": "An open-source library, usable from Python, for treating uncertainties in simulation studies.",
+   "references": []
   },
   {
    "id": "operating-system",
@@ -2837,6 +3103,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The software that shares a machine's processor, memory and devices among programs, and gives each the impression of having the machine to itself.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2847,6 +3114,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Choose inputs over time to minimise a total cost, such as tracking error plus energy used, subject to the system's dynamics.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -2857,6 +3125,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Find the input that makes a function as small or as large as possible, possibly under constraints. Many statistical methods amount to choosing an objective and then optimizing it.",
+   "references": [],
    "depth": 2,
    "dependents": 8
   },
@@ -2867,6 +3136,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "If a solution can be checked quickly, can it also be found quickly? Most researchers believe not, but no proof is known.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -2877,6 +3147,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Use many processors at once to solve a problem faster. Amdahl's law sets the limit: the part that cannot be shared out bounds the total speed-up for a problem of fixed size.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2887,6 +3158,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Given data and a model with unknown parameters, find plausible values for them and say how uncertain they are.",
+   "references": [],
    "depth": 4,
    "dependents": 7
   },
@@ -2897,6 +3169,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "An option is Pareto optimal if no other option improves one aim without worsening another. The set of such options shows which compromises are possible, without saying which to choose.",
+   "references": [],
    "depth": 4,
    "dependents": 1
   },
@@ -2907,6 +3180,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Among explanations that fit comparably well, prefer the simpler one. Statistics gives this preference a partial rationale: needless flexibility tends to fit noise. Whether simplicity is also a sign of truth is disputed.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -2917,6 +3191,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Find orthogonal directions along which centred data vary most, and keep the first few. Equivalently, find the subspace with the smallest squared reconstruction error.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -2927,6 +3202,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "An abrupt change in the state of matter at a precise condition, as when water freezes or a magnet loses its magnetism. Very different materials behave identically near certain transitions.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -2940,7 +3216,8 @@ window.GRAPH = {
     "truth",
     "verificationism"
    ],
-   "summary": "How words and sentences come to mean something and to be about the world. Covered here in outline."
+   "summary": "How words and sentences come to mean something and to be about the world. Covered here in outline.",
+   "references": []
   },
   {
    "id": "philosophy-of-mathematics",
@@ -2954,7 +3231,8 @@ window.GRAPH = {
     "intuitionism",
     "applicability-of-mathematics"
    ],
-   "summary": "What mathematical statements are about, how we can know them, and why they apply so well to the physical world."
+   "summary": "What mathematical statements are about, how we can know them, and why they apply so well to the physical world.",
+   "references": []
   },
   {
    "id": "philosophy-of-mind",
@@ -2967,7 +3245,8 @@ window.GRAPH = {
     "functionalism",
     "free-will"
    ],
-   "summary": "What minds are, and how thought and experience relate to the physical world. Covered here in outline."
+   "summary": "What minds are, and how thought and experience relate to the physical world. Covered here in outline.",
+   "references": []
   },
   {
    "id": "philosophy-of-science",
@@ -2989,7 +3268,8 @@ window.GRAPH = {
     "scientific-realism",
     "instrumentalism"
    ],
-   "summary": "Epistemology applied to science: how evidence supports theories, what distinguishes science from other pursuits, and whether successful theories should be believed true. It also reaches into metaphysics, when it asks what theories commit us to."
+   "summary": "Epistemology applied to science: how evidence supports theories, what distinguishes science from other pursuits, and whether successful theories should be believed true. It also reaches into metaphysics, when it asks what theories commit us to.",
+   "references": []
   },
   {
    "id": "philosophy",
@@ -3007,7 +3287,8 @@ window.GRAPH = {
     "political-philosophy",
     "aesthetics"
    ],
-   "summary": "The examination of the most general questions about knowledge, reality, value and reasoning, by argument more than by experiment. Many sciences began within it. Here the parts closest to mathematics, statistics and science are developed; the others appear only in outline."
+   "summary": "The examination of the most general questions about knowledge, reality, value and reasoning, by argument more than by experiment. Many sciences began within it. Here the parts closest to mathematics, statistics and science are developed; the others appear only in outline.",
+   "references": []
   },
   {
    "id": "physical-field",
@@ -3016,6 +3297,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A quantity with a value at every point of space and time, such as temperature in a room or the magnetic field around a magnet. Fields replaced the idea of forces acting instantly at a distance.",
+   "references": [],
    "depth": 2,
    "dependents": 10
   },
@@ -3034,7 +3316,8 @@ window.GRAPH = {
     "conservation",
     "dimensional-analysis"
    ],
-   "summary": "The search for the basic laws of matter, energy, space and time. It combines mathematical theory with precise experiment, and it is the science from which the idea of a law of nature draws most of its strength."
+   "summary": "The search for the basic laws of matter, energy, space and time. It combines mathematical theory with precise experiment, and it is the science from which the idea of a law of nature draws most of its strength.",
+   "references": []
   },
   {
    "id": "pid-control",
@@ -3043,6 +3326,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Correct a system according to its present error, the accumulated past error and the current rate of change of the error. It is widely used in industry because it needs little knowledge of the system.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -3053,6 +3337,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Mathematical objects exist independently of us, and mathematicians discover truths about them. It matches how mathematics is spoken of, but leaves unclear how we come to know such objects.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -3067,7 +3352,8 @@ window.GRAPH = {
     "justice-as-fairness",
     "preference-aggregation"
    ],
-   "summary": "How people should live together: what justifies authority, and what makes institutions just. Covered here in outline."
+   "summary": "How people should live together: what justifies authority, and what makes institutions just. Covered here in outline.",
+   "references": []
   },
   {
    "id": "polynomial",
@@ -3076,6 +3362,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "An expression built from a variable by addition and multiplication. Polynomials are simple to compute with, yet flexible enough to approximate continuous functions on a bounded interval.",
+   "references": [],
    "depth": 0,
    "dependents": 2
   },
@@ -3086,6 +3373,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Give each unit one outcome for every treatment it might receive; the causal effect is the difference between them. Only one is ever observed, so effects are usually estimated as averages.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -3096,6 +3384,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A formal language with objects, properties, relations and the quantifiers \"for all\" and \"there exists\". Most of mathematics can be written in it. It is complete: every valid consequence of its premises has a formal proof.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -3106,6 +3395,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Combine many individual rankings into one collective ranking. Majority voting can fail even at this: with three options, a group may prefer A to B, B to C, and C to A.",
+   "references": [],
    "depth": 4,
    "dependents": 1
   },
@@ -3116,6 +3406,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A ranking of outcomes or options by a decision maker. It is usually called rational when it is complete and transitive, conditions that real choices do not always meet.",
+   "references": [],
    "depth": 3,
    "dependents": 12
   },
@@ -3126,6 +3417,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail.",
+   "references": [],
    "depth": 1,
    "dependents": 1
   },
@@ -3136,6 +3428,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A game in which each player does better by defecting whatever the other does, yet both would be better off cooperating. Repetition or enforcement can change the outcome.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -3146,6 +3439,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set of outcomes, a family of events, and a measure assigning each event a probability, with total 1. Kolmogorov's axioms fix how probabilities behave without saying what they mean.",
+   "references": [],
    "depth": 1,
    "dependents": 82
   },
@@ -3167,7 +3461,8 @@ window.GRAPH = {
     "markov-chain",
     "gaussian-process"
    ],
-   "summary": "The mathematics of uncertainty. It reasons forward, from a known random mechanism to the behaviour of its outcomes. Statistics reasons in the opposite direction."
+   "summary": "The mathematics of uncertainty. It reasons forward, from a known random mechanism to the behaviour of its outcomes. Statistics reasons in the opposite direction.",
+   "references": []
   },
   {
    "id": "problem-of-induction",
@@ -3176,6 +3471,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Hume's challenge: any argument that past regularities will continue seems either to assume what it must show or to fail to support it. Inductive practice then lacks a non-circular justification.",
+   "references": [],
    "depth": 3,
    "dependents": 1
   },
@@ -3186,6 +3482,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Does a program do what it should? The question is harder than it looks: the specification may be wrong, the possible inputs are too many to try, and no general algorithm can decide it.",
+   "references": [],
    "depth": 1,
    "dependents": 2
   },
@@ -3196,6 +3493,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A notation in which computations can be written precisely enough for a machine and readably enough for people. Its concepts shape which solutions come easily to mind.",
+   "references": [],
    "depth": 1,
    "dependents": 3
   },
@@ -3206,6 +3504,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A finite chain of valid deductions from axioms or established results to a conclusion. It is the standard of justification specific to mathematics.",
+   "references": [],
    "depth": 2,
    "dependents": 7
   },
@@ -3216,6 +3515,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Build a rough version, test it, learn, and revise. It is most valuable when building is cheap compared with the cost of discovering a mistake late.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -3226,6 +3526,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Use a pair of keys: one published for encrypting, one kept secret for decrypting. Two people can then communicate privately without having shared a secret beforehand. It also makes digital signatures possible.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -3235,7 +3536,8 @@ window.GRAPH = {
    "title": "PyTorch",
    "level": "detail",
    "key_nodes": [],
-   "summary": "An open-source Python library for building and training neural networks, with automatic differentiation and support for graphics processors."
+   "summary": "An open-source Python library for building and training neural networks, with automatic differentiation and support for graphics processors.",
+   "references": []
   },
   {
    "id": "quantum-computing",
@@ -3244,6 +3546,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Compute with quantum states, arranging interference so that wrong answers cancel. Large gains are expected for some problems, such as factoring and simulating molecules, but not for all.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -3254,6 +3557,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Find a theory that contains both general relativity and quantum physics. Each works extremely well in its own area, but they rest on conflicting assumptions, and experiments that could guide the way are very hard.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -3271,7 +3575,8 @@ window.GRAPH = {
     "measurement-problem",
     "quantum-computing"
    ],
-   "summary": "Matter and light at the smallest scales, where outcomes are predicted only as probabilities. Its predictions are extremely accurate, while its meaning is still debated."
+   "summary": "Matter and light at the smallest scales, where outcomes are predicted only as probabilities. Its predictions are extremely accurate, while its meaning is still debated.",
+   "references": []
   },
   {
    "id": "quantum-state",
@@ -3280,6 +3585,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The full description of a quantum system: a vector in a complex space, from which the probabilities of all measurement results can be computed. States can be added, so a system can be in a superposition of alternatives.",
+   "references": [],
    "depth": 3,
    "dependents": 9
   },
@@ -3290,6 +3596,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A function assigning a number to each outcome of a random experiment. Its distribution records how probability is spread over its values.",
+   "references": [],
    "depth": 2,
    "dependents": 49
   },
@@ -3300,6 +3607,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Make random choices during the computation, to be fast or simple with high probability whatever the input. Repeating the run can make the chance of error as small as desired.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -3310,6 +3618,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Assign the treatment by chance, so that the groups differ systematically only in the treatment received. Its conclusions may not carry over to people or conditions outside the study.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -3329,7 +3638,8 @@ window.GRAPH = {
     "bounded-rationality",
     "newcombs-problem"
    ],
-   "summary": "How a single agent should choose, and how people actually do, given preferences and uncertainty."
+   "summary": "How a single agent should choose, and how people actually do, given preferences and uncertainty.",
+   "references": []
   },
   {
    "id": "rationalism",
@@ -3338,6 +3648,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Some substantive knowledge comes from reason, independently of experience. Mathematics is its most persuasive example.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -3348,6 +3659,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
+   "references": [],
    "depth": 1,
    "dependents": 93
   },
@@ -3358,6 +3670,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Define or solve something in terms of smaller instances of itself, down to a case simple enough to settle directly. It lets a finite description cover unlimited cases.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -3368,6 +3681,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Wholes are best explained by their parts, and higher-level sciences can in principle be derived from lower-level ones. It has been remarkably productive, though success in taking systems apart does not guarantee success in putting them back together.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -3378,6 +3692,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Provide more components than are strictly needed, so that the system survives the failure of some. The benefit depends on failures being independent, and shared causes often undermine this.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -3388,6 +3703,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A single case belongs to many groups, each with a different frequency: a patient is a smoker, a runner and a 60-year-old. Which group gives *the* probability for this case?",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -3398,6 +3714,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Every reason seems to need a further reason. The chain must continue forever, loop back, or stop somewhere, and none of the three is obviously acceptable.",
+   "references": [],
    "depth": 3,
    "dependents": 2
   },
@@ -3408,6 +3725,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Describe or predict how a response varies with other variables. It can serve prediction or explanation, and the two goals can call for different models.",
+   "references": [],
    "depth": 5,
    "dependents": 2
   },
@@ -3418,6 +3736,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Following Hume, causation is nothing more than constant succession: events of one kind regularly followed by events of another. It asks for nothing unobservable, but has trouble telling causes from mere accompaniments.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -3428,6 +3747,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Learn how to act by trying actions and observing rewards, without being told the right answer. It has mastered board games, but often needs a great deal of experience and a carefully chosen reward.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -3438,6 +3758,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A specification of which elements stand in a certain connection, given as a set of pairs. Orders rank things, and equivalence relations group things that count as the same for some purpose.",
+   "references": [],
    "depth": 1,
    "dependents": 15
   },
@@ -3448,6 +3769,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Store data as tables, that is, as mathematical relations, and state what is wanted, not how to find it. The system then chooses an efficient way to compute the answer.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -3463,7 +3785,8 @@ window.GRAPH = {
     "black-hole",
     "quantum-gravity"
    ],
-   "summary": "Space, time and gravity as described by Einstein: measured lengths and durations depend on motion, and gravity is the geometry of space-time."
+   "summary": "Space, time and gravity as described by Einstein: measured lengths and durations depend on motion, and gravity is the geometry of space-time.",
+   "references": []
   },
   {
    "id": "reliabilism",
@@ -3472,6 +3795,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A belief is justified, or counts as knowledge, when it was produced by a process that tends to yield true beliefs. The believer need not be able to give reasons. A known difficulty is how to specify which process was used.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -3489,7 +3813,8 @@ window.GRAPH = {
     "fault-tree-analysis",
     "root-cause-analysis"
    ],
-   "summary": "Understanding how systems fail, how likely this is, and how to prevent or survive it."
+   "summary": "Understanding how systems fail, how likely this is, and how to prevent or survive it.",
+   "references": []
   },
   {
    "id": "reliability",
@@ -3498,6 +3823,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The probability that a system performs its function, under stated conditions, for a stated time.",
+   "references": [],
    "depth": 2,
    "dependents": 2
   },
@@ -3508,6 +3834,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Statements of what a system must do and the limits it must respect. A good requirement can be checked. Many project failures begin with requirements that were wrong or missing.",
+   "references": [],
    "depth": 0,
    "dependents": 15
   },
@@ -3518,6 +3845,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. Simple controls therefore cannot fully govern a complex system.",
+   "references": [],
    "depth": 7,
    "dependents": 0
   },
@@ -3528,6 +3856,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A dimensionless ratio of inertia to viscosity in a flow. Low values mean smooth flow, high values usually turbulence. Flows of the same shape and Reynolds number behave alike, whatever their size.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -3538,6 +3867,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Structures in which one can add, subtract and multiply; in a field one can also divide by anything except zero. Integers form a ring, and rational and real numbers form fields.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -3548,6 +3878,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Preferring a certain amount to a gamble with the same expected value. In expected utility theory it corresponds to a concave utility function, for which each extra unit adds less.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -3558,6 +3889,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What could go wrong, how likely it is, and how bad it would be. Reducing it to probability times consequence is convenient, but treats frequent small losses and rare catastrophes as equivalent.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -3568,6 +3900,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Perform acceptably over a range of conditions, including some that were not foreseen, instead of optimally under one assumed condition.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -3578,6 +3911,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "After a failure, work back from the event to the conditions that allowed it, so that correcting them prevents a recurrence. The idea of one single root cause can mislead when several conditions combined.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -3588,6 +3922,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Design for a load larger than the one expected, by a fixed ratio. It is simple and proven in practice, but it covers uncertainty without saying how much uncertainty there is.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -3598,6 +3933,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The distribution a statistic would have over repeated samples from the same process. Standard errors are its standard deviations.",
+   "references": [],
    "depth": 6,
    "dependents": 3
   },
@@ -3608,6 +3944,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Given a logical formula, is there an assignment of true and false that makes it true? It was the first problem shown to be NP-complete, yet modern solvers handle many very large practical cases.",
+   "references": [],
    "depth": 1,
    "dependents": 0
   },
@@ -3618,6 +3955,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The law by which a quantum state changes over time when it is not being measured. The evolution is deterministic and linear; chance enters only with measurement.",
+   "references": [],
    "depth": 5,
    "dependents": 3
   },
@@ -3628,6 +3966,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "What does it take to explain a phenomenon and not merely predict it? Proposals include deriving it from laws, unifying it with others, and identifying its causes.",
+   "references": [],
    "depth": 0,
    "dependents": 2
   },
@@ -3638,6 +3977,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Our best scientific theories are at least approximately true, including what they say about unobservable things. The main argument is that their success would otherwise be hard to explain.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -3647,7 +3987,8 @@ window.GRAPH = {
    "title": "scikit-learn",
    "level": "detail",
    "key_nodes": [],
-   "summary": "A Python library offering many statistical learning methods behind one consistent fit/predict interface."
+   "summary": "A Python library offering many statistical learning methods behind one consistent fit/predict interface.",
+   "references": []
   },
   {
    "id": "second-law",
@@ -3656,6 +3997,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "In an isolated system entropy does not decrease, apart from tiny fluctuations. Heat flows from hot to cold, and no engine can turn heat completely into work in a repeating cycle.",
+   "references": [],
    "depth": 2,
    "dependents": 2
   },
@@ -3669,7 +4011,8 @@ window.GRAPH = {
     "one-way-function",
     "public-key-cryptography"
    ],
-   "summary": "Making systems behave properly even when someone is actively trying to make them fail."
+   "summary": "Making systems behave properly even when someone is actively trying to make them fail.",
+   "references": []
   },
   {
    "id": "self-organisation",
@@ -3678,6 +4021,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Order that arises from local interactions with no central control or plan. Convection cells, ant trails and some markets are examples.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -3691,7 +4035,8 @@ window.GRAPH = {
     "dynamic-programming",
     "exploration-exploitation"
    ],
-   "summary": "Choices made over time, where each one changes the situation and the information available for the next."
+   "summary": "Choices made over time, where each one changes the situation and the information available for the next.",
+   "references": []
   },
   {
    "id": "set",
@@ -3700,6 +4045,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A collection of objects determined entirely by its members. Most modern mathematics can be encoded in terms of sets, which makes them a common base language.",
+   "references": [],
    "depth": 0,
    "dependents": 195
   },
@@ -3710,6 +4056,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A trend present in every subgroup can vanish or reverse when the groups are combined. Which figure to use depends on the causal structure, not on the numbers alone.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -3720,6 +4067,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "We know far less than we think, perhaps nothing about the external world, since our evidence would be the same if we were systematically deceived. It serves more often as a challenge to be met than as a view to be held.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -3730,6 +4078,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Political authority is justified because people would agree to it, to escape the disadvantages of having none. Hobbes, Locke and Rousseau disagree on what would be agreed.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -3751,7 +4100,8 @@ window.GRAPH = {
     "formal-verification",
     "version-control"
    ],
-   "summary": "Expressing computations in languages people can work with, and building large programs that stay correct and changeable over time."
+   "summary": "Expressing computations in languages people can work with, and building large programs that stay correct and changeable over time.",
+   "references": []
   },
   {
    "id": "software-testing",
@@ -3760,6 +4110,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Run a program on chosen inputs and compare the results with what is expected. Dijkstra's remark still holds: testing can show the presence of bugs, never their absence.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -3774,7 +4125,8 @@ window.GRAPH = {
     "empiricism",
     "skepticism"
    ],
-   "summary": "Where knowledge comes from, chiefly reason and experience, and whether there is as much of it as we suppose."
+   "summary": "Where knowledge comes from, chiefly reason and experience, and whether there is as much of it as we suppose.",
+   "references": []
   },
   {
    "id": "spacetime",
@@ -3783,6 +4135,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Space and time joined in one four-dimensional structure. Observers divide it differently into space and time, but agree on the interval between any two events.",
+   "references": [],
    "depth": 2,
    "dependents": 3
   },
@@ -3793,6 +4146,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "If the laws of physics and the speed of light are the same for every inertial observer, then time and length cannot be. Moving clocks run slow, simultaneity is relative, and mass is a form of energy, $E=mc^2$.",
+   "references": [],
    "depth": 1,
    "dependents": 4
   },
@@ -3803,6 +4157,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Every real symmetric matrix has an orthonormal basis of eigenvectors with real eigenvalues, so $A=Q\\Lambda Q^\\top$. In that basis the map is pure independent scaling.",
+   "references": [],
    "depth": 5,
    "dependents": 2
   },
@@ -3812,7 +4167,8 @@ window.GRAPH = {
    "title": "SQLite",
    "level": "detail",
    "key_nodes": [],
-   "summary": "A small open-source relational database that runs inside the application instead of on a server."
+   "summary": "A small open-source relational database that runs inside the application instead of on a server.",
+   "references": []
   },
   {
    "id": "stability",
@@ -3821,6 +4177,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Whether a system returns to, or stays near, an equilibrium after a small disturbance.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -3830,7 +4187,8 @@ window.GRAPH = {
    "title": "Stan",
    "level": "detail",
    "key_nodes": [],
-   "summary": "A probabilistic programming language: the user writes the model, and Stan samples from its posterior, chiefly with Hamiltonian Monte Carlo."
+   "summary": "A probabilistic programming language: the user writes the model, and Stan samples from its posterior, chiefly with Hamiltonian Monte Carlo.",
+   "references": []
   },
   {
    "id": "statistical-decision-theory",
@@ -3843,7 +4201,8 @@ window.GRAPH = {
     "minimax",
     "value-of-information"
    ],
-   "summary": "Statistics treated as choosing an action from data, with the cost of errors made explicit."
+   "summary": "Statistics treated as choosing an action from data, with the cost of errors made explicit.",
+   "references": []
   },
   {
    "id": "statistical-inference",
@@ -3861,7 +4220,8 @@ window.GRAPH = {
     "hypothesis-testing",
     "bayesian-inference"
    ],
-   "summary": "Drawing conclusions about an unknown process from a sample, together with a statement of how uncertain those conclusions are."
+   "summary": "Drawing conclusions about an unknown process from a sample, together with a statement of how uncertain those conclusions are.",
+   "references": []
   },
   {
    "id": "statistical-learning",
@@ -3878,7 +4238,8 @@ window.GRAPH = {
     "pca",
     "autoencoder"
    ],
-   "summary": "Building models from data that are judged mainly by how well they predict or represent new cases, rather than by the truth of their parameters."
+   "summary": "Building models from data that are judged mainly by how well they predict or represent new cases, rather than by the truth of their parameters.",
+   "references": []
   },
   {
    "id": "statistical-mechanics",
@@ -3887,6 +4248,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Derive the behaviour of matter in bulk from the probable behaviour of its many particles. Exact knowledge of each particle is neither possible nor needed.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -3897,6 +4259,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A family of probability distributions proposed as candidates for the process that generated the data, often indexed by parameters. Conclusions are conditional on the family being adequate.",
+   "references": [],
    "depth": 3,
    "dependents": 14
   },
@@ -3913,7 +4276,8 @@ window.GRAPH = {
     "frequentism",
     "bayesianism"
    ],
-   "summary": "The discipline of learning from data under uncertainty. It reasons backward, from observed outcomes to the mechanism that may have produced them. It uses mathematics throughout, but its central question, what data entitle us to conclude, is epistemological."
+   "summary": "The discipline of learning from data under uncertainty. It reasons backward, from observed outcomes to the mechanism that may have produced them. It uses mathematics throughout, but its central question, what data entitle us to conclude, is epistemological.",
+   "references": []
   },
   {
    "id": "stochastic-process",
@@ -3922,6 +4286,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A family of random variables indexed by time or space, describing something that evolves with chance. Queues, prices, noise and populations are modelled this way.",
+   "references": [],
    "depth": 3,
    "dependents": 3
   },
@@ -3932,6 +4297,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A machine that keeps its instructions in the same memory as its data, so that changing the program changes what the machine does. Nearly all computers descend from this design.",
+   "references": [],
    "depth": 1,
    "dependents": 2
   },
@@ -3942,6 +4308,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Choose well when the outcome also depends on others who are choosing too. This is the subject of game theory.",
+   "references": [],
    "depth": 3,
    "dependents": 2
   },
@@ -3952,6 +4319,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Fit a cheap approximation to an expensive simulation from a limited number of runs, then use it in place of the original. Gaussian processes and polynomial expansions are common choices.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -3962,6 +4330,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Every real matrix factors as $A=U\\Sigma V^\\top$: rotate or reflect, scale, then rotate or reflect again. Keeping only the largest singular values gives a best low-rank approximation in the least-squares sense.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -3972,6 +4341,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Intelligence consists in manipulating symbols according to rules, so it can be built from explicit knowledge and logical inference. It is transparent and precise, but brittle outside the situations foreseen.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -3982,6 +4352,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A transformation that leaves an object looking the same. The symmetries of any object form a group. In physics, Noether's theorem links continuous symmetries to conservation laws.",
+   "references": [],
    "depth": 3,
    "dependents": 1
   },
@@ -4006,7 +4377,8 @@ window.GRAPH = {
     "requisite-variety",
     "normal-accidents"
    ],
-   "summary": "The study of wholes made of many interacting parts: how they behave in ways the parts do not, and how people can design and understand them nonetheless. It draws on engineering, computing, physics, biology and the social sciences."
+   "summary": "The study of wholes made of many interacting parts: how they behave in ways the parts do not, and how people can design and understand them nonetheless. It draws on engineering, computing, physics, biology and the social sciences.",
+   "references": []
   },
   {
    "id": "taylor-expansion",
@@ -4015,6 +4387,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Approximate a smooth function near a point by a polynomial built from its derivatives there. Keeping only the first terms is among the commonest moves in science and engineering.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -4025,6 +4398,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "What a thermometer measures: bodies in contact end up sharing the same value, as heat flows from the hotter to the colder. In a gas it reflects the average kinetic energy of the molecules.",
+   "references": [],
    "depth": 1,
    "dependents": 7
   },
@@ -4043,7 +4417,8 @@ window.GRAPH = {
     "np-completeness",
     "p-versus-np"
    ],
-   "summary": "The mathematical study of what computers can and cannot do, and with what resources, independently of any particular machine."
+   "summary": "The mathematical study of what computers can and cannot do, and with what resources, independently of any particular machine.",
+   "references": []
   },
   {
    "id": "theory-of-justification",
@@ -4058,7 +4433,8 @@ window.GRAPH = {
     "coherentism",
     "reliabilism"
    ],
-   "summary": "What makes a belief reasonable, and how justification is passed from one belief to another."
+   "summary": "What makes a belief reasonable, and how justification is passed from one belief to another.",
+   "references": []
   },
   {
    "id": "thermal-physics",
@@ -4075,7 +4451,8 @@ window.GRAPH = {
     "phase-transition",
     "arrow-of-time"
    ],
-   "summary": "The physics of heat, work and disorder, and its explanation by the behaviour of vast numbers of particles."
+   "summary": "The physics of heat, work and disorder, and its explanation by the behaviour of vast numbers of particles.",
+   "references": []
   },
   {
    "id": "thermodynamic-entropy",
@@ -4084,6 +4461,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A measure of how many microscopic arrangements correspond to the same large-scale state: $S=k\\ln W$ when they are equally likely. High entropy means that the visible state says little about the details.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -4094,6 +4472,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Predict the motion of three masses attracting one another. Two bodies follow simple curves, but for three there is no general formula of practical use, and the motion is often chaotic.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -4104,6 +4483,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set with a notion of nearness that needs no distances. Two spaces count as the same if one can be deformed into the other continuously, without tearing or gluing.",
+   "references": [],
    "depth": 4,
    "dependents": 2
   },
@@ -4113,7 +4493,8 @@ window.GRAPH = {
    "title": "Making the Intractable Tractable",
    "level": null,
    "key_nodes": [],
-   "summary": "Most exact problems are too hard to solve directly. Progress often comes from replacing them with something simpler, while keeping track of what the simplification costs."
+   "summary": "Most exact problems are too hard to solve directly. Progress often comes from replacing them with something simpler, while keeping track of what the simplification costs.",
+   "references": []
   },
   {
    "id": "trade-off",
@@ -4122,6 +4503,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "Gains in one respect are paid for in another, so the aim is a good balance, not a maximum of everything. Making the exchange explicit is often the most useful part of an analysis.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -4132,6 +4514,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A group of operations that takes effect entirely or not at all, even if the system crashes halfway or others are working on the same data.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -4142,6 +4525,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A neural network architecture in which each element of a sequence weighs all the others by relevance, a mechanism called attention. It processes sequences in parallel and is the basis of current language models.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -4151,7 +4535,8 @@ window.GRAPH = {
    "title": "True, or Merely Useful?",
    "level": null,
    "key_nodes": [],
-   "summary": "A theory or model may predict well without describing how things really are. Whether success is evidence of truth, and whether truth is needed at all, divides philosophers and shapes how practitioners judge models."
+   "summary": "A theory or model may predict well without describing how things really are. Whether success is evidence of truth, and whether truth is needed at all, divides philosophers and shapes how practitioners judge models.",
+   "references": []
   },
   {
    "id": "truth",
@@ -4160,6 +4545,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "The property a statement has when things are as it says. That is roughly the correspondence view; coherence, pragmatic and deflationary accounts compete with it.",
+   "references": [],
    "depth": 0,
    "dependents": 40
   },
@@ -4170,6 +4556,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Fast flows break into swirling motion over a wide range of scales, irregular in detail but regular in its statistics. The equations are known, yet predicting such flows efficiently remains an open problem.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -4180,6 +4567,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "An idealised computer: a finite set of rules reading and writing symbols on an unlimited tape. Despite its simplicity, no known realistic model of computation can compute more functions.",
+   "references": [],
    "depth": 1,
    "dependents": 3
   },
@@ -4190,6 +4578,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Rules that classify the values in a program and reject operations that make no sense, such as adding a number to a customer. Many errors are thus caught before the program runs.",
+   "references": [],
    "depth": 2,
    "dependents": 1
   },
@@ -4199,7 +4588,8 @@ window.GRAPH = {
    "title": "What Can Everything Else Rest On?",
    "level": null,
    "key_nodes": [],
-   "summary": "Every claim leans on others. Mathematics meets this as the choice of axioms, epistemology as the search for basic beliefs or an alternative to them. Both must accept something without deriving it."
+   "summary": "Every claim leans on others. Mathematics meets this as the choice of axioms, epistemology as the search for basic beliefs or an alternative to them. Both must accept something without deriving it.",
+   "references": []
   },
   {
    "id": "uncertainty-principle",
@@ -4208,6 +4598,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "No state has both a sharply defined position and a sharply defined momentum: $\\Delta x\\,\\Delta p\\ge\\hbar/2$. This is a feature of quantum states, not a defect of instruments.",
+   "references": [],
    "depth": 4,
    "dependents": 0
   },
@@ -4218,6 +4609,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Determine how uncertainty in inputs, parameters and the model itself carries over to predictions. It is common to separate variability that cannot be reduced (aleatory) from ignorance that can (epistemic).",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -4228,6 +4620,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "No algorithm can decide, for every program and input, whether the program will eventually stop. Many other questions about program behaviour are undecidable as a consequence.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -4238,6 +4631,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The available evidence may be compatible with several incompatible theories. Relatedly, a failed prediction does not reveal which of the assumptions behind it is at fault.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -4248,6 +4642,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Show that phenomena thought to be separate follow from one set of principles. Falling apples and orbiting planets, or electricity and light, are the great examples.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -4258,6 +4653,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A network with one hidden layer and a suitable activation can approximate any continuous function on a bounded closed region as closely as desired, given enough units. It does not say how many, nor how to find the weights.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -4268,6 +4664,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "No general formula using arithmetic operations and roots solves equations of the fifth degree, as there is for lower degrees. Galois explained why through the symmetries among an equation's solutions.",
+   "references": [],
    "depth": 3,
    "dependents": 0
   },
@@ -4278,6 +4675,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A numerical representation of preference: better outcomes receive higher numbers. It need not measure happiness or money; it records how options are ranked and, in some theories, how strongly.",
+   "references": [],
    "depth": 4,
    "dependents": 7
   },
@@ -4288,6 +4686,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "How much better one expects to do by learning something before choosing. Information that could not change the decision has no value for that decision, however interesting it is.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -4298,6 +4697,7 @@ window.GRAPH = {
    "level": "core",
    "key_nodes": [],
    "summary": "A set whose elements can be added and scaled under consistent rules. Arrows, lists of numbers, polynomials and functions all qualify, so one theory covers them all.",
+   "references": [],
    "depth": 2,
    "dependents": 42
   },
@@ -4308,6 +4708,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "Verification asks whether the equations are solved correctly; validation asks whether they are the right equations for the intended use. A simulation can pass the first and fail the second.",
+   "references": [],
    "depth": 6,
    "dependents": 0
   },
@@ -4318,6 +4719,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "The view, linked to the Vienna Circle, that a non-logical statement is meaningful only if experience could in principle confirm it. It set aside much of metaphysics, but struggled to account for general laws and for its own status.",
+   "references": [],
    "depth": 2,
    "dependents": 0
   },
@@ -4328,6 +4730,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "Record every change to a set of files, with its author and reason, so that work can be combined, compared and undone.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -4338,6 +4741,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "The central question is what kind of person to be, rather than which rule to apply. Good action is what a person of good character and practical wisdom would do.",
+   "references": [],
    "depth": 0,
    "dependents": 0
   },
@@ -4348,6 +4752,7 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "If preferences over lotteries satisfy completeness, transitivity, continuity and independence, they can be represented by maximising the expectation of some utility function. That function is unique up to scale and origin.",
+   "references": [],
    "depth": 5,
    "dependents": 0
   },
@@ -4358,6 +4763,7 @@ window.GRAPH = {
    "level": "standard",
    "key_nodes": [],
    "summary": "A disturbance that travels and carries energy without carrying matter along. Sound, light and ripples on water obey closely related equations.",
+   "references": [],
    "depth": 5,
    "dependents": 1
   },
@@ -4367,7 +4773,8 @@ window.GRAPH = {
    "title": "What Are the Laws of Nature?",
    "level": null,
    "key_nodes": [],
-   "summary": "The world follows patterns of remarkable simplicity and precision. The question is what those patterns are, whether they can be brought under a few principles, and whether laws govern events or merely summarise them."
+   "summary": "The world follows patterns of remarkable simplicity and precision. The question is what those patterns are, whether they can be brought under a few principles, and whether laws govern events or merely summarise them.",
+   "references": []
   },
   {
    "id": "what-can-be-computed",
@@ -4375,7 +4782,8 @@ window.GRAPH = {
    "title": "What Can Be Computed?",
    "level": null,
    "key_nodes": [],
-   "summary": "Some problems have a mechanical solution, some have one that would take longer than the age of the universe, and some provably have none. The question is where these boundaries lie, and whether thought itself falls inside them."
+   "summary": "Some problems have a mechanical solution, some have one that would take longer than the age of the universe, and some provably have none. The question is where these boundaries lie, and whether thought itself falls inside them.",
+   "references": []
   },
   {
    "id": "what-exists",
@@ -4383,7 +4791,8 @@ window.GRAPH = {
    "title": "What Is There?",
    "level": null,
    "key_nodes": [],
-   "summary": "Tables and trees seem uncontroversial, but what about numbers, electrons, minds or values? The question is what we commit ourselves to by speaking of such things, and whether they would exist without us."
+   "summary": "Tables and trees seem uncontroversial, but what about numbers, electrons, minds or values? The question is what we commit ourselves to by speaking of such things, and whether they would exist without us.",
+   "references": []
   },
   {
    "id": "what-ought-we-do",
@@ -4391,7 +4800,8 @@ window.GRAPH = {
    "title": "What Ought We to Do?",
    "level": null,
    "key_nodes": [],
-   "summary": "Knowing how the world is, and what we happen to want, does not obviously settle what is right. The question is what makes actions, lives and institutions good or bad, and how such claims can be defended."
+   "summary": "Knowing how the world is, and what we happen to want, does not obviously settle what is right. The question is what makes actions, lives and institutions good or bad, and how such claims can be defended.",
+   "references": []
   },
   {
    "id": "why-things-happen",
@@ -4399,7 +4809,8 @@ window.GRAPH = {
    "title": "What Makes Things Happen?",
    "level": null,
    "key_nodes": [],
-   "summary": "We observe that events go together, but we want to know which ones bring others about. The answer matters for explaining the past, predicting the effect of an action, and assigning responsibility."
+   "summary": "We observe that events go together, but we want to know which ones bring others about. The answer matters for explaining the past, predicting the effect of an action, and assigning responsibility.",
+   "references": []
   },
   {
    "id": "z3",
@@ -4407,7 +4818,8 @@ window.GRAPH = {
    "title": "Z3",
    "level": "detail",
    "key_nodes": [],
-   "summary": "An open-source solver from Microsoft Research that decides whether logical formulas, including ones about numbers and arrays, can be satisfied."
+   "summary": "An open-source solver from Microsoft Research that decides whether logical formulas, including ones about numbers and arrays, can be satisfied.",
+   "references": []
   }
  ],
  "edges": [

@@ -37,6 +37,7 @@ main{display:grid;grid-template-columns:minmax(0,var(--split,64%)) 9px minmax(0,
 .crumbs,.meta{font-size:14px;color:var(--soft)}
 .link{background:none;border:0;padding:0;min-height:0;text-align:start;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .link:hover{text-decoration-color:currentColor}
+#side li a,#side li b{font-weight:500;color:var(--ink);text-underline-offset:3px}
 #side li .link{font-weight:500;color:var(--ink);padding-block:2px}
 #side ul,#side ol{margin:0;padding:0;list-style:none}
 #side li{padding:7px 0;border-top:1px solid var(--line)}
@@ -357,6 +358,10 @@ function ties(f) { // strongest links from a field to others at the same level
   const l = bundle(key, f).filter(b => !within(f, b.p === f ? b.q : b.p)).map(b => [b.p === f ? b.q : b.p, b.es.length]).sort((x, y) => y[1] - x[1]).slice(0, 8);
   return l.length ? `<h3>Most linked ${root ? 'domains' : 'fields'}</h3><ul>${l.map(([x, n]) => `<li>${link(x)} <button class="link" data-pair="${esc(f + '|' + x)}">${n} ${n === 1 ? 'link' : 'links'}</button><i class="amt" style="width:${100 * n / l[0][1]}%"></i></li>`).join('')}</ul>` : '';
 }
+function refs(n) {
+  if (!n.references.length) return n.level ? '<p class="meta">No reference yet: this summary has not been checked against a source.</p>' : '';
+  return `<h3>References</h3><ul>${n.references.map(r => `<li>${/^https:/.test(r.url || '') ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : `<b>${esc(r.title)}</b>`}<span>${esc(r.authors)}. ${esc(r.covers)} ${r.checked ? `Checked ${esc(r.checked)}.` : 'Not confirmed.'}</span></li>`).join('')}</ul>`;
+}
 function side() {
   if (S.pair) return pairSide();
   const n = N[S.sel], c = chain(S.sel), prev = S.trail.at(-2);
@@ -370,7 +375,7 @@ function side() {
   $('side').innerHTML = `<div class="crumbs">${c.map(link).join(' › ') || 'Entry point'}</div><h2>${esc(n.title)}</h2>
   <div class="meta">${NT[n.type][0]}${n.level ? ', ' + LEVEL[n.level].toLowerCase() : ''}${has ? `, ${n.depth} ${n.depth === 1 ? 'step' : 'steps'} above the base, ${n.dependents} ${n.dependents === 1 ? 'node builds' : 'nodes build'} on it` : ''}</div><p>${rich(n.summary)}</p>
   <div class="acts">${prev ? act('Back to ' + N[prev].title, 'back') : ''}${has ? act('Show prerequisites', 'only', n.id) + (n.id !== S.a ? act(`Compare with ${N[S.a].title}`, 'cmp', n.id) : '') : ''}${S.view !== 'near' ? act('Show neighbourhood', 'view', 'near') : ''}${S.view === 'map' && kidEdges(n.id).length ? act(S.open.includes(n.id) ? 'Fold' : 'Unfold', 'toggle', n.id) : ''}</div>
-  ${n.key_nodes.length ? `<h3>Start with, in this order</h3><ol>${n.key_nodes.map(k => `<li>${link(k)}</li>`).join('')}</ol>` : ''}${n.type === 'field' ? ties(n.id) : ''}${list}`;
+  ${refs(n)}${n.key_nodes.length ? `<h3>Start with, in this order</h3><ol>${n.key_nodes.map(k => `<li>${link(k)}</li>`).join('')}</ol>` : ''}${n.type === 'field' ? ties(n.id) : ''}${list}`;
   $('side').scrollTop = 0;
 }
 

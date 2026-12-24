@@ -34,6 +34,12 @@ A `core` or `standard` node cannot essentially require a `detail`. Each field th
 nodes should have at least one `core` node. How much depends on a node is measured
 separately, by `dependents`.
 
+## References
+
+A node may list `references`, each with a `title`, `authors` and `covers` (what it is useful
+for), and optionally a `url`. Set `checked` to a date only once the source has been opened and
+compared with the summary. Without it, the reference is shown as not confirmed.
+
 ## Edge types
 
 Edges are written on the source node and read "source *type* target".

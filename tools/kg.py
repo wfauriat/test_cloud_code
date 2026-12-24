@@ -37,7 +37,8 @@ EDGES = {
 SYMMETRIC = ("analogous_to", "equivalent_to")  # recorded on one side only
 ACYCLIC = ("part_of", "requires", "specializes")
 LEVELS = ("core", "standard", "detail")  # most to least important
-META = {"id", "type", "title", "level", "key_nodes"}
+META = {"id", "type", "title", "level", "key_nodes", "references"}
+REF_KEYS = {"title", "authors", "url", "covers", "checked"}
 
 
 def load():
@@ -63,6 +64,8 @@ def load():
         nodes[nid] = {
             "id": nid, "type": meta["type"], "title": meta["title"],
             "level": meta.get("level"), "key_nodes": meta.get("key_nodes", []), "summary": parts[2].strip(),
+            "references": [{**r, "checked": str(r["checked"])} if isinstance(r, dict) and r.get("checked") else r
+                           for r in meta.get("references") or []],
         }
         for kind in EDGES:
             for i, item in enumerate(meta.get(kind) or []):
@@ -115,6 +118,11 @@ def check(nodes, edges, errors):
                 errors.append(f"{n['id']}: a {n['type']} is always shown and takes no level")
         elif n["level"] not in LEVELS:
             errors.append(f"{n['id']}: level must be one of {', '.join(LEVELS)}")
+        for r in n["references"]:
+            if not isinstance(r, dict) or not {"title", "authors", "covers"} <= r.keys() or r.keys() - REF_KEYS:
+                errors.append(f"{n['id']}: a reference needs title, authors and covers; url and checked are optional")
+            elif not str(r.get("url", "https://")).startswith("https://"):
+                errors.append(f"{n['id']}: reference url must start with https://")
         if not n["summary"]:
             errors.append(f"{n['id']}: empty summary")
         for k in n["key_nodes"]:
@@ -251,6 +259,10 @@ def overview(nodes, edges):
         members = [k for k in kids if nodes[k]["type"] != "field"]
         for k in sorted(members, key=lambda k: (nodes[k].get("depth", 99), k)):
             out.append(f"- **{link(k)}** ({nodes[k]['type']}, {nodes[k]['level']})")
+            for r in nodes[k]["references"]:
+                title = f"[{r['title']}]({r['url']})" if r.get("url") else r["title"]
+                out.append(f"  - Reference: {title}, {r['authors']}. {r['covers']} "
+                           f"({'checked ' + r['checked'] if r.get('checked') else 'not confirmed'})")
             for e in edges:
                 if e["from"] == k and e["type"] != "part_of":
                     note = e.get("label") or ("helpful" if e.get("strength") == "helpful" else "")
@@ -297,6 +309,9 @@ def main(argv):
             (ROOT / "OVERVIEW.md").write_text(overview(nodes, edges), encoding="utf-8")
         print(f"ok: {len(nodes)} nodes, {len(edges)} edges, {len(warnings)} warnings")
         print("nodes:", dict(Counter(n["type"] for n in nodes.values())))
+        core = [n for n in nodes.values() if n["level"] == "core"]
+        print("references:", sum(any(r.get("checked") for r in n["references"]) for n in core),
+              "of", len(core), "core nodes have a checked one")
         print("levels:", dict(Counter(n["level"] for n in nodes.values() if n["level"])))
         print("edges:", dict(Counter(e["type"] for e in edges)))
 
