@@ -12,6 +12,9 @@ requires:
 - to: regression
   strength: essential
   why: It is fitted to the inputs and outputs of simulation runs.
+- to: gaussian-process
+  strength: helpful
+  why: Gaussian processes are a common choice, because they also report their own uncertainty.
 addresses:
 - to: uncertainty-quantification
   why: It makes the many evaluations required affordable.

@@ -10,6 +10,21 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "abstract-algebra",
+   "type": "field",
+   "title": "Abstract Algebra",
+   "key_nodes": [
+    "group",
+    "symmetry",
+    "homomorphism",
+    "rings-and-fields",
+    "polynomial",
+    "unsolvability-of-the-quintic",
+    "category"
+   ],
+   "summary": "The study of operations and the laws they obey, whatever the objects are. The same few structures appear in numbers, symmetries, polynomials and codes."
+  },
+  {
    "id": "abstraction",
    "type": "idea",
    "title": "Abstraction",
@@ -119,9 +134,14 @@ window.GRAPH = {
    "key_nodes": [
     "real-numbers",
     "limit",
+    "continuity",
     "derivative",
     "integral",
+    "fundamental-theorem-of-calculus",
+    "taylor-expansion",
     "differential-equation",
+    "fourier-analysis",
+    "convexity",
     "measure",
     "optimization",
     "gradient-descent"
@@ -218,6 +238,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Compute how the error of a neural network depends on every weight by passing derivatives backward from output to input. All the derivatives cost only a small multiple of one evaluation of the network.",
    "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "basis",
+   "type": "concept",
+   "title": "Basis and Dimension",
+   "key_nodes": [],
+   "summary": "A smallest set of vectors from which every other can be built in exactly one way. The number needed is the dimension. Choosing a good basis often makes a problem easy.",
+   "depth": 3,
    "supports": 0
   },
   {
@@ -329,12 +358,30 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "cantors-theorem",
+   "type": "result",
+   "title": "Cantor's Theorem",
+   "key_nodes": [],
+   "summary": "The set of all subsets of a set is always larger than the set itself, even if it is infinite. So there are infinitely many sizes of infinity, and no list can contain all real numbers.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
    "id": "cap-theorem",
    "type": "result",
    "title": "CAP Theorem",
    "key_nodes": [],
    "summary": "When a network splits, a distributed data store cannot both answer every request and guarantee that every answer is up to date. Designers must choose which to give up while the split lasts.",
    "depth": 1,
+   "supports": 0
+  },
+  {
+   "id": "category",
+   "type": "concept",
+   "title": "Category",
+   "key_nodes": [],
+   "summary": "A collection of objects and of composable arrows between them. The theory studies objects only through their relations to others, and shows when constructions in different fields are the same.",
+   "depth": 3,
    "supports": 0
   },
   {
@@ -478,6 +525,15 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "complex-numbers",
+   "type": "concept",
+   "title": "Complex Numbers",
+   "key_nodes": [],
+   "summary": "Numbers of the form $a+bi$ with $i^2=-1$, pictured as points in a plane. Multiplying by one rotates and scales, and every non-constant polynomial has a root among them.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "computational-complexity",
    "type": "concept",
    "title": "Computational Complexity",
@@ -536,7 +592,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The probability of $A$ given that $B$ occurred: $P(A\\mid B)=P(A\\cap B)/P(B)$ when $P(B)>0$. It describes how information changes probabilities, and it defines independence as the absence of change.",
    "depth": 2,
-   "supports": 22
+   "supports": 24
   },
   {
    "id": "confidence-interval",
@@ -575,6 +631,15 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "continuity",
+   "type": "concept",
+   "title": "Continuity",
+   "key_nodes": [],
+   "summary": "Small changes in the input produce small changes in the output, with no jumps. It is what makes measured or approximate inputs usable at all.",
+   "depth": 3,
+   "supports": 4
+  },
+  {
    "id": "control-engineering",
    "type": "field",
    "title": "Control Engineering",
@@ -599,6 +664,15 @@ window.GRAPH = {
    "supports": 2
   },
   {
+   "id": "convexity",
+   "type": "concept",
+   "title": "Convexity",
+   "key_nodes": [],
+   "summary": "A set is convex if it contains the segment between any two of its points; a function is convex if its graph never rises above its chords. Convex problems have no misleading local minima.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "counterfactual",
    "type": "concept",
    "title": "Counterfactual",
@@ -608,13 +682,22 @@ window.GRAPH = {
    "supports": 1
   },
   {
+   "id": "counting",
+   "type": "method",
+   "title": "Combinatorial Counting",
+   "key_nodes": [],
+   "summary": "Determine how many arrangements satisfy given conditions without listing them. The numbers often grow explosively, which is why exhaustive search so quickly becomes impossible.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
    "id": "covariance",
    "type": "concept",
    "title": "Variance and Covariance",
    "key_nodes": [],
    "summary": "Variance measures spread around the mean; covariance measures how two variables vary together linearly. For several variables they form a symmetric matrix.",
    "depth": 5,
-   "supports": 5
+   "supports": 6
   },
   {
    "id": "cross-validation",
@@ -632,6 +715,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Propositions correspond to types, and proofs to programs. Checking a proof and checking the types of a program become the same activity, on which modern proof assistants rely.",
    "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "curvature",
+   "type": "concept",
+   "title": "Curvature",
+   "key_nodes": [],
+   "summary": "How far a space departs from flatness. Gauss showed that a surface's curvature can be measured from within it, with no reference to an outside space.",
+   "depth": 6,
    "supports": 0
   },
   {
@@ -704,7 +796,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Inference in which true premises guarantee a true conclusion. The guarantee has a price: in an important sense, the conclusion says nothing beyond what the premises already contained.",
    "depth": 1,
-   "supports": 12
+   "supports": 15
   },
   {
    "id": "demarcation-problem",
@@ -731,7 +823,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The best linear approximation to a function near a point. In one dimension this is the slope; in several it is a linear map, represented by the Jacobian.",
    "depth": 3,
-   "supports": 15
+   "supports": 18
   },
   {
    "id": "design-optimization",
@@ -750,6 +842,15 @@ window.GRAPH = {
    "summary": "Find an artefact that meets its requirements within the limits of physics, cost and time. Usually many solutions exist, and the problem itself becomes clearer as solutions are tried.",
    "depth": 1,
    "supports": 1
+  },
+  {
+   "id": "determinant",
+   "type": "concept",
+   "title": "Determinant",
+   "key_nodes": [],
+   "summary": "A number that gives the factor by which a square matrix scales volumes, with a sign for orientation. It is zero exactly when the matrix cannot be inverted.",
+   "depth": 5,
+   "supports": 0
   },
   {
    "id": "determinism",
@@ -777,6 +878,19 @@ window.GRAPH = {
    "summary": "Represent high-dimensional data with fewer variables while keeping the structure that matters. Methods differ mainly in what they count as structure.",
    "depth": 3,
    "supports": 0
+  },
+  {
+   "id": "discrete-mathematics",
+   "type": "field",
+   "title": "Discrete Mathematics",
+   "key_nodes": [
+    "relation",
+    "counting",
+    "mathematical-induction",
+    "recursion",
+    "graph"
+   ],
+   "summary": "The mathematics of separate, countable things: arrangements, networks, orders and steps. It provides much of the mathematical language of computer science."
   },
   {
    "id": "distributed-consensus",
@@ -810,6 +924,15 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Mind and matter are fundamentally different. It does justice to the distinctiveness of experience, but must explain how the two interact.",
    "depth": 1,
+   "supports": 0
+  },
+  {
+   "id": "duality",
+   "type": "idea",
+   "title": "Duality",
+   "key_nodes": [],
+   "summary": "Two descriptions of the same thing, or of a matched pair, such that questions about one become questions about the other. A hard problem on one side is sometimes easy on the other.",
+   "depth": 0,
    "supports": 0
   },
   {
@@ -946,6 +1069,24 @@ window.GRAPH = {
    "summary": "What is good, what is right, and what kind of claims these are. Covered here in outline, with its links to decision theory."
   },
   {
+   "id": "euclidean-geometry",
+   "type": "concept",
+   "title": "Euclidean Geometry",
+   "key_nodes": [],
+   "summary": "The geometry of flat space, derived by Euclid from a handful of postulates. For two thousand years it was the model of certain knowledge.",
+   "depth": 0,
+   "supports": 1
+  },
+  {
+   "id": "euler-characteristic",
+   "type": "result",
+   "title": "Euler's Polyhedron Formula",
+   "key_nodes": [],
+   "summary": "For any convex polyhedron, vertices minus edges plus faces equals 2. The number depends only on the topology of the surface, and takes other values for shapes with holes.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "evidence",
    "type": "concept",
    "title": "Evidence",
@@ -961,7 +1102,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The probability-weighted average of a random variable. It is linear even when the variables are dependent, which accounts for much of its usefulness.",
    "depth": 4,
-   "supports": 35
+   "supports": 36
   },
   {
    "id": "expected-utility-theory",
@@ -1039,7 +1180,7 @@ window.GRAPH = {
    "title": "Finite Element Method",
    "key_nodes": [],
    "summary": "Divide a domain into small elements, approximate the solution by simple functions on each, and assemble the pieces into one large system of equations.",
-   "depth": 5,
+   "depth": 6,
    "supports": 0
   },
   {
@@ -1048,6 +1189,15 @@ window.GRAPH = {
    "title": "Concluding from a Finite Vantage Point",
    "key_nodes": [],
    "summary": "We only ever see a limited sample of the world, from a particular position, yet we want conclusions that reach beyond it. Philosophy asks whether this can be justified at all. Statistics asks how to do it well, and at what risk of error."
+  },
+  {
+   "id": "fixed-point-theorem",
+   "type": "result",
+   "title": "Fixed-Point Theorems",
+   "key_nodes": [],
+   "summary": "Conditions under which some point is left unmoved by a function, $f(x)=x$. Banach's version finds it by repetition when the function brings points closer together; Brouwer's guarantees one for continuous functions from a ball to itself.",
+   "depth": 4,
+   "supports": 0
   },
   {
    "id": "floating-point",
@@ -1099,6 +1249,15 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "fourier-analysis",
+   "type": "method",
+   "title": "Fourier Analysis",
+   "key_nodes": [],
+   "summary": "Decompose a function into pure oscillations of different frequencies. Many problems about signals, heat or vibration become simple in this description.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
    "id": "free-will",
    "type": "problem",
    "title": "Free Will",
@@ -1123,7 +1282,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A rule assigning to each element of one set exactly one element of another. Linear maps, random variables, estimators and predictive models are all functions.",
    "depth": 1,
-   "supports": 95
+   "supports": 115
   },
   {
    "id": "functionalism",
@@ -1135,6 +1294,33 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "fundamental-theorem-of-arithmetic",
+   "type": "result",
+   "title": "Fundamental Theorem of Arithmetic",
+   "key_nodes": [],
+   "summary": "Every whole number greater than 1 is a product of primes in exactly one way, apart from the order. Primes are thus the building blocks of multiplication.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "fundamental-theorem-of-calculus",
+   "type": "result",
+   "title": "Fundamental Theorem of Calculus",
+   "key_nodes": [],
+   "summary": "Differentiation and integration undo each other: accumulating a rate of change gives back the total change. It turns the calculation of areas into the search for antiderivatives.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
+   "id": "gaussian-process",
+   "type": "concept",
+   "title": "Gaussian Process",
+   "key_nodes": [],
+   "summary": "A probability distribution over functions such that the values at any finite set of points are jointly normal. It predicts between observations and says how uncertain each prediction is.",
+   "depth": 7,
+   "supports": 0
+  },
+  {
    "id": "generalization",
    "type": "problem",
    "title": "Generalization",
@@ -1142,6 +1328,21 @@ window.GRAPH = {
    "summary": "Ensure that a model performs well on new cases, not only on the data used to fit it. Failure through fitting noise is called overfitting.",
    "depth": 4,
    "supports": 2
+  },
+  {
+   "id": "geometry-and-topology",
+   "type": "field",
+   "title": "Geometry and Topology",
+   "key_nodes": [
+    "euclidean-geometry",
+    "non-euclidean-geometry",
+    "metric-space",
+    "topological-space",
+    "manifold",
+    "curvature",
+    "euler-characteristic"
+   ],
+   "summary": "The study of space: geometry deals with lengths, angles and curvature, topology with what survives continuous deformation."
   },
   {
    "id": "gettier-problem",
@@ -1187,6 +1388,15 @@ window.GRAPH = {
    "supports": 3
   },
   {
+   "id": "group",
+   "type": "concept",
+   "title": "Group",
+   "key_nodes": [],
+   "summary": "A set with one operation that is associative, has a neutral element, and can always be undone. Whole numbers under addition and the rotations of an object are examples.",
+   "depth": 2,
+   "supports": 3
+  },
+  {
    "id": "hash-table",
    "type": "method",
    "title": "Hash Table",
@@ -1212,6 +1422,15 @@ window.GRAPH = {
    "summary": "Accept a good solution in place of the best one when finding the best costs too much. Approximation algorithms guarantee how far from optimal they can be; heuristics usually do not.",
    "depth": 3,
    "supports": 0
+  },
+  {
+   "id": "homomorphism",
+   "type": "concept",
+   "title": "Structure-Preserving Map",
+   "key_nodes": [],
+   "summary": "A function between two structures that respects their operations. If it can be reversed, the two are the same as far as the theory is concerned, whatever they are made of.",
+   "depth": 2,
+   "supports": 1
   },
   {
    "id": "hypothesis-testing",
@@ -1261,7 +1480,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "An operation taking two vectors to a number, giving a vector space lengths, angles and orthogonality. It is what makes projection onto a closest point possible.",
    "depth": 3,
-   "supports": 5
+   "supports": 6
   },
   {
    "id": "instrumental-variables",
@@ -1282,13 +1501,22 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "integers",
+   "type": "concept",
+   "title": "Natural Numbers and Integers",
+   "key_nodes": [],
+   "summary": "The counting numbers, together with zero and the negatives. The natural numbers can be described by a few axioms, yet no effective list of axioms settles every question about them.",
+   "depth": 0,
+   "supports": 4
+  },
+  {
    "id": "integral",
    "type": "concept",
    "title": "Integral",
    "key_nodes": [],
    "summary": "The accumulated total of a quantity over a region, defined as a limit of finite sums. The Lebesgue version extends the idea to any measure, which unifies sums and integrals.",
    "depth": 3,
-   "supports": 38
+   "supports": 41
   },
   {
    "id": "intervention",
@@ -1475,7 +1703,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The value a sequence or function approaches as closely as desired. It replaces vague talk of the infinitely small with a precise statement about errors.",
    "depth": 2,
-   "supports": 53
+   "supports": 62
   },
   {
    "id": "linear-algebra",
@@ -1483,8 +1711,11 @@ window.GRAPH = {
    "title": "Linear Algebra",
    "key_nodes": [
     "vector-space",
+    "basis",
     "linear-map",
     "matrix",
+    "linear-system",
+    "determinant",
     "inner-product",
     "eigenvalues",
     "spectral-theorem",
@@ -1499,7 +1730,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A function between vector spaces satisfying $f(ax+by)=af(x)+bf(y)$. It is fully determined by its action on a basis.",
    "depth": 3,
-   "supports": 13
+   "supports": 15
+  },
+  {
+   "id": "linear-system",
+   "type": "problem",
+   "title": "Systems of Linear Equations",
+   "key_nodes": [],
+   "summary": "Find the values that satisfy several linear equations at once. Gaussian elimination solves them systematically, and a large share of scientific computing ends in this problem.",
+   "depth": 5,
+   "supports": 1
   },
   {
    "id": "linearity",
@@ -1511,15 +1751,28 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "local-to-global",
+   "type": "idea",
+   "title": "From Local to Global",
+   "key_nodes": [],
+   "summary": "Study something near each point, where it is simple, then assemble the pieces into knowledge of the whole. The assembly is where the difficulty lies, since things that look alike locally can differ globally.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "logic-and-foundations",
    "type": "field",
    "title": "Logic and Foundations",
    "key_nodes": [
     "set",
     "function",
+    "relation",
+    "predicate-logic",
     "deduction",
     "proof",
+    "mathematical-induction",
     "axiomatic-method",
+    "cantors-theorem",
     "incompleteness-theorems"
    ],
    "summary": "The part of mathematics that examines its own basis: what a valid inference is, what objects are built from, and what formal systems can and cannot prove. It is also the closest neighbour of epistemology."
@@ -1550,6 +1803,24 @@ window.GRAPH = {
    "summary": "Large systems contain more detail than any person can hold in mind. They can still be built, understood and changed if that detail is organised well. The question is how to divide, hide and layer it, and what goes wrong when this fails."
   },
   {
+   "id": "manifold",
+   "type": "concept",
+   "title": "Manifold",
+   "key_nodes": [],
+   "summary": "A space that looks flat near each point, though it may be curved or closed as a whole, like the surface of the Earth. It is the setting of general relativity.",
+   "depth": 5,
+   "supports": 1
+  },
+  {
+   "id": "markov-chain",
+   "type": "concept",
+   "title": "Markov Chain",
+   "key_nodes": [],
+   "summary": "A random process whose next step depends only on where it is now, not on how it got there. Under mild conditions it settles into a long-run distribution that does not depend on the start.",
+   "depth": 4,
+   "supports": 1
+  },
+  {
    "id": "markov-decision-process",
    "type": "concept",
    "title": "Markov Decision Process",
@@ -1568,6 +1839,15 @@ window.GRAPH = {
    "supports": 3
   },
   {
+   "id": "mathematical-induction",
+   "type": "method",
+   "title": "Mathematical Induction",
+   "key_nodes": [],
+   "summary": "Prove a statement for all natural numbers by proving it for the first, and proving that it passes from each number to the next. Despite the name, it is a form of deduction.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
    "id": "mathematical-model",
    "type": "concept",
    "title": "Mathematical Model",
@@ -1582,12 +1862,16 @@ window.GRAPH = {
    "title": "Mathematics",
    "key_nodes": [
     "logic-and-foundations",
+    "discrete-mathematics",
+    "number-theory",
+    "abstract-algebra",
     "linear-algebra",
     "analysis",
+    "geometry-and-topology",
     "probability-theory",
     "axiomatic-method",
-    "linearity",
-    "approximation"
+    "abstraction",
+    "invariance"
    ],
    "summary": "The study of abstract structures and what follows from their definitions. Claims are settled by proof rather than observation, so results are certain relative to their axioms. Here it supplies the language in which probability, statistics and parts of epistemology are stated."
   },
@@ -1598,7 +1882,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A rectangular array of numbers. Once bases are chosen it represents a linear map, and matrix multiplication corresponds to composing maps. It also serves as a plain table of data.",
    "depth": 4,
-   "supports": 11
+   "supports": 13
   },
   {
    "id": "maximum-likelihood",
@@ -1657,6 +1941,15 @@ window.GRAPH = {
    "summary": "The study of what exists and of its most general features, such as causation, possibility and time. Covered here mainly where it touches science."
   },
   {
+   "id": "metric-space",
+   "type": "concept",
+   "title": "Metric Space",
+   "key_nodes": [],
+   "summary": "A set with a distance between any two points, obeying a few natural rules. The points may be locations, functions, texts or images, so ideas about closeness apply to all of them.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "mind-body-problem",
    "type": "problem",
    "title": "Mind–Body Problem",
@@ -1689,6 +1982,15 @@ window.GRAPH = {
     "surrogate-model"
    ],
    "summary": "Building mathematical and computational stand-ins for physical systems, and establishing how far they can be trusted."
+  },
+  {
+   "id": "modular-arithmetic",
+   "type": "concept",
+   "title": "Modular Arithmetic",
+   "key_nodes": [],
+   "summary": "Arithmetic with remainders, in which numbers wrap around as on a clock. It turns questions about infinitely many integers into questions about finitely many classes.",
+   "depth": 1,
+   "supports": 0
   },
   {
    "id": "modularity",
@@ -1754,13 +2056,22 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "non-euclidean-geometry",
+   "type": "concept",
+   "title": "Non-Euclidean Geometry",
+   "key_nodes": [],
+   "summary": "Consistent geometries in which Euclid's parallel postulate fails. They showed that axioms are choices and not self-evident truths. General relativity later used curved geometry to describe gravity.",
+   "depth": 1,
+   "supports": 0
+  },
+  {
    "id": "normal-distribution",
    "type": "concept",
    "title": "Normal Distribution",
    "key_nodes": [],
    "summary": "The bell-shaped distribution determined by its mean and variance. It appears as the limit of many standardised sums, and it makes many calculations tractable.",
    "depth": 6,
-   "supports": 1
+   "supports": 2
   },
   {
    "id": "np-completeness",
@@ -1770,6 +2081,18 @@ window.GRAPH = {
    "summary": "A property of the hardest problems whose solutions can be checked quickly. A fast algorithm for any one of them would give a fast algorithm for all. Many scheduling, routing and design problems belong to this class.",
    "depth": 3,
    "supports": 1
+  },
+  {
+   "id": "number-theory",
+   "type": "field",
+   "title": "Number Theory",
+   "key_nodes": [
+    "integers",
+    "prime-numbers",
+    "fundamental-theorem-of-arithmetic",
+    "modular-arithmetic"
+   ],
+   "summary": "The study of whole numbers, above all of primes and divisibility. Its questions are often easy to state and very hard to answer, and it became practically important through cryptography."
   },
   {
    "id": "numerical-simulation",
@@ -1994,12 +2317,30 @@ window.GRAPH = {
    "summary": "How people should live together: what justifies authority, and what makes institutions just. Covered here in outline."
   },
   {
+   "id": "polynomial",
+   "type": "concept",
+   "title": "Polynomial",
+   "key_nodes": [],
+   "summary": "An expression built from a variable by addition and multiplication. Polynomials are simple to compute with, yet flexible enough to approximate continuous functions on a bounded interval.",
+   "depth": 0,
+   "supports": 2
+  },
+  {
    "id": "potential-outcomes",
    "type": "concept",
    "title": "Potential Outcomes",
    "key_nodes": [],
    "summary": "Give each unit one outcome for every treatment it might receive; the causal effect is the difference between them. Only one is ever observed, so effects are usually estimated as averages.",
    "depth": 5,
+   "supports": 0
+  },
+  {
+   "id": "predicate-logic",
+   "type": "concept",
+   "title": "Predicate Logic",
+   "key_nodes": [],
+   "summary": "A formal language with objects, properties, relations and the quantifiers \"for all\" and \"there exists\". Most of mathematics can be written in it. It is complete: every valid consequence of its premises has a formal proof.",
+   "depth": 2,
    "supports": 0
   },
   {
@@ -2021,6 +2362,15 @@ window.GRAPH = {
    "supports": 12
   },
   {
+   "id": "prime-numbers",
+   "type": "concept",
+   "title": "Prime Numbers",
+   "key_nodes": [],
+   "summary": "Whole numbers greater than 1 divisible only by 1 and themselves. There are infinitely many, and their distribution combines striking regularity on the large scale with apparent disorder in detail.",
+   "depth": 1,
+   "supports": 1
+  },
+  {
    "id": "prisoners-dilemma",
    "type": "concept",
    "title": "Prisoner's Dilemma",
@@ -2036,7 +2386,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set of outcomes, a family of events, and a measure assigning each event a probability, with total 1. Kolmogorov's axioms fix how probabilities behave without saying what they mean.",
    "depth": 1,
-   "supports": 67
+   "supports": 70
   },
   {
    "id": "probability-theory",
@@ -2050,7 +2400,10 @@ window.GRAPH = {
     "covariance",
     "bayes-theorem",
     "law-of-large-numbers",
-    "central-limit-theorem"
+    "central-limit-theorem",
+    "stochastic-process",
+    "markov-chain",
+    "gaussian-process"
    ],
    "summary": "The mathematics of uncertainty. It reasons forward, from a known random mechanism to the behaviour of its outcomes. Statistics reasons in the opposite direction."
   },
@@ -2088,7 +2441,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A finite chain of valid deductions from axioms or established results to a conclusion. It is the standard of justification specific to mathematics.",
    "depth": 2,
-   "supports": 5
+   "supports": 7
   },
   {
    "id": "prototyping",
@@ -2122,7 +2475,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A function assigning a number to each outcome of a random experiment. Its distribution records how probability is spread over its values.",
    "depth": 2,
-   "supports": 44
+   "supports": 47
   },
   {
    "id": "randomized-algorithm",
@@ -2175,7 +2528,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "depth": 1,
-   "supports": 55
+   "supports": 66
   },
   {
    "id": "recursion",
@@ -2241,12 +2594,21 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "relation",
+   "type": "concept",
+   "title": "Relation",
+   "key_nodes": [],
+   "summary": "A specification of which elements stand in a certain connection, given as a set of pairs. Orders rank things, and equivalence relations group things that count as the same for some purpose.",
+   "depth": 1,
+   "supports": 15
+  },
+  {
    "id": "relational-model",
    "type": "concept",
    "title": "Relational Model",
    "key_nodes": [],
    "summary": "Store data as tables, that is, as mathematical relations, and state what is wanted, not how to find it. The system then chooses an efficient way to compute the answer.",
-   "depth": 1,
+   "depth": 2,
    "supports": 0
   },
   {
@@ -2290,6 +2652,15 @@ window.GRAPH = {
    "summary": "Statements of what a system must do and the limits it must respect. A good requirement can be checked. Many project failures begin with requirements that were wrong or missing.",
    "depth": 0,
    "supports": 14
+  },
+  {
+   "id": "rings-and-fields",
+   "type": "concept",
+   "title": "Rings and Fields",
+   "key_nodes": [],
+   "summary": "Structures in which one can add, subtract and multiply; in a field one can also divide by anything except zero. Integers form a ring, and rational and real numbers form fields.",
+   "depth": 3,
+   "supports": 0
   },
   {
    "id": "risk-aversion",
@@ -2408,7 +2779,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A collection of objects determined entirely by its members. Most modern mathematics can be encoded in terms of sets, which makes them a common base language.",
    "depth": 0,
-   "supports": 132
+   "supports": 159
   },
   {
    "id": "simpsons-paradox",
@@ -2575,6 +2946,15 @@ window.GRAPH = {
    "summary": "The discipline of learning from data under uncertainty. It reasons backward, from observed outcomes to the mechanism that may have produced them. It uses mathematics throughout, but its central question, what data entitle us to conclude, is epistemological."
   },
   {
+   "id": "stochastic-process",
+   "type": "concept",
+   "title": "Stochastic Process",
+   "key_nodes": [],
+   "summary": "A family of random variables indexed by time or space, describing something that evolves with chance. Queues, prices, noise and populations are modelled this way.",
+   "depth": 3,
+   "supports": 3
+  },
+  {
    "id": "stored-program-computer",
    "type": "concept",
    "title": "Stored-Program Computer",
@@ -2620,6 +3000,24 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "symmetry",
+   "type": "concept",
+   "title": "Symmetry",
+   "key_nodes": [],
+   "summary": "A transformation that leaves an object looking the same. The symmetries of any object form a group. In physics, Noether's theorem links continuous symmetries to conservation laws.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "taylor-expansion",
+   "type": "method",
+   "title": "Taylor Expansion",
+   "key_nodes": [],
+   "summary": "Approximate a smooth function near a point by a polynomial built from its derivatives there. Keeping only the first terms is among the commonest moves in science and engineering.",
+   "depth": 4,
+   "supports": 0
+  },
+  {
    "id": "theory-of-computation",
    "type": "field",
    "title": "Theory of Computation",
@@ -2648,6 +3046,15 @@ window.GRAPH = {
     "reliabilism"
    ],
    "summary": "What makes a belief reasonable, and how justification is passed from one belief to another."
+  },
+  {
+   "id": "topological-space",
+   "type": "concept",
+   "title": "Topological Space",
+   "key_nodes": [],
+   "summary": "A set with a notion of nearness that needs no distances. Two spaces count as the same if one can be deformed into the other continuously, without tearing or gluing.",
+   "depth": 4,
+   "supports": 2
   },
   {
    "id": "tractability",
@@ -2697,7 +3104,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The property a statement has when things are as it says. That is roughly the correspondence view; coherence, pragmatic and deflationary accounts compete with it.",
    "depth": 0,
-   "supports": 37
+   "supports": 40
   },
   {
    "id": "turing-machine",
@@ -2761,6 +3168,15 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "unsolvability-of-the-quintic",
+   "type": "result",
+   "title": "Unsolvability of the Quintic",
+   "key_nodes": [],
+   "summary": "No general formula using arithmetic operations and roots solves equations of the fifth degree, as there is for lower degrees. Galois explained why through the symmetries among an equation's solutions.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
    "id": "utility",
    "type": "concept",
    "title": "Utility",
@@ -2785,7 +3201,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set whose elements can be added and scaled under consistent rules. Arrows, lists of numbers, polynomials and functions all qualify, so one theory covers them all.",
    "depth": 2,
-   "supports": 16
+   "supports": 22
   },
   {
    "id": "verification-and-validation",
@@ -2895,6 +3311,12 @@ window.GRAPH = {
    "to": "rationalism",
    "label": "contested by",
    "why": "Rationalists hold that some a priori knowledge is substantive."
+  },
+  {
+   "from": "abstract-algebra",
+   "type": "part_of",
+   "to": "mathematics",
+   "primary": true
   },
   {
    "from": "abstraction",
@@ -3360,6 +3782,33 @@ window.GRAPH = {
    "why": "It is the reverse mode applied to neural networks."
   },
   {
+   "from": "basis",
+   "type": "part_of",
+   "to": "linear-algebra",
+   "primary": true
+  },
+  {
+   "from": "basis",
+   "type": "requires",
+   "to": "vector-space",
+   "strength": "essential",
+   "why": "It is a set of vectors that generates the space."
+  },
+  {
+   "from": "basis",
+   "type": "related_to",
+   "to": "matrix",
+   "label": "makes possible",
+   "why": "A linear map becomes a matrix only once bases are chosen."
+  },
+  {
+   "from": "basis",
+   "type": "related_to",
+   "to": "dimensionality-reduction",
+   "label": "gives meaning to",
+   "why": "Reducing dimension means describing data with fewer basis vectors."
+  },
+  {
    "from": "bayes-decision-rule",
    "type": "part_of",
    "to": "statistical-decision-theory",
@@ -3615,6 +4064,13 @@ window.GRAPH = {
    "why": "Propositional inference can be carried out as calculation."
   },
   {
+   "from": "boolean-algebra",
+   "type": "related_to",
+   "to": "predicate-logic",
+   "label": "propositional core of",
+   "why": "Predicate logic adds objects, relations and quantifiers to propositional reasoning."
+  },
+  {
    "from": "bootstrap",
    "type": "part_of",
    "to": "statistical-inference",
@@ -3698,6 +4154,40 @@ window.GRAPH = {
    "why": "Both store results to avoid computing or fetching them again."
   },
   {
+   "from": "cantors-theorem",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": true
+  },
+  {
+   "from": "cantors-theorem",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "It compares the sizes of sets."
+  },
+  {
+   "from": "cantors-theorem",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "Sizes are compared by looking for one-to-one correspondences."
+  },
+  {
+   "from": "cantors-theorem",
+   "type": "requires",
+   "to": "proof",
+   "strength": "essential",
+   "why": "Its diagonal argument became a model for many later proofs."
+  },
+  {
+   "from": "cantors-theorem",
+   "type": "related_to",
+   "to": "real-numbers",
+   "label": "shows uncountable",
+   "why": "A list of real numbers always misses some."
+  },
+  {
    "from": "cap-theorem",
    "type": "part_of",
    "to": "computer-systems",
@@ -3734,6 +4224,44 @@ window.GRAPH = {
    "type": "embodies",
    "to": "trade-off",
    "why": "Consistency is exchanged against availability."
+  },
+  {
+   "from": "category",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": true
+  },
+  {
+   "from": "category",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": false
+  },
+  {
+   "from": "category",
+   "type": "requires",
+   "to": "homomorphism",
+   "strength": "essential",
+   "why": "Structure-preserving maps are the typical arrows."
+  },
+  {
+   "from": "category",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "It ignores the inside of objects altogether."
+  },
+  {
+   "from": "category",
+   "type": "embodies",
+   "to": "duality",
+   "why": "Reversing all the arrows turns each statement into a dual one."
+  },
+  {
+   "from": "category",
+   "type": "related_to",
+   "to": "type-system",
+   "label": "used to describe",
+   "why": "Types and functions can be treated as objects and arrows."
   },
   {
    "from": "causal-discovery",
@@ -4077,6 +4605,39 @@ window.GRAPH = {
    "why": "It lets programmers ignore the target machine."
   },
   {
+   "from": "complex-numbers",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": true
+  },
+  {
+   "from": "complex-numbers",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": false
+  },
+  {
+   "from": "complex-numbers",
+   "type": "requires",
+   "to": "real-numbers",
+   "strength": "essential",
+   "why": "They are pairs of real numbers with a rule for multiplying."
+  },
+  {
+   "from": "complex-numbers",
+   "type": "related_to",
+   "to": "rings-and-fields",
+   "label": "example of",
+   "why": "They form a field that contains the real numbers."
+  },
+  {
+   "from": "complex-numbers",
+   "type": "related_to",
+   "to": "polynomial",
+   "label": "completes",
+   "why": "With them, a polynomial of degree $n$ has $n$ roots, counted with multiplicity."
+  },
+  {
    "from": "computational-complexity",
    "type": "part_of",
    "to": "theory-of-computation",
@@ -4289,6 +4850,32 @@ window.GRAPH = {
    "why": "Both rank acts by their outcomes, but one concerns the good overall and the other an agent's own preferences."
   },
   {
+   "from": "continuity",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": true
+  },
+  {
+   "from": "continuity",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": false
+  },
+  {
+   "from": "continuity",
+   "type": "requires",
+   "to": "limit",
+   "strength": "essential",
+   "why": "The value at a point equals the limit there."
+  },
+  {
+   "from": "continuity",
+   "type": "related_to",
+   "to": "stability",
+   "label": "kindred notion",
+   "why": "Both ask whether small causes have small effects; stability asks it over long times."
+  },
+  {
    "from": "control-engineering",
    "type": "part_of",
    "to": "engineering",
@@ -4312,6 +4899,51 @@ window.GRAPH = {
    "type": "specializes",
    "to": "acting-before-knowing",
    "why": "Inputs are chosen before all disturbances are known."
+  },
+  {
+   "from": "convexity",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": true
+  },
+  {
+   "from": "convexity",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": false
+  },
+  {
+   "from": "convexity",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "Convexity is a property of functions and sets."
+  },
+  {
+   "from": "convexity",
+   "type": "requires",
+   "to": "vector-space",
+   "strength": "helpful",
+   "why": "Segments between points are defined in a vector space."
+  },
+  {
+   "from": "convexity",
+   "type": "addresses",
+   "to": "optimization",
+   "why": "It marks out a large class of problems that can be solved reliably."
+  },
+  {
+   "from": "convexity",
+   "type": "embodies",
+   "to": "duality",
+   "why": "A closed convex set can be described by its points or by the half-spaces that contain it."
+  },
+  {
+   "from": "convexity",
+   "type": "related_to",
+   "to": "risk-aversion",
+   "label": "mirror image",
+   "why": "A risk-averse agent has a concave utility function, which is a convex one turned upside down."
   },
   {
    "from": "counterfactual",
@@ -4338,6 +4970,33 @@ window.GRAPH = {
    "to": "causation",
    "label": "used to define",
    "why": "On Lewis's account, a cause is roughly something without which the effect would not have occurred."
+  },
+  {
+   "from": "counting",
+   "type": "part_of",
+   "to": "discrete-mathematics",
+   "primary": true
+  },
+  {
+   "from": "counting",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "It finds the sizes of finite sets."
+  },
+  {
+   "from": "counting",
+   "type": "related_to",
+   "to": "probability-space",
+   "label": "basis of",
+   "why": "With equally likely outcomes, a probability is a ratio of two counts."
+  },
+  {
+   "from": "counting",
+   "type": "related_to",
+   "to": "computational-complexity",
+   "label": "explains",
+   "why": "The number of candidate solutions often grows exponentially with the size of the problem."
   },
   {
    "from": "covariance",
@@ -4429,6 +5088,33 @@ window.GRAPH = {
    "to": "intuitionism",
    "label": "natural home in",
    "why": "The basic correspondence is with constructive logic, in which a proof of existence provides an example."
+  },
+  {
+   "from": "curvature",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": true
+  },
+  {
+   "from": "curvature",
+   "type": "requires",
+   "to": "manifold",
+   "strength": "essential",
+   "why": "It is a property of curved spaces."
+  },
+  {
+   "from": "curvature",
+   "type": "requires",
+   "to": "derivative",
+   "strength": "essential",
+   "why": "It is computed from second derivatives."
+  },
+  {
+   "from": "curvature",
+   "type": "related_to",
+   "to": "non-euclidean-geometry",
+   "label": "distinguishes",
+   "why": "Zero, positive and negative constant curvature correspond to the classical geometries."
   },
   {
    "from": "data-compression",
@@ -4604,6 +5290,12 @@ window.GRAPH = {
    "why": "It is an approximation whose error vanishes faster than the step."
   },
   {
+   "from": "derivative",
+   "type": "embodies",
+   "to": "local-to-global",
+   "why": "It captures the behaviour of a function near one point."
+  },
+  {
    "from": "design-optimization",
    "type": "part_of",
    "to": "engineering-design",
@@ -4673,6 +5365,26 @@ window.GRAPH = {
    "type": "specializes",
    "to": "acting-before-knowing",
    "why": "Commitments are made before the behaviour of the artefact is fully known."
+  },
+  {
+   "from": "determinant",
+   "type": "part_of",
+   "to": "linear-algebra",
+   "primary": true
+  },
+  {
+   "from": "determinant",
+   "type": "requires",
+   "to": "matrix",
+   "strength": "essential",
+   "why": "It is computed from a square matrix."
+  },
+  {
+   "from": "determinant",
+   "type": "related_to",
+   "to": "linear-system",
+   "label": "diagnoses",
+   "why": "A nonzero determinant means that the system has exactly one solution."
   },
   {
    "from": "determinism",
@@ -4752,6 +5464,18 @@ window.GRAPH = {
    "why": "It makes high-dimensional data workable by discarding what matters least."
   },
   {
+   "from": "discrete-mathematics",
+   "type": "part_of",
+   "to": "mathematics",
+   "primary": true
+  },
+  {
+   "from": "discrete-mathematics",
+   "type": "part_of",
+   "to": "computer-science",
+   "primary": false
+  },
+  {
    "from": "distributed-consensus",
    "type": "part_of",
    "to": "computer-systems",
@@ -4824,6 +5548,13 @@ window.GRAPH = {
    "why": "Dynamic programming is preferred when the smaller problems overlap, so that their solutions can be reused."
   },
   {
+   "from": "divide-and-conquer",
+   "type": "related_to",
+   "to": "fourier-analysis",
+   "label": "made practical",
+   "why": "The fast Fourier transform computes in about $n\\log n$ steps what a direct calculation does in $n^2$."
+  },
+  {
    "from": "dowhy",
    "type": "part_of",
    "to": "causal-inference",
@@ -4872,6 +5603,25 @@ window.GRAPH = {
    "type": "challenges",
    "to": "functionalism",
    "why": "It objects that a functional description leaves out what experience is like."
+  },
+  {
+   "from": "duality",
+   "type": "part_of",
+   "to": "mathematics",
+   "primary": true
+  },
+  {
+   "from": "duality",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "It allows a problem to be moved to the side where it is easier."
+  },
+  {
+   "from": "duality",
+   "type": "related_to",
+   "to": "invariance",
+   "label": "complements",
+   "why": "Duality changes the description; invariance concerns what is kept when it changes."
   },
   {
    "from": "dutch-book",
@@ -4995,6 +5745,13 @@ window.GRAPH = {
    "to": "matrix",
    "strength": "helpful",
    "why": "They are usually computed from a matrix representation."
+  },
+  {
+   "from": "eigenvalues",
+   "type": "requires",
+   "to": "determinant",
+   "strength": "helpful",
+   "why": "They are the roots of the characteristic polynomial, defined by a determinant."
   },
   {
    "from": "eigenvalues",
@@ -5143,6 +5900,71 @@ window.GRAPH = {
    "type": "part_of",
    "to": "philosophy",
    "primary": true
+  },
+  {
+   "from": "euclidean-geometry",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": true
+  },
+  {
+   "from": "euclidean-geometry",
+   "type": "requires",
+   "to": "deduction",
+   "strength": "helpful",
+   "why": "Its theorems are derived from postulates."
+  },
+  {
+   "from": "euclidean-geometry",
+   "type": "embodies",
+   "to": "axiomatic-method",
+   "why": "It is the original example of the method."
+  },
+  {
+   "from": "euclidean-geometry",
+   "type": "related_to",
+   "to": "inner-product",
+   "label": "made algebraic by",
+   "why": "Lengths and angles can be computed with an inner product."
+  },
+  {
+   "from": "euclidean-geometry",
+   "type": "related_to",
+   "to": "rationalism",
+   "label": "long cited by",
+   "why": "It seemed to be knowledge of the world obtained by reason alone."
+  },
+  {
+   "from": "euler-characteristic",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": true
+  },
+  {
+   "from": "euler-characteristic",
+   "type": "part_of",
+   "to": "discrete-mathematics",
+   "primary": false
+  },
+  {
+   "from": "euler-characteristic",
+   "type": "requires",
+   "to": "graph",
+   "strength": "helpful",
+   "why": "The formula also holds for connected graphs drawn in the plane."
+  },
+  {
+   "from": "euler-characteristic",
+   "type": "requires",
+   "to": "topological-space",
+   "strength": "helpful",
+   "why": "Its general meaning is topological."
+  },
+  {
+   "from": "euler-characteristic",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "The count stays the same however the surface is divided or deformed."
   },
   {
    "from": "evidence",
@@ -5475,6 +6297,13 @@ window.GRAPH = {
   },
   {
    "from": "finite-element-method",
+   "type": "requires",
+   "to": "linear-system",
+   "strength": "essential",
+   "why": "Assembly ends in a large linear system to be solved."
+  },
+  {
+   "from": "finite-element-method",
    "type": "specializes",
    "to": "numerical-simulation",
    "why": "It is one of the main ways to discretise the equations of a model."
@@ -5493,10 +6322,56 @@ window.GRAPH = {
   },
   {
    "from": "finite-element-method",
+   "type": "embodies",
+   "to": "local-to-global",
+   "why": "Simple local solutions are assembled into a global one."
+  },
+  {
+   "from": "finite-element-method",
    "type": "related_to",
    "to": "parallel-computing",
    "label": "drives demand for",
    "why": "Large meshes are divided among many processors that exchange data at their boundaries."
+  },
+  {
+   "from": "fixed-point-theorem",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": true
+  },
+  {
+   "from": "fixed-point-theorem",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": false
+  },
+  {
+   "from": "fixed-point-theorem",
+   "type": "requires",
+   "to": "continuity",
+   "strength": "essential",
+   "why": "The functions concerned are continuous."
+  },
+  {
+   "from": "fixed-point-theorem",
+   "type": "requires",
+   "to": "metric-space",
+   "strength": "helpful",
+   "why": "Banach's version is stated for complete metric spaces."
+  },
+  {
+   "from": "fixed-point-theorem",
+   "type": "related_to",
+   "to": "differential-equation",
+   "label": "proves solutions of",
+   "why": "A standard proof that solutions exist and are unique uses Banach's theorem."
+  },
+  {
+   "from": "fixed-point-theorem",
+   "type": "related_to",
+   "to": "dynamical-system",
+   "label": "describes rest in",
+   "why": "An equilibrium is a fixed point of the system's evolution."
   },
   {
    "from": "floating-point",
@@ -5529,6 +6404,13 @@ window.GRAPH = {
    "to": "numerical-simulation",
    "label": "limits the accuracy of",
    "why": "Rounding errors add to those of the model and the discretisation."
+  },
+  {
+   "from": "floating-point",
+   "type": "related_to",
+   "to": "linear-system",
+   "label": "matters for",
+   "why": "Rounding errors can be greatly amplified when a system is ill-conditioned."
   },
   {
    "from": "formal-epistemology",
@@ -5632,6 +6514,58 @@ window.GRAPH = {
    "type": "challenges",
    "to": "coherentism",
    "why": "It objects that a coherent set of beliefs could be detached from reality."
+  },
+  {
+   "from": "fourier-analysis",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": true
+  },
+  {
+   "from": "fourier-analysis",
+   "type": "part_of",
+   "to": "linear-algebra",
+   "primary": false
+  },
+  {
+   "from": "fourier-analysis",
+   "type": "requires",
+   "to": "integral",
+   "strength": "essential",
+   "why": "The coefficients are computed as integrals."
+  },
+  {
+   "from": "fourier-analysis",
+   "type": "requires",
+   "to": "inner-product",
+   "strength": "essential",
+   "why": "The oscillations are orthogonal, so each coefficient is a projection."
+  },
+  {
+   "from": "fourier-analysis",
+   "type": "requires",
+   "to": "complex-numbers",
+   "strength": "helpful",
+   "why": "The formulas are most compact with complex exponentials."
+  },
+  {
+   "from": "fourier-analysis",
+   "type": "embodies",
+   "to": "duality",
+   "why": "The same signal is described in time or in frequency."
+  },
+  {
+   "from": "fourier-analysis",
+   "type": "embodies",
+   "to": "linearity",
+   "why": "It writes a function as a sum of simple parts."
+  },
+  {
+   "from": "fourier-analysis",
+   "type": "related_to",
+   "to": "eigenvalues",
+   "label": "diagonalises",
+   "why": "Oscillations are the eigenfunctions of operations that do not change over time."
   },
   {
    "from": "free-will",
@@ -5748,6 +6682,98 @@ window.GRAPH = {
    "why": "Both describe a component by its role and connections, not by its internal make-up."
   },
   {
+   "from": "fundamental-theorem-of-arithmetic",
+   "type": "part_of",
+   "to": "number-theory",
+   "primary": true
+  },
+  {
+   "from": "fundamental-theorem-of-arithmetic",
+   "type": "requires",
+   "to": "prime-numbers",
+   "strength": "essential",
+   "why": "It concerns factorisation into primes."
+  },
+  {
+   "from": "fundamental-theorem-of-arithmetic",
+   "type": "requires",
+   "to": "mathematical-induction",
+   "strength": "helpful",
+   "why": "The existence of a factorisation is commonly proved by induction."
+  },
+  {
+   "from": "fundamental-theorem-of-arithmetic",
+   "type": "related_to",
+   "to": "modularity",
+   "label": "resembles",
+   "why": "A whole is described completely by independent basic parts."
+  },
+  {
+   "from": "fundamental-theorem-of-calculus",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": true
+  },
+  {
+   "from": "fundamental-theorem-of-calculus",
+   "type": "requires",
+   "to": "derivative",
+   "strength": "essential",
+   "why": "One side is a rate of change."
+  },
+  {
+   "from": "fundamental-theorem-of-calculus",
+   "type": "requires",
+   "to": "integral",
+   "strength": "essential",
+   "why": "The other side is an accumulation."
+  },
+  {
+   "from": "fundamental-theorem-of-calculus",
+   "type": "embodies",
+   "to": "local-to-global",
+   "why": "Knowledge of the rate at each point yields the change over the whole interval."
+  },
+  {
+   "from": "gaussian-process",
+   "type": "part_of",
+   "to": "probability-theory",
+   "primary": true
+  },
+  {
+   "from": "gaussian-process",
+   "type": "part_of",
+   "to": "statistical-learning",
+   "primary": false
+  },
+  {
+   "from": "gaussian-process",
+   "type": "requires",
+   "to": "stochastic-process",
+   "strength": "essential",
+   "why": "It is a stochastic process with a particular distribution."
+  },
+  {
+   "from": "gaussian-process",
+   "type": "requires",
+   "to": "normal-distribution",
+   "strength": "essential",
+   "why": "Values at any finite set of points are jointly normal."
+  },
+  {
+   "from": "gaussian-process",
+   "type": "requires",
+   "to": "covariance",
+   "strength": "essential",
+   "why": "A covariance function encodes how smooth the functions are."
+  },
+  {
+   "from": "gaussian-process",
+   "type": "addresses",
+   "to": "regression",
+   "why": "Conditioning on data yields predictions with uncertainty."
+  },
+  {
    "from": "generalization",
    "type": "part_of",
    "to": "statistical-learning",
@@ -5771,6 +6797,12 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "problem-of-induction",
    "why": "Both ask what entitles us to go from observed cases to unobserved ones; learning theory answers under assumptions about how data arise."
+  },
+  {
+   "from": "geometry-and-topology",
+   "type": "part_of",
+   "to": "mathematics",
+   "primary": true
   },
   {
    "from": "gettier-problem",
@@ -5884,8 +6916,14 @@ window.GRAPH = {
   {
    "from": "graph",
    "type": "part_of",
-   "to": "algorithms",
+   "to": "discrete-mathematics",
    "primary": true
+  },
+  {
+   "from": "graph",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": false
   },
   {
    "from": "graph",
@@ -5906,6 +6944,45 @@ window.GRAPH = {
    "to": "matrix",
    "label": "represented by",
    "why": "A graph can be stored as an adjacency matrix, whose eigenvalues reveal aspects of its structure."
+  },
+  {
+   "from": "graph",
+   "type": "related_to",
+   "to": "relation",
+   "label": "pictures",
+   "why": "A directed graph on a set is the same information as a relation on it."
+  },
+  {
+   "from": "group",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": true
+  },
+  {
+   "from": "group",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "It is a set with an operation."
+  },
+  {
+   "from": "group",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "The operation is a function of two elements."
+  },
+  {
+   "from": "group",
+   "type": "embodies",
+   "to": "axiomatic-method",
+   "why": "It is defined by three short axioms."
+  },
+  {
+   "from": "group",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "It keeps the pattern of composition and ignores what is being composed."
   },
   {
    "from": "hash-table",
@@ -6001,6 +7078,46 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "bounded-rationality",
    "why": "Both settle for good enough because the best is too expensive to find."
+  },
+  {
+   "from": "homomorphism",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": true
+  },
+  {
+   "from": "homomorphism",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "It is a function that satisfies additional conditions."
+  },
+  {
+   "from": "homomorphism",
+   "type": "requires",
+   "to": "group",
+   "strength": "helpful",
+   "why": "Maps between groups are the usual first example."
+  },
+  {
+   "from": "homomorphism",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "It preserves the operations of the structure."
+  },
+  {
+   "from": "homomorphism",
+   "type": "related_to",
+   "to": "linear-map",
+   "label": "generalises",
+   "why": "Linear maps are the structure-preserving maps of vector spaces."
+  },
+  {
+   "from": "homomorphism",
+   "type": "related_to",
+   "to": "mathematical-model",
+   "label": "ideal of",
+   "why": "A good model preserves the relations that matter in the thing modelled."
   },
   {
    "from": "hypothesis-testing",
@@ -6194,6 +7311,39 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "statistical-learning",
    "why": "Judging models by prediction rather than truth is a similar stance, though practitioners need not hold it about science generally."
+  },
+  {
+   "from": "integers",
+   "type": "part_of",
+   "to": "number-theory",
+   "primary": true
+  },
+  {
+   "from": "integers",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": false
+  },
+  {
+   "from": "integers",
+   "type": "requires",
+   "to": "set",
+   "strength": "helpful",
+   "why": "They can be built from sets, though they are learned long before."
+  },
+  {
+   "from": "integers",
+   "type": "related_to",
+   "to": "incompleteness-theorems",
+   "label": "subject of",
+   "why": "Arithmetic of the natural numbers is the standard case in which some truths escape any given axiom system."
+  },
+  {
+   "from": "integers",
+   "type": "related_to",
+   "to": "mathematical-existence",
+   "label": "central example for",
+   "why": "Whether numbers exist independently of us is asked first of all about these."
   },
   {
    "from": "integral",
@@ -6490,6 +7640,13 @@ window.GRAPH = {
    "why": "The prediction error corrects the next estimate."
   },
   {
+   "from": "kalman-filter",
+   "type": "related_to",
+   "to": "gaussian-process",
+   "label": "special case of",
+   "why": "A linear system driven by Gaussian noise is a Gaussian process with a structure that allows fast updating."
+  },
+  {
    "from": "kl-divergence",
    "type": "part_of",
    "to": "information-theory",
@@ -6573,6 +7730,13 @@ window.GRAPH = {
    "to": "knowledge",
    "strength": "helpful",
    "why": "What is to be represented is, roughly, what someone knows."
+  },
+  {
+   "from": "knowledge-representation",
+   "type": "requires",
+   "to": "predicate-logic",
+   "strength": "helpful",
+   "why": "Many schemes are fragments of predicate logic, chosen so that reasoning stays feasible."
   },
   {
    "from": "knowledge-representation",
@@ -6811,6 +7975,13 @@ window.GRAPH = {
    "why": "The two agree when errors are independent and normal with constant variance."
   },
   {
+   "from": "least-squares",
+   "type": "related_to",
+   "to": "linear-system",
+   "label": "reduces to",
+   "why": "The best coefficients solve a linear system known as the normal equations."
+  },
+  {
    "from": "likelihood",
    "type": "part_of",
    "to": "statistical-inference",
@@ -6888,6 +8059,32 @@ window.GRAPH = {
    "why": "Its defining equation is linearity itself."
   },
   {
+   "from": "linear-system",
+   "type": "part_of",
+   "to": "linear-algebra",
+   "primary": true
+  },
+  {
+   "from": "linear-system",
+   "type": "requires",
+   "to": "matrix",
+   "strength": "essential",
+   "why": "The system is written as $Ax=b$."
+  },
+  {
+   "from": "linear-system",
+   "type": "embodies",
+   "to": "linearity",
+   "why": "Each equation is linear in the unknowns."
+  },
+  {
+   "from": "linear-system",
+   "type": "related_to",
+   "to": "numerical-simulation",
+   "label": "core step of",
+   "why": "Discretised equations usually lead to large linear systems."
+  },
+  {
    "from": "linearity",
    "type": "part_of",
    "to": "linear-algebra",
@@ -6898,6 +8095,31 @@ window.GRAPH = {
    "type": "addresses",
    "to": "tractability",
    "why": "It lets a problem be split into parts that are solved separately and added back."
+  },
+  {
+   "from": "local-to-global",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": true
+  },
+  {
+   "from": "local-to-global",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": false
+  },
+  {
+   "from": "local-to-global",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "Small regions are often simple even when the whole is not."
+  },
+  {
+   "from": "local-to-global",
+   "type": "related_to",
+   "to": "approximation",
+   "label": "relies on",
+   "why": "The local picture is commonly a linear or polynomial approximation."
   },
   {
    "from": "logic-and-foundations",
@@ -6977,6 +8199,73 @@ window.GRAPH = {
    "why": "If minds are defined by what they do, a suitable program could have one."
   },
   {
+   "from": "manifold",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": true
+  },
+  {
+   "from": "manifold",
+   "type": "requires",
+   "to": "topological-space",
+   "strength": "essential",
+   "why": "It is a topological space with additional structure."
+  },
+  {
+   "from": "manifold",
+   "type": "requires",
+   "to": "vector-space",
+   "strength": "essential",
+   "why": "Near each point it resembles ordinary flat space."
+  },
+  {
+   "from": "manifold",
+   "type": "embodies",
+   "to": "local-to-global",
+   "why": "It is defined by overlapping local maps, as in an atlas."
+  },
+  {
+   "from": "manifold",
+   "type": "related_to",
+   "to": "dimensionality-reduction",
+   "label": "assumed by",
+   "why": "Many methods suppose that data lie near a manifold of low dimension."
+  },
+  {
+   "from": "markov-chain",
+   "type": "part_of",
+   "to": "probability-theory",
+   "primary": true
+  },
+  {
+   "from": "markov-chain",
+   "type": "requires",
+   "to": "stochastic-process",
+   "strength": "essential",
+   "why": "It is a stochastic process without memory beyond its present state."
+  },
+  {
+   "from": "markov-chain",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "Transitions are conditional probabilities."
+  },
+  {
+   "from": "markov-chain",
+   "type": "related_to",
+   "to": "eigenvalues",
+   "label": "analysed with",
+   "why": "The long-run distribution is an eigenvector of the transition matrix with eigenvalue 1."
+  },
+  {
+   "from": "markov-chain",
+   "type": "related_to",
+   "to": "finite-automaton",
+   "label": "random relative of",
+   "why": "Both move between states, one by chance and the other according to its input."
+  },
+  {
    "from": "markov-decision-process",
    "type": "part_of",
    "to": "sequential-decisions",
@@ -7005,6 +8294,13 @@ window.GRAPH = {
   },
   {
    "from": "markov-decision-process",
+   "type": "requires",
+   "to": "markov-chain",
+   "strength": "helpful",
+   "why": "It is a Markov chain whose transitions depend on chosen actions."
+  },
+  {
+   "from": "markov-decision-process",
    "type": "addresses",
    "to": "exploration-exploitation",
    "why": "It gives the formal setting in which the dilemma can be stated and, in principle, solved."
@@ -7027,6 +8323,45 @@ window.GRAPH = {
    "type": "specializes",
    "to": "what-exists",
    "why": "It is the question of existence applied to numbers, sets and functions."
+  },
+  {
+   "from": "mathematical-induction",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": true
+  },
+  {
+   "from": "mathematical-induction",
+   "type": "part_of",
+   "to": "discrete-mathematics",
+   "primary": false
+  },
+  {
+   "from": "mathematical-induction",
+   "type": "requires",
+   "to": "integers",
+   "strength": "essential",
+   "why": "It relies on every natural number being reached by repeated steps from the first."
+  },
+  {
+   "from": "mathematical-induction",
+   "type": "requires",
+   "to": "proof",
+   "strength": "essential",
+   "why": "It is a method of proof."
+  },
+  {
+   "from": "mathematical-induction",
+   "type": "embodies",
+   "to": "recursion",
+   "why": "Each case is reduced to the previous one."
+  },
+  {
+   "from": "mathematical-induction",
+   "type": "related_to",
+   "to": "induction",
+   "label": "not to be confused with",
+   "why": "Its conclusion is certain, unlike a generalisation from observed cases."
   },
   {
    "from": "mathematical-model",
@@ -7136,6 +8471,13 @@ window.GRAPH = {
   },
   {
    "from": "mcmc",
+   "type": "requires",
+   "to": "markov-chain",
+   "strength": "essential",
+   "why": "Samples are the successive states of a Markov chain."
+  },
+  {
+   "from": "mcmc",
    "type": "specializes",
    "to": "monte-carlo",
    "why": "It is Monte Carlo in which the draws come from a Markov chain and are therefore dependent."
@@ -7193,6 +8535,45 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "metric-space",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": true
+  },
+  {
+   "from": "metric-space",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": false
+  },
+  {
+   "from": "metric-space",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "It is a set equipped with a distance."
+  },
+  {
+   "from": "metric-space",
+   "type": "requires",
+   "to": "real-numbers",
+   "strength": "essential",
+   "why": "Distances are real numbers."
+  },
+  {
+   "from": "metric-space",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "It keeps only the notion of distance."
+  },
+  {
+   "from": "metric-space",
+   "type": "related_to",
+   "to": "limit",
+   "label": "general setting for",
+   "why": "Limits and continuity can be defined wherever there is a distance."
+  },
+  {
    "from": "mind-body-problem",
    "type": "part_of",
    "to": "philosophy-of-mind",
@@ -7240,6 +8621,39 @@ window.GRAPH = {
    "type": "part_of",
    "to": "engineering",
    "primary": true
+  },
+  {
+   "from": "modular-arithmetic",
+   "type": "part_of",
+   "to": "number-theory",
+   "primary": true
+  },
+  {
+   "from": "modular-arithmetic",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": false
+  },
+  {
+   "from": "modular-arithmetic",
+   "type": "requires",
+   "to": "integers",
+   "strength": "essential",
+   "why": "It groups integers by their remainder."
+  },
+  {
+   "from": "modular-arithmetic",
+   "type": "requires",
+   "to": "relation",
+   "strength": "helpful",
+   "why": "Having the same remainder is an equivalence relation."
+  },
+  {
+   "from": "modular-arithmetic",
+   "type": "related_to",
+   "to": "rings-and-fields",
+   "label": "example of",
+   "why": "Remainders modulo a number form a ring, and a field when that number is prime."
   },
   {
    "from": "modularity",
@@ -7335,6 +8749,13 @@ window.GRAPH = {
    "to": "expectation",
    "strength": "essential",
    "why": "Randomised strategies are judged by expected payoff."
+  },
+  {
+   "from": "nash-equilibrium",
+   "type": "requires",
+   "to": "fixed-point-theorem",
+   "strength": "helpful",
+   "why": "Existence is proved with a fixed-point theorem."
   },
   {
    "from": "nash-equilibrium",
@@ -7491,6 +8912,40 @@ window.GRAPH = {
    "why": "Both show that nothing follows about unseen cases without some assumption linking them to the seen ones."
   },
   {
+   "from": "non-euclidean-geometry",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": true
+  },
+  {
+   "from": "non-euclidean-geometry",
+   "type": "requires",
+   "to": "euclidean-geometry",
+   "strength": "essential",
+   "why": "It arises by changing one postulate."
+  },
+  {
+   "from": "non-euclidean-geometry",
+   "type": "related_to",
+   "to": "axiomatic-method",
+   "label": "transformed",
+   "why": "Axioms came to be seen as definitions of a structure instead of evident truths."
+  },
+  {
+   "from": "non-euclidean-geometry",
+   "type": "related_to",
+   "to": "rationalism",
+   "label": "troubles",
+   "why": "It undermined the idea that reason alone reveals the geometry of space."
+  },
+  {
+   "from": "non-euclidean-geometry",
+   "type": "related_to",
+   "to": "underdetermination",
+   "label": "illustrates",
+   "why": "Poincaré argued that observations alone do not force one geometry, since the physics can be adjusted instead."
+  },
+  {
    "from": "normal-distribution",
    "type": "part_of",
    "to": "probability-theory",
@@ -7529,6 +8984,12 @@ window.GRAPH = {
    "to": "optimization",
    "label": "limits",
    "why": "Many discrete optimization problems have NP-complete decision versions, so no fast exact method is known."
+  },
+  {
+   "from": "number-theory",
+   "type": "part_of",
+   "to": "mathematics",
+   "primary": true
   },
   {
    "from": "numerical-simulation",
@@ -7753,6 +9214,13 @@ window.GRAPH = {
    "to": "decision-problem",
    "label": "shared form",
    "why": "Choosing the best act becomes optimization once every act has a single score."
+  },
+  {
+   "from": "optimization",
+   "type": "related_to",
+   "to": "convexity",
+   "label": "made easy by",
+   "why": "When the problem is convex, any local minimum is a global one."
   },
   {
    "from": "p-versus-np",
@@ -8054,6 +9522,39 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "polynomial",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": true
+  },
+  {
+   "from": "polynomial",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": false
+  },
+  {
+   "from": "polynomial",
+   "type": "requires",
+   "to": "function",
+   "strength": "helpful",
+   "why": "A polynomial defines a function."
+  },
+  {
+   "from": "polynomial",
+   "type": "related_to",
+   "to": "approximation",
+   "label": "basic instrument of",
+   "why": "Many approximations replace a function by a polynomial."
+  },
+  {
+   "from": "polynomial",
+   "type": "related_to",
+   "to": "rings-and-fields",
+   "label": "example of",
+   "why": "Polynomials with coefficients in a field form a ring."
+  },
+  {
    "from": "potential-outcomes",
    "type": "part_of",
    "to": "causal-inference",
@@ -8085,6 +9586,33 @@ window.GRAPH = {
    "type": "addresses",
    "to": "causal-identification",
    "why": "It states precisely what is to be estimated and what must be assumed."
+  },
+  {
+   "from": "predicate-logic",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": true
+  },
+  {
+   "from": "predicate-logic",
+   "type": "requires",
+   "to": "deduction",
+   "strength": "essential",
+   "why": "It formalises valid inference."
+  },
+  {
+   "from": "predicate-logic",
+   "type": "requires",
+   "to": "relation",
+   "strength": "essential",
+   "why": "Its statements are about relations between objects."
+  },
+  {
+   "from": "predicate-logic",
+   "type": "related_to",
+   "to": "incompleteness-theorems",
+   "label": "not contradicted by",
+   "why": "The logic is complete, whereas particular theories written in it, such as arithmetic, need not be."
   },
   {
    "from": "preference-aggregation",
@@ -8123,6 +9651,33 @@ window.GRAPH = {
    "to": "decision-problem",
    "strength": "essential",
    "why": "Preferences rank the options and outcomes of a decision."
+  },
+  {
+   "from": "preference",
+   "type": "requires",
+   "to": "relation",
+   "strength": "essential",
+   "why": "A preference is a relation between options, usually assumed complete and transitive."
+  },
+  {
+   "from": "prime-numbers",
+   "type": "part_of",
+   "to": "number-theory",
+   "primary": true
+  },
+  {
+   "from": "prime-numbers",
+   "type": "requires",
+   "to": "integers",
+   "strength": "essential",
+   "why": "They are defined by divisibility among the integers."
+  },
+  {
+   "from": "prime-numbers",
+   "type": "related_to",
+   "to": "one-way-function",
+   "label": "source of",
+   "why": "Multiplying two large primes is easy, while no efficient classical method is known for recovering them from the product."
   },
   {
    "from": "prisoners-dilemma",
@@ -8372,6 +9927,13 @@ window.GRAPH = {
   },
   {
    "from": "public-key-cryptography",
+   "type": "requires",
+   "to": "modular-arithmetic",
+   "strength": "helpful",
+   "why": "Classic schemes such as RSA compute with remainders of very large numbers."
+  },
+  {
+   "from": "public-key-cryptography",
    "type": "addresses",
    "to": "adversarial-security",
    "why": "It protects confidentiality and authenticity over open networks."
@@ -8545,8 +10107,14 @@ window.GRAPH = {
   {
    "from": "recursion",
    "type": "part_of",
-   "to": "algorithms",
+   "to": "discrete-mathematics",
    "primary": true
+  },
+  {
+   "from": "recursion",
+   "type": "part_of",
+   "to": "algorithms",
+   "primary": false
   },
   {
    "from": "recursion",
@@ -8773,6 +10341,38 @@ window.GRAPH = {
    "why": "Both seek the best actions over time; here the dynamics need not be known in advance."
   },
   {
+   "from": "relation",
+   "type": "part_of",
+   "to": "logic-and-foundations",
+   "primary": true
+  },
+  {
+   "from": "relation",
+   "type": "part_of",
+   "to": "discrete-mathematics",
+   "primary": false
+  },
+  {
+   "from": "relation",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "A relation is a set of ordered pairs."
+  },
+  {
+   "from": "relation",
+   "type": "embodies",
+   "to": "abstraction",
+   "why": "An equivalence relation makes \"the same for our purposes\" precise."
+  },
+  {
+   "from": "relation",
+   "type": "related_to",
+   "to": "function",
+   "label": "generalises",
+   "why": "A function is a relation that gives each input exactly one output."
+  },
+  {
    "from": "relational-model",
    "type": "part_of",
    "to": "data-management",
@@ -8784,6 +10384,13 @@ window.GRAPH = {
    "to": "set",
    "strength": "essential",
    "why": "A relation is a set of rows."
+  },
+  {
+   "from": "relational-model",
+   "type": "requires",
+   "to": "relation",
+   "strength": "essential",
+   "why": "A table is a relation in the mathematical sense."
   },
   {
    "from": "relational-model",
@@ -8873,6 +10480,33 @@ window.GRAPH = {
    "type": "part_of",
    "to": "engineering-design",
    "primary": true
+  },
+  {
+   "from": "rings-and-fields",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": true
+  },
+  {
+   "from": "rings-and-fields",
+   "type": "requires",
+   "to": "group",
+   "strength": "essential",
+   "why": "Addition alone forms a commutative group."
+  },
+  {
+   "from": "rings-and-fields",
+   "type": "related_to",
+   "to": "vector-space",
+   "label": "supplies the scalars of",
+   "why": "The scalars of a vector space come from a field."
+  },
+  {
+   "from": "rings-and-fields",
+   "type": "related_to",
+   "to": "error-correcting-code",
+   "label": "used in",
+   "why": "Many codes compute over finite fields."
   },
   {
    "from": "risk-aversion",
@@ -9490,6 +11124,32 @@ window.GRAPH = {
    "why": "Different models can fit the same data equally well."
   },
   {
+   "from": "stochastic-process",
+   "type": "part_of",
+   "to": "probability-theory",
+   "primary": true
+  },
+  {
+   "from": "stochastic-process",
+   "type": "requires",
+   "to": "random-variable",
+   "strength": "essential",
+   "why": "It is a collection of random variables."
+  },
+  {
+   "from": "stochastic-process",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "helpful",
+   "why": "Its structure lies in how each value depends on the others."
+  },
+  {
+   "from": "stochastic-process",
+   "type": "analogous_to",
+   "to": "dynamical-system",
+   "why": "Both describe evolution over time; one by a fixed rule, the other by probabilities."
+  },
+  {
    "from": "stored-program-computer",
    "type": "part_of",
    "to": "computer-systems",
@@ -9560,6 +11220,13 @@ window.GRAPH = {
    "to": "regression",
    "strength": "essential",
    "why": "It is fitted to the inputs and outputs of simulation runs."
+  },
+  {
+   "from": "surrogate-model",
+   "type": "requires",
+   "to": "gaussian-process",
+   "strength": "helpful",
+   "why": "Gaussian processes are a common choice, because they also report their own uncertainty."
   },
   {
    "from": "surrogate-model",
@@ -9638,6 +11305,76 @@ window.GRAPH = {
    "why": "It objects that networks lack explicit structure, which makes systematic reasoning hard to guarantee or explain."
   },
   {
+   "from": "symmetry",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": true
+  },
+  {
+   "from": "symmetry",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": false
+  },
+  {
+   "from": "symmetry",
+   "type": "requires",
+   "to": "group",
+   "strength": "essential",
+   "why": "The symmetries of an object form a group."
+  },
+  {
+   "from": "symmetry",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "A symmetry is defined by what it leaves unchanged."
+  },
+  {
+   "from": "symmetry",
+   "type": "related_to",
+   "to": "beauty",
+   "label": "long associated with",
+   "why": "Symmetry is among the oldest proposed marks of beauty."
+  },
+  {
+   "from": "taylor-expansion",
+   "type": "part_of",
+   "to": "analysis",
+   "primary": true
+  },
+  {
+   "from": "taylor-expansion",
+   "type": "requires",
+   "to": "derivative",
+   "strength": "essential",
+   "why": "The coefficients are given by derivatives."
+  },
+  {
+   "from": "taylor-expansion",
+   "type": "requires",
+   "to": "polynomial",
+   "strength": "essential",
+   "why": "The approximation is a polynomial."
+  },
+  {
+   "from": "taylor-expansion",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "A complicated function is replaced by a simple one nearby."
+  },
+  {
+   "from": "taylor-expansion",
+   "type": "embodies",
+   "to": "approximation",
+   "why": "The error shrinks quickly near the point."
+  },
+  {
+   "from": "taylor-expansion",
+   "type": "embodies",
+   "to": "local-to-global",
+   "why": "It extends information at one point to its surroundings."
+  },
+  {
    "from": "theory-of-computation",
    "type": "part_of",
    "to": "computer-science",
@@ -9654,6 +11391,39 @@ window.GRAPH = {
    "type": "part_of",
    "to": "epistemology",
    "primary": true
+  },
+  {
+   "from": "topological-space",
+   "type": "part_of",
+   "to": "geometry-and-topology",
+   "primary": true
+  },
+  {
+   "from": "topological-space",
+   "type": "requires",
+   "to": "set",
+   "strength": "essential",
+   "why": "It is given by a family of subsets, called open."
+  },
+  {
+   "from": "topological-space",
+   "type": "requires",
+   "to": "continuity",
+   "strength": "essential",
+   "why": "Topology studies what continuous maps preserve."
+  },
+  {
+   "from": "topological-space",
+   "type": "requires",
+   "to": "metric-space",
+   "strength": "helpful",
+   "why": "Metric spaces are the motivating examples."
+  },
+  {
+   "from": "topological-space",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "It studies properties that survive continuous deformation."
   },
   {
    "from": "trade-off",
@@ -9864,6 +11634,12 @@ window.GRAPH = {
   },
   {
    "from": "undecidability",
+   "type": "analogous_to",
+   "to": "cantors-theorem",
+   "why": "Both rest on a diagonal argument: assume a complete list, then construct something that differs from every entry."
+  },
+  {
+   "from": "undecidability",
    "type": "related_to",
    "to": "church-turing-thesis",
    "label": "made general by",
@@ -9932,6 +11708,40 @@ window.GRAPH = {
    "type": "embodies",
    "to": "approximation",
    "why": "It guarantees that a small enough error is attainable."
+  },
+  {
+   "from": "unsolvability-of-the-quintic",
+   "type": "part_of",
+   "to": "abstract-algebra",
+   "primary": true
+  },
+  {
+   "from": "unsolvability-of-the-quintic",
+   "type": "requires",
+   "to": "polynomial",
+   "strength": "essential",
+   "why": "It concerns polynomial equations."
+  },
+  {
+   "from": "unsolvability-of-the-quintic",
+   "type": "requires",
+   "to": "group",
+   "strength": "essential",
+   "why": "Galois's explanation depends on the structure of a group."
+  },
+  {
+   "from": "unsolvability-of-the-quintic",
+   "type": "requires",
+   "to": "rings-and-fields",
+   "strength": "helpful",
+   "why": "The modern proof studies extensions of fields."
+  },
+  {
+   "from": "unsolvability-of-the-quintic",
+   "type": "related_to",
+   "to": "undecidability",
+   "label": "shares its form with",
+   "why": "Both prove that a method of a specified kind cannot exist."
   },
   {
    "from": "utility",

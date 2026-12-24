@@ -25,6 +25,9 @@ related_to:
 - to: maximum-likelihood
   label: coincides with
   why: The two agree when errors are independent and normal with constant variance.
+- to: linear-system
+  label: reduces to
+  why: The best coefficients solve a linear system known as the normal equations.
 ---
 
 Choose coefficients that minimise the sum of squared residuals. Geometrically, the fitted values are the orthogonal projection of the response onto the span of the predictors.

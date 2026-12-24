@@ -16,6 +16,9 @@ related_to:
 - to: deduction
   label: algebraic form of
   why: Propositional inference can be carried out as calculation.
+- to: predicate-logic
+  label: propositional core of
+  why: Predicate logic adds objects, relations and quantifiers to propositional reasoning.
 ---
 
 The algebra of true and false under AND, OR and NOT. The same rules describe propositions, sets and switching circuits, which is why logic can be built into hardware.

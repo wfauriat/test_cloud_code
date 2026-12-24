@@ -18,6 +18,9 @@ related_to:
 - to: church-turing-thesis
   label: made general by
   why: The thesis extends the result from Turing machines to every effective method.
+analogous_to:
+- to: cantors-theorem
+  why: 'Both rest on a diagonal argument: assume a complete list, then construct something that differs from every entry.'
 ---
 
 No algorithm can decide, for every program and input, whether the program will eventually stop. Many other questions about program behaviour are undecidable as a consequence.

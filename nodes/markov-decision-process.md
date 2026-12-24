@@ -14,6 +14,9 @@ requires:
 - to: expectation
   strength: essential
   why: The aim is to maximise expected cumulative reward.
+- to: markov-chain
+  strength: helpful
+  why: It is a Markov chain whose transitions depend on chosen actions.
 addresses:
 - to: exploration-exploitation
   why: It gives the formal setting in which the dilemma can be stated and, in principle, solved.

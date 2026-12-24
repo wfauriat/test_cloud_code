@@ -11,6 +11,9 @@ requires:
 - to: matrix
   strength: helpful
   why: They are usually computed from a matrix representation.
+- to: determinant
+  strength: helpful
+  why: They are the roots of the characteristic polynomial, defined by a determinant.
 related_to:
 - to: stability
   label: determines

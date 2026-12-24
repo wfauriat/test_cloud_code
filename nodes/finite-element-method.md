@@ -17,6 +17,9 @@ requires:
 - to: integral
   strength: essential
   why: The equations are usually restated in integral form.
+- to: linear-system
+  strength: essential
+  why: Assembly ends in a large linear system to be solved.
 specializes:
 - to: numerical-simulation
   why: It is one of the main ways to discretise the equations of a model.
@@ -25,6 +28,8 @@ embodies:
   why: The error can usually be reduced by refining the mesh.
 - to: modularity
   why: A complicated domain is treated element by element.
+- to: local-to-global
+  why: Simple local solutions are assembled into a global one.
 related_to:
 - to: parallel-computing
   label: drives demand for

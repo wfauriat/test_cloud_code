@@ -16,6 +16,9 @@ related_to:
 - to: decision-problem
   label: shared form
   why: Choosing the best act becomes optimization once every act has a single score.
+- to: convexity
+  label: made easy by
+  why: When the problem is convex, any local minimum is a global one.
 ---
 
 Find the input that makes a function as small or as large as possible, possibly under constraints. Many statistical methods amount to choosing an objective and then optimizing it.

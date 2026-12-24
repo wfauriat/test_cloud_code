@@ -6,8 +6,11 @@ part_of:
 - mathematics
 key_nodes:
 - vector-space
+- basis
 - linear-map
 - matrix
+- linear-system
+- determinant
 - inner-product
 - eigenvalues
 - spectral-theorem

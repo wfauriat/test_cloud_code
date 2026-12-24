@@ -24,6 +24,10 @@ addresses:
 embodies:
 - to: feedback
   why: The prediction error corrects the next estimate.
+related_to:
+- to: gaussian-process
+  label: special case of
+  why: A linear system driven by Gaussian noise is a Gaussian process with a structure that allows fast updating.
 ---
 
 Track a hidden, changing state by alternating prediction from a model with correction from noisy measurements. Each source is weighted according to its uncertainty.

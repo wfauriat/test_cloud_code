@@ -20,6 +20,9 @@ related_to:
 - to: dynamic-programming
   label: contrasts with
   why: Dynamic programming is preferred when the smaller problems overlap, so that their solutions can be reused.
+- to: fourier-analysis
+  label: made practical
+  why: The fast Fourier transform computes in about $n\log n$ steps what a direct calculation does in $n^2$.
 ---
 
 Split a problem into independent smaller ones of the same kind, solve each, and combine the results. Merge sort and the fast Fourier transform work this way.

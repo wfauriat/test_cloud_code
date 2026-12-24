@@ -11,6 +11,9 @@ requires:
 - to: adversarial-security
   strength: essential
   why: It is designed to resist an eavesdropper.
+- to: modular-arithmetic
+  strength: helpful
+  why: Classic schemes such as RSA compute with remainders of very large numbers.
 addresses:
 - to: adversarial-security
   why: It protects confidentiality and authenticity over open networks.

@@ -16,6 +16,9 @@ related_to:
 - to: numerical-simulation
   label: limits the accuracy of
   why: Rounding errors add to those of the model and the discretisation.
+- to: linear-system
+  label: matters for
+  why: Rounding errors can be greatly amplified when a system is ill-conditioned.
 ---
 
 Real numbers represented with a fixed number of digits and a movable point. Most results are rounded, so ordinary rules such as associativity can fail, and small errors can sometimes grow large.

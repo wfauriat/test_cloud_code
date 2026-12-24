@@ -16,6 +16,8 @@ embodies:
   why: It replaces a function locally with a linear one.
 - to: approximation
   why: It is an approximation whose error vanishes faster than the step.
+- to: local-to-global
+  why: It captures the behaviour of a function near one point.
 ---
 
 The best linear approximation to a function near a point. In one dimension this is the slope; in several it is a linear map, represented by the Jacobian.

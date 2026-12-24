@@ -11,6 +11,9 @@ requires:
 - to: law-of-large-numbers
   strength: essential
   why: Averages over the chain converge by an analogous law for Markov chains.
+- to: markov-chain
+  strength: essential
+  why: Samples are the successive states of a Markov chain.
 embodies:
 - to: approximation
   why: A finite sample stands in for the exact distribution.

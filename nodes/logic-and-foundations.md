@@ -8,9 +8,13 @@ part_of:
 key_nodes:
 - set
 - function
+- relation
+- predicate-logic
 - deduction
 - proof
+- mathematical-induction
 - axiomatic-method
+- cantors-theorem
 - incompleteness-theorems
 ---
 

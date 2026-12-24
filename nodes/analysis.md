@@ -7,9 +7,14 @@ part_of:
 key_nodes:
 - real-numbers
 - limit
+- continuity
 - derivative
 - integral
+- fundamental-theorem-of-calculus
+- taylor-expansion
 - differential-equation
+- fourier-analysis
+- convexity
 - measure
 - optimization
 - gradient-descent

@@ -3,6 +3,7 @@ id: graph
 type: concept
 title: Graph
 part_of:
+- discrete-mathematics
 - algorithms
 requires:
 - to: set
@@ -12,6 +13,9 @@ related_to:
 - to: matrix
   label: represented by
   why: A graph can be stored as an adjacency matrix, whose eigenvalues reveal aspects of its structure.
+- to: relation
+  label: pictures
+  why: A directed graph on a set is the same information as a relation on it.
 embodies:
 - to: abstraction
   why: It keeps only which things are connected.

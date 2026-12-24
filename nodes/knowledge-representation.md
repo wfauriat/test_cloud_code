@@ -9,6 +9,9 @@ requires:
 - to: knowledge
   strength: helpful
   why: What is to be represented is, roughly, what someone knows.
+- to: predicate-logic
+  strength: helpful
+  why: Many schemes are fragments of predicate logic, chosen so that reasoning stays feasible.
 related_to:
 - to: what-exists
   label: echoes

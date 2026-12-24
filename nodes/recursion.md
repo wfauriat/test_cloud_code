@@ -3,6 +3,7 @@ id: recursion
 type: idea
 title: Recursion
 part_of:
+- discrete-mathematics
 - algorithms
 - logic-and-foundations
 addresses:

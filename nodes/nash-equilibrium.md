@@ -11,6 +11,9 @@ requires:
 - to: expectation
   strength: essential
   why: Randomised strategies are judged by expected payoff.
+- to: fixed-point-theorem
+  strength: helpful
+  why: Existence is proved with a fixed-point theorem.
 addresses:
 - to: strategic-interaction
   why: It is the central solution concept of game theory.
