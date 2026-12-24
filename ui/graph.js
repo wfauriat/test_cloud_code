@@ -2944,6 +2944,26 @@ window.GRAPH = {
    "dependents": 4
   },
   {
+   "id": "habitus",
+   "type": "position",
+   "title": "Habitus and Practice",
+   "level": "standard",
+   "year": 1972,
+   "key_nodes": [],
+   "summary": "Bourdieu's answer: a person's past conditions of life settle into lasting dispositions, the *habitus*, a practical sense of what to do that needs no calculation. Most action is neither a free choice nor mere obedience to rules, and it tends to reproduce the conditions that formed it, though not mechanically.",
+   "references": [
+    {
+     "title": "Esquisse d'une théorie de la pratique",
+     "authors": "Pierre Bourdieu (1972)",
+     "url": "https://openlibrary.org/works/OL527919W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 1,
+   "dependents": 0
+  },
+  {
    "id": "harmonic-oscillator",
    "type": "concept",
    "title": "Harmonic Oscillator",
@@ -4669,11 +4689,13 @@ window.GRAPH = {
     "intentional-action",
     "reasons-or-causes",
     "weakness-of-will",
+    "structure-and-agency",
+    "habitus",
     "free-will",
     "compatibilism",
     "conatus"
    ],
-   "summary": "What distinguishes what we do from what merely happens to us, how reasons lead to action, and in what sense we are its source. Covered here in outline, as a bridge between mind, ethics and decision theory.",
+   "summary": "What distinguishes what we do from what merely happens to us, how reasons and social surroundings lead to action, and in what sense we are its source. Covered here in outline, as a bridge between mind, ethics, decision theory and the social sciences.",
    "references": []
   },
   {
@@ -6276,6 +6298,40 @@ window.GRAPH = {
    ],
    "depth": 3,
    "dependents": 2
+  },
+  {
+   "id": "structure-and-agency",
+   "type": "problem",
+   "title": "Structure and Agency",
+   "level": "standard",
+   "year": 1922,
+   "key_nodes": [],
+   "summary": "Do individuals make society, or does society make individuals? Weber began from action that has a meaning for the person who acts; Durkheim from social facts that weigh on everyone. Yet institutions exist only as long as people keep acting them out, and people act only within institutions they did not choose.",
+   "references": [
+    {
+     "title": "Methodological Individualism",
+     "authors": "Joseph Heath, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/methodological-individualism/",
+     "covers": "Covers Weber on social action, Parsons, and the case for explaining society through individuals.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Social Institutions",
+     "authors": "Seumas Miller, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/social-institutions/",
+     "covers": "Covers how institutions both depend on action and shape it, including Durkheim and Giddens.",
+     "checked": "2026-12-24"
+    },
+    {
+     "title": "Wirtschaft und Gesellschaft (Economy and Society)",
+     "authors": "Max Weber (1922)",
+     "url": "https://openlibrary.org/works/OL1362906W",
+     "covers": "The main text on this idea.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 1
   },
   {
    "id": "surrogate-model",
@@ -11809,6 +11865,45 @@ window.GRAPH = {
    "why": "It keeps the pattern of composition and ignores what is being composed."
   },
   {
+   "from": "habitus",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": true
+  },
+  {
+   "from": "habitus",
+   "type": "requires",
+   "to": "structure-and-agency",
+   "strength": "essential",
+   "why": "It is an answer to this problem."
+  },
+  {
+   "from": "habitus",
+   "type": "addresses",
+   "to": "structure-and-agency",
+   "why": "It answers that society acts through dispositions that individuals have made their own."
+  },
+  {
+   "from": "habitus",
+   "type": "challenges",
+   "to": "expected-utility-theory",
+   "why": "It objects that people mostly follow a practical sense, not a calculation of outcomes."
+  },
+  {
+   "from": "habitus",
+   "type": "related_to",
+   "to": "know-how",
+   "label": "social form of",
+   "why": "It is a mastery shown in acting that is hard to put into words."
+  },
+  {
+   "from": "habitus",
+   "type": "related_to",
+   "to": "feedback",
+   "label": "sustained by",
+   "why": "Conditions form dispositions, and dispositions help to restore the conditions."
+  },
+  {
    "from": "harmonic-oscillator",
    "type": "part_of",
    "to": "classical-mechanics",
@@ -17316,6 +17411,58 @@ window.GRAPH = {
    "to": "emergence",
    "label": "a source of",
    "why": "Collective patterns can arise that no participant intended."
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "part_of",
+   "to": "philosophy-of-action",
+   "primary": true
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": false
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "requires",
+   "to": "intentional-action",
+   "strength": "helpful",
+   "why": "One side of the question starts from what individuals mean to do."
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "specializes",
+   "to": "whole-and-parts",
+   "why": "It is the same question asked of society and its members."
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "influenced",
+   "to": "habitus",
+   "why": "Bourdieu set out to overcome the choice between the two sides."
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "related_to",
+   "to": "reductionism",
+   "label": "social counterpart of",
+   "why": "Methodological individualism asks that social facts be explained through individual actions."
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "related_to",
+   "to": "strategic-interaction",
+   "label": "modelled in part by",
+   "why": "Game theory shows how individual choices add up to results no one chose, but takes preferences as given."
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "related_to",
+   "to": "shaping-or-shaped",
+   "label": "parallel to",
+   "why": "What is asked here of institutions is asked there of tools."
   },
   {
    "from": "surrogate-model",
