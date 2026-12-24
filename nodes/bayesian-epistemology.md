@@ -2,6 +2,7 @@
 id: bayesian-epistemology
 type: position
 title: Bayesian Epistemology
+level: core
 part_of:
 - formal-epistemology
 - philosophy-of-science

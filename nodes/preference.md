@@ -2,6 +2,7 @@
 id: preference
 type: concept
 title: Preference
+level: standard
 part_of:
 - rational-choice
 requires:

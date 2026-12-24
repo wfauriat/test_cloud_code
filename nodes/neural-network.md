@@ -2,6 +2,7 @@
 id: neural-network
 type: concept
 title: Neural Network
+level: core
 part_of:
 - artificial-intelligence
 - statistical-learning

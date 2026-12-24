@@ -2,6 +2,7 @@
 id: numerical-simulation
 type: method
 title: Numerical Simulation
+level: core
 part_of:
 - modelling-and-simulation
 requires:

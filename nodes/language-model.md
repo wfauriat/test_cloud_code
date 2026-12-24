@@ -2,6 +2,7 @@
 id: language-model
 type: concept
 title: Language Model
+level: standard
 part_of:
 - artificial-intelligence
 requires:

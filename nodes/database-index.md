@@ -2,6 +2,7 @@
 id: database-index
 type: method
 title: Database Index
+level: detail
 part_of:
 - data-management
 requires:

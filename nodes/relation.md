@@ -2,6 +2,7 @@
 id: relation
 type: concept
 title: Relation
+level: standard
 part_of:
 - logic-and-foundations
 - discrete-mathematics

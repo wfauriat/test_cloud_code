@@ -2,6 +2,7 @@
 id: conditional-probability
 type: concept
 title: Conditional Probability
+level: core
 part_of:
 - probability-theory
 requires:

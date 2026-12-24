@@ -2,6 +2,7 @@
 id: redundancy
 type: method
 title: Redundancy
+level: standard
 part_of:
 - reliability-engineering
 requires:

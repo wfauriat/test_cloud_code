@@ -2,6 +2,7 @@
 id: intervention
 type: concept
 title: Intervention
+level: standard
 part_of:
 - causal-inference
 requires:

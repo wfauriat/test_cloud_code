@@ -2,6 +2,7 @@
 id: graph
 type: concept
 title: Graph
+level: core
 part_of:
 - discrete-mathematics
 - algorithms

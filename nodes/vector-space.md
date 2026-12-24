@@ -2,6 +2,7 @@
 id: vector-space
 type: concept
 title: Vector Space
+level: core
 part_of:
 - linear-algebra
 requires:

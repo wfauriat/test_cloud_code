@@ -2,6 +2,7 @@
 id: allais-paradox
 type: result
 title: Allais Paradox
+level: detail
 part_of:
 - rational-choice
 requires:

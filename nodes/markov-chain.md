@@ -2,6 +2,7 @@
 id: markov-chain
 type: concept
 title: Markov Chain
+level: standard
 part_of:
 - probability-theory
 requires:

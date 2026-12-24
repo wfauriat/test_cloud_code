@@ -2,6 +2,7 @@
 id: prototyping
 type: method
 title: Iterative Prototyping
+level: standard
 part_of:
 - engineering-design
 requires:

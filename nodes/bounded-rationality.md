@@ -2,6 +2,7 @@
 id: bounded-rationality
 type: position
 title: Bounded Rationality
+level: standard
 part_of:
 - rational-choice
 requires:

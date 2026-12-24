@@ -2,6 +2,7 @@
 id: kl-divergence
 type: concept
 title: Kullback–Leibler Divergence
+level: detail
 part_of:
 - information-theory
 requires:

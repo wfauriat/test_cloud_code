@@ -2,6 +2,7 @@
 id: agent-based-model
 type: method
 title: Agent-Based Modelling
+level: detail
 part_of:
 - systems-and-complexity
 - modelling-and-simulation

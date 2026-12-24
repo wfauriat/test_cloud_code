@@ -2,6 +2,7 @@
 id: bootstrap
 type: method
 title: Bootstrap
+level: detail
 part_of:
 - statistical-inference
 requires:

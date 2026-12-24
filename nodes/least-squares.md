@@ -2,6 +2,7 @@
 id: least-squares
 type: method
 title: Least Squares
+level: standard
 part_of:
 - statistical-learning
 - linear-algebra

@@ -2,6 +2,7 @@
 id: frequentism
 type: position
 title: Frequentism
+level: core
 part_of:
 - statistical-inference
 - formal-epistemology

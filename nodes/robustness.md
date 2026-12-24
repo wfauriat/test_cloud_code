@@ -2,6 +2,7 @@
 id: robustness
 type: idea
 title: Robustness
+level: standard
 part_of:
 - engineering-design
 - decision-theory

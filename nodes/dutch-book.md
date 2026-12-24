@@ -2,6 +2,7 @@
 id: dutch-book
 type: result
 title: Dutch Book Theorem
+level: detail
 part_of:
 - formal-epistemology
 requires:

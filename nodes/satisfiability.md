@@ -2,6 +2,7 @@
 id: satisfiability
 type: problem
 title: Boolean Satisfiability
+level: detail
 part_of:
 - theory-of-computation
 requires:

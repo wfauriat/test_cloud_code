@@ -2,6 +2,7 @@
 id: law-of-large-numbers
 type: result
 title: Law of Large Numbers
+level: core
 part_of:
 - probability-theory
 requires:

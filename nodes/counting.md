@@ -2,6 +2,7 @@
 id: counting
 type: method
 title: Combinatorial Counting
+level: standard
 part_of:
 - discrete-mathematics
 requires:

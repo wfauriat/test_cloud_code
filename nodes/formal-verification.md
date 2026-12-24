@@ -2,6 +2,7 @@
 id: formal-verification
 type: method
 title: Formal Verification
+level: detail
 part_of:
 - software-engineering
 requires:

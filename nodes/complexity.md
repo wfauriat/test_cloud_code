@@ -2,6 +2,7 @@
 id: complexity
 type: concept
 title: Complexity
+level: core
 part_of:
 - systems-and-complexity
 related_to:

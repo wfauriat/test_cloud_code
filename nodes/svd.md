@@ -2,6 +2,7 @@
 id: svd
 type: result
 title: Singular Value Decomposition
+level: standard
 part_of:
 - linear-algebra
 requires:

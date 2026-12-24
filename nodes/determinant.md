@@ -2,6 +2,7 @@
 id: determinant
 type: concept
 title: Determinant
+level: detail
 part_of:
 - linear-algebra
 requires:

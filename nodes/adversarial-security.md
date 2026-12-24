@@ -2,6 +2,7 @@
 id: adversarial-security
 type: problem
 title: Security against Adversaries
+level: core
 part_of:
 - security
 requires:

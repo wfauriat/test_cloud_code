@@ -2,6 +2,7 @@
 id: sqlite
 type: tool
 title: SQLite
+level: detail
 part_of:
 - data-management
 implements:

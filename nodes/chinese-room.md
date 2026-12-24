@@ -2,6 +2,7 @@
 id: chinese-room
 type: problem
 title: Chinese Room Argument
+level: detail
 part_of:
 - philosophy-of-mind
 - artificial-intelligence

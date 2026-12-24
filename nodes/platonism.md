@@ -2,6 +2,7 @@
 id: platonism
 type: position
 title: Mathematical Platonism
+level: standard
 part_of:
 - philosophy-of-mathematics
 requires:

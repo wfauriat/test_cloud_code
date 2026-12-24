@@ -2,6 +2,7 @@
 id: approximation
 type: idea
 title: Approximation
+level: core
 part_of:
 - analysis
 addresses:

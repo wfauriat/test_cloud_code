@@ -2,6 +2,7 @@
 id: pytorch
 type: tool
 title: PyTorch
+level: detail
 part_of:
 - artificial-intelligence
 implements:

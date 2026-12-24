@@ -2,6 +2,7 @@
 id: curry-howard
 type: result
 title: Curry–Howard Correspondence
+level: detail
 part_of:
 - software-engineering
 - logic-and-foundations

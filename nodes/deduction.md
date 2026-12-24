@@ -2,6 +2,7 @@
 id: deduction
 type: concept
 title: Deduction
+level: core
 part_of:
 - logic-and-foundations
 requires:

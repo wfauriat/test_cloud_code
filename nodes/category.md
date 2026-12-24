@@ -2,6 +2,7 @@
 id: category
 type: concept
 title: Category
+level: detail
 part_of:
 - abstract-algebra
 - logic-and-foundations

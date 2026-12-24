@@ -2,6 +2,7 @@
 id: recursion
 type: idea
 title: Recursion
+level: core
 part_of:
 - discrete-mathematics
 - algorithms

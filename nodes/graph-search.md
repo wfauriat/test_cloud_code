@@ -2,6 +2,7 @@
 id: graph-search
 type: method
 title: Graph Search and Shortest Paths
+level: standard
 part_of:
 - algorithms
 requires:

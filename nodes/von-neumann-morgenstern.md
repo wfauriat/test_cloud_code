@@ -2,6 +2,7 @@
 id: von-neumann-morgenstern
 type: result
 title: Von Neumann–Morgenstern Theorem
+level: detail
 part_of:
 - rational-choice
 requires:

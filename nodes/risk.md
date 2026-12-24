@@ -2,6 +2,7 @@
 id: risk
 type: concept
 title: Risk
+level: core
 part_of:
 - reliability-engineering
 - rational-choice

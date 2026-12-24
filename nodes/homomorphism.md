@@ -2,6 +2,7 @@
 id: homomorphism
 type: concept
 title: Structure-Preserving Map
+level: standard
 part_of:
 - abstract-algebra
 requires:

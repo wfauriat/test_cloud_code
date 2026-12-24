@@ -2,6 +2,7 @@
 id: church-turing-thesis
 type: position
 title: Church–Turing Thesis
+level: standard
 part_of:
 - theory-of-computation
 requires:

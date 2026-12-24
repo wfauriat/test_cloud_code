@@ -2,6 +2,7 @@
 id: minimax
 type: method
 title: Minimax Rule
+level: detail
 part_of:
 - statistical-decision-theory
 requires:

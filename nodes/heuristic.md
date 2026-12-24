@@ -2,6 +2,7 @@
 id: heuristic
 type: method
 title: Heuristics and Approximation Algorithms
+level: standard
 part_of:
 - algorithms
 requires:

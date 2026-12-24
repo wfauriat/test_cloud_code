@@ -2,6 +2,7 @@
 id: causal-graph
 type: concept
 title: Causal Graph
+level: core
 part_of:
 - causal-inference
 requires:

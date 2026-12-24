@@ -261,11 +261,11 @@ Designing procedures that solve problems correctly and efficiently, and organisi
 
 **Start with:** [Algorithm](nodes/algorithm.md) → [Computational Complexity](nodes/computational-complexity.md) → [Recursion](nodes/recursion.md) → [Divide and Conquer](nodes/divide-and-conquer.md) → [Data Structure](nodes/data-structure.md) → [Hash Table](nodes/hash-table.md) → [Graph](nodes/graph.md) → [Graph Search and Shortest Paths](nodes/graph-search.md) → [Dynamic Programming](nodes/dynamic-programming.md) → [Heuristics and Approximation Algorithms](nodes/heuristic.md) → [Randomised Algorithm](nodes/randomized-algorithm.md)
 
-- **[Data Structure](nodes/data-structure.md)** (concept)
+- **[Data Structure](nodes/data-structure.md)** (concept, core)
   - `requires` [Algorithm](nodes/algorithm.md): It is judged by the algorithms that operate on it.
   - `embodies` [Trade-off](nodes/trade-off.md): Speed in one operation is paid for in another, or in memory.
   - `embodies` [Abstraction](nodes/abstraction.md): Its users need only its operations, not its internal layout.
-- **[Divide and Conquer](nodes/divide-and-conquer.md)** (method)
+- **[Divide and Conquer](nodes/divide-and-conquer.md)** (method, standard)
   - `requires` [Algorithm](nodes/algorithm.md): It is a pattern for designing algorithms.
   - `requires` (helpful) [Computational Complexity](nodes/computational-complexity.md): Its benefit shows in how the cost grows with input size.
   - `embodies` [Recursion](nodes/recursion.md): Each part is solved by the same method.
@@ -273,20 +273,20 @@ Designing procedures that solve problems correctly and efficiently, and organisi
   - `embodies` [Nested Levels](nodes/hierarchy.md): Splitting repeatedly produces a tree of ever smaller problems.
   - `related_to` (contrasts with) [Dynamic Programming](nodes/dynamic-programming.md): Dynamic programming is preferred when the smaller problems overlap, so that their solutions can be reused.
   - `related_to` (made practical) [Fourier Analysis](nodes/fourier-analysis.md): The fast Fourier transform computes in about $n\log n$ steps what a direct calculation does in $n^2$.
-- **[Graph Search and Shortest Paths](nodes/graph-search.md)** (method)
+- **[Graph Search and Shortest Paths](nodes/graph-search.md)** (method, standard)
   - `requires` [Graph](nodes/graph.md): It explores the nodes and edges of a graph.
   - `requires` [Algorithm](nodes/algorithm.md): It is a family of algorithms.
   - `related_to` (same principle) [Dynamic Programming](nodes/dynamic-programming.md): Shortest paths contain shortest sub-paths, which is the property dynamic programming relies on.
-- **[Hash Table](nodes/hash-table.md)** (method)
+- **[Hash Table](nodes/hash-table.md)** (method, detail)
   - `requires` [Data Structure](nodes/data-structure.md): It is a data structure for looking up values by key.
   - `requires` [Function](nodes/function.md): A hash function maps keys to positions.
   - `embodies` [Trade-off](nodes/trade-off.md): It spends memory, and gives up ordering, to gain speed.
   - `related_to` (related tool) [One-Way Function](nodes/one-way-function.md): Cryptographic hash functions are a stricter relative, also required to resist deliberate attack.
-- **[Randomised Algorithm](nodes/randomized-algorithm.md)** (method)
+- **[Randomised Algorithm](nodes/randomized-algorithm.md)** (method, detail)
   - `requires` [Algorithm](nodes/algorithm.md): It is an algorithm with access to randomness.
   - `requires` [Probability Space](nodes/probability-space.md): Its guarantees are stated as probabilities.
   - `related_to` (includes) [Monte Carlo Method](nodes/monte-carlo.md): Monte Carlo estimation is a randomised algorithm for numerical quantities.
-- **[Heuristics and Approximation Algorithms](nodes/heuristic.md)** (method)
+- **[Heuristics and Approximation Algorithms](nodes/heuristic.md)** (method, standard)
   - `requires` [Computational Complexity](nodes/computational-complexity.md): They are used when exact solutions are too costly.
   - `addresses` [Optimization](nodes/optimization.md): They give usable solutions to hard optimization problems.
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): They exchange optimality for speed.
@@ -299,72 +299,72 @@ Building systems that perform tasks thought to require intelligence. It has move
 
 **Start with:** [Can Machines Think?](nodes/machine-intelligence.md) → [Symbolic AI](nodes/symbolic-ai.md) → [Connectionism](nodes/connectionism.md) → [Heuristic Search](nodes/heuristic-search.md) → [Neural Network](nodes/neural-network.md) → [Backpropagation](nodes/backpropagation.md) → [Universal Approximation Theorem](nodes/universal-approximation.md) → [Transformer](nodes/transformer.md) → [Language Model](nodes/language-model.md) → [Reinforcement Learning](nodes/reinforcement-learning.md) → [No Free Lunch Theorem](nodes/no-free-lunch.md) → [Alignment Problem](nodes/alignment-problem.md)
 
-- **[Can Machines Think?](nodes/machine-intelligence.md)** (problem)
+- **[Can Machines Think?](nodes/machine-intelligence.md)** (problem, core)
   - `requires` [Algorithm](nodes/algorithm.md): The machines in question carry out algorithms.
   - `requires` (helpful) [Mind–Body Problem](nodes/mind-body-problem.md): The answer depends on what one takes minds to be.
   - `specializes` [What Can Be Computed?](nodes/what-can-be-computed.md): It asks whether thought is a form of computation.
   - `related_to` (favoured by) [Functionalism](nodes/functionalism.md): If minds are defined by what they do, a suitable program could have one.
-- **[Symbolic AI](nodes/symbolic-ai.md)** (position)
+- **[Symbolic AI](nodes/symbolic-ai.md)** (position, standard)
   - `requires` [Can Machines Think?](nodes/machine-intelligence.md): It is a view of how machine intelligence can be achieved.
   - `requires` [Deduction](nodes/deduction.md): Its reasoning is modelled on logical inference.
   - `addresses` [Can Machines Think?](nodes/machine-intelligence.md): It answers: through explicit reasoning over symbols.
   - `challenges` [Connectionism](nodes/connectionism.md): It objects that networks lack explicit structure, which makes systematic reasoning hard to guarantee or explain.
-- **[Alignment Problem](nodes/alignment-problem.md)** (problem)
+- **[Alignment Problem](nodes/alignment-problem.md)** (problem, standard)
   - `requires` [Optimization](nodes/optimization.md): The difficulty comes from optimising an imperfect objective.
   - `requires` (helpful) [Utility](nodes/utility.md): What we want is often modelled as a utility or reward function.
   - `specializes` [What Ought We to Do?](nodes/what-ought-we-do.md): It requires saying which values a system should serve.
   - `related_to` (extreme case of) [Requirements and Constraints](nodes/requirement.md): A requirement that is wrong or incomplete is met faithfully, with bad results.
-- **[Heuristic Search](nodes/heuristic-search.md)** (method)
+- **[Heuristic Search](nodes/heuristic-search.md)** (method, detail)
   - `requires` [Graph Search and Shortest Paths](nodes/graph-search.md): It extends graph search with estimates of the remaining cost.
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): Good estimates avoid exploring most of the possibilities.
   - `embodies` [Symbolic AI](nodes/symbolic-ai.md): Reasoning is treated as search through a space of symbolic states.
-- **[Language Model](nodes/language-model.md)** (concept)
+- **[Language Model](nodes/language-model.md)** (concept, standard)
   - `requires` [Conditional Probability](nodes/conditional-probability.md): It estimates the probability of the next element given the context.
   - `requires` (helpful) [Transformer](nodes/transformer.md): Current large models are mostly built on this architecture.
   - `related_to` (began with) [Entropy](nodes/entropy.md): Shannon estimated the entropy of English by predicting its next letter.
   - `related_to` (raises anew) [Telling Knowledge from Luck](nodes/knowledge-or-luck.md): It may state something true without anything that clearly counts as a justification.
   - `related_to` (renewed) [Can Machines Think?](nodes/machine-intelligence.md): Conversational systems have made Turing's question practical.
-- **[Automatic Differentiation](nodes/automatic-differentiation.md)** (method)
+- **[Automatic Differentiation](nodes/automatic-differentiation.md)** (method, detail)
   - `requires` [Derivative](nodes/derivative.md): It applies the chain rule.
   - `requires` [Algorithm](nodes/algorithm.md): It transforms one computation into another that yields derivatives.
   - `related_to` (enables) [Design Optimization](nodes/design-optimization.md): Gradients of large simulations with respect to many design variables become affordable.
-- **[Neural Network](nodes/neural-network.md)** (concept)
+- **[Neural Network](nodes/neural-network.md)** (concept, core)
   - `requires` [Function](nodes/function.md): It is a composition of simple functions.
   - `requires` [Matrix](nodes/matrix.md): Each layer multiplies its input by a matrix of weights.
   - `addresses` [Regression](nodes/regression.md): It provides a very flexible family of functions to fit.
-- **[No Free Lunch Theorem](nodes/no-free-lunch.md)** (result)
+- **[No Free Lunch Theorem](nodes/no-free-lunch.md)** (result, detail)
   - `requires` [Generalization](nodes/generalization.md): It concerns performance on unseen cases.
   - `requires` [Expectation](nodes/expectation.md): Performance is averaged over problems.
   - `addresses` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It shows that data alone, without assumptions, do not favour any prediction.
   - `analogous_to` [Problem of Induction](nodes/problem-of-induction.md): Both show that nothing follows about unseen cases without some assumption linking them to the seen ones.
-- **[Backpropagation](nodes/backpropagation.md)** (method)
+- **[Backpropagation](nodes/backpropagation.md)** (method, standard)
   - `requires` [Neural Network](nodes/neural-network.md): It computes the gradients of a network's error.
   - `requires` [Derivative](nodes/derivative.md): It is an organised use of the chain rule.
   - `requires` (helpful) [Gradient Descent](nodes/gradient-descent.md): The gradients are used to train the network.
   - `specializes` [Automatic Differentiation](nodes/automatic-differentiation.md): It is the reverse mode applied to neural networks.
-- **[Connectionism](nodes/connectionism.md)** (position)
+- **[Connectionism](nodes/connectionism.md)** (position, standard)
   - `requires` [Can Machines Think?](nodes/machine-intelligence.md): It is a view of how machine intelligence can be achieved.
   - `requires` [Neural Network](nodes/neural-network.md): Networks of simple units are its central model.
   - `addresses` [Can Machines Think?](nodes/machine-intelligence.md): It answers: through learning in networks of simple units.
   - `challenges` [Symbolic AI](nodes/symbolic-ai.md): It objects that most of what we know cannot be written down as rules.
   - `related_to` (affinity with) [Empiricism](nodes/empiricism.md): Both stress learning from experience, although networks also depend on built-in structure.
-- **[Reinforcement Learning](nodes/reinforcement-learning.md)** (method)
+- **[Reinforcement Learning](nodes/reinforcement-learning.md)** (method, standard)
   - `requires` [Markov Decision Process](nodes/markov-decision-process.md): This is its usual formal setting.
   - `requires` [Exploration versus Exploitation](nodes/exploration-exploitation.md): A learner must balance trying and using.
   - `requires` (helpful) [Dynamic Programming](nodes/dynamic-programming.md): Many of its algorithms approximate dynamic programming from samples.
   - `addresses` [Exploration versus Exploitation](nodes/exploration-exploitation.md): It provides practical strategies for the dilemma.
   - `embodies` [Feedback](nodes/feedback.md): Behaviour is adjusted according to its observed results.
   - `related_to` (learning counterpart of) [Optimal Control](nodes/optimal-control.md): Both seek the best actions over time; here the dynamics need not be known in advance.
-- **[Transformer](nodes/transformer.md)** (method)
+- **[Transformer](nodes/transformer.md)** (method, detail)
   - `requires` [Neural Network](nodes/neural-network.md): It is a neural network architecture.
   - `requires` [Inner Product](nodes/inner-product.md): Relevance is computed with inner products between vectors.
   - `related_to` (well suited to) [Parallel Computing](nodes/parallel-computing.md): All positions can be processed at the same time during training.
   - `related_to` (debated case of) [Emergence](nodes/emergence.md): Whether large models gain abilities abruptly with scale, or only appear to because of how they are measured, is disputed.
-- **[Universal Approximation Theorem](nodes/universal-approximation.md)** (result)
+- **[Universal Approximation Theorem](nodes/universal-approximation.md)** (result, detail)
   - `requires` [Neural Network](nodes/neural-network.md): It describes what neural networks can represent.
   - `requires` [Limit](nodes/limit.md): It is a statement about arbitrarily close approximation.
   - `embodies` [Approximation](nodes/approximation.md): It guarantees that a small enough error is attainable.
-- **[PyTorch](nodes/pytorch.md)** (tool)
+- **[PyTorch](nodes/pytorch.md)** (tool, detail)
   - `implements` [Automatic Differentiation](nodes/automatic-differentiation.md): It records operations and computes gradients in reverse mode.
   - `implements` [Backpropagation](nodes/backpropagation.md): Calling `backward()` computes the gradients of a loss.
   - `implements` [Gradient Descent](nodes/gradient-descent.md): Its `torch.optim` module provides stochastic gradient descent and variants.
@@ -375,45 +375,45 @@ The machines and basic software on which programs run, from processors to networ
 
 **Start with:** [Stored-Program Computer](nodes/stored-program-computer.md) → [Floating-Point Arithmetic](nodes/floating-point.md) → [Caching](nodes/caching.md) → [Operating System](nodes/operating-system.md) → [Concurrency](nodes/concurrency.md) → [Parallel Computing](nodes/parallel-computing.md) → [Layered Network Protocols](nodes/network-protocol.md) → [Distributed Consensus](nodes/distributed-consensus.md) → [CAP Theorem](nodes/cap-theorem.md)
 
-- **[Layered Network Protocols](nodes/network-protocol.md)** (concept)
+- **[Layered Network Protocols](nodes/network-protocol.md)** (concept, standard)
   - `requires` (helpful) [Graph](nodes/graph.md): A network is a graph through which messages are routed.
   - `specializes` [Layered Architecture](nodes/layered-architecture.md): The internet protocols are a standard example of a layered design.
   - `embodies` [Modularity](nodes/modularity.md): Layers interact only through fixed interfaces.
   - `embodies` [Abstraction](nodes/abstraction.md): Each layer hides how the one below delivers messages.
   - `related_to` (relies on) [Feedback](nodes/feedback.md): TCP adjusts its sending rate according to signs of congestion.
-- **[CAP Theorem](nodes/cap-theorem.md)** (result)
+- **[CAP Theorem](nodes/cap-theorem.md)** (result, detail)
   - `requires` (helpful) [Distributed Consensus](nodes/distributed-consensus.md): Both concern agreement in the presence of failures.
   - `requires` [Layered Network Protocols](nodes/network-protocol.md): It concerns systems whose messages may be lost.
   - `addresses` [What to Do When Aims Conflict?](nodes/competing-aims.md): It shows that two desirable guarantees cannot be had together during a split.
   - `embodies` [Trade-off](nodes/trade-off.md): Consistency is exchanged against availability.
-- **[Concurrency](nodes/concurrency.md)** (problem)
+- **[Concurrency](nodes/concurrency.md)** (problem, standard)
   - `requires` [Algorithm](nodes/algorithm.md): Several algorithms run at the same time and interact.
   - `requires` (helpful) [Operating System](nodes/operating-system.md): Operating systems are where the problem was first met in earnest.
   - `specializes` [How to Manage Complexity?](nodes/managing-complexity.md): The number of possible interleavings quickly exceeds what anyone can examine.
-- **[Stored-Program Computer](nodes/stored-program-computer.md)** (concept)
+- **[Stored-Program Computer](nodes/stored-program-computer.md)** (concept, core)
   - `requires` [Algorithm](nodes/algorithm.md): It carries out algorithms given as instructions.
   - `requires` [Boolean Algebra](nodes/boolean-algebra.md): Its circuits compute Boolean functions.
   - `related_to` (practical counterpart of) [Turing Machine](nodes/turing-machine.md): A universal Turing machine likewise reads a description of the machine to imitate, but has unlimited memory.
-- **[Caching](nodes/caching.md)** (method)
+- **[Caching](nodes/caching.md)** (method, detail)
   - `requires` [Stored-Program Computer](nodes/stored-program-computer.md): It bridges the gap in speed between processor and memory.
   - `embodies` [Trade-off](nodes/trade-off.md): It exchanges space and simplicity for speed.
   - `related_to` (shared trick) [Dynamic Programming](nodes/dynamic-programming.md): Both store results to avoid computing or fetching them again.
-- **[Distributed Consensus](nodes/distributed-consensus.md)** (problem)
+- **[Distributed Consensus](nodes/distributed-consensus.md)** (problem, detail)
   - `requires` [Concurrency](nodes/concurrency.md): The machines act at the same time without a common clock.
   - `requires` [Layered Network Protocols](nodes/network-protocol.md): They can communicate only by exchanging messages.
   - `specializes` [Acting Before We Know Enough](nodes/acting-before-knowing.md): Each machine must act without being sure of the state of the others.
   - `related_to` (needed for) [Redundancy](nodes/redundancy.md): Replicated copies are useful only if they can be kept in agreement.
-- **[Floating-Point Arithmetic](nodes/floating-point.md)** (concept)
+- **[Floating-Point Arithmetic](nodes/floating-point.md)** (concept, detail)
   - `requires` [Real Numbers](nodes/real-numbers.md): It is a finite approximation of the real numbers.
   - `embodies` [Approximation](nodes/approximation.md): Nearly every operation involves rounding.
   - `related_to` (limits the accuracy of) [Numerical Simulation](nodes/numerical-simulation.md): Rounding errors add to those of the model and the discretisation.
   - `related_to` (matters for) [Systems of Linear Equations](nodes/linear-system.md): Rounding errors can be greatly amplified when a system is ill-conditioned.
-- **[Operating System](nodes/operating-system.md)** (concept)
+- **[Operating System](nodes/operating-system.md)** (concept, standard)
   - `requires` [Stored-Program Computer](nodes/stored-program-computer.md): It manages the resources of such a machine.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): Programs need not know about each other or about the hardware.
   - `embodies` [Abstraction](nodes/abstraction.md): Files and processes hide the details of disks and processors.
   - `related_to` (a layer in) [Layered Architecture](nodes/layered-architecture.md): It stands between the hardware and the applications.
-- **[Parallel Computing](nodes/parallel-computing.md)** (method)
+- **[Parallel Computing](nodes/parallel-computing.md)** (method, standard)
   - `requires` [Concurrency](nodes/concurrency.md): Parallel tasks must be coordinated.
   - `requires` (helpful) [Divide and Conquer](nodes/divide-and-conquer.md): Work must first be divided into parts that are nearly independent.
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It brings larger problems within reach without changing how their cost grows.
@@ -424,29 +424,29 @@ Storing, querying and giving structure to data, so that it stays consistent and 
 
 **Start with:** [Relational Model](nodes/relational-model.md) → [Database Index](nodes/database-index.md) → [Transaction](nodes/transaction.md) → [Knowledge Representation](nodes/knowledge-representation.md) → [Knowledge Graph](nodes/knowledge-graph.md)
 
-- **[Knowledge Representation](nodes/knowledge-representation.md)** (problem)
+- **[Knowledge Representation](nodes/knowledge-representation.md)** (problem, standard)
   - `requires` (helpful) [Knowledge](nodes/knowledge.md): What is to be represented is, roughly, what someone knows.
   - `requires` (helpful) [Predicate Logic](nodes/predicate-logic.md): Many schemes are fragments of predicate logic, chosen so that reasoning stays feasible.
   - `specializes` [How to Manage Complexity?](nodes/managing-complexity.md): Knowledge must be organised before it can be searched or combined.
   - `related_to` (echoes) [What Is There?](nodes/what-exists.md): Computer scientists borrowed the word "ontology" for a formal list of the kinds of things a system recognises.
-- **[Database Index](nodes/database-index.md)** (method)
+- **[Database Index](nodes/database-index.md)** (method, detail)
   - `requires` [Data Structure](nodes/data-structure.md): It is a data structure kept alongside the data.
   - `requires` (helpful) [Relational Model](nodes/relational-model.md): It is most commonly used to speed up queries on tables.
   - `embodies` [Trade-off](nodes/trade-off.md): Faster reads are paid for with slower writes and extra storage.
-- **[Knowledge Graph](nodes/knowledge-graph.md)** (concept)
+- **[Knowledge Graph](nodes/knowledge-graph.md)** (concept, standard)
   - `requires` [Graph](nodes/graph.md): It is a graph with labelled nodes and edges.
   - `requires` [Knowledge Representation](nodes/knowledge-representation.md): It is one way to represent knowledge.
   - `addresses` [Knowledge Representation](nodes/knowledge-representation.md): It expresses knowledge as a network of typed relations.
   - `related_to` (descends from) [Symbolic AI](nodes/symbolic-ai.md): Semantic networks were an early form of explicit knowledge in AI.
-- **[Relational Model](nodes/relational-model.md)** (concept)
+- **[Relational Model](nodes/relational-model.md)** (concept, core)
   - `requires` [Set](nodes/set.md): A relation is a set of rows.
   - `requires` [Relation](nodes/relation.md): A table is a relation in the mathematical sense.
   - `embodies` [Abstraction](nodes/abstraction.md): Queries do not depend on how the data are stored.
-- **[Transaction](nodes/transaction.md)** (concept)
+- **[Transaction](nodes/transaction.md)** (concept, detail)
   - `requires` [Concurrency](nodes/concurrency.md): It protects against interference between simultaneous operations.
   - `addresses` [Concurrency](nodes/concurrency.md): It lets each user reason as if working alone.
   - `embodies` [Robustness](nodes/robustness.md): A failure leaves the data in a consistent state.
-- **[SQLite](nodes/sqlite.md)** (tool)
+- **[SQLite](nodes/sqlite.md)** (tool, detail)
   - `implements` [Database Index](nodes/database-index.md): It stores tables and indexes as B-trees.
   - `related_to` (supports) [Transaction](nodes/transaction.md): Its transactions are atomic even if the program or system crashes.
 
@@ -456,28 +456,28 @@ The mathematical study of storing and transmitting information. Founded by Shann
 
 **Start with:** [Entropy](nodes/entropy.md) → [Data Compression](nodes/data-compression.md) → [Shannon's Noisy-Channel Theorem](nodes/channel-capacity.md) → [Error-Correcting Codes](nodes/error-correcting-code.md) → [Kullback–Leibler Divergence](nodes/kl-divergence.md) → [Kolmogorov Complexity](nodes/kolmogorov-complexity.md)
 
-- **[Error-Correcting Codes](nodes/error-correcting-code.md)** (method)
+- **[Error-Correcting Codes](nodes/error-correcting-code.md)** (method, detail)
   - `requires` (helpful) [Shannon's Noisy-Channel Theorem](nodes/channel-capacity.md): The theorem states what the best codes can achieve.
   - `requires` [Function](nodes/function.md): A code is a mapping from messages to longer codewords.
   - `embodies` [Robustness](nodes/robustness.md): The message survives a limited amount of damage.
   - `analogous_to` [Redundancy](nodes/redundancy.md): Both add more than is strictly needed so that partial failure can be tolerated.
-- **[Kolmogorov Complexity](nodes/kolmogorov-complexity.md)** (concept)
+- **[Kolmogorov Complexity](nodes/kolmogorov-complexity.md)** (concept, detail)
   - `requires` [Turing Machine](nodes/turing-machine.md): Programs are run on a fixed universal machine.
   - `related_to` (uncomputable for similar reasons) [Undecidability of the Halting Problem](nodes/undecidability.md): A method to compute it would lead to a contradiction much like the halting problem's.
   - `related_to` (individual counterpart of) [Entropy](nodes/entropy.md): Entropy describes a source on average; this describes a single object.
-- **[Entropy](nodes/entropy.md)** (concept)
+- **[Entropy](nodes/entropy.md)** (concept, core)
   - `requires` [Random Variable](nodes/random-variable.md): It is a property of a random variable's distribution.
   - `requires` [Expectation](nodes/expectation.md): It is the expected value of $-\log_2 p(X)$.
   - `related_to` (quantifies) [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): It measures how much uncertainty a distribution contains, without deciding what probabilities mean.
-- **[Shannon's Noisy-Channel Theorem](nodes/channel-capacity.md)** (result)
+- **[Shannon's Noisy-Channel Theorem](nodes/channel-capacity.md)** (result, standard)
   - `requires` [Entropy](nodes/entropy.md): Capacity is defined through entropies of input and output.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): A noisy channel is described by conditional probabilities.
   - `requires` (helpful) [Law of Large Numbers](nodes/law-of-large-numbers.md): The standard proof relies on long sequences behaving typically.
-- **[Data Compression](nodes/data-compression.md)** (problem)
+- **[Data Compression](nodes/data-compression.md)** (problem, standard)
   - `requires` [Entropy](nodes/entropy.md): Entropy gives the best achievable average length.
   - `related_to` (kindred problem) [Dimensionality Reduction](nodes/dimensionality-reduction.md): Both look for a shorter representation that keeps what matters.
   - `related_to` (linked to) [Generalization](nodes/generalization.md): Finding a short description of data requires finding its regularities, which is also what learning needs.
-- **[Kullback–Leibler Divergence](nodes/kl-divergence.md)** (concept)
+- **[Kullback–Leibler Divergence](nodes/kl-divergence.md)** (concept, detail)
   - `requires` [Entropy](nodes/entropy.md): It extends entropy to the comparison of two distributions.
   - `requires` [Expectation](nodes/expectation.md): It is an expected log-ratio of probabilities.
   - `related_to` (used as) [Loss Function](nodes/loss-function.md): The cross-entropy loss used to train classifiers differs from it only by a term that does not depend on the model.
@@ -488,16 +488,16 @@ Making systems behave properly even when someone is actively trying to make them
 
 **Start with:** [Security against Adversaries](nodes/adversarial-security.md) → [One-Way Function](nodes/one-way-function.md) → [Public-Key Cryptography](nodes/public-key-cryptography.md)
 
-- **[Security against Adversaries](nodes/adversarial-security.md)** (problem)
+- **[Security against Adversaries](nodes/adversarial-security.md)** (problem, core)
   - `requires` [Requirements and Constraints](nodes/requirement.md): Security is stated as properties that must hold.
   - `specializes` [Strategic Interaction](nodes/strategic-interaction.md): Attacker and defender each respond to what the other may do.
   - `related_to` (harder relative of) [Preventing Failure](nodes/failure-prevention.md): Failures occur by chance, while attacks are chosen.
   - `related_to` (calls for) [Minimax Rule](nodes/minimax.md): Designing against the worst case is natural when an opponent chooses the case.
-- **[One-Way Function](nodes/one-way-function.md)** (concept)
+- **[One-Way Function](nodes/one-way-function.md)** (concept, standard)
   - `requires` [Function](nodes/function.md): It is a function with a particular computational property.
   - `requires` [Computational Complexity](nodes/computational-complexity.md): "Easy" and "infeasible" refer to computational cost.
   - `related_to` (existence would settle) [P versus NP](nodes/p-versus-np.md): If one-way functions exist, then P is not equal to NP.
-- **[Public-Key Cryptography](nodes/public-key-cryptography.md)** (method)
+- **[Public-Key Cryptography](nodes/public-key-cryptography.md)** (method, standard)
   - `requires` [One-Way Function](nodes/one-way-function.md): It relies on operations that are hard to reverse without the secret key.
   - `requires` [Security against Adversaries](nodes/adversarial-security.md): It is designed to resist an eavesdropper.
   - `requires` (helpful) [Modular Arithmetic](nodes/modular-arithmetic.md): Classic schemes such as RSA compute with remainders of very large numbers.
@@ -509,65 +509,65 @@ Expressing computations in languages people can work with, and building large pr
 
 **Start with:** [Programming Language](nodes/programming-language.md) → [Abstraction](nodes/abstraction.md) → [Information Hiding](nodes/information-hiding.md) → [Layered Architecture](nodes/layered-architecture.md) → [Essential and Accidental Complexity](nodes/essential-complexity.md) → [Type System](nodes/type-system.md) → [Compiler](nodes/compiler.md) → [Program Correctness](nodes/program-correctness.md) → [Software Testing](nodes/software-testing.md) → [Formal Verification](nodes/formal-verification.md) → [Version Control](nodes/version-control.md)
 
-- **[Abstraction](nodes/abstraction.md)** (idea)
+- **[Abstraction](nodes/abstraction.md)** (idea, core)
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): It limits how much must be kept in mind at once.
   - `related_to` (complements) [Modularity](nodes/modularity.md): Modularity divides a system into parts; abstraction decides what each part shows to the others.
   - `related_to` (shared by) [Axiomatic Method](nodes/axiomatic-method.md): Defining objects by their properties alone is abstraction carried out systematically.
   - `related_to` (repeated to give) [Nested Levels](nodes/hierarchy.md): Applying abstraction to its own results produces nested levels, each built on the one below.
-- **[Version Control](nodes/version-control.md)** (method)
+- **[Version Control](nodes/version-control.md)** (method, detail)
   - `requires` (helpful) [Graph](nodes/graph.md): The history in Git is a directed acyclic graph of versions.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): It keeps parallel work by many people coherent.
   - `related_to` (makes safe) [Iterative Prototyping](nodes/prototyping.md): Experiments cost little when any change can be undone.
-- **[Essential and Accidental Complexity](nodes/essential-complexity.md)** (concept)
+- **[Essential and Accidental Complexity](nodes/essential-complexity.md)** (concept, detail)
   - `requires` [Complexity](nodes/complexity.md): It divides complexity according to its source.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): It tells which part can be removed and which can only be organised.
   - `related_to` (cautions) [Parsimony](nodes/parsimony.md): A solution cannot be made simpler than the problem demands without leaving something out.
-- **[Information Hiding](nodes/information-hiding.md)** (method)
+- **[Information Hiding](nodes/information-hiding.md)** (method, detail)
   - `requires` [Coupling and Cohesion](nodes/coupling.md): Its purpose is to reduce what modules must know of each other.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): A change stays inside one module.
   - `embodies` [Modularity](nodes/modularity.md): It gives a criterion for where to draw the boundaries.
   - `embodies` [Abstraction](nodes/abstraction.md): An interface states what matters to the user and nothing more.
   - `related_to` (classic case) [Data Structure](nodes/data-structure.md): An abstract data type offers operations while hiding its representation.
-- **[Leaky Abstractions](nodes/leaky-abstractions.md)** (problem)
+- **[Leaky Abstractions](nodes/leaky-abstractions.md)** (problem, detail)
   - `requires` [Layered Architecture](nodes/layered-architecture.md): The leak occurs between layers.
   - `specializes` [How to Manage Complexity?](nodes/managing-complexity.md): It marks the limit of hiding detail as a strategy.
   - `related_to` (example) [Floating-Point Arithmetic](nodes/floating-point.md): Real numbers in a program behave as expected until rounding becomes visible.
   - `related_to` (shares its risk with) [Approximation](nodes/approximation.md): Both work well until a neglected detail starts to matter.
-- **[Program Correctness](nodes/program-correctness.md)** (problem)
+- **[Program Correctness](nodes/program-correctness.md)** (problem, standard)
   - `requires` [Algorithm](nodes/algorithm.md): What is judged is the behaviour of an algorithm as implemented.
   - `requires` [Requirements and Constraints](nodes/requirement.md): Correctness is relative to a specification.
   - `specializes` [How to Manage Complexity?](nodes/managing-complexity.md): Errors come mostly from interactions no one had in mind.
   - `related_to` (limited by) [Undecidability of the Halting Problem](nodes/undecidability.md): Non-trivial questions about what programs compute are undecidable in general.
-- **[Programming Language](nodes/programming-language.md)** (concept)
+- **[Programming Language](nodes/programming-language.md)** (concept, core)
   - `requires` [Algorithm](nodes/algorithm.md): Programs express algorithms.
   - `embodies` [Abstraction](nodes/abstraction.md): It hides the machine's instructions behind more convenient notions.
   - `related_to` (gives a precise case of) [Meaning](nodes/meaning.md): The semantics of a program can be defined exactly, unlike that of ordinary language.
-- **[Compiler](nodes/compiler.md)** (concept)
+- **[Compiler](nodes/compiler.md)** (concept, standard)
   - `requires` [Programming Language](nodes/programming-language.md): It translates between languages.
   - `requires` (helpful) [Finite Automaton](nodes/finite-automaton.md): The first stage, splitting text into words, is commonly based on automata.
   - `embodies` [Abstraction](nodes/abstraction.md): It lets programmers ignore the target machine.
   - `embodies` [Nested Levels](nodes/hierarchy.md): It connects two levels of description, and is often built as a chain of intermediate ones.
-- **[Software Testing](nodes/software-testing.md)** (method)
+- **[Software Testing](nodes/software-testing.md)** (method, standard)
   - `requires` [Program Correctness](nodes/program-correctness.md): It looks for violations of correctness.
   - `addresses` [Program Correctness](nodes/program-correctness.md): It finds errors cheaply, without proving that none remain.
   - `analogous_to` [Falsificationism](nodes/falsificationism.md): A passed test does not prove the program right, while one failed test proves it wrong.
-- **[Type System](nodes/type-system.md)** (concept)
+- **[Type System](nodes/type-system.md)** (concept, standard)
   - `requires` [Programming Language](nodes/programming-language.md): It is part of the definition of a language.
   - `requires` (helpful) [Set](nodes/set.md): A type can be pictured, to a first approximation, as a set of values.
   - `addresses` [Program Correctness](nodes/program-correctness.md): It rules out whole classes of errors automatically.
-- **[Curry–Howard Correspondence](nodes/curry-howard.md)** (result)
+- **[Curry–Howard Correspondence](nodes/curry-howard.md)** (result, detail)
   - `requires` [Type System](nodes/type-system.md): One side of the correspondence is a system of types.
   - `requires` [Proof](nodes/proof.md): The other side is a system of proofs.
   - `related_to` (natural home in) [Intuitionism](nodes/intuitionism.md): The basic correspondence is with constructive logic, in which a proof of existence provides an example.
-- **[Formal Verification](nodes/formal-verification.md)** (method)
+- **[Formal Verification](nodes/formal-verification.md)** (method, detail)
   - `requires` [Program Correctness](nodes/program-correctness.md): It establishes correctness with respect to a specification.
   - `requires` [Proof](nodes/proof.md): The guarantee is a mathematical proof.
   - `addresses` [Program Correctness](nodes/program-correctness.md): It covers all inputs, not only those tried.
   - `related_to` (covers only the first half of) [Verification and Validation](nodes/verification-and-validation.md): Proving that the specification is met does not show that it was the right specification.
-- **[Git](nodes/git.md)** (tool)
+- **[Git](nodes/git.md)** (tool, detail)
   - `implements` [Version Control](nodes/version-control.md): It records snapshots of a project and merges parallel lines of work.
   - `related_to` (shares a technique with) [Hash Table](nodes/hash-table.md): Objects are stored and found by a hash of their content.
-- **[Z3](nodes/z3.md)** (tool)
+- **[Z3](nodes/z3.md)** (tool, detail)
   - `implements` [Formal Verification](nodes/formal-verification.md): Verification tools use it to discharge the conditions that make a program correct.
   - `related_to` (extends) [Boolean Satisfiability](nodes/satisfiability.md): It decides satisfiability modulo theories, which adds arithmetic and other theories to Boolean logic.
 
@@ -577,43 +577,43 @@ The mathematical study of what computers can and cannot do, and with what resour
 
 **Start with:** [Algorithm](nodes/algorithm.md) → [Turing Machine](nodes/turing-machine.md) → [Church–Turing Thesis](nodes/church-turing-thesis.md) → [Undecidability of the Halting Problem](nodes/undecidability.md) → [Finite Automaton](nodes/finite-automaton.md) → [Computational Complexity](nodes/computational-complexity.md) → [NP-Completeness](nodes/np-completeness.md) → [P versus NP](nodes/p-versus-np.md)
 
-- **[Algorithm](nodes/algorithm.md)** (concept)
+- **[Algorithm](nodes/algorithm.md)** (concept, core)
   - `requires` (helpful) [Function](nodes/function.md): What an algorithm computes can be described as a function.
   - `addresses` [What Can Be Computed?](nodes/what-can-be-computed.md): It is the notion that makes "mechanical solution" concrete.
   - `related_to` (constructive cousin) [Proof](nodes/proof.md): A constructive proof that something exists contains a method for finding it.
-- **[Boolean Satisfiability](nodes/satisfiability.md)** (problem)
+- **[Boolean Satisfiability](nodes/satisfiability.md)** (problem, detail)
   - `requires` [Boolean Algebra](nodes/boolean-algebra.md): The formula is a Boolean expression.
   - `requires` (helpful) [NP-Completeness](nodes/np-completeness.md): It is the original example of an NP-complete problem.
   - `specializes` [What Can Be Computed?](nodes/what-can-be-computed.md): It is a standard case of a problem easy to check but apparently hard to solve in general.
-- **[Turing Machine](nodes/turing-machine.md)** (concept)
+- **[Turing Machine](nodes/turing-machine.md)** (concept, core)
   - `requires` [Algorithm](nodes/algorithm.md): It is a precise model of what following an algorithm means.
   - `requires` (helpful) [Set](nodes/set.md): Its states, symbols and rules are given as finite sets.
   - `addresses` [What Can Be Computed?](nodes/what-can-be-computed.md): It gives a definite meaning to "computable".
   - `related_to` (inspired) [Functionalism](nodes/functionalism.md): The idea that a mind is to the brain as a program is to a machine began with this model.
-- **[Church–Turing Thesis](nodes/church-turing-thesis.md)** (position)
+- **[Church–Turing Thesis](nodes/church-turing-thesis.md)** (position, standard)
   - `requires` [Turing Machine](nodes/turing-machine.md): It equates effective computation with what this machine can do.
   - `addresses` [What Can Be Computed?](nodes/what-can-be-computed.md): It answers that all reasonable models set the same limit.
-- **[Computational Complexity](nodes/computational-complexity.md)** (concept)
+- **[Computational Complexity](nodes/computational-complexity.md)** (concept, core)
   - `requires` [Algorithm](nodes/algorithm.md): It measures the resources algorithms use.
   - `requires` [Function](nodes/function.md): Cost is expressed as a function of input size.
   - `requires` (helpful) [Limit](nodes/limit.md): Asymptotic notation describes behaviour for large inputs.
   - `addresses` [What Can Be Computed?](nodes/what-can-be-computed.md): It separates what is computable in principle from what is feasible.
   - `related_to` (gives a precise sense to) [Making the Intractable Tractable](nodes/tractability.md): Polynomial growth is the usual formal stand-in for tractable.
-- **[Finite Automaton](nodes/finite-automaton.md)** (concept)
+- **[Finite Automaton](nodes/finite-automaton.md)** (concept, detail)
   - `requires` [Set](nodes/set.md): It is defined by finite sets of states and symbols.
   - `requires` [Function](nodes/function.md): A transition function gives the next state.
   - `analogous_to` [Dynamical System](nodes/dynamical-system.md): Both consist of a state and a rule for its evolution; here the states and steps are discrete and driven by input.
   - `related_to` (weaker model than) [Turing Machine](nodes/turing-machine.md): Adding an unlimited tape to a finite control gives a Turing machine.
-- **[NP-Completeness](nodes/np-completeness.md)** (concept)
+- **[NP-Completeness](nodes/np-completeness.md)** (concept, standard)
   - `requires` [Computational Complexity](nodes/computational-complexity.md): It is a classification by computational cost.
   - `related_to` (limits) [Optimization](nodes/optimization.md): Many discrete optimization problems have NP-complete decision versions, so no fast exact method is known.
-- **[Undecidability of the Halting Problem](nodes/undecidability.md)** (result)
+- **[Undecidability of the Halting Problem](nodes/undecidability.md)** (result, core)
   - `requires` [Turing Machine](nodes/turing-machine.md): The result is stated and proved for a precise model of computation.
   - `requires` [Proof](nodes/proof.md): It is a proof by contradiction that a general decider would refute itself.
   - `addresses` [What Can Be Computed?](nodes/what-can-be-computed.md): It exhibits a well-defined problem that no algorithm solves.
   - `analogous_to` [Cantor's Theorem](nodes/cantors-theorem.md): Both rest on a diagonal argument: assume a complete list, then construct something that differs from every entry.
   - `related_to` (made general by) [Church–Turing Thesis](nodes/church-turing-thesis.md): The thesis extends the result from Turing machines to every effective method.
-- **[P versus NP](nodes/p-versus-np.md)** (problem)
+- **[P versus NP](nodes/p-versus-np.md)** (problem, standard)
   - `requires` [NP-Completeness](nodes/np-completeness.md): Settling it for one NP-complete problem settles it for all.
   - `specializes` [What Can Be Computed?](nodes/what-can-be-computed.md): It asks where the boundary of feasible computation lies.
   - `related_to` (stakes for) [Public-Key Cryptography](nodes/public-key-cryptography.md): If every problem in NP were efficiently solvable in practice, current public-key systems would be insecure.
@@ -624,7 +624,7 @@ The study of how choices are made, and how they should be, when outcomes are unc
 
 **Start with:** [Decision Problem](nodes/decision-problem.md) → [Rational Choice](nodes/rational-choice.md) → [Statistical Decision Theory](nodes/statistical-decision-theory.md) → [Sequential Decisions](nodes/sequential-decisions.md) → [Games and Collective Choice](nodes/collective-choice.md) → [Trade-off](nodes/trade-off.md)
 
-- **[Decision Problem](nodes/decision-problem.md)** (concept)
+- **[Decision Problem](nodes/decision-problem.md)** (concept, core)
   - `requires` [Function](nodes/function.md): An act can be seen as a function from states to outcomes.
 
 #### [Games and Collective Choice](nodes/collective-choice.md)
@@ -633,29 +633,29 @@ Choice involving several agents: how they act in response to one another, and ho
 
 **Start with:** [Strategic Interaction](nodes/strategic-interaction.md) → [Nash Equilibrium](nodes/nash-equilibrium.md) → [Prisoner's Dilemma](nodes/prisoners-dilemma.md) → [Pareto Optimality](nodes/pareto-optimality.md) → [Aggregating Preferences](nodes/preference-aggregation.md) → [Arrow's Impossibility Theorem](nodes/arrows-theorem.md)
 
-- **[Strategic Interaction](nodes/strategic-interaction.md)** (problem)
+- **[Strategic Interaction](nodes/strategic-interaction.md)** (problem, core)
   - `requires` [Decision Problem](nodes/decision-problem.md): Each participant faces a decision problem.
   - `specializes` [What to Do When Aims Conflict?](nodes/competing-aims.md): The conflicting aims belong to different agents.
   - `related_to` (a source of) [Emergence](nodes/emergence.md): Collective patterns can arise that no participant intended.
-- **[Pareto Optimality](nodes/pareto-optimality.md)** (concept)
+- **[Pareto Optimality](nodes/pareto-optimality.md)** (concept, standard)
   - `requires` [Preference](nodes/preference.md): It compares options according to several rankings at once.
   - `addresses` [What to Do When Aims Conflict?](nodes/competing-aims.md): It rules out wasteful options before any weighing of aims.
   - `embodies` [Trade-off](nodes/trade-off.md): It makes the cost of each improvement visible.
-- **[Aggregating Preferences](nodes/preference-aggregation.md)** (problem)
+- **[Aggregating Preferences](nodes/preference-aggregation.md)** (problem, standard)
   - `requires` [Preference](nodes/preference.md): Individual preferences are the inputs.
   - `specializes` [What to Do When Aims Conflict?](nodes/competing-aims.md): The aims to be reconciled belong to different people.
-- **[Arrow's Impossibility Theorem](nodes/arrows-theorem.md)** (result)
+- **[Arrow's Impossibility Theorem](nodes/arrows-theorem.md)** (result, detail)
   - `requires` [Aggregating Preferences](nodes/preference-aggregation.md): It limits what any aggregation rule can achieve.
   - `requires` (helpful) [Pareto Optimality](nodes/pareto-optimality.md): One condition is that unanimous preferences are respected.
   - `addresses` [Aggregating Preferences](nodes/preference-aggregation.md): It shows that some desirable condition must be given up.
   - `embodies` [Axiomatic Method](nodes/axiomatic-method.md): It derives an impossibility from stated conditions.
-- **[Nash Equilibrium](nodes/nash-equilibrium.md)** (concept)
+- **[Nash Equilibrium](nodes/nash-equilibrium.md)** (concept, standard)
   - `requires` [Strategic Interaction](nodes/strategic-interaction.md): It describes stable outcomes of interacting choices.
   - `requires` [Expectation](nodes/expectation.md): Randomised strategies are judged by expected payoff.
   - `requires` (helpful) [Fixed-Point Theorems](nodes/fixed-point-theorem.md): Existence is proved with a fixed-point theorem.
   - `addresses` [Strategic Interaction](nodes/strategic-interaction.md): It is the central solution concept of game theory.
   - `related_to` (coincides with) [Minimax Rule](nodes/minimax.md): In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones.
-- **[Prisoner's Dilemma](nodes/prisoners-dilemma.md)** (concept)
+- **[Prisoner's Dilemma](nodes/prisoners-dilemma.md)** (concept, standard)
   - `requires` [Nash Equilibrium](nodes/nash-equilibrium.md): Mutual defection is its only equilibrium.
   - `requires` [Pareto Optimality](nodes/pareto-optimality.md): That equilibrium is not Pareto optimal.
   - `addresses` [Strategic Interaction](nodes/strategic-interaction.md): It is the standard example of individual and collective interest diverging.
@@ -666,42 +666,42 @@ How a single agent should choose, and how people actually do, given preferences 
 
 **Start with:** [Preference](nodes/preference.md) → [Utility](nodes/utility.md) → [Choice under Uncertainty](nodes/choice-under-uncertainty.md) → [Expected Utility Theory](nodes/expected-utility-theory.md) → [Von Neumann–Morgenstern Theorem](nodes/von-neumann-morgenstern.md) → [Risk Aversion](nodes/risk-aversion.md) → [Allais Paradox](nodes/allais-paradox.md) → [Bounded Rationality](nodes/bounded-rationality.md) → [Newcomb's Problem](nodes/newcombs-problem.md)
 
-- **[Choice under Uncertainty](nodes/choice-under-uncertainty.md)** (problem)
+- **[Choice under Uncertainty](nodes/choice-under-uncertainty.md)** (problem, standard)
   - `requires` [Decision Problem](nodes/decision-problem.md): It is a decision problem whose state is unknown.
   - `requires` (helpful) [Probability Space](nodes/probability-space.md): When probabilities are available, they describe the unknown state.
   - `specializes` [Acting Before We Know Enough](nodes/acting-before-knowing.md): It is the question in its general formal version.
-- **[Preference](nodes/preference.md)** (concept)
+- **[Preference](nodes/preference.md)** (concept, standard)
   - `requires` [Decision Problem](nodes/decision-problem.md): Preferences rank the options and outcomes of a decision.
   - `requires` [Relation](nodes/relation.md): A preference is a relation between options, usually assumed complete and transitive.
-- **[Utility](nodes/utility.md)** (concept)
+- **[Utility](nodes/utility.md)** (concept, core)
   - `requires` [Preference](nodes/preference.md): Utility represents a preference ordering.
   - `requires` [Function](nodes/function.md): It is a function from outcomes to numbers.
   - `addresses` [What to Do When Aims Conflict?](nodes/competing-aims.md): It puts different aims on a single scale, if one accepts that they are commensurable.
-- **[Expected Utility Theory](nodes/expected-utility-theory.md)** (position)
+- **[Expected Utility Theory](nodes/expected-utility-theory.md)** (position, core)
   - `requires` [Utility](nodes/utility.md): Utilities are what is averaged.
   - `requires` [Expectation](nodes/expectation.md): The average is an expectation.
   - `requires` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): It is a rule for choosing under uncertainty.
   - `addresses` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): It ranks acts by their expected utility.
   - `challenges` [Bounded Rationality](nodes/bounded-rationality.md): It holds that departures from the rule are errors, not an alternative standard of rationality.
-- **[Risk Aversion](nodes/risk-aversion.md)** (concept)
+- **[Risk Aversion](nodes/risk-aversion.md)** (concept, detail)
   - `requires` [Utility](nodes/utility.md): It is a property of the shape of the utility function.
   - `requires` [Expectation](nodes/expectation.md): The comparison is with the gamble's expected value.
-- **[Von Neumann–Morgenstern Theorem](nodes/von-neumann-morgenstern.md)** (result)
+- **[Von Neumann–Morgenstern Theorem](nodes/von-neumann-morgenstern.md)** (result, detail)
   - `requires` [Utility](nodes/utility.md): It proves that a suitable utility function exists.
   - `requires` [Expectation](nodes/expectation.md): Lotteries are ranked by expected utility.
   - `embodies` [Axiomatic Method](nodes/axiomatic-method.md): It derives a rule of choice from axioms on preference.
   - `related_to` (main support for) [Expected Utility Theory](nodes/expected-utility-theory.md): It shifts the debate from the rule itself to whether its axioms are compelling.
-- **[Allais Paradox](nodes/allais-paradox.md)** (result)
+- **[Allais Paradox](nodes/allais-paradox.md)** (result, detail)
   - `requires` [Expected Utility Theory](nodes/expected-utility-theory.md): It exhibits choices that the theory rules out.
   - `challenges` [Expected Utility Theory](nodes/expected-utility-theory.md): It questions the theory as a description of behaviour and, for some, as a norm.
   - `related_to` (violates an axiom of) [Von Neumann–Morgenstern Theorem](nodes/von-neumann-morgenstern.md): The common responses conflict with independence.
-- **[Bounded Rationality](nodes/bounded-rationality.md)** (position)
+- **[Bounded Rationality](nodes/bounded-rationality.md)** (position, standard)
   - `requires` [Expected Utility Theory](nodes/expected-utility-theory.md): It is defined by contrast with the ideal of full optimization.
   - `addresses` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): It proposes workable rules in place of exhaustive optimization.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): Limited minds cope by simplifying, by routine and by dividing the work.
   - `challenges` [Expected Utility Theory](nodes/expected-utility-theory.md): It objects that maximising demands knowledge and computation that no real agent has.
   - `related_to` (same constraint) [Making the Intractable Tractable](nodes/tractability.md): Both begin from the fact that exact solutions are often out of reach.
-- **[Newcomb's Problem](nodes/newcombs-problem.md)** (problem)
+- **[Newcomb's Problem](nodes/newcombs-problem.md)** (problem, detail)
   - `requires` [Expected Utility Theory](nodes/expected-utility-theory.md): Two readings of the theory give opposite advice.
   - `requires` [Causation](nodes/causation.md): The puzzle turns on the difference between causing an outcome and being evidence for it.
   - `specializes` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): It is a choice made without knowing what is in the box.
@@ -714,17 +714,17 @@ Choices made over time, where each one changes the situation and the information
 
 **Start with:** [Markov Decision Process](nodes/markov-decision-process.md) → [Dynamic Programming](nodes/dynamic-programming.md) → [Exploration versus Exploitation](nodes/exploration-exploitation.md)
 
-- **[Dynamic Programming](nodes/dynamic-programming.md)** (method)
+- **[Dynamic Programming](nodes/dynamic-programming.md)** (method, standard)
   - `requires` [Optimization](nodes/optimization.md): Each stage solves a smaller optimization problem.
   - `requires` (helpful) [Markov Decision Process](nodes/markov-decision-process.md): It is the most common setting in which the method is taught.
   - `addresses` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): It solves sequential decisions under uncertainty.
   - `embodies` [Modularity](nodes/modularity.md): It splits one long problem into overlapping smaller ones.
-- **[Exploration versus Exploitation](nodes/exploration-exploitation.md)** (problem)
+- **[Exploration versus Exploitation](nodes/exploration-exploitation.md)** (problem, standard)
   - `requires` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): The value of each option is uncertain.
   - `specializes` [Acting Before We Know Enough](nodes/acting-before-knowing.md): Acting is itself the way to find out.
   - `embodies` [Trade-off](nodes/trade-off.md): Immediate gain is exchanged for information.
   - `related_to` (depends on) [Value of Information](nodes/value-of-information.md): Exploring is worthwhile when what is learned can improve later choices.
-- **[Markov Decision Process](nodes/markov-decision-process.md)** (concept)
+- **[Markov Decision Process](nodes/markov-decision-process.md)** (concept, core)
   - `requires` [Decision Problem](nodes/decision-problem.md): It chains decision problems over time.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Transitions are probabilities conditional on state and act.
   - `requires` [Expectation](nodes/expectation.md): The aim is to maximise expected cumulative reward.
@@ -737,20 +737,20 @@ Statistics treated as choosing an action from data, with the cost of errors made
 
 **Start with:** [Loss Function](nodes/loss-function.md) → [Bayes Decision Rule](nodes/bayes-decision-rule.md) → [Minimax Rule](nodes/minimax.md) → [Value of Information](nodes/value-of-information.md)
 
-- **[Loss Function](nodes/loss-function.md)** (concept)
+- **[Loss Function](nodes/loss-function.md)** (concept, core)
   - `requires` [Decision Problem](nodes/decision-problem.md): It assigns a cost to each combination of act and state.
   - `related_to` (negative of) [Utility](nodes/utility.md): Minimising expected loss and maximising expected utility are the same rule.
-- **[Minimax Rule](nodes/minimax.md)** (method)
+- **[Minimax Rule](nodes/minimax.md)** (method, detail)
   - `requires` [Loss Function](nodes/loss-function.md): It compares acts by their maximum loss.
   - `addresses` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): It gives a rule when no probabilities are trusted.
   - `embodies` [Robustness](nodes/robustness.md): It guarantees a level of performance across all the states considered.
   - `analogous_to` [Justice as Fairness](nodes/justice-as-fairness.md): Rawls argues that behind the veil of ignorance one would choose by the worst position, much as maximin does.
-- **[Bayes Decision Rule](nodes/bayes-decision-rule.md)** (method)
+- **[Bayes Decision Rule](nodes/bayes-decision-rule.md)** (method, standard)
   - `requires` [Loss Function](nodes/loss-function.md): The rule minimises expected loss.
   - `requires` [Bayesian Inference](nodes/bayesian-inference.md): The expectation is taken over a posterior.
   - `addresses` [Choice under Uncertainty](nodes/choice-under-uncertainty.md): It turns inference into action.
   - `embodies` [Expected Utility Theory](nodes/expected-utility-theory.md): It is expected utility maximisation written in terms of loss.
-- **[Value of Information](nodes/value-of-information.md)** (concept)
+- **[Value of Information](nodes/value-of-information.md)** (concept, detail)
   - `requires` [Expected Utility Theory](nodes/expected-utility-theory.md): It is a difference between two expected utilities.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Learning is represented by conditioning.
   - `addresses` [Acting Before We Know Enough](nodes/acting-before-knowing.md): It says when it is worth waiting to learn more.
@@ -768,15 +768,15 @@ Making systems behave as desired despite disturbances and imperfect knowledge, m
 
 **Start with:** [Dynamical System](nodes/dynamical-system.md) → [Feedback](nodes/feedback.md) → [Control Problem](nodes/control-problem.md) → [Stability](nodes/stability.md) → [PID Control](nodes/pid-control.md) → [Kalman Filter](nodes/kalman-filter.md) → [Optimal Control](nodes/optimal-control.md)
 
-- **[Feedback](nodes/feedback.md)** (idea)
+- **[Feedback](nodes/feedback.md)** (idea, core)
   - `addresses` [Acting Before We Know Enough](nodes/acting-before-knowing.md): It replaces the need to predict everything with the ability to correct.
-- **[Dynamical System](nodes/dynamical-system.md)** (concept)
+- **[Dynamical System](nodes/dynamical-system.md)** (concept, core)
   - `requires` [Function](nodes/function.md): The rule of evolution is a function of the state.
   - `requires` [Differential Equation](nodes/differential-equation.md): In continuous time the rule is a differential equation.
-- **[Control Problem](nodes/control-problem.md)** (problem)
+- **[Control Problem](nodes/control-problem.md)** (problem, standard)
   - `requires` [Dynamical System](nodes/dynamical-system.md): What is controlled is a dynamical system.
   - `specializes` [Acting Before We Know Enough](nodes/acting-before-knowing.md): Inputs are chosen before all disturbances are known.
-- **[Kalman Filter](nodes/kalman-filter.md)** (method)
+- **[Kalman Filter](nodes/kalman-filter.md)** (method, detail)
   - `requires` [Dynamical System](nodes/dynamical-system.md): A model of the dynamics supplies the prediction.
   - `requires` [Variance and Covariance](nodes/covariance.md): Covariances determine the weights.
   - `requires` (helpful) [Bayesian Inference](nodes/bayesian-inference.md): This view explains where the update comes from.
@@ -784,18 +784,18 @@ Making systems behave as desired despite disturbances and imperfect knowledge, m
   - `addresses` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It infers a hidden state from partial, noisy measurements.
   - `embodies` [Feedback](nodes/feedback.md): The prediction error corrects the next estimate.
   - `related_to` (special case of) [Gaussian Process](nodes/gaussian-process.md): A linear system driven by Gaussian noise is a Gaussian process with a structure that allows fast updating.
-- **[Stability](nodes/stability.md)** (concept)
+- **[Stability](nodes/stability.md)** (concept, standard)
   - `requires` [Dynamical System](nodes/dynamical-system.md): It is a property of an equilibrium of a system.
   - `requires` [Limit](nodes/limit.md): Asymptotic stability is a statement about long-run convergence.
   - `requires` (helpful) [Eigenvalues and Eigenvectors](nodes/eigenvalues.md): For linear systems, eigenvalues decide it.
-- **[Optimal Control](nodes/optimal-control.md)** (method)
+- **[Optimal Control](nodes/optimal-control.md)** (method, detail)
   - `requires` [Control Problem](nodes/control-problem.md): It is a control problem with an explicit cost.
   - `requires` [Optimization](nodes/optimization.md): It minimises a cost over possible inputs.
   - `requires` (helpful) [Dynamic Programming](nodes/dynamic-programming.md): Dynamic programming is one of its two classical approaches.
   - `addresses` [Control Problem](nodes/control-problem.md): It selects the best input according to the stated cost.
   - `embodies` [Trade-off](nodes/trade-off.md): The cost weighs performance against effort.
   - `analogous_to` [Markov Decision Process](nodes/markov-decision-process.md): Both optimise a sequence of actions acting on an evolving state.
-- **[PID Control](nodes/pid-control.md)** (method)
+- **[PID Control](nodes/pid-control.md)** (method, detail)
   - `requires` [Control Problem](nodes/control-problem.md): It is a solution to a control problem.
   - `requires` [Derivative](nodes/derivative.md): One term uses the rate of change of the error.
   - `requires` [Integral](nodes/integral.md): One term uses the accumulated error.
@@ -808,38 +808,38 @@ Turning a need into a specified artefact. It moves back and forth between propos
 
 **Start with:** [Requirements and Constraints](nodes/requirement.md) → [Design under Constraints](nodes/design-problem.md) → [Trade-off](nodes/trade-off.md) → [Modularity](nodes/modularity.md) → [Iterative Prototyping](nodes/prototyping.md) → [Design Optimization](nodes/design-optimization.md) → [Pareto Optimality](nodes/pareto-optimality.md) → [Safety Factor](nodes/safety-factor.md)
 
-- **[Modularity](nodes/modularity.md)** (idea)
+- **[Modularity](nodes/modularity.md)** (idea, core)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It replaces one large problem with several smaller, nearly independent ones.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): Each part can be understood without understanding the others in full.
   - `analogous_to` [Linearity](nodes/linearity.md): Both let a whole be handled through its parts; linearity does so exactly, modularity by design.
-- **[Requirements and Constraints](nodes/requirement.md)** (concept)
-- **[Robustness](nodes/robustness.md)** (idea)
+- **[Requirements and Constraints](nodes/requirement.md)** (concept, core)
+- **[Robustness](nodes/robustness.md)** (idea, standard)
   - `addresses` [Acting Before We Know Enough](nodes/acting-before-knowing.md): It accepts some loss of performance in exchange for less dependence on being right.
   - `related_to` (usually involves) [Trade-off](nodes/trade-off.md): Robustness is often bought with nominal performance or cost.
-- **[Trade-off](nodes/trade-off.md)** (idea)
+- **[Trade-off](nodes/trade-off.md)** (idea, core)
   - `addresses` [What to Do When Aims Conflict?](nodes/competing-aims.md): It reframes conflict as a question of how much of one thing to give up for another.
-- **[Design under Constraints](nodes/design-problem.md)** (problem)
+- **[Design under Constraints](nodes/design-problem.md)** (problem, core)
   - `requires` [Requirements and Constraints](nodes/requirement.md): Requirements define what counts as a solution.
   - `specializes` [What to Do When Aims Conflict?](nodes/competing-aims.md): Requirements such as cost, weight and safety typically pull in different directions.
   - `specializes` [Acting Before We Know Enough](nodes/acting-before-knowing.md): Commitments are made before the behaviour of the artefact is fully known.
-- **[Safety Factor](nodes/safety-factor.md)** (method)
+- **[Safety Factor](nodes/safety-factor.md)** (method, detail)
   - `requires` [Requirements and Constraints](nodes/requirement.md): It adds a margin to a required capacity.
   - `addresses` [Preventing Failure](nodes/failure-prevention.md): The margin absorbs unknown loads, materials and modelling errors.
   - `embodies` [Robustness](nodes/robustness.md): It protects against errors that have not been identified individually.
   - `related_to` (implicit alternative to) [Uncertainty Quantification](nodes/uncertainty-quantification.md): Probabilistic design replaces a fixed margin with an explicit account of uncertainty.
-- **[Iterative Prototyping](nodes/prototyping.md)** (method)
+- **[Iterative Prototyping](nodes/prototyping.md)** (method, standard)
   - `requires` [Design under Constraints](nodes/design-problem.md): It is a way of working through a design problem.
   - `addresses` [Design under Constraints](nodes/design-problem.md): It reveals flaws and missing requirements early.
   - `embodies` [Feedback](nodes/feedback.md): Each test result shapes the next version.
   - `analogous_to` [Falsificationism](nodes/falsificationism.md): A prototype exposes a design idea to possible failure, though the aim is a working artefact, not a true theory.
-- **[Design Optimization](nodes/design-optimization.md)** (method)
+- **[Design Optimization](nodes/design-optimization.md)** (method, detail)
   - `requires` [Optimization](nodes/optimization.md): It casts design as an optimization problem.
   - `requires` [Requirements and Constraints](nodes/requirement.md): Requirements become constraints and objectives.
   - `requires` [Mathematical Model](nodes/mathematical-model.md): Candidate designs are evaluated with a model.
   - `requires` (helpful) [Pareto Optimality](nodes/pareto-optimality.md): With several objectives, the result is a set of Pareto-optimal designs.
   - `addresses` [Design under Constraints](nodes/design-problem.md): It searches a parametrised family of designs.
   - `embodies` [Trade-off](nodes/trade-off.md): Constraints and competing objectives must be balanced.
-- **[OpenMDAO](nodes/openmdao.md)** (tool)
+- **[OpenMDAO](nodes/openmdao.md)** (tool, detail)
   - `implements` [Design Optimization](nodes/design-optimization.md): It connects models and drives gradient-based and other optimisers.
   - `related_to` (built around) [Modularity](nodes/modularity.md): A problem is assembled from separate components.
 
@@ -849,23 +849,23 @@ Building mathematical and computational stand-ins for physical systems, and esta
 
 **Start with:** [Mathematical Model](nodes/mathematical-model.md) → [Differential Equation](nodes/differential-equation.md) → [Numerical Simulation](nodes/numerical-simulation.md) → [Finite Element Method](nodes/finite-element-method.md) → [Verification and Validation](nodes/verification-and-validation.md) → [Uncertainty Quantification](nodes/uncertainty-quantification.md) → [Monte Carlo Method](nodes/monte-carlo.md) → [Surrogate Model](nodes/surrogate-model.md)
 
-- **[Mathematical Model](nodes/mathematical-model.md)** (concept)
+- **[Mathematical Model](nodes/mathematical-model.md)** (concept, core)
   - `requires` [Function](nodes/function.md): A model relates inputs to outputs or states.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): It keeps only what matters for a purpose.
   - `embodies` [Approximation](nodes/approximation.md): It deliberately simplifies the system it describes.
   - `related_to` (raises) [True, or Merely Useful?](nodes/truth-or-usefulness.md): A model known to be false in detail can still be the right one to use.
   - `related_to` (counterpart) [Statistical Model](nodes/statistical-model.md): One usually starts from mechanisms, the other from patterns in data; many models combine both.
-- **[Uncertainty Quantification](nodes/uncertainty-quantification.md)** (problem)
+- **[Uncertainty Quantification](nodes/uncertainty-quantification.md)** (problem, standard)
   - `requires` [Mathematical Model](nodes/mathematical-model.md): The uncertainty is that of a model's predictions.
   - `requires` [Random Variable](nodes/random-variable.md): Uncertain quantities are commonly represented as random variables.
   - `related_to` (depends on) [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): The aleatory and epistemic distinction echoes the dispute between frequencies and degrees of belief.
   - `related_to` (inverse direction) [Parameter Estimation](nodes/parameter-estimation.md): Calibration infers uncertain inputs from outputs; propagation goes from inputs to outputs.
-- **[Numerical Simulation](nodes/numerical-simulation.md)** (method)
+- **[Numerical Simulation](nodes/numerical-simulation.md)** (method, core)
   - `requires` [Mathematical Model](nodes/mathematical-model.md): A simulation computes the consequences of a model.
   - `requires` [Differential Equation](nodes/differential-equation.md): Many engineering simulations solve differential equations.
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It replaces unavailable exact solutions with computed ones.
   - `embodies` [Approximation](nodes/approximation.md): Continuous equations are replaced by finite computations.
-- **[Finite Element Method](nodes/finite-element-method.md)** (method)
+- **[Finite Element Method](nodes/finite-element-method.md)** (method, standard)
   - `requires` [Differential Equation](nodes/differential-equation.md): It solves differential equations approximately.
   - `requires` [Vector Space](nodes/vector-space.md): The solution is sought in a finite-dimensional space of functions.
   - `requires` [Matrix](nodes/matrix.md): Assembly produces a matrix system.
@@ -876,29 +876,29 @@ Building mathematical and computational stand-ins for physical systems, and esta
   - `embodies` [Modularity](nodes/modularity.md): A complicated domain is treated element by element.
   - `embodies` [From Local to Global](nodes/local-to-global.md): Simple local solutions are assembled into a global one.
   - `related_to` (drives demand for) [Parallel Computing](nodes/parallel-computing.md): Large meshes are divided among many processors that exchange data at their boundaries.
-- **[Monte Carlo Method](nodes/monte-carlo.md)** (method)
+- **[Monte Carlo Method](nodes/monte-carlo.md)** (method, standard)
   - `requires` [Random Variable](nodes/random-variable.md): Inputs are drawn at random.
   - `requires` [Law of Large Numbers](nodes/law-of-large-numbers.md): Averages of independent draws converge to the expectation.
   - `requires` (helpful) [Central Limit Theorem](nodes/central-limit-theorem.md): It gives the size of the sampling error.
   - `addresses` [Uncertainty Quantification](nodes/uncertainty-quantification.md): It propagates input uncertainty through any model that can be run.
   - `embodies` [Approximation](nodes/approximation.md): A finite sample replaces an exact integral.
-- **[Surrogate Model](nodes/surrogate-model.md)** (method)
+- **[Surrogate Model](nodes/surrogate-model.md)** (method, detail)
   - `requires` [Numerical Simulation](nodes/numerical-simulation.md): It imitates an expensive simulation.
   - `requires` [Regression](nodes/regression.md): It is fitted to the inputs and outputs of simulation runs.
   - `requires` (helpful) [Gaussian Process](nodes/gaussian-process.md): Gaussian processes are a common choice, because they also report their own uncertainty.
   - `addresses` [Uncertainty Quantification](nodes/uncertainty-quantification.md): It makes the many evaluations required affordable.
   - `addresses` [Generalization](nodes/generalization.md): It must predict reliably at inputs that were never simulated.
   - `embodies` [Approximation](nodes/approximation.md): It is an approximation of what is already an approximate model.
-- **[Verification and Validation](nodes/verification-and-validation.md)** (method)
+- **[Verification and Validation](nodes/verification-and-validation.md)** (method, standard)
   - `requires` [Numerical Simulation](nodes/numerical-simulation.md): It assesses simulations and the models behind them.
   - `requires` [Evidence](nodes/evidence.md): Validation compares predictions with experimental evidence.
   - `addresses` [True, or Merely Useful?](nodes/truth-or-usefulness.md): It replaces "is the model true?" with "is it accurate enough for this purpose?"
   - `analogous_to` [Cross-Validation](nodes/cross-validation.md): Both judge a model against data that were not used to build it.
   - `related_to` (exposed to) [Underdetermination](nodes/underdetermination.md): Agreement with limited tests does not show that the model is right elsewhere.
-- **[FEniCS](nodes/fenics.md)** (tool)
+- **[FEniCS](nodes/fenics.md)** (tool, detail)
   - `implements` [Finite Element Method](nodes/finite-element-method.md): It assembles and solves finite element systems from a variational formulation.
   - `related_to` (solves) [Differential Equation](nodes/differential-equation.md): It targets partial differential equations.
-- **[OpenTURNS](nodes/openturns.md)** (tool)
+- **[OpenTURNS](nodes/openturns.md)** (tool, detail)
   - `implements` [Monte Carlo Method](nodes/monte-carlo.md): It estimates probabilities and moments by simulation.
   - `implements` [Surrogate Model](nodes/surrogate-model.md): It provides polynomial chaos expansions and Gaussian process models.
 
@@ -908,33 +908,33 @@ Understanding how systems fail, how likely this is, and how to prevent or surviv
 
 **Start with:** [Preventing Failure](nodes/failure-prevention.md) → [Reliability](nodes/reliability.md) → [Risk](nodes/risk.md) → [Safety Factor](nodes/safety-factor.md) → [Redundancy](nodes/redundancy.md) → [Fault Tree Analysis](nodes/fault-tree-analysis.md) → [Root Cause Analysis](nodes/root-cause-analysis.md)
 
-- **[Preventing Failure](nodes/failure-prevention.md)** (problem)
+- **[Preventing Failure](nodes/failure-prevention.md)** (problem, core)
   - `requires` [Requirements and Constraints](nodes/requirement.md): Failure means no longer meeting a requirement.
   - `specializes` [Acting Before We Know Enough](nodes/acting-before-knowing.md): Protection must be chosen before the failures it guards against have been observed.
   - `related_to` (practical case) [Problem of Induction](nodes/problem-of-induction.md): A record without accidents does not by itself show that the next period will be safe.
   - `related_to` (limited by) [Normal Accidents](nodes/normal-accidents.md): Some failures arise from interactions that no one could reasonably have foreseen.
-- **[Reliability](nodes/reliability.md)** (concept)
+- **[Reliability](nodes/reliability.md)** (concept, standard)
   - `requires` [Probability Space](nodes/probability-space.md): It is a probability.
   - `requires` [Requirements and Constraints](nodes/requirement.md): Performing the function means meeting stated requirements.
-- **[Root Cause Analysis](nodes/root-cause-analysis.md)** (method)
+- **[Root Cause Analysis](nodes/root-cause-analysis.md)** (method, detail)
   - `requires` [Causation](nodes/causation.md): It traces the causes of an observed failure.
   - `requires` [Preventing Failure](nodes/failure-prevention.md): Its purpose is to prevent the failure from recurring.
   - `addresses` [Preventing Failure](nodes/failure-prevention.md): It turns a past failure into corrective action.
   - `embodies` [Feedback](nodes/feedback.md): What is learned from a failure changes the system.
   - `related_to` (relies on) [Counterfactual](nodes/counterfactual.md): It asks whether the failure would have happened without a given condition.
-- **[Fault Tree Analysis](nodes/fault-tree-analysis.md)** (method)
+- **[Fault Tree Analysis](nodes/fault-tree-analysis.md)** (method, detail)
   - `requires` [Reliability](nodes/reliability.md): It evaluates how component failures lead to system failure.
   - `requires` [Deduction](nodes/deduction.md): Gates express logical relations between events.
   - `requires` (helpful) [Boolean Algebra](nodes/boolean-algebra.md): A fault tree is a Boolean expression of its basic events.
   - `addresses` [Preventing Failure](nodes/failure-prevention.md): It reveals critical combinations and single points of failure.
   - `embodies` [Modularity](nodes/modularity.md): A system failure is broken down into simpler events.
   - `analogous_to` [Causal Graph](nodes/causal-graph.md): Both represent how causes combine to produce an effect; a fault tree does so with logical gates and a single end event.
-- **[Redundancy](nodes/redundancy.md)** (method)
+- **[Redundancy](nodes/redundancy.md)** (method, standard)
   - `requires` [Reliability](nodes/reliability.md): It aims to raise system reliability.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Its benefit depends on whether failures are independent.
   - `addresses` [Preventing Failure](nodes/failure-prevention.md): A single component failure no longer stops the system.
   - `embodies` [Robustness](nodes/robustness.md): The system tolerates the loss of a part.
-- **[Risk](nodes/risk.md)** (concept)
+- **[Risk](nodes/risk.md)** (concept, core)
   - `requires` [Probability Space](nodes/probability-space.md): One component of risk is likelihood.
   - `requires` [Loss Function](nodes/loss-function.md): The other component is the severity of the consequences.
   - `requires` (helpful) [Expectation](nodes/expectation.md): The common summary, probability times consequence, is an expected loss.
@@ -946,50 +946,50 @@ The study of wholes made of many interacting parts: how they behave in ways the 
 
 **Start with:** [Complexity](nodes/complexity.md) → [How to Manage Complexity?](nodes/managing-complexity.md) → [Nested Levels](nodes/hierarchy.md) → [Near-Decomposability](nodes/near-decomposability.md) → [Coupling and Cohesion](nodes/coupling.md) → [Layered Architecture](nodes/layered-architecture.md) → [Information Hiding](nodes/information-hiding.md) → [Leaky Abstractions](nodes/leaky-abstractions.md) → [Essential and Accidental Complexity](nodes/essential-complexity.md) → [Emergence](nodes/emergence.md) → [Deterministic Chaos](nodes/chaos.md) → [Coarse-Graining](nodes/coarse-graining.md) → [Law of Requisite Variety](nodes/requisite-variety.md) → [Normal Accidents](nodes/normal-accidents.md)
 
-- **[Complexity](nodes/complexity.md)** (concept)
+- **[Complexity](nodes/complexity.md)** (concept, core)
   - `related_to` (measured in one sense by) [Kolmogorov Complexity](nodes/kolmogorov-complexity.md): The shortest description captures complexity as information, though it rates pure randomness highest.
   - `related_to` (distinct from) [Computational Complexity](nodes/computational-complexity.md): That notion measures the cost of solving a problem, not how intricate a system is.
   - `related_to` (partly captured by) [Entropy](nodes/entropy.md): Entropy measures disorder, whereas complex systems tend to lie between order and disorder.
   - `related_to` (raises) [How to Manage Complexity?](nodes/managing-complexity.md): The practical question starts where a system exceeds what one mind can follow.
-- **[Coupling and Cohesion](nodes/coupling.md)** (concept)
+- **[Coupling and Cohesion](nodes/coupling.md)** (concept, standard)
   - `requires` (helpful) [Graph](nodes/graph.md): Dependencies between parts can be drawn as a directed graph.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): It shows where a system is hard to change, and why.
   - `related_to` (measures the quality of) [Modularity](nodes/modularity.md): A division into modules is good when little needs to cross between them.
-- **[Emergence](nodes/emergence.md)** (idea)
+- **[Emergence](nodes/emergence.md)** (idea, core)
   - `addresses` [What Makes Things Happen?](nodes/why-things-happen.md): It points to interactions, and not only to components, as what needs explaining.
   - `related_to` (flourishes without) [Near-Decomposability](nodes/near-decomposability.md): Where interactions between parts are strong, the parts studied alone reveal little about the whole.
-- **[Nested Levels](nodes/hierarchy.md)** (idea)
+- **[Nested Levels](nodes/hierarchy.md)** (idea, core)
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): Only one level, and its boundary with the next, needs attention at a time.
   - `related_to` (related form) [Recursion](nodes/recursion.md): Recursion repeats the same structure at each level, whereas the levels here may differ in kind.
   - `related_to` (adds depth to) [Modularity](nodes/modularity.md): Modularity places parts side by side; hierarchy places parts within parts.
-- **[Layered Architecture](nodes/layered-architecture.md)** (method)
+- **[Layered Architecture](nodes/layered-architecture.md)** (method, standard)
   - `requires` (helpful) [Coupling and Cohesion](nodes/coupling.md): Layers restrict which dependencies are allowed.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): Someone writing an application need not think about transistors.
   - `embodies` [Abstraction](nodes/abstraction.md): Each layer offers a simpler machine than the one beneath it.
   - `embodies` [Nested Levels](nodes/hierarchy.md): It is a strict form of nested levels.
   - `embodies` [Trade-off](nodes/trade-off.md): Clarity and independence are paid for in speed and in indirection.
   - `related_to` (suggests) [Functionalism](nodes/functionalism.md): The same program can run on very different hardware, a common analogy for minds and brains.
-- **[Self-Organisation](nodes/self-organisation.md)** (concept)
+- **[Self-Organisation](nodes/self-organisation.md)** (concept, detail)
   - `requires` (helpful) [Dynamical System](nodes/dynamical-system.md): It is commonly modelled as many interacting units evolving in time.
   - `embodies` [Emergence](nodes/emergence.md): The overall pattern is not present in any of the units.
   - `embodies` [Feedback](nodes/feedback.md): Reinforcing and limiting feedbacks amplify a pattern and then stabilise it.
-- **[Near-Decomposability](nodes/near-decomposability.md)** (concept)
+- **[Near-Decomposability](nodes/near-decomposability.md)** (concept, standard)
   - `requires` [Coupling and Cohesion](nodes/coupling.md): It compares the strength of interactions within and between parts.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): It says when a complex system can be understood part by part.
   - `embodies` [Nested Levels](nodes/hierarchy.md): It explains why levels can be studied almost separately.
   - `embodies` [Modularity](nodes/modularity.md): It describes the condition under which dividing a system works.
   - `embodies` [Approximation](nodes/approximation.md): The separation is nearly exact, never fully so.
-- **[Normal Accidents](nodes/normal-accidents.md)** (position)
+- **[Normal Accidents](nodes/normal-accidents.md)** (position, detail)
   - `requires` [Coupling and Cohesion](nodes/coupling.md): Tight coupling lets failures spread before anyone can intervene.
   - `requires` [Preventing Failure](nodes/failure-prevention.md): It is a claim about the limits of preventing failure.
   - `addresses` [Preventing Failure](nodes/failure-prevention.md): It answers that some systems cannot be made safe enough by adding protections.
   - `related_to` (warns about) [Redundancy](nodes/redundancy.md): Redundancy adds parts and interactions, and so adds complexity as well.
-- **[Agent-Based Modelling](nodes/agent-based-model.md)** (method)
+- **[Agent-Based Modelling](nodes/agent-based-model.md)** (method, detail)
   - `requires` (helpful) [Numerical Simulation](nodes/numerical-simulation.md): It is a form of simulation, often without underlying equations.
   - `requires` [Mathematical Model](nodes/mathematical-model.md): The agents and their rules form a model.
   - `embodies` [Emergence](nodes/emergence.md): Collective patterns are produced, not written into the model.
   - `related_to` (exposed to) [Underdetermination](nodes/underdetermination.md): Reproducing a pattern does not show that the assumed rules are the real ones.
-- **[Coarse-Graining](nodes/coarse-graining.md)** (method)
+- **[Coarse-Graining](nodes/coarse-graining.md)** (method, standard)
   - `requires` (helpful) [Expectation](nodes/expectation.md): Large-scale quantities are often averages of small-scale ones.
   - `requires` [Mathematical Model](nodes/mathematical-model.md): It derives one model from another at a finer scale.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): It selects the scale at which a system becomes simple.
@@ -997,12 +997,12 @@ The study of wholes made of many interacting parts: how they behave in ways the 
   - `embodies` [Nested Levels](nodes/hierarchy.md): It connects the descriptions at two levels.
   - `analogous_to` [Dimensionality Reduction](nodes/dimensionality-reduction.md): Both keep a few variables that summarise many, and must decide which differences matter.
   - `related_to` (often justified by) [Law of Large Numbers](nodes/law-of-large-numbers.md): Averages over many roughly independent parts fluctuate very little.
-- **[Deterministic Chaos](nodes/chaos.md)** (concept)
+- **[Deterministic Chaos](nodes/chaos.md)** (concept, standard)
   - `requires` [Dynamical System](nodes/dynamical-system.md): It is a property of some dynamical systems.
   - `requires` (helpful) [Stability](nodes/stability.md): Nearby trajectories separate instead of staying together.
   - `related_to` (shows that simple rules can yield) [Complexity](nodes/complexity.md): Complicated behaviour is no proof of a complicated cause.
   - `related_to` (sharpens) [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): Any error in measuring the present, however small, limits how far ahead one can see.
-- **[Law of Requisite Variety](nodes/requisite-variety.md)** (result)
+- **[Law of Requisite Variety](nodes/requisite-variety.md)** (result, detail)
   - `requires` [Control Problem](nodes/control-problem.md): It concerns what a regulator can achieve.
   - `requires` (helpful) [Function](nodes/function.md): It follows from counting how responses can be matched to disturbances.
   - `addresses` [How to Manage Complexity?](nodes/managing-complexity.md): One must either increase the variety of responses or reduce the variety to be faced.
@@ -1014,10 +1014,10 @@ The study of abstract structures and what follows from their definitions. Claims
 
 **Start with:** [Logic and Foundations](nodes/logic-and-foundations.md) → [Discrete Mathematics](nodes/discrete-mathematics.md) → [Number Theory](nodes/number-theory.md) → [Abstract Algebra](nodes/abstract-algebra.md) → [Linear Algebra](nodes/linear-algebra.md) → [Analysis](nodes/analysis.md) → [Geometry and Topology](nodes/geometry-and-topology.md) → [Probability Theory](nodes/probability-theory.md) → [Axiomatic Method](nodes/axiomatic-method.md) → [Abstraction](nodes/abstraction.md) → [Invariance](nodes/invariance.md)
 
-- **[Duality](nodes/duality.md)** (idea)
+- **[Duality](nodes/duality.md)** (idea, standard)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It allows a problem to be moved to the side where it is easier.
   - `related_to` (complements) [Invariance](nodes/invariance.md): Duality changes the description; invariance concerns what is kept when it changes.
-- **[Invariance](nodes/invariance.md)** (idea)
+- **[Invariance](nodes/invariance.md)** (idea, core)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): What does not change can be used to simplify what does.
 
 #### [Abstract Algebra](nodes/abstract-algebra.md)
@@ -1026,35 +1026,35 @@ The study of operations and the laws they obey, whatever the objects are. The sa
 
 **Start with:** [Group](nodes/group.md) → [Symmetry](nodes/symmetry.md) → [Structure-Preserving Map](nodes/homomorphism.md) → [Rings and Fields](nodes/rings-and-fields.md) → [Polynomial](nodes/polynomial.md) → [Unsolvability of the Quintic](nodes/unsolvability-of-the-quintic.md) → [Category](nodes/category.md)
 
-- **[Polynomial](nodes/polynomial.md)** (concept)
+- **[Polynomial](nodes/polynomial.md)** (concept, standard)
   - `requires` (helpful) [Function](nodes/function.md): A polynomial defines a function.
   - `related_to` (basic instrument of) [Approximation](nodes/approximation.md): Many approximations replace a function by a polynomial.
   - `related_to` (example of) [Rings and Fields](nodes/rings-and-fields.md): Polynomials with coefficients in a field form a ring.
-- **[Group](nodes/group.md)** (concept)
+- **[Group](nodes/group.md)** (concept, core)
   - `requires` [Set](nodes/set.md): It is a set with an operation.
   - `requires` [Function](nodes/function.md): The operation is a function of two elements.
   - `embodies` [Axiomatic Method](nodes/axiomatic-method.md): It is defined by three short axioms.
   - `embodies` [Abstraction](nodes/abstraction.md): It keeps the pattern of composition and ignores what is being composed.
-- **[Structure-Preserving Map](nodes/homomorphism.md)** (concept)
+- **[Structure-Preserving Map](nodes/homomorphism.md)** (concept, standard)
   - `requires` [Function](nodes/function.md): It is a function that satisfies additional conditions.
   - `requires` (helpful) [Group](nodes/group.md): Maps between groups are the usual first example.
   - `embodies` [Invariance](nodes/invariance.md): It preserves the operations of the structure.
   - `related_to` (generalises) [Linear Map](nodes/linear-map.md): Linear maps are the structure-preserving maps of vector spaces.
   - `related_to` (ideal of) [Mathematical Model](nodes/mathematical-model.md): A good model preserves the relations that matter in the thing modelled.
-- **[Category](nodes/category.md)** (concept)
+- **[Category](nodes/category.md)** (concept, detail)
   - `requires` [Structure-Preserving Map](nodes/homomorphism.md): Structure-preserving maps are the typical arrows.
   - `embodies` [Abstraction](nodes/abstraction.md): It ignores the inside of objects altogether.
   - `embodies` [Duality](nodes/duality.md): Reversing all the arrows turns each statement into a dual one.
   - `related_to` (used to describe) [Type System](nodes/type-system.md): Types and functions can be treated as objects and arrows.
-- **[Rings and Fields](nodes/rings-and-fields.md)** (concept)
+- **[Rings and Fields](nodes/rings-and-fields.md)** (concept, standard)
   - `requires` [Group](nodes/group.md): Addition alone forms a commutative group.
   - `related_to` (supplies the scalars of) [Vector Space](nodes/vector-space.md): The scalars of a vector space come from a field.
   - `related_to` (used in) [Error-Correcting Codes](nodes/error-correcting-code.md): Many codes compute over finite fields.
-- **[Symmetry](nodes/symmetry.md)** (concept)
+- **[Symmetry](nodes/symmetry.md)** (concept, core)
   - `requires` [Group](nodes/group.md): The symmetries of an object form a group.
   - `embodies` [Invariance](nodes/invariance.md): A symmetry is defined by what it leaves unchanged.
   - `related_to` (long associated with) [Beauty](nodes/beauty.md): Symmetry is among the oldest proposed marks of beauty.
-- **[Unsolvability of the Quintic](nodes/unsolvability-of-the-quintic.md)** (result)
+- **[Unsolvability of the Quintic](nodes/unsolvability-of-the-quintic.md)** (result, detail)
   - `requires` [Polynomial](nodes/polynomial.md): It concerns polynomial equations.
   - `requires` [Group](nodes/group.md): Galois's explanation depends on the structure of a group.
   - `requires` (helpful) [Rings and Fields](nodes/rings-and-fields.md): The modern proof studies extensions of fields.
@@ -1066,71 +1066,71 @@ The study of limits and of what is built from them: continuity, derivatives, int
 
 **Start with:** [Real Numbers](nodes/real-numbers.md) → [Limit](nodes/limit.md) → [Continuity](nodes/continuity.md) → [Derivative](nodes/derivative.md) → [Integral](nodes/integral.md) → [Fundamental Theorem of Calculus](nodes/fundamental-theorem-of-calculus.md) → [Taylor Expansion](nodes/taylor-expansion.md) → [Differential Equation](nodes/differential-equation.md) → [Fourier Analysis](nodes/fourier-analysis.md) → [Convexity](nodes/convexity.md) → [Measure](nodes/measure.md) → [Optimization](nodes/optimization.md) → [Gradient Descent](nodes/gradient-descent.md)
 
-- **[Approximation](nodes/approximation.md)** (idea)
+- **[Approximation](nodes/approximation.md)** (idea, core)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It trades exactness for a simpler object with controlled error.
-- **[From Local to Global](nodes/local-to-global.md)** (idea)
+- **[From Local to Global](nodes/local-to-global.md)** (idea, standard)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): Small regions are often simple even when the whole is not.
   - `related_to` (relies on) [Approximation](nodes/approximation.md): The local picture is commonly a linear or polynomial approximation.
-- **[Real Numbers](nodes/real-numbers.md)** (concept)
+- **[Real Numbers](nodes/real-numbers.md)** (concept, standard)
   - `requires` [Set](nodes/set.md): The reals are built as, or axiomatised on, a set.
-- **[Complex Numbers](nodes/complex-numbers.md)** (concept)
+- **[Complex Numbers](nodes/complex-numbers.md)** (concept, standard)
   - `requires` [Real Numbers](nodes/real-numbers.md): They are pairs of real numbers with a rule for multiplying.
   - `related_to` (example of) [Rings and Fields](nodes/rings-and-fields.md): They form a field that contains the real numbers.
   - `related_to` (completes) [Polynomial](nodes/polynomial.md): With them, a polynomial of degree $n$ has $n$ roots, counted with multiplicity.
-- **[Convexity](nodes/convexity.md)** (concept)
+- **[Convexity](nodes/convexity.md)** (concept, standard)
   - `requires` [Function](nodes/function.md): Convexity is a property of functions and sets.
   - `requires` (helpful) [Vector Space](nodes/vector-space.md): Segments between points are defined in a vector space.
   - `addresses` [Optimization](nodes/optimization.md): It marks out a large class of problems that can be solved reliably.
   - `embodies` [Duality](nodes/duality.md): A closed convex set can be described by its points or by the half-spaces that contain it.
   - `related_to` (mirror image) [Risk Aversion](nodes/risk-aversion.md): A risk-averse agent has a concave utility function, which is a convex one turned upside down.
-- **[Limit](nodes/limit.md)** (concept)
+- **[Limit](nodes/limit.md)** (concept, core)
   - `requires` [Real Numbers](nodes/real-numbers.md): Closeness is measured with real numbers, whose completeness supplies the limits.
   - `requires` [Function](nodes/function.md): Limits are taken of functions and sequences.
   - `embodies` [Approximation](nodes/approximation.md): Its definition states that the error can be made arbitrarily small.
-- **[Optimization](nodes/optimization.md)** (problem)
+- **[Optimization](nodes/optimization.md)** (problem, core)
   - `requires` [Function](nodes/function.md): The objective being optimized is a function.
   - `related_to` (recurring form) [Making the Intractable Tractable](nodes/tractability.md): Many hard questions are made workable by restating them as optimization problems.
   - `related_to` (shared form) [Decision Problem](nodes/decision-problem.md): Choosing the best act becomes optimization once every act has a single score.
   - `related_to` (made easy by) [Convexity](nodes/convexity.md): When the problem is convex, any local minimum is a global one.
-- **[Continuity](nodes/continuity.md)** (concept)
+- **[Continuity](nodes/continuity.md)** (concept, standard)
   - `requires` [Limit](nodes/limit.md): The value at a point equals the limit there.
   - `related_to` (kindred notion) [Stability](nodes/stability.md): Both ask whether small causes have small effects; stability asks it over long times.
-- **[Derivative](nodes/derivative.md)** (concept)
+- **[Derivative](nodes/derivative.md)** (concept, core)
   - `requires` [Limit](nodes/limit.md): It is defined as a limit of difference quotients.
   - `requires` (helpful) [Linear Map](nodes/linear-map.md): In several variables the derivative is a linear map.
   - `embodies` [Linearity](nodes/linearity.md): It replaces a function locally with a linear one.
   - `embodies` [Approximation](nodes/approximation.md): It is an approximation whose error vanishes faster than the step.
   - `embodies` [From Local to Global](nodes/local-to-global.md): It captures the behaviour of a function near one point.
-- **[Integral](nodes/integral.md)** (concept)
+- **[Integral](nodes/integral.md)** (concept, core)
   - `requires` [Limit](nodes/limit.md): It is a limit of sums over ever finer pieces.
-- **[Measure](nodes/measure.md)** (concept)
+- **[Measure](nodes/measure.md)** (concept, detail)
   - `requires` [Set](nodes/set.md): A measure assigns numbers to a family of sets.
   - `requires` [Limit](nodes/limit.md): Countable additivity involves infinite sums.
-- **[Differential Equation](nodes/differential-equation.md)** (concept)
+- **[Differential Equation](nodes/differential-equation.md)** (concept, core)
   - `requires` [Derivative](nodes/derivative.md): The equation involves derivatives of the unknown function.
   - `requires` (helpful) [Integral](nodes/integral.md): Solving simple cases amounts to integration.
-- **[Fixed-Point Theorems](nodes/fixed-point-theorem.md)** (result)
+- **[Fixed-Point Theorems](nodes/fixed-point-theorem.md)** (result, detail)
   - `requires` [Continuity](nodes/continuity.md): The functions concerned are continuous.
   - `requires` (helpful) [Metric Space](nodes/metric-space.md): Banach's version is stated for complete metric spaces.
   - `related_to` (proves solutions of) [Differential Equation](nodes/differential-equation.md): A standard proof that solutions exist and are unique uses Banach's theorem.
   - `related_to` (describes rest in) [Dynamical System](nodes/dynamical-system.md): An equilibrium is a fixed point of the system's evolution.
-- **[Fourier Analysis](nodes/fourier-analysis.md)** (method)
+- **[Fourier Analysis](nodes/fourier-analysis.md)** (method, standard)
   - `requires` [Integral](nodes/integral.md): The coefficients are computed as integrals.
   - `requires` [Inner Product](nodes/inner-product.md): The oscillations are orthogonal, so each coefficient is a projection.
   - `requires` (helpful) [Complex Numbers](nodes/complex-numbers.md): The formulas are most compact with complex exponentials.
   - `embodies` [Duality](nodes/duality.md): The same signal is described in time or in frequency.
   - `embodies` [Linearity](nodes/linearity.md): It writes a function as a sum of simple parts.
   - `related_to` (diagonalises) [Eigenvalues and Eigenvectors](nodes/eigenvalues.md): Oscillations are the eigenfunctions of operations that do not change over time.
-- **[Fundamental Theorem of Calculus](nodes/fundamental-theorem-of-calculus.md)** (result)
+- **[Fundamental Theorem of Calculus](nodes/fundamental-theorem-of-calculus.md)** (result, standard)
   - `requires` [Derivative](nodes/derivative.md): One side is a rate of change.
   - `requires` [Integral](nodes/integral.md): The other side is an accumulation.
   - `embodies` [From Local to Global](nodes/local-to-global.md): Knowledge of the rate at each point yields the change over the whole interval.
-- **[Gradient Descent](nodes/gradient-descent.md)** (method)
+- **[Gradient Descent](nodes/gradient-descent.md)** (method, standard)
   - `requires` [Derivative](nodes/derivative.md): The step direction is the negative gradient.
   - `requires` [Optimization](nodes/optimization.md): It is a procedure for minimising an objective.
   - `addresses` [Optimization](nodes/optimization.md): It searches for minima of differentiable functions.
   - `embodies` [Approximation](nodes/approximation.md): Each step trusts a local linear approximation.
-- **[Taylor Expansion](nodes/taylor-expansion.md)** (method)
+- **[Taylor Expansion](nodes/taylor-expansion.md)** (method, standard)
   - `requires` [Derivative](nodes/derivative.md): The coefficients are given by derivatives.
   - `requires` [Polynomial](nodes/polynomial.md): The approximation is a polynomial.
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): A complicated function is replaced by a simple one nearby.
@@ -1143,14 +1143,14 @@ The mathematics of separate, countable things: arrangements, networks, orders an
 
 **Start with:** [Relation](nodes/relation.md) → [Combinatorial Counting](nodes/counting.md) → [Mathematical Induction](nodes/mathematical-induction.md) → [Recursion](nodes/recursion.md) → [Graph](nodes/graph.md)
 
-- **[Recursion](nodes/recursion.md)** (idea)
+- **[Recursion](nodes/recursion.md)** (idea, core)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It reduces a problem to smaller versions of the same problem.
   - `related_to` (also the source of) [Undecidability of the Halting Problem](nodes/undecidability.md): The ability of programs to refer to programs is what makes the halting argument possible.
-- **[Combinatorial Counting](nodes/counting.md)** (method)
+- **[Combinatorial Counting](nodes/counting.md)** (method, standard)
   - `requires` [Set](nodes/set.md): It finds the sizes of finite sets.
   - `related_to` (basis of) [Probability Space](nodes/probability-space.md): With equally likely outcomes, a probability is a ratio of two counts.
   - `related_to` (explains) [Computational Complexity](nodes/computational-complexity.md): The number of candidate solutions often grows exponentially with the size of the problem.
-- **[Graph](nodes/graph.md)** (concept)
+- **[Graph](nodes/graph.md)** (concept, core)
   - `requires` [Set](nodes/set.md): It is a set of nodes and a set of pairs of nodes.
   - `embodies` [Abstraction](nodes/abstraction.md): It keeps only which things are connected.
   - `related_to` (represented by) [Matrix](nodes/matrix.md): A graph can be stored as an adjacency matrix, whose eigenvalues reveal aspects of its structure.
@@ -1162,36 +1162,36 @@ The study of space: geometry deals with lengths, angles and curvature, topology 
 
 **Start with:** [Euclidean Geometry](nodes/euclidean-geometry.md) → [Non-Euclidean Geometry](nodes/non-euclidean-geometry.md) → [Metric Space](nodes/metric-space.md) → [Topological Space](nodes/topological-space.md) → [Manifold](nodes/manifold.md) → [Curvature](nodes/curvature.md) → [Euler's Polyhedron Formula](nodes/euler-characteristic.md)
 
-- **[Euclidean Geometry](nodes/euclidean-geometry.md)** (concept)
+- **[Euclidean Geometry](nodes/euclidean-geometry.md)** (concept, core)
   - `requires` (helpful) [Deduction](nodes/deduction.md): Its theorems are derived from postulates.
   - `embodies` [Axiomatic Method](nodes/axiomatic-method.md): It is the original example of the method.
   - `related_to` (made algebraic by) [Inner Product](nodes/inner-product.md): Lengths and angles can be computed with an inner product.
   - `related_to` (long cited by) [Rationalism](nodes/rationalism.md): It seemed to be knowledge of the world obtained by reason alone.
-- **[Euler's Polyhedron Formula](nodes/euler-characteristic.md)** (result)
+- **[Euler's Polyhedron Formula](nodes/euler-characteristic.md)** (result, detail)
   - `requires` (helpful) [Graph](nodes/graph.md): The formula also holds for connected graphs drawn in the plane.
   - `requires` (helpful) [Topological Space](nodes/topological-space.md): Its general meaning is topological.
   - `embodies` [Invariance](nodes/invariance.md): The count stays the same however the surface is divided or deformed.
-- **[Non-Euclidean Geometry](nodes/non-euclidean-geometry.md)** (concept)
+- **[Non-Euclidean Geometry](nodes/non-euclidean-geometry.md)** (concept, standard)
   - `requires` [Euclidean Geometry](nodes/euclidean-geometry.md): It arises by changing one postulate.
   - `related_to` (transformed) [Axiomatic Method](nodes/axiomatic-method.md): Axioms came to be seen as definitions of a structure instead of evident truths.
   - `related_to` (troubles) [Rationalism](nodes/rationalism.md): It undermined the idea that reason alone reveals the geometry of space.
   - `related_to` (illustrates) [Underdetermination](nodes/underdetermination.md): Poincaré argued that observations alone do not force one geometry, since the physics can be adjusted instead.
-- **[Metric Space](nodes/metric-space.md)** (concept)
+- **[Metric Space](nodes/metric-space.md)** (concept, standard)
   - `requires` [Set](nodes/set.md): It is a set equipped with a distance.
   - `requires` [Real Numbers](nodes/real-numbers.md): Distances are real numbers.
   - `embodies` [Abstraction](nodes/abstraction.md): It keeps only the notion of distance.
   - `related_to` (general setting for) [Limit](nodes/limit.md): Limits and continuity can be defined wherever there is a distance.
-- **[Topological Space](nodes/topological-space.md)** (concept)
+- **[Topological Space](nodes/topological-space.md)** (concept, core)
   - `requires` [Set](nodes/set.md): It is given by a family of subsets, called open.
   - `requires` [Continuity](nodes/continuity.md): Topology studies what continuous maps preserve.
   - `requires` (helpful) [Metric Space](nodes/metric-space.md): Metric spaces are the motivating examples.
   - `embodies` [Invariance](nodes/invariance.md): It studies properties that survive continuous deformation.
-- **[Manifold](nodes/manifold.md)** (concept)
+- **[Manifold](nodes/manifold.md)** (concept, standard)
   - `requires` [Topological Space](nodes/topological-space.md): It is a topological space with additional structure.
   - `requires` [Vector Space](nodes/vector-space.md): Near each point it resembles ordinary flat space.
   - `embodies` [From Local to Global](nodes/local-to-global.md): It is defined by overlapping local maps, as in an atlas.
   - `related_to` (assumed by) [Dimensionality Reduction](nodes/dimensionality-reduction.md): Many methods suppose that data lie near a manifold of low dimension.
-- **[Curvature](nodes/curvature.md)** (concept)
+- **[Curvature](nodes/curvature.md)** (concept, detail)
   - `requires` [Manifold](nodes/manifold.md): It is a property of curved spaces.
   - `requires` [Derivative](nodes/derivative.md): It is computed from second derivatives.
   - `related_to` (distinguishes) [Non-Euclidean Geometry](nodes/non-euclidean-geometry.md): Zero, positive and negative constant curvature correspond to the classical geometries.
@@ -1202,47 +1202,47 @@ The study of vector spaces and the linear maps between them. Its problems are un
 
 **Start with:** [Vector Space](nodes/vector-space.md) → [Basis and Dimension](nodes/basis.md) → [Linear Map](nodes/linear-map.md) → [Matrix](nodes/matrix.md) → [Systems of Linear Equations](nodes/linear-system.md) → [Determinant](nodes/determinant.md) → [Inner Product](nodes/inner-product.md) → [Eigenvalues and Eigenvectors](nodes/eigenvalues.md) → [Spectral Theorem](nodes/spectral-theorem.md) → [Singular Value Decomposition](nodes/svd.md)
 
-- **[Linearity](nodes/linearity.md)** (idea)
+- **[Linearity](nodes/linearity.md)** (idea, core)
   - `addresses` [Making the Intractable Tractable](nodes/tractability.md): It lets a problem be split into parts that are solved separately and added back.
-- **[Vector Space](nodes/vector-space.md)** (concept)
+- **[Vector Space](nodes/vector-space.md)** (concept, core)
   - `requires` [Set](nodes/set.md): A vector space is a set equipped with two operations.
   - `requires` [Function](nodes/function.md): Its operations, addition and scaling, are functions.
   - `embodies` [Linearity](nodes/linearity.md): It is the setting in which linear combinations make sense.
   - `embodies` [Axiomatic Method](nodes/axiomatic-method.md): It is defined by axioms, not by what its elements are.
-- **[Basis and Dimension](nodes/basis.md)** (concept)
+- **[Basis and Dimension](nodes/basis.md)** (concept, standard)
   - `requires` [Vector Space](nodes/vector-space.md): It is a set of vectors that generates the space.
   - `related_to` (makes possible) [Matrix](nodes/matrix.md): A linear map becomes a matrix only once bases are chosen.
   - `related_to` (gives meaning to) [Dimensionality Reduction](nodes/dimensionality-reduction.md): Reducing dimension means describing data with fewer basis vectors.
-- **[Inner Product](nodes/inner-product.md)** (concept)
+- **[Inner Product](nodes/inner-product.md)** (concept, standard)
   - `requires` [Vector Space](nodes/vector-space.md): It is defined on pairs of vectors in a vector space.
-- **[Linear Map](nodes/linear-map.md)** (concept)
+- **[Linear Map](nodes/linear-map.md)** (concept, standard)
   - `requires` [Vector Space](nodes/vector-space.md): Its domain and codomain are vector spaces.
   - `specializes` [Function](nodes/function.md): It is a function that preserves addition and scaling.
   - `embodies` [Linearity](nodes/linearity.md): Its defining equation is linearity itself.
-- **[Eigenvalues and Eigenvectors](nodes/eigenvalues.md)** (concept)
+- **[Eigenvalues and Eigenvectors](nodes/eigenvalues.md)** (concept, core)
   - `requires` [Linear Map](nodes/linear-map.md): Eigenvectors are defined by how a linear map acts on them.
   - `requires` (helpful) [Matrix](nodes/matrix.md): They are usually computed from a matrix representation.
   - `requires` (helpful) [Determinant](nodes/determinant.md): They are the roots of the characteristic polynomial, defined by a determinant.
   - `embodies` [Invariance](nodes/invariance.md): Eigenvectors are the directions a map leaves unchanged.
   - `related_to` (determines) [Stability](nodes/stability.md): The eigenvalues of a linear system decide whether its deviations grow or die out.
-- **[Matrix](nodes/matrix.md)** (concept)
+- **[Matrix](nodes/matrix.md)** (concept, core)
   - `requires` [Linear Map](nodes/linear-map.md): The rules of matrix multiplication make sense as composition of linear maps.
-- **[Determinant](nodes/determinant.md)** (concept)
+- **[Determinant](nodes/determinant.md)** (concept, detail)
   - `requires` [Matrix](nodes/matrix.md): It is computed from a square matrix.
   - `related_to` (diagnoses) [Systems of Linear Equations](nodes/linear-system.md): A nonzero determinant means that the system has exactly one solution.
-- **[Systems of Linear Equations](nodes/linear-system.md)** (problem)
+- **[Systems of Linear Equations](nodes/linear-system.md)** (problem, standard)
   - `requires` [Matrix](nodes/matrix.md): The system is written as $Ax=b$.
   - `embodies` [Linearity](nodes/linearity.md): Each equation is linear in the unknowns.
   - `related_to` (core step of) [Numerical Simulation](nodes/numerical-simulation.md): Discretised equations usually lead to large linear systems.
-- **[Spectral Theorem](nodes/spectral-theorem.md)** (result)
+- **[Spectral Theorem](nodes/spectral-theorem.md)** (result, standard)
   - `requires` [Eigenvalues and Eigenvectors](nodes/eigenvalues.md): It states that a full set of orthogonal eigenvectors exists.
   - `requires` [Inner Product](nodes/inner-product.md): Orthogonality and symmetry are defined through an inner product.
   - `requires` [Matrix](nodes/matrix.md): The finite-dimensional statement concerns symmetric matrices.
-- **[Singular Value Decomposition](nodes/svd.md)** (result)
+- **[Singular Value Decomposition](nodes/svd.md)** (result, standard)
   - `requires` [Spectral Theorem](nodes/spectral-theorem.md): A standard derivation applies the spectral theorem to $A^\top A$.
   - `requires` [Matrix](nodes/matrix.md): It is a factorisation of a matrix.
   - `embodies` [Approximation](nodes/approximation.md): Truncating it gives optimal low-rank approximations.
-- **[NumPy](nodes/numpy.md)** (tool)
+- **[NumPy](nodes/numpy.md)** (tool, detail)
   - `implements` [Least Squares](nodes/least-squares.md): Through `numpy.linalg.lstsq`.
   - `related_to` (computes) [Singular Value Decomposition](nodes/svd.md): Through `numpy.linalg.svd`.
 
@@ -1252,45 +1252,45 @@ The part of mathematics that examines its own basis: what a valid inference is, 
 
 **Start with:** [Set](nodes/set.md) → [Function](nodes/function.md) → [Relation](nodes/relation.md) → [Predicate Logic](nodes/predicate-logic.md) → [Deduction](nodes/deduction.md) → [Proof](nodes/proof.md) → [Mathematical Induction](nodes/mathematical-induction.md) → [Axiomatic Method](nodes/axiomatic-method.md) → [Cantor's Theorem](nodes/cantors-theorem.md) → [Gödel's Incompleteness Theorems](nodes/incompleteness-theorems.md)
 
-- **[Boolean Algebra](nodes/boolean-algebra.md)** (concept)
+- **[Boolean Algebra](nodes/boolean-algebra.md)** (concept, standard)
   - `requires` (helpful) [Truth](nodes/truth.md): Its values are usually read as true and false.
   - `embodies` [Abstraction](nodes/abstraction.md): One set of laws covers logic, sets and circuits.
   - `related_to` (algebraic form of) [Deduction](nodes/deduction.md): Propositional inference can be carried out as calculation.
   - `related_to` (propositional core of) [Predicate Logic](nodes/predicate-logic.md): Predicate logic adds objects, relations and quantifiers to propositional reasoning.
-- **[Set](nodes/set.md)** (concept)
-- **[Deduction](nodes/deduction.md)** (concept)
+- **[Set](nodes/set.md)** (concept, core)
+- **[Deduction](nodes/deduction.md)** (concept, core)
   - `requires` [Truth](nodes/truth.md): Validity is defined as the preservation of truth from premises to conclusion.
-- **[Function](nodes/function.md)** (concept)
+- **[Function](nodes/function.md)** (concept, core)
   - `requires` [Set](nodes/set.md): A function is defined between a domain set and a codomain set.
-- **[Relation](nodes/relation.md)** (concept)
+- **[Relation](nodes/relation.md)** (concept, standard)
   - `requires` [Set](nodes/set.md): A relation is a set of ordered pairs.
   - `embodies` [Abstraction](nodes/abstraction.md): An equivalence relation makes "the same for our purposes" precise.
   - `related_to` (generalises) [Function](nodes/function.md): A function is a relation that gives each input exactly one output.
-- **[Axiomatic Method](nodes/axiomatic-method.md)** (idea)
+- **[Axiomatic Method](nodes/axiomatic-method.md)** (idea, core)
   - `requires` [Deduction](nodes/deduction.md): Accepting only what follows from axioms presupposes a notion of valid deduction.
   - `addresses` [What Can Everything Else Rest On?](nodes/ultimate-grounds.md): It answers by stipulation: state the starting points openly and claim only what follows from them.
   - `analogous_to` [Foundationalism](nodes/foundationalism.md): Both rest a body of claims on a base that is not itself derived, though modern axioms are stipulated rather than claimed to be self-evident.
-- **[Predicate Logic](nodes/predicate-logic.md)** (concept)
+- **[Predicate Logic](nodes/predicate-logic.md)** (concept, standard)
   - `requires` [Deduction](nodes/deduction.md): It formalises valid inference.
   - `requires` [Relation](nodes/relation.md): Its statements are about relations between objects.
   - `related_to` (not contradicted by) [Gödel's Incompleteness Theorems](nodes/incompleteness-theorems.md): The logic is complete, whereas particular theories written in it, such as arithmetic, need not be.
-- **[Proof](nodes/proof.md)** (concept)
+- **[Proof](nodes/proof.md)** (concept, core)
   - `requires` [Deduction](nodes/deduction.md): Each step of a proof must be a valid deduction.
   - `embodies` [Axiomatic Method](nodes/axiomatic-method.md): A proof establishes its conclusion relative to explicit starting assumptions.
   - `related_to` (domain-specific form) [Justification](nodes/justification.md): Proof is the form that justification takes in mathematics.
-- **[Cantor's Theorem](nodes/cantors-theorem.md)** (result)
+- **[Cantor's Theorem](nodes/cantors-theorem.md)** (result, detail)
   - `requires` [Set](nodes/set.md): It compares the sizes of sets.
   - `requires` [Function](nodes/function.md): Sizes are compared by looking for one-to-one correspondences.
   - `requires` [Proof](nodes/proof.md): Its diagonal argument became a model for many later proofs.
   - `related_to` (shows uncountable) [Real Numbers](nodes/real-numbers.md): A list of real numbers always misses some.
-- **[Gödel's Incompleteness Theorems](nodes/incompleteness-theorems.md)** (result)
+- **[Gödel's Incompleteness Theorems](nodes/incompleteness-theorems.md)** (result, core)
   - `requires` [Proof](nodes/proof.md): The theorems concern what formal proofs in a system can reach.
   - `requires` [Axiomatic Method](nodes/axiomatic-method.md): Their subject is axiomatic systems themselves.
   - `requires` (helpful) [Truth](nodes/truth.md): Distinguishing true from provable is central to the usual interpretation.
   - `addresses` [What Can Everything Else Rest On?](nodes/ultimate-grounds.md): They limit how far a formal system can serve as a complete, self-certifying foundation.
   - `related_to` (limits) [Axiomatic Method](nodes/axiomatic-method.md): They show that no single such system can settle every arithmetical question.
   - `related_to` (closely tied to) [Undecidability of the Halting Problem](nodes/undecidability.md): A complete, consistent and effectively axiomatised arithmetic would yield a procedure to decide halting, which cannot exist.
-- **[Mathematical Induction](nodes/mathematical-induction.md)** (method)
+- **[Mathematical Induction](nodes/mathematical-induction.md)** (method, standard)
   - `requires` [Natural Numbers and Integers](nodes/integers.md): It relies on every natural number being reached by repeated steps from the first.
   - `requires` [Proof](nodes/proof.md): It is a method of proof.
   - `embodies` [Recursion](nodes/recursion.md): Each case is reduced to the previous one.
@@ -1302,18 +1302,18 @@ The study of whole numbers, above all of primes and divisibility. Its questions 
 
 **Start with:** [Natural Numbers and Integers](nodes/integers.md) → [Prime Numbers](nodes/prime-numbers.md) → [Fundamental Theorem of Arithmetic](nodes/fundamental-theorem-of-arithmetic.md) → [Modular Arithmetic](nodes/modular-arithmetic.md)
 
-- **[Natural Numbers and Integers](nodes/integers.md)** (concept)
+- **[Natural Numbers and Integers](nodes/integers.md)** (concept, core)
   - `requires` (helpful) [Set](nodes/set.md): They can be built from sets, though they are learned long before.
   - `related_to` (subject of) [Gödel's Incompleteness Theorems](nodes/incompleteness-theorems.md): Arithmetic of the natural numbers is the standard case in which some truths escape any given axiom system.
   - `related_to` (central example for) [What Are Mathematical Objects?](nodes/mathematical-existence.md): Whether numbers exist independently of us is asked first of all about these.
-- **[Modular Arithmetic](nodes/modular-arithmetic.md)** (concept)
+- **[Modular Arithmetic](nodes/modular-arithmetic.md)** (concept, standard)
   - `requires` [Natural Numbers and Integers](nodes/integers.md): It groups integers by their remainder.
   - `requires` (helpful) [Relation](nodes/relation.md): Having the same remainder is an equivalence relation.
   - `related_to` (example of) [Rings and Fields](nodes/rings-and-fields.md): Remainders modulo a number form a ring, and a field when that number is prime.
-- **[Prime Numbers](nodes/prime-numbers.md)** (concept)
+- **[Prime Numbers](nodes/prime-numbers.md)** (concept, core)
   - `requires` [Natural Numbers and Integers](nodes/integers.md): They are defined by divisibility among the integers.
   - `related_to` (source of) [One-Way Function](nodes/one-way-function.md): Multiplying two large primes is easy, while no efficient classical method is known for recovering them from the product.
-- **[Fundamental Theorem of Arithmetic](nodes/fundamental-theorem-of-arithmetic.md)** (result)
+- **[Fundamental Theorem of Arithmetic](nodes/fundamental-theorem-of-arithmetic.md)** (result, detail)
   - `requires` [Prime Numbers](nodes/prime-numbers.md): It concerns factorisation into primes.
   - `requires` (helpful) [Mathematical Induction](nodes/mathematical-induction.md): The existence of a factorisation is commonly proved by induction.
   - `related_to` (resembles) [Modularity](nodes/modularity.md): A whole is described completely by independent basic parts.
@@ -1324,52 +1324,52 @@ The mathematics of uncertainty. It reasons forward, from a known random mechanis
 
 **Start with:** [Probability Space](nodes/probability-space.md) → [Random Variable](nodes/random-variable.md) → [Conditional Probability](nodes/conditional-probability.md) → [Expectation](nodes/expectation.md) → [Variance and Covariance](nodes/covariance.md) → [Bayes' Theorem](nodes/bayes-theorem.md) → [Law of Large Numbers](nodes/law-of-large-numbers.md) → [Central Limit Theorem](nodes/central-limit-theorem.md) → [Stochastic Process](nodes/stochastic-process.md) → [Markov Chain](nodes/markov-chain.md) → [Gaussian Process](nodes/gaussian-process.md)
 
-- **[Probability Space](nodes/probability-space.md)** (concept)
+- **[Probability Space](nodes/probability-space.md)** (concept, core)
   - `requires` [Set](nodes/set.md): Outcomes and events are sets.
   - `addresses` [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): It fixes how probabilities must behave while staying silent on what they mean.
   - `embodies` [Axiomatic Method](nodes/axiomatic-method.md): Kolmogorov's formulation derives probability from a few axioms.
   - `related_to` (formal foundation) [Measure](nodes/measure.md): A probability is a measure of total mass 1, though the discrete case can be learned without measure theory.
   - `related_to` (interpreted by) [Frequentism](nodes/frequentism.md): The axioms are neutral; frequentism is one account of what the numbers mean.
   - `related_to` (interpreted by) [Bayesianism](nodes/bayesianism.md): The axioms are neutral; Bayesianism is another account of what the numbers mean.
-- **[Conditional Probability](nodes/conditional-probability.md)** (concept)
+- **[Conditional Probability](nodes/conditional-probability.md)** (concept, core)
   - `requires` [Probability Space](nodes/probability-space.md): It is a ratio of probabilities of events.
-- **[Random Variable](nodes/random-variable.md)** (concept)
+- **[Random Variable](nodes/random-variable.md)** (concept, core)
   - `requires` [Probability Space](nodes/probability-space.md): It is defined on the outcomes of a probability space.
   - `specializes` [Function](nodes/function.md): Formally it is a measurable function on outcomes.
-- **[Bayes' Theorem](nodes/bayes-theorem.md)** (result)
+- **[Bayes' Theorem](nodes/bayes-theorem.md)** (result, core)
   - `requires` [Conditional Probability](nodes/conditional-probability.md): It follows directly from the definition of conditional probability.
-- **[Stochastic Process](nodes/stochastic-process.md)** (concept)
+- **[Stochastic Process](nodes/stochastic-process.md)** (concept, standard)
   - `requires` [Random Variable](nodes/random-variable.md): It is a collection of random variables.
   - `requires` (helpful) [Conditional Probability](nodes/conditional-probability.md): Its structure lies in how each value depends on the others.
   - `analogous_to` [Dynamical System](nodes/dynamical-system.md): Both describe evolution over time; one by a fixed rule, the other by probabilities.
-- **[Expectation](nodes/expectation.md)** (concept)
+- **[Expectation](nodes/expectation.md)** (concept, core)
   - `requires` [Random Variable](nodes/random-variable.md): It averages the values of a random variable.
   - `requires` [Integral](nodes/integral.md): For continuous variables the average is an integral.
   - `embodies` [Linearity](nodes/linearity.md): $E[aX+bY]=aE[X]+bE[Y]$ whenever the expectations exist.
-- **[Markov Chain](nodes/markov-chain.md)** (concept)
+- **[Markov Chain](nodes/markov-chain.md)** (concept, standard)
   - `requires` [Stochastic Process](nodes/stochastic-process.md): It is a stochastic process without memory beyond its present state.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Transitions are conditional probabilities.
   - `related_to` (analysed with) [Eigenvalues and Eigenvectors](nodes/eigenvalues.md): The long-run distribution is an eigenvector of the transition matrix with eigenvalue 1.
   - `related_to` (random relative of) [Finite Automaton](nodes/finite-automaton.md): Both move between states, one by chance and the other according to its input.
-- **[Variance and Covariance](nodes/covariance.md)** (concept)
+- **[Variance and Covariance](nodes/covariance.md)** (concept, standard)
   - `requires` [Expectation](nodes/expectation.md): Both are expectations of products of deviations.
   - `requires` (helpful) [Matrix](nodes/matrix.md): With several variables they are arranged as a covariance matrix.
   - `related_to` (instance of) [Inner Product](nodes/inner-product.md): Covariance acts as an inner product on centred finite-variance variables, once those equal almost surely are identified.
-- **[Law of Large Numbers](nodes/law-of-large-numbers.md)** (result)
+- **[Law of Large Numbers](nodes/law-of-large-numbers.md)** (result, core)
   - `requires` [Expectation](nodes/expectation.md): The expectation is what the average converges to.
   - `requires` [Limit](nodes/limit.md): The statement is one of convergence.
   - `addresses` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It shows when averages of growing samples settle on the true expectation.
   - `analogous_to` [Induction](nodes/induction.md): It licenses generalising from samples, but only once a stable random mechanism is assumed.
   - `related_to` (motivates) [Frequentism](nodes/frequentism.md): It connects probabilities with long-run frequencies, though it already presupposes probability and so cannot define it.
-- **[Normal Distribution](nodes/normal-distribution.md)** (concept)
+- **[Normal Distribution](nodes/normal-distribution.md)** (concept, standard)
   - `requires` [Random Variable](nodes/random-variable.md): It is the distribution of a random variable.
   - `requires` [Variance and Covariance](nodes/covariance.md): Its parameters are a mean and a variance or covariance matrix.
-- **[Central Limit Theorem](nodes/central-limit-theorem.md)** (result)
+- **[Central Limit Theorem](nodes/central-limit-theorem.md)** (result, core)
   - `requires` [Normal Distribution](nodes/normal-distribution.md): The normal distribution is the limit.
   - `requires` [Variance and Covariance](nodes/covariance.md): The theorem needs finite variance, which sets the scale.
   - `requires` [Limit](nodes/limit.md): It is a statement about convergence in distribution.
   - `embodies` [Approximation](nodes/approximation.md): In practice it is used as an approximation for finite samples.
-- **[Gaussian Process](nodes/gaussian-process.md)** (concept)
+- **[Gaussian Process](nodes/gaussian-process.md)** (concept, detail)
   - `requires` [Stochastic Process](nodes/stochastic-process.md): It is a stochastic process with a particular distribution.
   - `requires` [Normal Distribution](nodes/normal-distribution.md): Values at any finite set of points are jointly normal.
   - `requires` [Variance and Covariance](nodes/covariance.md): A covariance function encodes how smooth the functions are.
@@ -1388,9 +1388,9 @@ The study of beauty, art and taste. Covered here in outline.
 
 **Start with:** [Beauty](nodes/beauty.md) → [Is Taste Subjective?](nodes/aesthetic-judgement.md)
 
-- **[Beauty](nodes/beauty.md)** (concept)
+- **[Beauty](nodes/beauty.md)** (concept, core)
   - `related_to` (claimed of) [Proof](nodes/proof.md): Mathematicians often call a proof beautiful when it is short, surprising and revealing.
-- **[Is Taste Subjective?](nodes/aesthetic-judgement.md)** (problem)
+- **[Is Taste Subjective?](nodes/aesthetic-judgement.md)** (problem, detail)
   - `requires` [Beauty](nodes/beauty.md): Judgements of beauty are the central case.
   - `analogous_to` [Is–Ought Problem](nodes/is-ought-problem.md): Both ask how evaluative claims can be supported when facts alone seem insufficient.
 
@@ -1407,20 +1407,20 @@ What knowing is, and how it differs from merely believing something that happens
 
 **Start with:** [Belief](nodes/belief.md) → [Truth](nodes/truth.md) → [Knowledge](nodes/knowledge.md) → [Gettier Problem](nodes/gettier-problem.md) → [Reliabilism](nodes/reliabilism.md)
 
-- **[Belief](nodes/belief.md)** (concept)
-- **[Truth](nodes/truth.md)** (concept)
-- **[Knowledge](nodes/knowledge.md)** (concept)
+- **[Belief](nodes/belief.md)** (concept, standard)
+- **[Truth](nodes/truth.md)** (concept, core)
+- **[Knowledge](nodes/knowledge.md)** (concept, core)
   - `requires` [Belief](nodes/belief.md): On the traditional analysis, knowing something involves believing it.
   - `requires` [Truth](nodes/truth.md): What is false cannot be known.
   - `requires` [Justification](nodes/justification.md): Justification is meant to separate knowledge from lucky true belief.
-- **[Reliabilism](nodes/reliabilism.md)** (position)
+- **[Reliabilism](nodes/reliabilism.md)** (position, detail)
   - `requires` [Justification](nodes/justification.md): It is a theory of what justification consists in.
   - `requires` [Truth](nodes/truth.md): Reliability is a tendency to produce true beliefs.
   - `addresses` [Telling Knowledge from Luck](nodes/knowledge-or-luck.md): It answers that a reliable process is what a lucky guess lacks.
   - `addresses` [Regress Problem](nodes/regress-problem.md): Justification can come from a process, not only from further reasons.
   - `analogous_to` [Frequentism](nodes/frequentism.md): Both judge a particular result by the long-run performance of the procedure that produced it.
   - `related_to` (faces a version of) [Reference Class Problem](nodes/reference-class-problem.md): A belief belongs to many process types, each with its own reliability.
-- **[Gettier Problem](nodes/gettier-problem.md)** (problem)
+- **[Gettier Problem](nodes/gettier-problem.md)** (problem, standard)
   - `requires` [Knowledge](nodes/knowledge.md): It is an objection to the justified-true-belief analysis.
   - `specializes` [Telling Knowledge from Luck](nodes/knowledge-or-luck.md): It shows that being justified and right can still be a matter of luck.
 
@@ -1430,16 +1430,16 @@ The study of rational belief with mathematical tools, above all probability. It 
 
 **Start with:** [Bayesian Epistemology](nodes/bayesian-epistemology.md) → [Dutch Book Theorem](nodes/dutch-book.md) → [Reference Class Problem](nodes/reference-class-problem.md) → [Frequentism](nodes/frequentism.md) → [Bayesianism](nodes/bayesianism.md)
 
-- **[Dutch Book Theorem](nodes/dutch-book.md)** (result)
+- **[Dutch Book Theorem](nodes/dutch-book.md)** (result, detail)
   - `requires` [Probability Space](nodes/probability-space.md): It concerns violations of the probability axioms.
   - `requires` [Belief](nodes/belief.md): It takes betting rates as a measure of degrees of belief.
   - `analogous_to` [Von Neumann–Morgenstern Theorem](nodes/von-neumann-morgenstern.md): One ties coherence of belief to probability, the other coherence of preference to expected utility.
   - `related_to` (argument for) [Bayesian Epistemology](nodes/bayesian-epistemology.md): It supports the claim that rational degrees of belief obey probability.
-- **[Reference Class Problem](nodes/reference-class-problem.md)** (problem)
+- **[Reference Class Problem](nodes/reference-class-problem.md)** (problem, detail)
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Each choice of group gives a different conditional probability.
   - `specializes` [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): It asks what probability means for a single case.
   - `challenges` [Frequentism](nodes/frequentism.md): Frequencies belong to groups, so the view does not directly give probabilities for single cases.
-- **[Bayesian Epistemology](nodes/bayesian-epistemology.md)** (position)
+- **[Bayesian Epistemology](nodes/bayesian-epistemology.md)** (position, core)
   - `requires` [Bayes' Theorem](nodes/bayes-theorem.md): The theorem governs how evidence changes degrees of belief.
   - `requires` [Belief](nodes/belief.md): It is a theory of rational degrees of belief.
   - `requires` [Evidence](nodes/evidence.md): It defines confirmation by the effect of evidence.
@@ -1454,21 +1454,21 @@ Where knowledge comes from, chiefly reason and experience, and whether there is 
 
 **Start with:** [A Priori and A Posteriori](nodes/a-priori.md) → [Rationalism](nodes/rationalism.md) → [Empiricism](nodes/empiricism.md) → [Skepticism](nodes/skepticism.md)
 
-- **[A Priori and A Posteriori](nodes/a-priori.md)** (concept)
+- **[A Priori and A Posteriori](nodes/a-priori.md)** (concept, standard)
   - `requires` [Justification](nodes/justification.md): The distinction is between kinds of justification.
   - `related_to` (typical example) [Proof](nodes/proof.md): Mathematical proof is the usual example of a priori justification.
   - `related_to` (contested by) [Rationalism](nodes/rationalism.md): Rationalists hold that some a priori knowledge is substantive.
-- **[Empiricism](nodes/empiricism.md)** (position)
+- **[Empiricism](nodes/empiricism.md)** (position, core)
   - `requires` [Knowledge](nodes/knowledge.md): It is a claim about the sources of knowledge.
   - `requires` [Evidence](nodes/evidence.md): It makes sensory evidence the basis of knowledge.
   - `addresses` [What Can Everything Else Rest On?](nodes/ultimate-grounds.md): It rests knowledge of the world on experience.
   - `challenges` [Rationalism](nodes/rationalism.md): It denies that reason alone yields substantive knowledge of the world.
-- **[Rationalism](nodes/rationalism.md)** (position)
+- **[Rationalism](nodes/rationalism.md)** (position, core)
   - `requires` [Knowledge](nodes/knowledge.md): It is a claim about the sources of knowledge.
   - `addresses` [What Can Everything Else Rest On?](nodes/ultimate-grounds.md): It rests some knowledge on reason.
   - `challenges` [Empiricism](nodes/empiricism.md): It argues that experience alone cannot account for necessary truths.
   - `related_to` (cites as example) [Proof](nodes/proof.md): Proof appears to give knowledge without observation.
-- **[Skepticism](nodes/skepticism.md)** (position)
+- **[Skepticism](nodes/skepticism.md)** (position, standard)
   - `requires` [Knowledge](nodes/knowledge.md): It denies that we have knowledge in some or all areas.
   - `requires` [Justification](nodes/justification.md): Its usual argument is that our justification falls short.
   - `addresses` [What Can Everything Else Rest On?](nodes/ultimate-grounds.md): It answers that no adequate ground is available.
@@ -1481,20 +1481,20 @@ What makes a belief reasonable, and how justification is passed from one belief 
 
 **Start with:** [Justification](nodes/justification.md) → [Evidence](nodes/evidence.md) → [Regress Problem](nodes/regress-problem.md) → [Foundationalism](nodes/foundationalism.md) → [Coherentism](nodes/coherentism.md) → [Reliabilism](nodes/reliabilism.md)
 
-- **[Evidence](nodes/evidence.md)** (concept)
+- **[Evidence](nodes/evidence.md)** (concept, core)
   - `requires` [Truth](nodes/truth.md): Evidence is an indication that something is true or false.
-- **[Justification](nodes/justification.md)** (concept)
+- **[Justification](nodes/justification.md)** (concept, core)
   - `requires` [Belief](nodes/belief.md): Beliefs are what is justified.
   - `requires` [Evidence](nodes/evidence.md): Evidence is a central, though not the only proposed, source of justification.
   - `addresses` [Telling Knowledge from Luck](nodes/knowledge-or-luck.md): It is the traditional answer: good reasons are what a lucky guess lacks.
-- **[Regress Problem](nodes/regress-problem.md)** (problem)
+- **[Regress Problem](nodes/regress-problem.md)** (problem, standard)
   - `requires` [Justification](nodes/justification.md): The regress is a regress of justifications.
   - `specializes` [What Can Everything Else Rest On?](nodes/ultimate-grounds.md): It is the question asked of reasons for belief.
-- **[Coherentism](nodes/coherentism.md)** (position)
+- **[Coherentism](nodes/coherentism.md)** (position, standard)
   - `requires` [Regress Problem](nodes/regress-problem.md): It is best understood as a response to the regress.
   - `addresses` [Regress Problem](nodes/regress-problem.md): Justification comes from mutual support across the whole system rather than a linear chain.
   - `challenges` [Foundationalism](nodes/foundationalism.md): It objects that no belief justifies itself independently of others.
-- **[Foundationalism](nodes/foundationalism.md)** (position)
+- **[Foundationalism](nodes/foundationalism.md)** (position, standard)
   - `requires` [Regress Problem](nodes/regress-problem.md): It is best understood as a response to the regress.
   - `addresses` [Regress Problem](nodes/regress-problem.md): The chain stops at basic beliefs.
   - `challenges` [Coherentism](nodes/coherentism.md): It objects that a coherent set of beliefs could be detached from reality.
@@ -1505,18 +1505,18 @@ What is good, what is right, and what kind of claims these are. Covered here in 
 
 **Start with:** [What Ought We to Do?](nodes/what-ought-we-do.md) → [Is–Ought Problem](nodes/is-ought-problem.md) → [Consequentialism](nodes/consequentialism.md) → [Deontological Ethics](nodes/deontology.md) → [Virtue Ethics](nodes/virtue-ethics.md)
 
-- **[Consequentialism](nodes/consequentialism.md)** (position)
+- **[Consequentialism](nodes/consequentialism.md)** (position, core)
   - `addresses` [What Ought We to Do?](nodes/what-ought-we-do.md): It answers: bring about the best outcome.
   - `challenges` [Deontological Ethics](nodes/deontology.md): It asks how it could be right to follow a rule when that makes things worse.
   - `analogous_to` [Expected Utility Theory](nodes/expected-utility-theory.md): Both rank acts by their outcomes, but one concerns the good overall and the other an agent's own preferences.
-- **[Deontological Ethics](nodes/deontology.md)** (position)
+- **[Deontological Ethics](nodes/deontology.md)** (position, core)
   - `addresses` [What Ought We to Do?](nodes/what-ought-we-do.md): It answers: respect duties and the rights of persons.
   - `challenges` [Consequentialism](nodes/consequentialism.md): It objects that some things must not be done to a person even for a greater total benefit.
-- **[Virtue Ethics](nodes/virtue-ethics.md)** (position)
+- **[Virtue Ethics](nodes/virtue-ethics.md)** (position, standard)
   - `addresses` [What Ought We to Do?](nodes/what-ought-we-do.md): It answers: cultivate good character.
   - `challenges` [Consequentialism](nodes/consequentialism.md): It doubts that good action can be reduced to a calculation of outcomes.
   - `challenges` [Deontological Ethics](nodes/deontology.md): It doubts that good action can be captured by general rules.
-- **[Is–Ought Problem](nodes/is-ought-problem.md)** (problem)
+- **[Is–Ought Problem](nodes/is-ought-problem.md)** (problem, standard)
   - `requires` [Deduction](nodes/deduction.md): The gap concerns what can be deduced from factual premises.
   - `specializes` [What Ought We to Do?](nodes/what-ought-we-do.md): It asks what could support any answer to that question.
   - `related_to` (marks the limit of) [Utility](nodes/utility.md): Evidence can inform the consequences of a decision, but not by itself what is worth wanting.
@@ -1527,16 +1527,16 @@ The study of what exists and of its most general features, such as causation, po
 
 **Start with:** [What Is There?](nodes/what-exists.md) → [Causation](nodes/causation.md) → [Regularity Theory of Causation](nodes/regularity-theory.md) → [Determinism](nodes/determinism.md) → [Free Will](nodes/free-will.md)
 
-- **[Determinism](nodes/determinism.md)** (position)
+- **[Determinism](nodes/determinism.md)** (position, core)
   - `requires` (helpful) [Causation](nodes/causation.md): It is often expressed as every event having a sufficient cause.
   - `addresses` [What Makes Things Happen?](nodes/why-things-happen.md): It answers that each state results entirely from earlier ones and the laws.
   - `analogous_to` [Dynamical System](nodes/dynamical-system.md): A differential equation with unique solutions is a model of deterministic evolution.
   - `related_to` (bears on) [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): If the world is deterministic, uncertainty about it reflects ignorance, not chance.
   - `related_to` (does not imply predictability) [Deterministic Chaos](nodes/chaos.md): A deterministic system can still be impossible to predict far ahead.
-- **[Free Will](nodes/free-will.md)** (problem)
+- **[Free Will](nodes/free-will.md)** (problem, standard)
   - `requires` [Determinism](nodes/determinism.md): The classic form of the problem arises from determinism.
   - `related_to` (presupposed by) [What Ought We to Do?](nodes/what-ought-we-do.md): Moral responsibility seems to require some form of freedom.
-- **[Regularity Theory of Causation](nodes/regularity-theory.md)** (position)
+- **[Regularity Theory of Causation](nodes/regularity-theory.md)** (position, detail)
   - `requires` [Causation](nodes/causation.md): It is an analysis of causation.
   - `addresses` [What Makes Things Happen?](nodes/why-things-happen.md): It answers that there is only regular succession.
   - `embodies` [Empiricism](nodes/empiricism.md): It admits only what experience can show.
@@ -1547,7 +1547,7 @@ How words and sentences come to mean something and to be about the world. Covere
 
 **Start with:** [Meaning](nodes/meaning.md) → [Truth](nodes/truth.md) → [Verificationism](nodes/verificationism.md)
 
-- **[Meaning](nodes/meaning.md)** (concept)
+- **[Meaning](nodes/meaning.md)** (concept, core)
   - `requires` [Truth](nodes/truth.md): One leading account explains a sentence's meaning by the conditions under which it is true.
 
 #### [Philosophy of Mathematics](nodes/philosophy-of-mathematics.md)
@@ -1556,25 +1556,25 @@ What mathematical statements are about, how we can know them, and why they apply
 
 **Start with:** [What Are Mathematical Objects?](nodes/mathematical-existence.md) → [Mathematical Platonism](nodes/platonism.md) → [Formalism](nodes/formalism.md) → [Intuitionism](nodes/intuitionism.md) → [Applicability of Mathematics](nodes/applicability-of-mathematics.md)
 
-- **[What Are Mathematical Objects?](nodes/mathematical-existence.md)** (problem)
+- **[What Are Mathematical Objects?](nodes/mathematical-existence.md)** (problem, core)
   - `requires` (helpful) [Set](nodes/set.md): Sets are the usual candidate for what mathematics is about.
   - `specializes` [What Is There?](nodes/what-exists.md): It is the question of existence applied to numbers, sets and functions.
-- **[Mathematical Platonism](nodes/platonism.md)** (position)
+- **[Mathematical Platonism](nodes/platonism.md)** (position, standard)
   - `requires` [What Are Mathematical Objects?](nodes/mathematical-existence.md): It is an answer to the question of mathematical existence.
   - `requires` [Truth](nodes/truth.md): It holds that mathematical statements are objectively true or false.
   - `addresses` [What Are Mathematical Objects?](nodes/mathematical-existence.md): It answers that such objects exist in their own right.
   - `challenges` [Formalism](nodes/formalism.md): It argues that mathematics is about something, not only the manipulation of symbols.
-- **[Applicability of Mathematics](nodes/applicability-of-mathematics.md)** (problem)
+- **[Applicability of Mathematics](nodes/applicability-of-mathematics.md)** (problem, detail)
   - `requires` [Mathematical Model](nodes/mathematical-model.md): Models are how mathematics is applied to the world.
   - `specializes` [True, or Merely Useful?](nodes/truth-or-usefulness.md): It asks what the success of mathematical descriptions shows.
   - `related_to` (used to argue for) [Mathematical Platonism](nodes/platonism.md): Some hold that mathematical objects must be accepted because our best science cannot do without them.
-- **[Formalism](nodes/formalism.md)** (position)
+- **[Formalism](nodes/formalism.md)** (position, standard)
   - `requires` [What Are Mathematical Objects?](nodes/mathematical-existence.md): It responds to the question by setting aside special objects.
   - `requires` [Axiomatic Method](nodes/axiomatic-method.md): It takes axioms and rules as the substance of mathematics.
   - `addresses` [What Are Mathematical Objects?](nodes/mathematical-existence.md): It answers that no such objects are needed.
   - `challenges` [Mathematical Platonism](nodes/platonism.md): It avoids having to explain contact with abstract objects.
   - `related_to` (set back by) [Gödel's Incompleteness Theorems](nodes/incompleteness-theorems.md): The theorems are widely taken to show that Hilbert's programme cannot succeed as first conceived.
-- **[Intuitionism](nodes/intuitionism.md)** (position)
+- **[Intuitionism](nodes/intuitionism.md)** (position, detail)
   - `requires` [What Are Mathematical Objects?](nodes/mathematical-existence.md): It responds to the question of mathematical existence.
   - `requires` [Proof](nodes/proof.md): It identifies mathematical truth with the possession of a proof.
   - `addresses` [What Are Mathematical Objects?](nodes/mathematical-existence.md): It answers that such objects exist as constructions.
@@ -1587,20 +1587,20 @@ What minds are, and how thought and experience relate to the physical world. Cov
 
 **Start with:** [Mind–Body Problem](nodes/mind-body-problem.md) → [Dualism](nodes/dualism.md) → [Functionalism](nodes/functionalism.md) → [Free Will](nodes/free-will.md)
 
-- **[Mind–Body Problem](nodes/mind-body-problem.md)** (problem)
+- **[Mind–Body Problem](nodes/mind-body-problem.md)** (problem, core)
   - `specializes` [What Is There?](nodes/what-exists.md): It asks whether minds are something over and above the physical.
-- **[Dualism](nodes/dualism.md)** (position)
+- **[Dualism](nodes/dualism.md)** (position, standard)
   - `requires` [Mind–Body Problem](nodes/mind-body-problem.md): It is a response to the problem.
   - `addresses` [Mind–Body Problem](nodes/mind-body-problem.md): It answers that the mental cannot be reduced to the physical.
   - `challenges` [Functionalism](nodes/functionalism.md): It objects that a functional description leaves out what experience is like.
-- **[Functionalism](nodes/functionalism.md)** (position)
+- **[Functionalism](nodes/functionalism.md)** (position, standard)
   - `requires` [Mind–Body Problem](nodes/mind-body-problem.md): It is a response to the problem.
   - `requires` [Causation](nodes/causation.md): Mental states are characterised by their causes and effects.
   - `addresses` [Mind–Body Problem](nodes/mind-body-problem.md): It answers that minds are a matter of organisation.
   - `challenges` [Dualism](nodes/dualism.md): It accounts for the mental without a separate kind of substance.
   - `analogous_to` [Modularity](nodes/modularity.md): Both describe a component by its role and connections, not by its internal make-up.
   - `related_to` (compatible with) [Emergence](nodes/emergence.md): Mental states may be patterns that appear only at the level of the whole organisation.
-- **[Chinese Room Argument](nodes/chinese-room.md)** (problem)
+- **[Chinese Room Argument](nodes/chinese-room.md)** (problem, detail)
   - `requires` [Can Machines Think?](nodes/machine-intelligence.md): It is an objection to the claim that a program could understand.
   - `challenges` [Functionalism](nodes/functionalism.md): It describes the right behaviour, apparently without understanding.
   - `challenges` [Symbolic AI](nodes/symbolic-ai.md): It argues that manipulating symbols does not give them meaning.
@@ -1611,65 +1611,65 @@ Epistemology applied to science: how evidence supports theories, what distinguis
 
 **Start with:** [Evidence](nodes/evidence.md) → [Induction](nodes/induction.md) → [Problem of Induction](nodes/problem-of-induction.md) → [Demarcation Problem](nodes/demarcation-problem.md) → [Verificationism](nodes/verificationism.md) → [Falsificationism](nodes/falsificationism.md) → [Kuhn's Paradigms](nodes/kuhn-paradigms.md) → [Underdetermination](nodes/underdetermination.md) → [Scientific Explanation](nodes/scientific-explanation.md) → [Reductionism](nodes/reductionism.md) → [Emergentism](nodes/emergentism.md) → [Scientific Realism](nodes/scientific-realism.md) → [Instrumentalism](nodes/instrumentalism.md)
 
-- **[Parsimony](nodes/parsimony.md)** (idea)
+- **[Parsimony](nodes/parsimony.md)** (idea, standard)
   - `addresses` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It offers a rule for choosing among explanations that limited data cannot separate.
   - `related_to` (partial rationale) [Bias–Variance Decomposition](nodes/bias-variance-decomposition.md): The variance cost of flexible models gives a predictive reason to favour simplicity in some settings.
   - `related_to` (often confused with) [Beauty](nodes/beauty.md): Simple theories are often called elegant, and whether elegance is any guide to truth is disputed.
   - `related_to` (made precise by) [Kolmogorov Complexity](nodes/kolmogorov-complexity.md): The length of the shortest description gives one formal, though uncomputable, measure of simplicity.
-- **[Scientific Explanation](nodes/scientific-explanation.md)** (problem)
+- **[Scientific Explanation](nodes/scientific-explanation.md)** (problem, standard)
   - `requires` (helpful) [Deduction](nodes/deduction.md): The classic account treats explanation as deduction from laws.
   - `requires` (helpful) [Causation](nodes/causation.md): Causal accounts respond to difficulties in the deductive one.
   - `specializes` [What Makes Things Happen?](nodes/why-things-happen.md): It asks what a satisfying answer to a "why" question looks like.
   - `related_to` (bears on) [True, or Merely Useful?](nodes/truth-or-usefulness.md): A model can predict well and yet explain nothing.
   - `related_to` (one ideal of) [Reductionism](nodes/reductionism.md): Explaining a whole by its parts is one influential model of explanation.
-- **[Emergentism](nodes/emergentism.md)** (position)
+- **[Emergentism](nodes/emergentism.md)** (position, detail)
   - `requires` [Scientific Explanation](nodes/scientific-explanation.md): It is a view about how explanations at different levels are related.
   - `addresses` [Scientific Explanation](nodes/scientific-explanation.md): It answers: each level needs its own explanations.
   - `embodies` [Emergence](nodes/emergence.md): It takes emergence to be a real feature of the world or of our knowledge of it.
   - `challenges` [Reductionism](nodes/reductionism.md): It objects that knowing the basic laws does not enable us to reconstruct what follows from them.
-- **[Instrumentalism](nodes/instrumentalism.md)** (position)
+- **[Instrumentalism](nodes/instrumentalism.md)** (position, standard)
   - `requires` [Truth](nodes/truth.md): It denies that truth is what theories should be judged by.
   - `addresses` [True, or Merely Useful?](nodes/truth-or-usefulness.md): It answers that usefulness is all we need to claim.
   - `addresses` [What Is There?](nodes/what-exists.md): It answers that success with a theory does not commit us to its unobservable entities.
   - `challenges` [Scientific Realism](nodes/scientific-realism.md): It points out that successful past theories were later abandoned.
   - `analogous_to` [Statistical Learning](nodes/statistical-learning.md): Judging models by prediction rather than truth is a similar stance, though practitioners need not hold it about science generally.
-- **[Reductionism](nodes/reductionism.md)** (position)
+- **[Reductionism](nodes/reductionism.md)** (position, standard)
   - `requires` [Scientific Explanation](nodes/scientific-explanation.md): It is a view of what a good explanation is.
   - `addresses` [Scientific Explanation](nodes/scientific-explanation.md): It answers: explain a thing by its components and their laws.
   - `challenges` [Emergentism](nodes/emergentism.md): It holds that apparently new properties only reflect our limited ability to calculate.
-- **[Demarcation Problem](nodes/demarcation-problem.md)** (problem)
+- **[Demarcation Problem](nodes/demarcation-problem.md)** (problem, standard)
   - `requires` [Evidence](nodes/evidence.md): Proposed criteria mostly concern how claims relate to evidence.
-- **[Induction](nodes/induction.md)** (concept)
+- **[Induction](nodes/induction.md)** (concept, core)
   - `requires` [Evidence](nodes/evidence.md): Observed cases serve as evidence for the generalisation.
   - `requires` (helpful) [Deduction](nodes/deduction.md): It is usually introduced by contrast with deduction.
-- **[Kuhn's Paradigms](nodes/kuhn-paradigms.md)** (position)
+- **[Kuhn's Paradigms](nodes/kuhn-paradigms.md)** (position, standard)
   - `requires` [Evidence](nodes/evidence.md): It concerns how evidence is interpreted within a framework.
   - `addresses` [Demarcation Problem](nodes/demarcation-problem.md): It points to puzzle-solving within a shared framework as the mark of science.
   - `challenges` [Falsificationism](nodes/falsificationism.md): Scientists routinely keep a theory despite failed predictions, and often with good reason.
   - `challenges` [Scientific Realism](nodes/scientific-realism.md): Repeated changes of framework make steady progress towards truth less obvious.
-- **[Scientific Realism](nodes/scientific-realism.md)** (position)
+- **[Scientific Realism](nodes/scientific-realism.md)** (position, core)
   - `requires` [Truth](nodes/truth.md): It claims that theories are approximately true.
   - `requires` [Evidence](nodes/evidence.md): It holds that evidence can support claims about unobservables.
   - `addresses` [True, or Merely Useful?](nodes/truth-or-usefulness.md): It answers that our best theories are at least approximately true.
   - `addresses` [What Is There?](nodes/what-exists.md): It answers that the unobservable entities of our best theories are, broadly, real.
   - `challenges` [Instrumentalism](nodes/instrumentalism.md): It argues that predictive success would be surprising if theories were not roughly true.
-- **[Underdetermination](nodes/underdetermination.md)** (problem)
+- **[Underdetermination](nodes/underdetermination.md)** (problem, standard)
   - `requires` [Evidence](nodes/evidence.md): It concerns how little evidence may settle.
   - `specializes` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): Limited evidence may leave several theories standing.
   - `challenges` [Falsificationism](nodes/falsificationism.md): A failed test can be blamed on an auxiliary assumption instead of the theory.
   - `challenges` [Scientific Realism](nodes/scientific-realism.md): If rival theories fit equally well, success alone does not show which is true.
   - `related_to` (sharpens) [True, or Merely Useful?](nodes/truth-or-usefulness.md): If evidence cannot single out one theory, it is harder to say that the chosen one is true.
-- **[Verificationism](nodes/verificationism.md)** (position)
+- **[Verificationism](nodes/verificationism.md)** (position, detail)
   - `requires` [Meaning](nodes/meaning.md): It is a criterion of meaning.
   - `requires` [Evidence](nodes/evidence.md): Meaning is tied to possible evidence.
   - `addresses` [Demarcation Problem](nodes/demarcation-problem.md): It draws a line between meaningful scientific claims and the rest.
   - `related_to` (radical form of) [Empiricism](nodes/empiricism.md): It extends the empiricist demand from knowledge to meaning.
-- **[Problem of Induction](nodes/problem-of-induction.md)** (problem)
+- **[Problem of Induction](nodes/problem-of-induction.md)** (problem, core)
   - `requires` [Induction](nodes/induction.md): It questions the justification of inductive inference.
   - `requires` [Justification](nodes/justification.md): What is missing is a justification.
   - `specializes` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It is the question in its most general philosophical form: why trust the observed as a guide to the unobserved?
   - `challenges` [Empiricism](nodes/empiricism.md): If knowledge comes from experience, our beliefs about the unobserved need a warrant that experience alone seems not to give.
-- **[Falsificationism](nodes/falsificationism.md)** (position)
+- **[Falsificationism](nodes/falsificationism.md)** (position, core)
   - `requires` [Problem of Induction](nodes/problem-of-induction.md): It is designed to do without induction.
   - `requires` [Deduction](nodes/deduction.md): Refutation by a counter-instance is a deductive step.
   - `addresses` [Demarcation Problem](nodes/demarcation-problem.md): Falsifiability is its criterion for science.
@@ -1682,14 +1682,14 @@ How people should live together: what justifies authority, and what makes instit
 
 **Start with:** [Justice](nodes/justice.md) → [Social Contract](nodes/social-contract.md) → [Justice as Fairness](nodes/justice-as-fairness.md) → [Aggregating Preferences](nodes/preference-aggregation.md)
 
-- **[Justice](nodes/justice.md)** (problem)
+- **[Justice](nodes/justice.md)** (problem, core)
   - `specializes` [What to Do When Aims Conflict?](nodes/competing-aims.md): It concerns conflicting claims between people.
   - `specializes` [What Ought We to Do?](nodes/what-ought-we-do.md): It is the question applied to institutions.
-- **[Social Contract](nodes/social-contract.md)** (position)
+- **[Social Contract](nodes/social-contract.md)** (position, standard)
   - `requires` (helpful) [Strategic Interaction](nodes/strategic-interaction.md): The state of nature is often modelled as a strategic interaction.
   - `addresses` [Justice](nodes/justice.md): It takes agreement as the test of just institutions.
   - `related_to` (often modelled by) [Prisoner's Dilemma](nodes/prisoners-dilemma.md): Mutual restraint benefits everyone, yet without enforcement each is tempted to defect.
-- **[Justice as Fairness](nodes/justice-as-fairness.md)** (position)
+- **[Justice as Fairness](nodes/justice-as-fairness.md)** (position, detail)
   - `requires` [Justice](nodes/justice.md): It is a theory of justice.
   - `requires` (helpful) [Choice under Uncertainty](nodes/choice-under-uncertainty.md): The principles are chosen behind a veil of ignorance.
   - `addresses` [Justice](nodes/justice.md): It derives principles from a fair choice situation.
@@ -1709,65 +1709,65 @@ Learning what causes what, and by how much. Data alone show associations; going 
 
 **Start with:** [Causation](nodes/causation.md) → [From Association to Causation](nodes/causal-identification.md) → [Confounding](nodes/confounding.md) → [Simpson's Paradox](nodes/simpsons-paradox.md) → [Intervention](nodes/intervention.md) → [Counterfactual](nodes/counterfactual.md) → [Potential Outcomes](nodes/potential-outcomes.md) → [Causal Graph](nodes/causal-graph.md) → [Randomised Experiment](nodes/randomized-experiment.md) → [Back-Door Adjustment](nodes/backdoor-adjustment.md) → [Instrumental Variables](nodes/instrumental-variables.md) → [Causal Discovery](nodes/causal-discovery.md)
 
-- **[Causation](nodes/causation.md)** (concept)
+- **[Causation](nodes/causation.md)** (concept, core)
   - `addresses` [What Makes Things Happen?](nodes/why-things-happen.md): It is the notion with which the question is usually answered.
-- **[Counterfactual](nodes/counterfactual.md)** (concept)
+- **[Counterfactual](nodes/counterfactual.md)** (concept, standard)
   - `requires` (helpful) [Causation](nodes/causation.md): Counterfactuals and causes are often explained through each other.
   - `related_to` (used to define) [Causation](nodes/causation.md): On Lewis's account, a cause is roughly something without which the effect would not have occurred.
-- **[Causal Graph](nodes/causal-graph.md)** (concept)
+- **[Causal Graph](nodes/causal-graph.md)** (concept, core)
   - `requires` [Causation](nodes/causation.md): Arrows stand for direct causal influence.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): The graph implies conditional independences.
   - `requires` (helpful) [Graph](nodes/graph.md): It is a directed graph without cycles.
   - `addresses` [From Association to Causation](nodes/causal-identification.md): It shows whether, and by which adjustment, an effect can be identified.
   - `embodies` [Modularity](nodes/modularity.md): Each variable has its own mechanism, which can be changed without altering the others.
   - `related_to` (complementary framework) [Potential Outcomes](nodes/potential-outcomes.md): The two languages can express many of the same assumptions, with different strengths in practice.
-- **[From Association to Causation](nodes/causal-identification.md)** (problem)
+- **[From Association to Causation](nodes/causal-identification.md)** (problem, standard)
   - `requires` [Causation](nodes/causation.md): What is sought is a causal effect.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Associations in data are expressed as conditional probabilities.
   - `specializes` [What Makes Things Happen?](nodes/why-things-happen.md): It is the question asked of data.
   - `specializes` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): What we observe is only part of what we need: never what would have happened otherwise.
   - `related_to` (instance of) [Underdetermination](nodes/underdetermination.md): Different causal structures can produce the same observed distribution.
-- **[Confounding](nodes/confounding.md)** (concept)
+- **[Confounding](nodes/confounding.md)** (concept, core)
   - `requires` [Causation](nodes/causation.md): A confounder is a common cause.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): It is a reason why conditioning differs from intervening.
-- **[Intervention](nodes/intervention.md)** (concept)
+- **[Intervention](nodes/intervention.md)** (concept, standard)
   - `requires` [Causation](nodes/causation.md): An intervention reveals or defines causal influence.
   - `requires` [Conditional Probability](nodes/conditional-probability.md): It is understood by contrast with conditioning.
   - `related_to` (what an act is) [Decision Problem](nodes/decision-problem.md): To choose an act is to intervene, so good decisions need causal knowledge and not only predictions.
-- **[Simpson's Paradox](nodes/simpsons-paradox.md)** (result)
+- **[Simpson's Paradox](nodes/simpsons-paradox.md)** (result, detail)
   - `requires` [Conditional Probability](nodes/conditional-probability.md): It is a fact about conditional and marginal probabilities.
   - `related_to` (often caused by) [Confounding](nodes/confounding.md): The grouping variable frequently influences both the treatment and the outcome.
   - `related_to` (illustrates) [Reference Class Problem](nodes/reference-class-problem.md): The conclusion changes with the group considered.
-- **[Back-Door Adjustment](nodes/backdoor-adjustment.md)** (method)
+- **[Back-Door Adjustment](nodes/backdoor-adjustment.md)** (method, detail)
   - `requires` [Causal Graph](nodes/causal-graph.md): The graph determines which variables to adjust for.
   - `requires` [Confounding](nodes/confounding.md): It removes the confounding due to measured variables.
   - `addresses` [From Association to Causation](nodes/causal-identification.md): It recovers an effect from observational data if the graph is right.
-- **[Causal Discovery](nodes/causal-discovery.md)** (method)
+- **[Causal Discovery](nodes/causal-discovery.md)** (method, detail)
   - `requires` [Causal Graph](nodes/causal-graph.md): Its output is one or more causal graphs.
   - `requires` (helpful) [Hypothesis Testing](nodes/hypothesis-testing.md): Many algorithms rely on tests of conditional independence.
   - `addresses` [From Association to Causation](nodes/causal-identification.md): It narrows down which causal structures the data allow.
   - `related_to` (limited by) [Underdetermination](nodes/underdetermination.md): Several graphs can imply exactly the same independences.
-- **[Interventionism](nodes/interventionism.md)** (position)
+- **[Interventionism](nodes/interventionism.md)** (position, detail)
   - `requires` [Intervention](nodes/intervention.md): It defines causation through interventions.
   - `addresses` [What Makes Things Happen?](nodes/why-things-happen.md): It answers in terms of what would change under manipulation.
   - `embodies` [Invariance](nodes/invariance.md): Causal relations are those that stay stable under intervention.
   - `challenges` [Regularity Theory of Causation](nodes/regularity-theory.md): Two effects of a common cause succeed each other regularly, yet changing one does not alter the other.
-- **[Randomised Experiment](nodes/randomized-experiment.md)** (method)
+- **[Randomised Experiment](nodes/randomized-experiment.md)** (method, core)
   - `requires` [Confounding](nodes/confounding.md): Randomisation is a way of removing confounding.
   - `requires` [Intervention](nodes/intervention.md): The experimenter sets the treatment.
   - `addresses` [From Association to Causation](nodes/causal-identification.md): It makes a simple comparison of groups causally meaningful.
   - `analogous_to` [Verification and Validation](nodes/verification-and-validation.md): Both must ask whether a result holds outside the conditions that were tested.
   - `related_to` (justifies) [Hypothesis Testing](nodes/hypothesis-testing.md): Random assignment itself can supply the distribution needed for a test.
-- **[Potential Outcomes](nodes/potential-outcomes.md)** (concept)
+- **[Potential Outcomes](nodes/potential-outcomes.md)** (concept, standard)
   - `requires` [Counterfactual](nodes/counterfactual.md): The unobserved outcomes are counterfactual.
   - `requires` [Random Variable](nodes/random-variable.md): Potential outcomes are treated as random variables.
   - `requires` [Expectation](nodes/expectation.md): The usual target is an average effect.
   - `addresses` [From Association to Causation](nodes/causal-identification.md): It states precisely what is to be estimated and what must be assumed.
-- **[Instrumental Variables](nodes/instrumental-variables.md)** (method)
+- **[Instrumental Variables](nodes/instrumental-variables.md)** (method, detail)
   - `requires` [Confounding](nodes/confounding.md): It is used when confounders cannot be measured.
   - `requires` [Regression](nodes/regression.md): Its standard form combines two regressions.
   - `addresses` [From Association to Causation](nodes/causal-identification.md): It identifies an effect under different assumptions from adjustment.
-- **[DoWhy](nodes/dowhy.md)** (tool)
+- **[DoWhy](nodes/dowhy.md)** (tool, detail)
   - `implements` [Back-Door Adjustment](nodes/backdoor-adjustment.md): It finds valid adjustment sets from a graph and estimates effects with them.
   - `implements` [Instrumental Variables](nodes/instrumental-variables.md): It can identify and estimate effects using instruments.
   - `related_to` (in the spirit of) [Falsificationism](nodes/falsificationism.md): Its refutation step deliberately tries to break an estimate.
@@ -1778,65 +1778,65 @@ Drawing conclusions about an unknown process from a sample, together with a stat
 
 **Start with:** [Statistical Model](nodes/statistical-model.md) → [Parameter Estimation](nodes/parameter-estimation.md) → [Estimator](nodes/estimator.md) → [Likelihood](nodes/likelihood.md) → [Maximum Likelihood](nodes/maximum-likelihood.md) → [Sampling Distribution](nodes/sampling-distribution.md) → [Confidence Interval](nodes/confidence-interval.md) → [Hypothesis Testing](nodes/hypothesis-testing.md) → [Bayesian Inference](nodes/bayesian-inference.md)
 
-- **[Frequentism](nodes/frequentism.md)** (position)
+- **[Frequentism](nodes/frequentism.md)** (position, core)
   - `requires` [Probability Space](nodes/probability-space.md): It interprets the probabilities the axioms describe.
   - `addresses` [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): Uncertainty is variation over repeated trials.
   - `challenges` [Bayesianism](nodes/bayesianism.md): It objects that prior probabilities bring in elements the data do not support.
-- **[Bayesianism](nodes/bayesianism.md)** (position)
+- **[Bayesianism](nodes/bayesianism.md)** (position, core)
   - `requires` [Conditional Probability](nodes/conditional-probability.md): Updating is conditioning on what was observed.
   - `addresses` [What Does Uncertainty Mean?](nodes/meaning-of-uncertainty.md): Uncertainty is a degree of belief or plausibility.
   - `challenges` [Frequentism](nodes/frequentism.md): It objects that long-run error rates do not say how plausible a hypothesis is given these data.
-- **[Statistical Model](nodes/statistical-model.md)** (concept)
+- **[Statistical Model](nodes/statistical-model.md)** (concept, core)
   - `requires` [Random Variable](nodes/random-variable.md): Data are modelled as realisations of random variables.
   - `related_to` (exposed to) [Underdetermination](nodes/underdetermination.md): Different models can fit the same data equally well.
-- **[Likelihood](nodes/likelihood.md)** (concept)
+- **[Likelihood](nodes/likelihood.md)** (concept, standard)
   - `requires` [Statistical Model](nodes/statistical-model.md): It is computed from the model's distributions.
   - `related_to` (quantifies) [Evidence](nodes/evidence.md): Likelihood ratios are a common measure of how strongly data favour one hypothesis over another.
-- **[Parameter Estimation](nodes/parameter-estimation.md)** (problem)
+- **[Parameter Estimation](nodes/parameter-estimation.md)** (problem, standard)
   - `requires` [Statistical Model](nodes/statistical-model.md): The parameters are those of a model.
   - `specializes` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It is the question asked of a population known only through a sample.
-- **[Bayesian Inference](nodes/bayesian-inference.md)** (method)
+- **[Bayesian Inference](nodes/bayesian-inference.md)** (method, core)
   - `requires` [Bayes' Theorem](nodes/bayes-theorem.md): The posterior is obtained from Bayes' theorem.
   - `requires` [Likelihood](nodes/likelihood.md): The likelihood carries the information in the data.
   - `addresses` [Parameter Estimation](nodes/parameter-estimation.md): The posterior describes which parameter values are plausible.
   - `embodies` [Bayesianism](nodes/bayesianism.md): It assigns probabilities to parameters.
-- **[Estimator](nodes/estimator.md)** (concept)
+- **[Estimator](nodes/estimator.md)** (concept, standard)
   - `requires` [Parameter Estimation](nodes/parameter-estimation.md): It is a rule for guessing an unknown parameter.
   - `requires` [Expectation](nodes/expectation.md): Bias is defined using the estimator's expectation.
   - `specializes` [Random Variable](nodes/random-variable.md): As a function of random data it is itself a random variable.
-- **[Maximum Likelihood](nodes/maximum-likelihood.md)** (method)
+- **[Maximum Likelihood](nodes/maximum-likelihood.md)** (method, standard)
   - `requires` [Likelihood](nodes/likelihood.md): It maximises the likelihood function.
   - `requires` [Estimator](nodes/estimator.md): It produces an estimator.
   - `requires` [Optimization](nodes/optimization.md): Finding the maximum is an optimization problem.
   - `addresses` [Parameter Estimation](nodes/parameter-estimation.md): It gives a general recipe for point estimates.
   - `related_to` (equivalent to minimising) [Kullback–Leibler Divergence](nodes/kl-divergence.md): Maximising likelihood minimises the divergence from the observed distribution to the model.
-- **[Markov Chain Monte Carlo](nodes/mcmc.md)** (method)
+- **[Markov Chain Monte Carlo](nodes/mcmc.md)** (method, detail)
   - `requires` (helpful) [Bayesian Inference](nodes/bayesian-inference.md): Sampling posteriors is its most common use in statistics.
   - `requires` [Law of Large Numbers](nodes/law-of-large-numbers.md): Averages over the chain converge by an analogous law for Markov chains.
   - `requires` [Markov Chain](nodes/markov-chain.md): Samples are the successive states of a Markov chain.
   - `specializes` [Monte Carlo Method](nodes/monte-carlo.md): It is Monte Carlo in which the draws come from a Markov chain and are therefore dependent.
   - `embodies` [Approximation](nodes/approximation.md): A finite sample stands in for the exact distribution.
   - `related_to` (makes practical) [Bayesian Inference](nodes/bayesian-inference.md): It avoids computing the normalising constant of the posterior.
-- **[Sampling Distribution](nodes/sampling-distribution.md)** (concept)
+- **[Sampling Distribution](nodes/sampling-distribution.md)** (concept, standard)
   - `requires` [Estimator](nodes/estimator.md): It describes how an estimator, or any statistic, varies between samples.
   - `requires` (helpful) [Central Limit Theorem](nodes/central-limit-theorem.md): The theorem often supplies its approximate shape.
   - `embodies` [Frequentism](nodes/frequentism.md): It describes behaviour over hypothetical repetitions.
-- **[Bootstrap](nodes/bootstrap.md)** (method)
+- **[Bootstrap](nodes/bootstrap.md)** (method, detail)
   - `requires` [Sampling Distribution](nodes/sampling-distribution.md): The sampling distribution is what it approximates.
   - `addresses` [Parameter Estimation](nodes/parameter-estimation.md): It supplies standard errors and intervals for estimates.
   - `embodies` [Approximation](nodes/approximation.md): The observed sample stands in for the unknown population.
-- **[Confidence Interval](nodes/confidence-interval.md)** (method)
+- **[Confidence Interval](nodes/confidence-interval.md)** (method, standard)
   - `requires` [Sampling Distribution](nodes/sampling-distribution.md): Its coverage is a statement about repeated samples.
   - `addresses` [Parameter Estimation](nodes/parameter-estimation.md): It expresses the uncertainty of an estimate.
   - `embodies` [Frequentism](nodes/frequentism.md): Its guarantee concerns long-run coverage.
   - `related_to` (dual of) [Hypothesis Testing](nodes/hypothesis-testing.md): A confidence set can be formed from the parameter values that a family of tests does not reject.
-- **[Hypothesis Testing](nodes/hypothesis-testing.md)** (method)
+- **[Hypothesis Testing](nodes/hypothesis-testing.md)** (method, core)
   - `requires` [Sampling Distribution](nodes/sampling-distribution.md): Surprise is judged against the statistic's distribution under the null.
   - `addresses` [Telling Knowledge from Luck](nodes/knowledge-or-luck.md): It asks whether a pattern in data could easily have arisen by chance.
   - `embodies` [Frequentism](nodes/frequentism.md): It controls error rates over repeated use.
   - `analogous_to` [Falsificationism](nodes/falsificationism.md): Both put hypotheses at risk of rejection, but tests reject only probabilistically and usually target a null rather than the theory of interest.
   - `related_to` (can be read as) [Loss Function](nodes/loss-function.md): Balancing the two kinds of error is implicitly a decision about their relative costs.
-- **[Stan](nodes/stan.md)** (tool)
+- **[Stan](nodes/stan.md)** (tool, detail)
   - `implements` [Markov Chain Monte Carlo](nodes/mcmc.md): Its main sampler is an adaptive Hamiltonian Monte Carlo method.
   - `implements` [Bayesian Inference](nodes/bayesian-inference.md): It produces posterior samples for a model written by the user.
 
@@ -1846,19 +1846,19 @@ Building models from data that are judged mainly by how well they predict or rep
 
 **Start with:** [Regression](nodes/regression.md) → [Least Squares](nodes/least-squares.md) → [Generalization](nodes/generalization.md) → [Bias–Variance Decomposition](nodes/bias-variance-decomposition.md) → [Cross-Validation](nodes/cross-validation.md) → [Dimensionality Reduction](nodes/dimensionality-reduction.md) → [Principal Component Analysis](nodes/pca.md) → [Autoencoder](nodes/autoencoder.md)
 
-- **[Dimensionality Reduction](nodes/dimensionality-reduction.md)** (problem)
+- **[Dimensionality Reduction](nodes/dimensionality-reduction.md)** (problem, standard)
   - `requires` [Vector Space](nodes/vector-space.md): Data points are treated as vectors in a high-dimensional space.
   - `specializes` [Making the Intractable Tractable](nodes/tractability.md): It makes high-dimensional data workable by discarding what matters least.
-- **[Generalization](nodes/generalization.md)** (problem)
+- **[Generalization](nodes/generalization.md)** (problem, core)
   - `requires` [Statistical Model](nodes/statistical-model.md): It concerns how a fitted model behaves beyond its data.
   - `specializes` [Concluding from a Finite Vantage Point](nodes/finite-vantage-point.md): It is the question asked of a model fitted to a limited dataset.
   - `analogous_to` [Problem of Induction](nodes/problem-of-induction.md): Both ask what entitles us to go from observed cases to unobserved ones; learning theory answers under assumptions about how data arise.
-- **[Cross-Validation](nodes/cross-validation.md)** (method)
+- **[Cross-Validation](nodes/cross-validation.md)** (method, standard)
   - `requires` [Generalization](nodes/generalization.md): Performance on new cases is what it estimates.
   - `addresses` [Generalization](nodes/generalization.md): It detects overfitting and helps choose between models.
   - `addresses` [True, or Merely Useful?](nodes/truth-or-usefulness.md): It judges a model purely by predictive performance, leaving its truth aside.
   - `analogous_to` [Falsificationism](nodes/falsificationism.md): Both test claims on cases that were not used to construct them.
-- **[Least Squares](nodes/least-squares.md)** (method)
+- **[Least Squares](nodes/least-squares.md)** (method, standard)
   - `requires` [Inner Product](nodes/inner-product.md): The solution is an orthogonal projection.
   - `requires` [Matrix](nodes/matrix.md): The problem and its solution are expressed with matrices.
   - `requires` [Optimization](nodes/optimization.md): It minimises a squared-error objective.
@@ -1866,30 +1866,30 @@ Building models from data that are judged mainly by how well they predict or rep
   - `embodies` [Linearity](nodes/linearity.md): In its basic form the model is linear in its coefficients.
   - `related_to` (coincides with) [Maximum Likelihood](nodes/maximum-likelihood.md): The two agree when errors are independent and normal with constant variance.
   - `related_to` (reduces to) [Systems of Linear Equations](nodes/linear-system.md): The best coefficients solve a linear system known as the normal equations.
-- **[Regression](nodes/regression.md)** (problem)
+- **[Regression](nodes/regression.md)** (problem, core)
   - `requires` [Function](nodes/function.md): The target is a function from predictors to a typical response.
   - `requires` [Expectation](nodes/expectation.md): The most common target is the conditional expectation of the response.
   - `related_to` (shaped by) [Loss Function](nodes/loss-function.md): The choice of loss decides the target: squared loss leads to the conditional mean, absolute loss to the conditional median.
   - `related_to` (does not settle) [From Association to Causation](nodes/causal-identification.md): A regression describes association; reading a coefficient as an effect needs causal assumptions.
-- **[Autoencoder](nodes/autoencoder.md)** (method)
+- **[Autoencoder](nodes/autoencoder.md)** (method, detail)
   - `requires` [Gradient Descent](nodes/gradient-descent.md): It is trained by gradient-based optimization.
   - `requires` [Function](nodes/function.md): Encoder and decoder are parametrised functions that are composed.
   - `requires` (helpful) [Principal Component Analysis](nodes/pca.md): PCA is the linear reference case that makes the idea intuitive.
   - `requires` [Neural Network](nodes/neural-network.md): It is a neural network trained to reproduce its input.
   - `addresses` [Dimensionality Reduction](nodes/dimensionality-reduction.md): A narrow internal layer forces a compact representation.
   - `related_to` (generalizes) [Principal Component Analysis](nodes/pca.md): With linear layers and squared error, an optimal autoencoder spans the PCA subspace, though not necessarily its individual axes.
-- **[Bias–Variance Decomposition](nodes/bias-variance-decomposition.md)** (result)
+- **[Bias–Variance Decomposition](nodes/bias-variance-decomposition.md)** (result, standard)
   - `requires` [Estimator](nodes/estimator.md): It analyses the error of an estimated quantity.
   - `requires` [Variance and Covariance](nodes/covariance.md): One of its terms is a variance.
   - `addresses` [Generalization](nodes/generalization.md): It identifies distinct sources of error on new data.
   - `embodies` [Trade-off](nodes/trade-off.md): Reducing one source of error often raises the other.
-- **[Principal Component Analysis](nodes/pca.md)** (method)
+- **[Principal Component Analysis](nodes/pca.md)** (method, standard)
   - `requires` [Variance and Covariance](nodes/covariance.md): The directions are eigenvectors of the covariance matrix.
   - `requires` [Spectral Theorem](nodes/spectral-theorem.md): It guarantees that those directions exist and are orthogonal.
   - `requires` (helpful) [Singular Value Decomposition](nodes/svd.md): In practice it is usually computed by an SVD of the centred data.
   - `addresses` [Dimensionality Reduction](nodes/dimensionality-reduction.md): It keeps the directions of greatest variance.
   - `embodies` [Linearity](nodes/linearity.md): It only considers linear projections.
-- **[scikit-learn](nodes/scikit-learn.md)** (tool)
+- **[scikit-learn](nodes/scikit-learn.md)** (tool, detail)
   - `implements` [Principal Component Analysis](nodes/pca.md): Through `sklearn.decomposition.PCA`.
   - `implements` [Least Squares](nodes/least-squares.md): Through `sklearn.linear_model.LinearRegression`.
   - `implements` [Cross-Validation](nodes/cross-validation.md): Through `sklearn.model_selection`.

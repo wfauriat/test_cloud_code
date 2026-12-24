@@ -2,6 +2,7 @@
 id: euclidean-geometry
 type: concept
 title: Euclidean Geometry
+level: core
 part_of:
 - geometry-and-topology
 requires:

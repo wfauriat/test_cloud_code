@@ -2,6 +2,7 @@
 id: evidence
 type: concept
 title: Evidence
+level: core
 part_of:
 - theory-of-justification
 - philosophy-of-science

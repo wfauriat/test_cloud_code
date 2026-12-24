@@ -2,6 +2,7 @@
 id: dimensionality-reduction
 type: problem
 title: Dimensionality Reduction
+level: standard
 part_of:
 - statistical-learning
 requires:

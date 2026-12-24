@@ -2,6 +2,7 @@
 id: coupling
 type: concept
 title: Coupling and Cohesion
+level: standard
 part_of:
 - systems-and-complexity
 - software-engineering

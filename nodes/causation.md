@@ -2,6 +2,7 @@
 id: causation
 type: concept
 title: Causation
+level: core
 part_of:
 - causal-inference
 - metaphysics

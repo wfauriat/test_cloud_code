@@ -2,6 +2,7 @@
 id: instrumental-variables
 type: method
 title: Instrumental Variables
+level: detail
 part_of:
 - causal-inference
 requires:

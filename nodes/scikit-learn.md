@@ -2,6 +2,7 @@
 id: scikit-learn
 type: tool
 title: scikit-learn
+level: detail
 part_of:
 - statistical-learning
 implements:

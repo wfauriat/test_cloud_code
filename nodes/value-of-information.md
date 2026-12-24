@@ -2,6 +2,7 @@
 id: value-of-information
 type: concept
 title: Value of Information
+level: detail
 part_of:
 - statistical-decision-theory
 requires:

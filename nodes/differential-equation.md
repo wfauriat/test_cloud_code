@@ -2,6 +2,7 @@
 id: differential-equation
 type: concept
 title: Differential Equation
+level: core
 part_of:
 - analysis
 - modelling-and-simulation

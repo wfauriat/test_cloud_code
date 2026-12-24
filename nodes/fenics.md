@@ -2,6 +2,7 @@
 id: fenics
 type: tool
 title: FEniCS
+level: detail
 part_of:
 - modelling-and-simulation
 implements:

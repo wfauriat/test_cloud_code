@@ -2,6 +2,7 @@
 id: mind-body-problem
 type: problem
 title: Mind–Body Problem
+level: core
 part_of:
 - philosophy-of-mind
 specializes:

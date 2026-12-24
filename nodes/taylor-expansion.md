@@ -2,6 +2,7 @@
 id: taylor-expansion
 type: method
 title: Taylor Expansion
+level: standard
 part_of:
 - analysis
 requires:

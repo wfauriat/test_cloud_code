@@ -2,6 +2,7 @@
 id: monte-carlo
 type: method
 title: Monte Carlo Method
+level: standard
 part_of:
 - modelling-and-simulation
 - statistical-inference

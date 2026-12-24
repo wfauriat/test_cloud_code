@@ -2,6 +2,7 @@
 id: non-euclidean-geometry
 type: concept
 title: Non-Euclidean Geometry
+level: standard
 part_of:
 - geometry-and-topology
 requires:

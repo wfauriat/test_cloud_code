@@ -2,6 +2,7 @@
 id: demarcation-problem
 type: problem
 title: Demarcation Problem
+level: standard
 part_of:
 - philosophy-of-science
 requires:

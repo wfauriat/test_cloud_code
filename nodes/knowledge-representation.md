@@ -2,6 +2,7 @@
 id: knowledge-representation
 type: problem
 title: Knowledge Representation
+level: standard
 part_of:
 - data-management
 - artificial-intelligence

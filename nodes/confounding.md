@@ -2,6 +2,7 @@
 id: confounding
 type: concept
 title: Confounding
+level: core
 part_of:
 - causal-inference
 requires:

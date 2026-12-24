@@ -2,6 +2,7 @@
 id: falsificationism
 type: position
 title: Falsificationism
+level: core
 part_of:
 - philosophy-of-science
 requires:

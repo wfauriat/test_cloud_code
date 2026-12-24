@@ -2,6 +2,7 @@
 id: mcmc
 type: method
 title: Markov Chain Monte Carlo
+level: detail
 part_of:
 - statistical-inference
 requires:

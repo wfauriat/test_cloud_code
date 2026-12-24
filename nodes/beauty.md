@@ -2,6 +2,7 @@
 id: beauty
 type: concept
 title: Beauty
+level: core
 part_of:
 - aesthetics
 related_to:

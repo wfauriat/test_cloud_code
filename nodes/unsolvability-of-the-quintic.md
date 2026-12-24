@@ -2,6 +2,7 @@
 id: unsolvability-of-the-quintic
 type: result
 title: Unsolvability of the Quintic
+level: detail
 part_of:
 - abstract-algebra
 requires:

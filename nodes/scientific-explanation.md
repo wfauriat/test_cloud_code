@@ -2,6 +2,7 @@
 id: scientific-explanation
 type: problem
 title: Scientific Explanation
+level: standard
 part_of:
 - philosophy-of-science
 requires:

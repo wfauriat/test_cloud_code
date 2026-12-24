@@ -2,6 +2,7 @@
 id: intuitionism
 type: position
 title: Intuitionism
+level: detail
 part_of:
 - philosophy-of-mathematics
 requires:

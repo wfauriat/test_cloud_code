@@ -2,6 +2,7 @@
 id: strategic-interaction
 type: problem
 title: Strategic Interaction
+level: core
 part_of:
 - collective-choice
 requires:

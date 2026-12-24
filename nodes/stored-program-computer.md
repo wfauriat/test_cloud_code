@@ -2,6 +2,7 @@
 id: stored-program-computer
 type: concept
 title: Stored-Program Computer
+level: core
 part_of:
 - computer-systems
 requires:

@@ -2,6 +2,7 @@
 id: pareto-optimality
 type: concept
 title: Pareto Optimality
+level: standard
 part_of:
 - collective-choice
 - engineering-design

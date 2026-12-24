@@ -2,6 +2,7 @@
 id: bayesianism
 type: position
 title: Bayesianism
+level: core
 part_of:
 - statistical-inference
 - formal-epistemology

@@ -2,6 +2,7 @@
 id: stability
 type: concept
 title: Stability
+level: standard
 part_of:
 - control-engineering
 requires:

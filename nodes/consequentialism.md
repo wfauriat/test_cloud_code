@@ -2,6 +2,7 @@
 id: consequentialism
 type: position
 title: Consequentialism
+level: core
 part_of:
 - ethics
 addresses:

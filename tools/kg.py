@@ -30,7 +30,8 @@ EDGES = {
     "related_to": (TYPES, TYPES),
 }
 ACYCLIC = ("part_of", "requires", "specializes")
-META = {"id", "type", "title", "key_nodes"}
+LEVELS = ("core", "standard", "detail")  # most to least important
+META = {"id", "type", "title", "level", "key_nodes"}
 
 
 def load():
@@ -55,7 +56,7 @@ def load():
             errors.append(f"{nid}: unknown key '{key}'")
         nodes[nid] = {
             "id": nid, "type": meta["type"], "title": meta["title"],
-            "key_nodes": meta.get("key_nodes", []), "summary": parts[2].strip(),
+            "level": meta.get("level"), "key_nodes": meta.get("key_nodes", []), "summary": parts[2].strip(),
         }
         for kind in EDGES:
             for i, item in enumerate(meta.get(kind) or []):
@@ -103,6 +104,11 @@ def check(nodes, edges, errors):
     for n in nodes.values():
         if n["type"] not in TYPES:
             errors.append(f"{n['id']}: unknown type '{n['type']}'")
+        if n["type"] in CROSS_CUTTING:
+            if n["level"]:
+                errors.append(f"{n['id']}: a {n['type']} is always shown and takes no level")
+        elif n["level"] not in LEVELS:
+            errors.append(f"{n['id']}: level must be one of {', '.join(LEVELS)}")
         if not n["summary"]:
             errors.append(f"{n['id']}: empty summary")
         for k in n["key_nodes"]:
@@ -134,6 +140,9 @@ def check(nodes, edges, errors):
             neighbours[b].add(a)
             if not e.get("why"):
                 errors.append(f"{name}: missing 'why'")
+        la, lb = nodes[a]["level"], nodes[b]["level"]
+        if kind == "requires" and e.get("strength") == "essential" and la in LEVELS and lb == "detail" and la != "detail":
+            errors.append(f"{name}: a {la} node cannot essentially require a detail")
         if kind == "requires" and e.get("strength") not in ("essential", "helpful"):
             errors.append(f"{name}: strength must be essential or helpful")
         if kind == "related_to" and not e.get("label"):
@@ -141,6 +150,10 @@ def check(nodes, edges, errors):
     for kind in ACYCLIC:
         if cycle := find_cycle(adjacency(edges, kind)):
             errors.append(f"cycle in {kind}: {' -> '.join(cycle)}")
+    with_core = {e["to"] for e in edges if e.get("primary") and nodes[e["from"]]["level"] == "core"}
+    with_nodes = {e["to"] for e in edges if e.get("primary") and nodes[e["from"]]["type"] != "field"}
+    for f in sorted(with_nodes - with_core):
+        warnings.append(f"{f}: no core node, so it looks empty at the essential level")
     homed = {e["from"] for e in edges if e["type"] == "part_of"}
     for n in nodes.values():
         if n["type"] not in CROSS_CUTTING and n["id"] not in homed:
@@ -226,7 +239,7 @@ def overview(nodes, edges):
         kids = children.get(f, [])
         members = [k for k in kids if nodes[k]["type"] != "field"]
         for k in sorted(members, key=lambda k: (nodes[k].get("depth", 99), k)):
-            out.append(f"- **{link(k)}** ({nodes[k]['type']})")
+            out.append(f"- **{link(k)}** ({nodes[k]['type']}, {nodes[k]['level']})")
             for e in edges:
                 if e["from"] == k and e["type"] != "part_of":
                     note = e.get("label") or ("helpful" if e.get("strength") == "helpful" else "")
@@ -273,6 +286,7 @@ def main(argv):
             (ROOT / "OVERVIEW.md").write_text(overview(nodes, edges), encoding="utf-8")
         print(f"ok: {len(nodes)} nodes, {len(edges)} edges, {len(warnings)} warnings")
         print("nodes:", dict(Counter(n["type"] for n in nodes.values())))
+        print("levels:", dict(Counter(n["level"] for n in nodes.values() if n["level"])))
         print("edges:", dict(Counter(e["type"] for e in edges)))
 
 

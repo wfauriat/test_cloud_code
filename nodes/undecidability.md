@@ -2,6 +2,7 @@
 id: undecidability
 type: result
 title: Undecidability of the Halting Problem
+level: core
 part_of:
 - theory-of-computation
 requires:

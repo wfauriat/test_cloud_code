@@ -2,6 +2,7 @@
 id: compiler
 type: concept
 title: Compiler
+level: standard
 part_of:
 - software-engineering
 requires:

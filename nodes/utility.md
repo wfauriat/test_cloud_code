@@ -2,6 +2,7 @@
 id: utility
 type: concept
 title: Utility
+level: core
 part_of:
 - rational-choice
 requires:

@@ -2,6 +2,7 @@
 id: arrows-theorem
 type: result
 title: Arrow's Impossibility Theorem
+level: detail
 part_of:
 - collective-choice
 - political-philosophy

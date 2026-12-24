@@ -2,6 +2,7 @@
 id: euler-characteristic
 type: result
 title: Euler's Polyhedron Formula
+level: detail
 part_of:
 - geometry-and-topology
 - discrete-mathematics

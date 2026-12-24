@@ -2,6 +2,7 @@
 id: optimal-control
 type: method
 title: Optimal Control
+level: detail
 part_of:
 - control-engineering
 requires:

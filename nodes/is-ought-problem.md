@@ -2,6 +2,7 @@
 id: is-ought-problem
 type: problem
 title: Is–Ought Problem
+level: standard
 part_of:
 - ethics
 requires:

@@ -2,6 +2,7 @@
 id: reliability
 type: concept
 title: Reliability
+level: standard
 part_of:
 - reliability-engineering
 requires:

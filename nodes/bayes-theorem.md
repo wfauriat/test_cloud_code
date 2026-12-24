@@ -2,6 +2,7 @@
 id: bayes-theorem
 type: result
 title: Bayes' Theorem
+level: core
 part_of:
 - probability-theory
 requires:

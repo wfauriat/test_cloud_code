@@ -2,6 +2,7 @@
 id: relational-model
 type: concept
 title: Relational Model
+level: core
 part_of:
 - data-management
 requires:

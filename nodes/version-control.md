@@ -2,6 +2,7 @@
 id: version-control
 type: method
 title: Version Control
+level: detail
 part_of:
 - software-engineering
 requires:

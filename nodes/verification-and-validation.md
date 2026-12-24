@@ -2,6 +2,7 @@
 id: verification-and-validation
 type: method
 title: Verification and Validation
+level: standard
 part_of:
 - modelling-and-simulation
 requires:

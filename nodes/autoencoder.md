@@ -2,6 +2,7 @@
 id: autoencoder
 type: method
 title: Autoencoder
+level: detail
 part_of:
 - statistical-learning
 - artificial-intelligence

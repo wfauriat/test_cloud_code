@@ -2,6 +2,7 @@
 id: confidence-interval
 type: method
 title: Confidence Interval
+level: standard
 part_of:
 - statistical-inference
 requires:

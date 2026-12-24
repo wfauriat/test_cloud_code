@@ -2,6 +2,7 @@
 id: kuhn-paradigms
 type: position
 title: Kuhn's Paradigms
+level: standard
 part_of:
 - philosophy-of-science
 requires:

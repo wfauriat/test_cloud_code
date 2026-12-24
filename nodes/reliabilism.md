@@ -2,6 +2,7 @@
 id: reliabilism
 type: position
 title: Reliabilism
+level: detail
 part_of:
 - analysis-of-knowledge
 - theory-of-justification

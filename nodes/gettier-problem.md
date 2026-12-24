@@ -2,6 +2,7 @@
 id: gettier-problem
 type: problem
 title: Gettier Problem
+level: standard
 part_of:
 - analysis-of-knowledge
 requires:

@@ -2,6 +2,7 @@
 id: justification
 type: concept
 title: Justification
+level: core
 part_of:
 - theory-of-justification
 requires:

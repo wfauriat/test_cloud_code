@@ -2,6 +2,7 @@
 id: hash-table
 type: method
 title: Hash Table
+level: detail
 part_of:
 - algorithms
 requires:

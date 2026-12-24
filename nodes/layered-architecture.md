@@ -2,6 +2,7 @@
 id: layered-architecture
 type: method
 title: Layered Architecture
+level: standard
 part_of:
 - systems-and-complexity
 - software-engineering

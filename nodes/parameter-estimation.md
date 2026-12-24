@@ -2,6 +2,7 @@
 id: parameter-estimation
 type: problem
 title: Parameter Estimation
+level: standard
 part_of:
 - statistical-inference
 requires:

@@ -2,6 +2,7 @@
 id: error-correcting-code
 type: method
 title: Error-Correcting Codes
+level: detail
 part_of:
 - information-theory
 requires:

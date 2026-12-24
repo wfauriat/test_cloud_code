@@ -2,6 +2,7 @@
 id: manifold
 type: concept
 title: Manifold
+level: standard
 part_of:
 - geometry-and-topology
 requires:

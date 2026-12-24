@@ -2,6 +2,7 @@
 id: pid-control
 type: method
 title: PID Control
+level: detail
 part_of:
 - control-engineering
 requires:

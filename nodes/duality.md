@@ -2,6 +2,7 @@
 id: duality
 type: idea
 title: Duality
+level: standard
 part_of:
 - mathematics
 addresses:

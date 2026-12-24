@@ -2,6 +2,7 @@
 id: type-system
 type: concept
 title: Type System
+level: standard
 part_of:
 - software-engineering
 requires:

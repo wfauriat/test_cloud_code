@@ -2,6 +2,7 @@
 id: generalization
 type: problem
 title: Generalization
+level: core
 part_of:
 - statistical-learning
 requires:

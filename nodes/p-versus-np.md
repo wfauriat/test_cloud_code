@@ -2,6 +2,7 @@
 id: p-versus-np
 type: problem
 title: P versus NP
+level: standard
 part_of:
 - theory-of-computation
 requires:

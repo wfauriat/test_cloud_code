@@ -2,6 +2,7 @@
 id: bias-variance-decomposition
 type: result
 title: Bias–Variance Decomposition
+level: standard
 part_of:
 - statistical-learning
 requires:

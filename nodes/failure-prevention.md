@@ -2,6 +2,7 @@
 id: failure-prevention
 type: problem
 title: Preventing Failure
+level: core
 part_of:
 - reliability-engineering
 requires:

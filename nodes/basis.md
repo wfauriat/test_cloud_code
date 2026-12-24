@@ -2,6 +2,7 @@
 id: basis
 type: concept
 title: Basis and Dimension
+level: standard
 part_of:
 - linear-algebra
 requires:

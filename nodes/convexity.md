@@ -2,6 +2,7 @@
 id: convexity
 type: concept
 title: Convexity
+level: standard
 part_of:
 - analysis
 - geometry-and-topology

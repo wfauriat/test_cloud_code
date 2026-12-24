@@ -2,6 +2,7 @@
 id: free-will
 type: problem
 title: Free Will
+level: standard
 part_of:
 - metaphysics
 - philosophy-of-mind

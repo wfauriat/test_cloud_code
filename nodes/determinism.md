@@ -2,6 +2,7 @@
 id: determinism
 type: position
 title: Determinism
+level: core
 part_of:
 - metaphysics
 requires:

@@ -2,6 +2,7 @@
 id: normal-distribution
 type: concept
 title: Normal Distribution
+level: standard
 part_of:
 - probability-theory
 requires:

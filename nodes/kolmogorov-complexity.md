@@ -2,6 +2,7 @@
 id: kolmogorov-complexity
 type: concept
 title: Kolmogorov Complexity
+level: detail
 part_of:
 - information-theory
 - theory-of-computation

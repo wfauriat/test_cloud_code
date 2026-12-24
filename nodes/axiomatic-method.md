@@ -2,6 +2,7 @@
 id: axiomatic-method
 type: idea
 title: Axiomatic Method
+level: core
 part_of:
 - logic-and-foundations
 requires:

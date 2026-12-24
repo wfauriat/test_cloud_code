@@ -2,6 +2,7 @@
 id: regress-problem
 type: problem
 title: Regress Problem
+level: standard
 part_of:
 - theory-of-justification
 requires:

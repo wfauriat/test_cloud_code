@@ -2,6 +2,7 @@
 id: fourier-analysis
 type: method
 title: Fourier Analysis
+level: standard
 part_of:
 - analysis
 - linear-algebra

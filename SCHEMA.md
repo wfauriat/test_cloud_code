@@ -19,6 +19,20 @@ The purpose is to **map** how fields are organised. Learning paths are derived f
 | `method` | A procedure |
 | `tool` | Software |
 
+## Levels
+
+Every node except fields and questions has a `level`, assigned by judgement:
+
+| Level | Meaning |
+|---|---|
+| `core` | A newcomer to the field should meet it first |
+| `standard` | Expected in a normal introduction |
+| `detail` | A refinement, special case, example or tool |
+
+A `core` or `standard` node cannot essentially require a `detail`. Each field that holds
+nodes should have at least one `core` node. How much depends on a node is measured
+separately, by `supports`.
+
 ## Edge types
 
 Edges are written on the source node and read "source *type* target".

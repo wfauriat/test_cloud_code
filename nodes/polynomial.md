@@ -2,6 +2,7 @@
 id: polynomial
 type: concept
 title: Polynomial
+level: standard
 part_of:
 - abstract-algebra
 - analysis

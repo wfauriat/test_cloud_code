@@ -2,6 +2,7 @@
 id: measure
 type: concept
 title: Measure
+level: detail
 part_of:
 - analysis
 requires:

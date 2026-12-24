@@ -2,6 +2,7 @@
 id: one-way-function
 type: concept
 title: One-Way Function
+level: standard
 part_of:
 - security
 requires:

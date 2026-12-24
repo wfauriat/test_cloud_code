@@ -2,6 +2,7 @@
 id: cross-validation
 type: method
 title: Cross-Validation
+level: standard
 part_of:
 - statistical-learning
 requires:

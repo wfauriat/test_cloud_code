@@ -2,6 +2,7 @@
 id: likelihood
 type: concept
 title: Likelihood
+level: standard
 part_of:
 - statistical-inference
 requires:

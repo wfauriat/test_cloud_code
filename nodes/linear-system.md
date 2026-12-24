@@ -2,6 +2,7 @@
 id: linear-system
 type: problem
 title: Systems of Linear Equations
+level: standard
 part_of:
 - linear-algebra
 requires:

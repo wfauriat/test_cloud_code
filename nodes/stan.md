@@ -2,6 +2,7 @@
 id: stan
 type: tool
 title: Stan
+level: detail
 part_of:
 - statistical-inference
 implements:

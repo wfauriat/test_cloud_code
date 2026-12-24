@@ -2,6 +2,7 @@
 id: randomized-algorithm
 type: method
 title: Randomised Algorithm
+level: detail
 part_of:
 - algorithms
 requires:

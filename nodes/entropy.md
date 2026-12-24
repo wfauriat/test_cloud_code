@@ -2,6 +2,7 @@
 id: entropy
 type: concept
 title: Entropy
+level: core
 part_of:
 - information-theory
 requires:

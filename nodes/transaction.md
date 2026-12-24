@@ -2,6 +2,7 @@
 id: transaction
 type: concept
 title: Transaction
+level: detail
 part_of:
 - data-management
 requires:

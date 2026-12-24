@@ -2,6 +2,7 @@
 id: np-completeness
 type: concept
 title: NP-Completeness
+level: standard
 part_of:
 - theory-of-computation
 requires:

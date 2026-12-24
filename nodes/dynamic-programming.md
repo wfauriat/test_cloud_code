@@ -2,6 +2,7 @@
 id: dynamic-programming
 type: method
 title: Dynamic Programming
+level: standard
 part_of:
 - sequential-decisions
 - control-engineering

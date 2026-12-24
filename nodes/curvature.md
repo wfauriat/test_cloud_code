@@ -2,6 +2,7 @@
 id: curvature
 type: concept
 title: Curvature
+level: detail
 part_of:
 - geometry-and-topology
 requires:

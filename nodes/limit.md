@@ -2,6 +2,7 @@
 id: limit
 type: concept
 title: Limit
+level: core
 part_of:
 - analysis
 requires:

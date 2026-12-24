@@ -2,6 +2,7 @@
 id: coherentism
 type: position
 title: Coherentism
+level: standard
 part_of:
 - theory-of-justification
 requires:

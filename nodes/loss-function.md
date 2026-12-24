@@ -2,6 +2,7 @@
 id: loss-function
 type: concept
 title: Loss Function
+level: core
 part_of:
 - statistical-decision-theory
 - statistical-learning

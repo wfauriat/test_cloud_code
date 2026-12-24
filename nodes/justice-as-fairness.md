@@ -2,6 +2,7 @@
 id: justice-as-fairness
 type: position
 title: Justice as Fairness
+level: detail
 part_of:
 - political-philosophy
 requires:

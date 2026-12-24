@@ -2,6 +2,7 @@
 id: prime-numbers
 type: concept
 title: Prime Numbers
+level: core
 part_of:
 - number-theory
 requires:

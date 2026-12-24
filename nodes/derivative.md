@@ -2,6 +2,7 @@
 id: derivative
 type: concept
 title: Derivative
+level: core
 part_of:
 - analysis
 requires:

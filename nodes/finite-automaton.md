@@ -2,6 +2,7 @@
 id: finite-automaton
 type: concept
 title: Finite Automaton
+level: detail
 part_of:
 - theory-of-computation
 requires:

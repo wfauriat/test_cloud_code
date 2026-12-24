@@ -2,6 +2,7 @@
 id: backdoor-adjustment
 type: method
 title: Back-Door Adjustment
+level: detail
 part_of:
 - causal-inference
 requires:

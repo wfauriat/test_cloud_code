@@ -2,6 +2,7 @@
 id: transformer
 type: method
 title: Transformer
+level: detail
 part_of:
 - artificial-intelligence
 requires:

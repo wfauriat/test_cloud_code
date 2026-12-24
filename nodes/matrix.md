@@ -2,6 +2,7 @@
 id: matrix
 type: concept
 title: Matrix
+level: core
 part_of:
 - linear-algebra
 requires:

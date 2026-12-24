@@ -2,6 +2,7 @@
 id: openmdao
 type: tool
 title: OpenMDAO
+level: detail
 part_of:
 - engineering-design
 implements:

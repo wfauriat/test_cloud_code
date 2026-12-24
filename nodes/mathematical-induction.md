@@ -2,6 +2,7 @@
 id: mathematical-induction
 type: method
 title: Mathematical Induction
+level: standard
 part_of:
 - logic-and-foundations
 - discrete-mathematics

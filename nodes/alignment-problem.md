@@ -2,6 +2,7 @@
 id: alignment-problem
 type: problem
 title: Alignment Problem
+level: standard
 part_of:
 - artificial-intelligence
 - ethics

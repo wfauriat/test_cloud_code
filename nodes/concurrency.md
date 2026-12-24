@@ -2,6 +2,7 @@
 id: concurrency
 type: problem
 title: Concurrency
+level: standard
 part_of:
 - computer-systems
 requires:

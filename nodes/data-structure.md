@@ -2,6 +2,7 @@
 id: data-structure
 type: concept
 title: Data Structure
+level: core
 part_of:
 - algorithms
 requires:

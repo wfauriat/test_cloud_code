@@ -2,6 +2,7 @@
 id: divide-and-conquer
 type: method
 title: Divide and Conquer
+level: standard
 part_of:
 - algorithms
 requires:

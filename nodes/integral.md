@@ -2,6 +2,7 @@
 id: integral
 type: concept
 title: Integral
+level: core
 part_of:
 - analysis
 requires:

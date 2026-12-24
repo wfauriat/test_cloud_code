@@ -2,6 +2,7 @@
 id: leaky-abstractions
 type: problem
 title: Leaky Abstractions
+level: detail
 part_of:
 - software-engineering
 - systems-and-complexity

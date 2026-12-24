@@ -2,6 +2,7 @@
 id: underdetermination
 type: problem
 title: Underdetermination
+level: standard
 part_of:
 - philosophy-of-science
 requires:

@@ -2,6 +2,7 @@
 id: integers
 type: concept
 title: Natural Numbers and Integers
+level: core
 part_of:
 - number-theory
 - logic-and-foundations

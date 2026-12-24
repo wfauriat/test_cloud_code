@@ -2,6 +2,7 @@
 id: network-protocol
 type: concept
 title: Layered Network Protocols
+level: standard
 part_of:
 - computer-systems
 requires:

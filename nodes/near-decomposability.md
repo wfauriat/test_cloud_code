@@ -2,6 +2,7 @@
 id: near-decomposability
 type: concept
 title: Near-Decomposability
+level: standard
 part_of:
 - systems-and-complexity
 requires:

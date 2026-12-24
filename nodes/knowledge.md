@@ -2,6 +2,7 @@
 id: knowledge
 type: concept
 title: Knowledge
+level: core
 part_of:
 - analysis-of-knowledge
 requires:

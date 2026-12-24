@@ -2,6 +2,7 @@
 id: prisoners-dilemma
 type: concept
 title: Prisoner's Dilemma
+level: standard
 part_of:
 - collective-choice
 requires:

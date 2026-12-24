@@ -2,6 +2,7 @@
 id: knowledge-graph
 type: concept
 title: Knowledge Graph
+level: standard
 part_of:
 - data-management
 - artificial-intelligence

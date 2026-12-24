@@ -2,6 +2,7 @@
 id: connectionism
 type: position
 title: Connectionism
+level: standard
 part_of:
 - artificial-intelligence
 - philosophy-of-mind

@@ -2,6 +2,7 @@
 id: rationalism
 type: position
 title: Rationalism
+level: core
 part_of:
 - sources-of-knowledge
 requires:

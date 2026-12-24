@@ -2,6 +2,7 @@
 id: reductionism
 type: position
 title: Reductionism
+level: standard
 part_of:
 - philosophy-of-science
 - systems-and-complexity

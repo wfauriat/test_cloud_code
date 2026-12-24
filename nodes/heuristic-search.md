@@ -2,6 +2,7 @@
 id: heuristic-search
 type: method
 title: Heuristic Search
+level: detail
 part_of:
 - artificial-intelligence
 requires:

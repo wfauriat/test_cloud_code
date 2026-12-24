@@ -2,6 +2,7 @@
 id: modular-arithmetic
 type: concept
 title: Modular Arithmetic
+level: standard
 part_of:
 - number-theory
 - abstract-algebra

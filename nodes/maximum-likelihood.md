@@ -2,6 +2,7 @@
 id: maximum-likelihood
 type: method
 title: Maximum Likelihood
+level: standard
 part_of:
 - statistical-inference
 requires:

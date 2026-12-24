@@ -2,6 +2,7 @@
 id: deontology
 type: position
 title: Deontological Ethics
+level: core
 part_of:
 - ethics
 addresses:

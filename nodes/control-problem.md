@@ -2,6 +2,7 @@
 id: control-problem
 type: problem
 title: Control Problem
+level: standard
 part_of:
 - control-engineering
 requires:

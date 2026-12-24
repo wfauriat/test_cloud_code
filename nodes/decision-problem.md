@@ -2,6 +2,7 @@
 id: decision-problem
 type: concept
 title: Decision Problem
+level: core
 part_of:
 - decision-theory
 requires:

@@ -2,6 +2,7 @@
 id: bayes-decision-rule
 type: method
 title: Bayes Decision Rule
+level: standard
 part_of:
 - statistical-decision-theory
 - statistical-inference

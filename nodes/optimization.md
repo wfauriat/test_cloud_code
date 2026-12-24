@@ -2,6 +2,7 @@
 id: optimization
 type: problem
 title: Optimization
+level: core
 part_of:
 - analysis
 - statistical-learning

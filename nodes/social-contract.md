@@ -2,6 +2,7 @@
 id: social-contract
 type: position
 title: Social Contract
+level: standard
 part_of:
 - political-philosophy
 requires:

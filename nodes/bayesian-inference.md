@@ -2,6 +2,7 @@
 id: bayesian-inference
 type: method
 title: Bayesian Inference
+level: core
 part_of:
 - statistical-inference
 requires:

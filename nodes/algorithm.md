@@ -2,6 +2,7 @@
 id: algorithm
 type: concept
 title: Algorithm
+level: core
 part_of:
 - theory-of-computation
 - algorithms

@@ -2,6 +2,7 @@
 id: chaos
 type: concept
 title: Deterministic Chaos
+level: standard
 part_of:
 - systems-and-complexity
 - analysis

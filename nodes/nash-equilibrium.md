@@ -2,6 +2,7 @@
 id: nash-equilibrium
 type: concept
 title: Nash Equilibrium
+level: standard
 part_of:
 - collective-choice
 requires:

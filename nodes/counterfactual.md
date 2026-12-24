@@ -2,6 +2,7 @@
 id: counterfactual
 type: concept
 title: Counterfactual
+level: standard
 part_of:
 - causal-inference
 - metaphysics

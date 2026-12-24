@@ -2,6 +2,7 @@
 id: normal-accidents
 type: position
 title: Normal Accidents
+level: detail
 part_of:
 - systems-and-complexity
 - reliability-engineering

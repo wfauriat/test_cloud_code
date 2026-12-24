@@ -2,6 +2,7 @@
 id: self-organisation
 type: concept
 title: Self-Organisation
+level: detail
 part_of:
 - systems-and-complexity
 requires:

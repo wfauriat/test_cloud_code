@@ -2,6 +2,7 @@
 id: abstraction
 type: idea
 title: Abstraction
+level: core
 part_of:
 - software-engineering
 - systems-and-complexity

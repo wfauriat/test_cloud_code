@@ -2,6 +2,7 @@
 id: real-numbers
 type: concept
 title: Real Numbers
+level: standard
 part_of:
 - analysis
 requires:

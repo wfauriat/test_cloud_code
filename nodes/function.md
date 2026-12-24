@@ -2,6 +2,7 @@
 id: function
 type: concept
 title: Function
+level: core
 part_of:
 - logic-and-foundations
 requires:

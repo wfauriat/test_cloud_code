@@ -2,6 +2,7 @@
 id: cap-theorem
 type: result
 title: CAP Theorem
+level: detail
 part_of:
 - computer-systems
 - data-management

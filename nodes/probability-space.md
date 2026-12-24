@@ -2,6 +2,7 @@
 id: probability-space
 type: concept
 title: Probability Space
+level: core
 part_of:
 - probability-theory
 requires:

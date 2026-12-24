@@ -2,6 +2,7 @@
 id: interventionism
 type: position
 title: Interventionism
+level: detail
 part_of:
 - causal-inference
 - philosophy-of-science

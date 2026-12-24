@@ -2,6 +2,7 @@
 id: modularity
 type: idea
 title: Modularity
+level: core
 part_of:
 - engineering-design
 - systems-and-complexity

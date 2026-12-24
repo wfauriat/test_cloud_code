@@ -2,6 +2,7 @@
 id: regression
 type: problem
 title: Regression
+level: core
 part_of:
 - statistical-learning
 - statistical-inference

@@ -2,6 +2,7 @@
 id: induction
 type: concept
 title: Induction
+level: core
 part_of:
 - philosophy-of-science
 requires:

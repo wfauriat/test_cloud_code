@@ -2,6 +2,7 @@
 id: programming-language
 type: concept
 title: Programming Language
+level: core
 part_of:
 - software-engineering
 requires:

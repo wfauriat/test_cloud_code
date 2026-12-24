@@ -2,6 +2,7 @@
 id: linearity
 type: idea
 title: Linearity
+level: core
 part_of:
 - linear-algebra
 addresses:

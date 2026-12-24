@@ -2,6 +2,7 @@
 id: potential-outcomes
 type: concept
 title: Potential Outcomes
+level: standard
 part_of:
 - causal-inference
 requires:

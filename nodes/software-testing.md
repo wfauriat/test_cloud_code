@@ -2,6 +2,7 @@
 id: software-testing
 type: method
 title: Software Testing
+level: standard
 part_of:
 - software-engineering
 requires:

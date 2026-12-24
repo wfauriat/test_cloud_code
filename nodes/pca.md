@@ -2,6 +2,7 @@
 id: pca
 type: method
 title: Principal Component Analysis
+level: standard
 part_of:
 - statistical-learning
 requires:

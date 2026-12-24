@@ -2,6 +2,7 @@
 id: local-to-global
 type: idea
 title: From Local to Global
+level: standard
 part_of:
 - analysis
 - geometry-and-topology

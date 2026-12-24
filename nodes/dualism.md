@@ -2,6 +2,7 @@
 id: dualism
 type: position
 title: Dualism
+level: standard
 part_of:
 - philosophy-of-mind
 requires:

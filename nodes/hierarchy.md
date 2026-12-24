@@ -2,6 +2,7 @@
 id: hierarchy
 type: idea
 title: Nested Levels
+level: core
 part_of:
 - systems-and-complexity
 addresses:

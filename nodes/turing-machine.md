@@ -2,6 +2,7 @@
 id: turing-machine
 type: concept
 title: Turing Machine
+level: core
 part_of:
 - theory-of-computation
 requires:

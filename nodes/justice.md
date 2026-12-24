@@ -2,6 +2,7 @@
 id: justice
 type: problem
 title: Justice
+level: core
 part_of:
 - political-philosophy
 specializes:

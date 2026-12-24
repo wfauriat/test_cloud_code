@@ -2,6 +2,7 @@
 id: information-hiding
 type: method
 title: Information Hiding
+level: detail
 part_of:
 - software-engineering
 - systems-and-complexity

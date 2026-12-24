@@ -2,6 +2,7 @@
 id: parallel-computing
 type: method
 title: Parallel Computing
+level: standard
 part_of:
 - computer-systems
 - modelling-and-simulation

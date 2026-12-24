@@ -2,6 +2,7 @@
 id: statistical-model
 type: concept
 title: Statistical Model
+level: core
 part_of:
 - statistical-inference
 - statistical-learning

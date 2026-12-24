@@ -2,6 +2,7 @@
 id: universal-approximation
 type: result
 title: Universal Approximation Theorem
+level: detail
 part_of:
 - artificial-intelligence
 requires:

@@ -2,6 +2,7 @@
 id: virtue-ethics
 type: position
 title: Virtue Ethics
+level: standard
 part_of:
 - ethics
 addresses:

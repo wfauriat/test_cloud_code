@@ -2,6 +2,7 @@
 id: distributed-consensus
 type: problem
 title: Distributed Consensus
+level: detail
 part_of:
 - computer-systems
 requires:

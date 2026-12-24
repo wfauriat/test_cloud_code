@@ -2,6 +2,7 @@
 id: finite-element-method
 type: method
 title: Finite Element Method
+level: standard
 part_of:
 - modelling-and-simulation
 requires:

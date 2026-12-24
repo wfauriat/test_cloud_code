@@ -2,6 +2,7 @@
 id: covariance
 type: concept
 title: Variance and Covariance
+level: standard
 part_of:
 - probability-theory
 requires:

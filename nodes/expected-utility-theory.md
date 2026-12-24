@@ -2,6 +2,7 @@
 id: expected-utility-theory
 type: position
 title: Expected Utility Theory
+level: core
 part_of:
 - rational-choice
 requires:

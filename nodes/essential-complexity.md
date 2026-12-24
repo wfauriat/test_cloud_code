@@ -2,6 +2,7 @@
 id: essential-complexity
 type: concept
 title: Essential and Accidental Complexity
+level: detail
 part_of:
 - software-engineering
 - systems-and-complexity

@@ -2,6 +2,7 @@
 id: invariance
 type: idea
 title: Invariance
+level: core
 part_of:
 - mathematics
 - philosophy-of-science

@@ -2,6 +2,7 @@
 id: stochastic-process
 type: concept
 title: Stochastic Process
+level: standard
 part_of:
 - probability-theory
 requires:

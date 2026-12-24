@@ -2,6 +2,7 @@
 id: data-compression
 type: problem
 title: Data Compression
+level: standard
 part_of:
 - information-theory
 requires:

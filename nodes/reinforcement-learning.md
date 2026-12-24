@@ -2,6 +2,7 @@
 id: reinforcement-learning
 type: method
 title: Reinforcement Learning
+level: standard
 part_of:
 - artificial-intelligence
 - sequential-decisions

@@ -2,6 +2,7 @@
 id: formalism
 type: position
 title: Formalism
+level: standard
 part_of:
 - philosophy-of-mathematics
 requires:

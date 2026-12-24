@@ -2,6 +2,7 @@
 id: backpropagation
 type: method
 title: Backpropagation
+level: standard
 part_of:
 - artificial-intelligence
 requires:

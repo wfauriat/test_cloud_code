@@ -2,6 +2,7 @@
 id: linear-map
 type: concept
 title: Linear Map
+level: standard
 part_of:
 - linear-algebra
 requires:

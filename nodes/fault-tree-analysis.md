@@ -2,6 +2,7 @@
 id: fault-tree-analysis
 type: method
 title: Fault Tree Analysis
+level: detail
 part_of:
 - reliability-engineering
 requires:

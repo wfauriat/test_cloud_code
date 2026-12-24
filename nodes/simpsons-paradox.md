@@ -2,6 +2,7 @@
 id: simpsons-paradox
 type: result
 title: Simpson's Paradox
+level: detail
 part_of:
 - causal-inference
 requires:

@@ -2,6 +2,7 @@
 id: automatic-differentiation
 type: method
 title: Automatic Differentiation
+level: detail
 part_of:
 - artificial-intelligence
 - modelling-and-simulation

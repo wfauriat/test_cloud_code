@@ -2,6 +2,7 @@
 id: mathematical-model
 type: concept
 title: Mathematical Model
+level: core
 part_of:
 - modelling-and-simulation
 requires:

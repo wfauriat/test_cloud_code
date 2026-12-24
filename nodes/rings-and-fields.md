@@ -2,6 +2,7 @@
 id: rings-and-fields
 type: concept
 title: Rings and Fields
+level: standard
 part_of:
 - abstract-algebra
 requires:

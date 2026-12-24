@@ -2,6 +2,7 @@
 id: risk-aversion
 type: concept
 title: Risk Aversion
+level: detail
 part_of:
 - rational-choice
 requires:

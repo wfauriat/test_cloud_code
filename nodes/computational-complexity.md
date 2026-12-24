@@ -2,6 +2,7 @@
 id: computational-complexity
 type: concept
 title: Computational Complexity
+level: core
 part_of:
 - theory-of-computation
 - algorithms

@@ -2,6 +2,7 @@
 id: newcombs-problem
 type: problem
 title: Newcomb's Problem
+level: detail
 part_of:
 - rational-choice
 requires:

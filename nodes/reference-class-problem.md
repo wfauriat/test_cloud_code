@@ -2,6 +2,7 @@
 id: reference-class-problem
 type: problem
 title: Reference Class Problem
+level: detail
 part_of:
 - formal-epistemology
 - statistical-inference

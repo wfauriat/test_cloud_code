@@ -2,6 +2,7 @@
 id: choice-under-uncertainty
 type: problem
 title: Choice under Uncertainty
+level: standard
 part_of:
 - rational-choice
 requires:

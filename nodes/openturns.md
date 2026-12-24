@@ -2,6 +2,7 @@
 id: openturns
 type: tool
 title: OpenTURNS
+level: detail
 part_of:
 - modelling-and-simulation
 - reliability-engineering

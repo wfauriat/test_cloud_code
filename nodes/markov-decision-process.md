@@ -2,6 +2,7 @@
 id: markov-decision-process
 type: concept
 title: Markov Decision Process
+level: core
 part_of:
 - sequential-decisions
 requires:

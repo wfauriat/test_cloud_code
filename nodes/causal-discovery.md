@@ -2,6 +2,7 @@
 id: causal-discovery
 type: method
 title: Causal Discovery
+level: detail
 part_of:
 - causal-inference
 requires:

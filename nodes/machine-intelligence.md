@@ -2,6 +2,7 @@
 id: machine-intelligence
 type: problem
 title: Can Machines Think?
+level: core
 part_of:
 - artificial-intelligence
 - philosophy-of-mind

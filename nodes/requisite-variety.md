@@ -2,6 +2,7 @@
 id: requisite-variety
 type: result
 title: Law of Requisite Variety
+level: detail
 part_of:
 - systems-and-complexity
 - control-engineering

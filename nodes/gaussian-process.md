@@ -2,6 +2,7 @@
 id: gaussian-process
 type: concept
 title: Gaussian Process
+level: detail
 part_of:
 - probability-theory
 - statistical-learning

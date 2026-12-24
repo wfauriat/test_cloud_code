@@ -2,6 +2,7 @@
 id: meaning
 type: concept
 title: Meaning
+level: core
 part_of:
 - philosophy-of-language
 requires:

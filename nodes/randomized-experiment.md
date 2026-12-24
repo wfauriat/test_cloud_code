@@ -2,6 +2,7 @@
 id: randomized-experiment
 type: method
 title: Randomised Experiment
+level: core
 part_of:
 - causal-inference
 - statistical-inference

@@ -2,6 +2,7 @@
 id: instrumentalism
 type: position
 title: Instrumentalism
+level: standard
 part_of:
 - philosophy-of-science
 requires:

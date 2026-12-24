@@ -2,6 +2,7 @@
 id: parsimony
 type: idea
 title: Parsimony
+level: standard
 part_of:
 - philosophy-of-science
 - statistics

@@ -2,6 +2,7 @@
 id: program-correctness
 type: problem
 title: Program Correctness
+level: standard
 part_of:
 - software-engineering
 requires:

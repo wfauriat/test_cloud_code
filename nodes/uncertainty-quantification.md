@@ -2,6 +2,7 @@
 id: uncertainty-quantification
 type: problem
 title: Uncertainty Quantification
+level: standard
 part_of:
 - modelling-and-simulation
 requires:

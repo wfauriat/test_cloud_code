@@ -2,6 +2,7 @@
 id: channel-capacity
 type: result
 title: Shannon's Noisy-Channel Theorem
+level: standard
 part_of:
 - information-theory
 requires:

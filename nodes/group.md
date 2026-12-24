@@ -2,6 +2,7 @@
 id: group
 type: concept
 title: Group
+level: core
 part_of:
 - abstract-algebra
 requires:

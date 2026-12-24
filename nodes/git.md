@@ -2,6 +2,7 @@
 id: git
 type: tool
 title: Git
+level: detail
 part_of:
 - software-engineering
 implements:

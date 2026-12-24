@@ -2,6 +2,7 @@
 id: feedback
 type: idea
 title: Feedback
+level: core
 part_of:
 - control-engineering
 addresses:

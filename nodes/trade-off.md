@@ -2,6 +2,7 @@
 id: trade-off
 type: idea
 title: Trade-off
+level: core
 part_of:
 - engineering-design
 - decision-theory

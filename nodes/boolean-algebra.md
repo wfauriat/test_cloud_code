@@ -2,6 +2,7 @@
 id: boolean-algebra
 type: concept
 title: Boolean Algebra
+level: standard
 part_of:
 - logic-and-foundations
 - computer-systems

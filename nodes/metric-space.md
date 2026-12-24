@@ -2,6 +2,7 @@
 id: metric-space
 type: concept
 title: Metric Space
+level: standard
 part_of:
 - geometry-and-topology
 - analysis

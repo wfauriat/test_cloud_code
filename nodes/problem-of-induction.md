@@ -2,6 +2,7 @@
 id: problem-of-induction
 type: problem
 title: Problem of Induction
+level: core
 part_of:
 - philosophy-of-science
 requires:

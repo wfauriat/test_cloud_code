@@ -2,6 +2,7 @@
 id: surrogate-model
 type: method
 title: Surrogate Model
+level: detail
 part_of:
 - modelling-and-simulation
 - statistical-learning

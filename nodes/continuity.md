@@ -2,6 +2,7 @@
 id: continuity
 type: concept
 title: Continuity
+level: standard
 part_of:
 - analysis
 - geometry-and-topology

@@ -2,6 +2,7 @@
 id: skepticism
 type: position
 title: Skepticism
+level: standard
 part_of:
 - sources-of-knowledge
 requires:

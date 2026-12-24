@@ -2,6 +2,7 @@
 id: gradient-descent
 type: method
 title: Gradient Descent
+level: standard
 part_of:
 - analysis
 - statistical-learning

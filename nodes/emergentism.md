@@ -2,6 +2,7 @@
 id: emergentism
 type: position
 title: Emergentism
+level: detail
 part_of:
 - philosophy-of-science
 - systems-and-complexity

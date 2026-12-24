@@ -2,6 +2,7 @@
 id: root-cause-analysis
 type: method
 title: Root Cause Analysis
+level: detail
 part_of:
 - reliability-engineering
 requires:

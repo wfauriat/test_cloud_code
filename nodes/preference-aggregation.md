@@ -2,6 +2,7 @@
 id: preference-aggregation
 type: problem
 title: Aggregating Preferences
+level: standard
 part_of:
 - collective-choice
 - political-philosophy

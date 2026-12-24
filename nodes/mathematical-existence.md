@@ -2,6 +2,7 @@
 id: mathematical-existence
 type: problem
 title: What Are Mathematical Objects?
+level: core
 part_of:
 - philosophy-of-mathematics
 requires:

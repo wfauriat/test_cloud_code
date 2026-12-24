@@ -2,6 +2,7 @@
 id: dowhy
 type: tool
 title: DoWhy
+level: detail
 part_of:
 - causal-inference
 implements:

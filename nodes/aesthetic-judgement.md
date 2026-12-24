@@ -2,6 +2,7 @@
 id: aesthetic-judgement
 type: problem
 title: Is Taste Subjective?
+level: detail
 part_of:
 - aesthetics
 requires:

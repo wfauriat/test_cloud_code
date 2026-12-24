@@ -2,6 +2,7 @@
 id: applicability-of-mathematics
 type: problem
 title: Applicability of Mathematics
+level: detail
 part_of:
 - philosophy-of-mathematics
 - philosophy-of-science

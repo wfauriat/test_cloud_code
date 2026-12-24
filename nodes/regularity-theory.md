@@ -2,6 +2,7 @@
 id: regularity-theory
 type: position
 title: Regularity Theory of Causation
+level: detail
 part_of:
 - metaphysics
 - causal-inference

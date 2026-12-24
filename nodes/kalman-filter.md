@@ -2,6 +2,7 @@
 id: kalman-filter
 type: method
 title: Kalman Filter
+level: detail
 part_of:
 - control-engineering
 - statistical-inference

@@ -2,6 +2,7 @@
 id: hypothesis-testing
 type: method
 title: Hypothesis Testing
+level: core
 part_of:
 - statistical-inference
 requires:

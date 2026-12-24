@@ -2,6 +2,7 @@
 id: coarse-graining
 type: method
 title: Coarse-Graining
+level: standard
 part_of:
 - systems-and-complexity
 - modelling-and-simulation

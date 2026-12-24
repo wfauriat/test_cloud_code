@@ -2,6 +2,7 @@
 id: estimator
 type: concept
 title: Estimator
+level: standard
 part_of:
 - statistical-inference
 requires:

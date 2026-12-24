@@ -2,6 +2,7 @@
 id: fundamental-theorem-of-arithmetic
 type: result
 title: Fundamental Theorem of Arithmetic
+level: detail
 part_of:
 - number-theory
 requires:

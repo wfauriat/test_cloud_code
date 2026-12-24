@@ -2,6 +2,7 @@
 id: caching
 type: method
 title: Caching
+level: detail
 part_of:
 - computer-systems
 requires:

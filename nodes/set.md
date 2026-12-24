@@ -2,6 +2,7 @@
 id: set
 type: concept
 title: Set
+level: core
 part_of:
 - logic-and-foundations
 ---

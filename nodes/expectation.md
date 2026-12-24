@@ -2,6 +2,7 @@
 id: expectation
 type: concept
 title: Expectation
+level: core
 part_of:
 - probability-theory
 requires:

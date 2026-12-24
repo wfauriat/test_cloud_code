@@ -2,6 +2,7 @@
 id: emergence
 type: idea
 title: Emergence
+level: core
 part_of:
 - systems-and-complexity
 - philosophy-of-science

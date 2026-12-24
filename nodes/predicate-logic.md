@@ -2,6 +2,7 @@
 id: predicate-logic
 type: concept
 title: Predicate Logic
+level: standard
 part_of:
 - logic-and-foundations
 requires:

@@ -2,6 +2,7 @@
 id: fixed-point-theorem
 type: result
 title: Fixed-Point Theorems
+level: detail
 part_of:
 - analysis
 - geometry-and-topology

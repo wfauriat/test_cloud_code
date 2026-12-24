@@ -2,6 +2,7 @@
 id: sampling-distribution
 type: concept
 title: Sampling Distribution
+level: standard
 part_of:
 - statistical-inference
 requires:

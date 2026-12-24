@@ -2,6 +2,7 @@
 id: empiricism
 type: position
 title: Empiricism
+level: core
 part_of:
 - sources-of-knowledge
 requires:

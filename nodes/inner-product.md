@@ -2,6 +2,7 @@
 id: inner-product
 type: concept
 title: Inner Product
+level: standard
 part_of:
 - linear-algebra
 requires:

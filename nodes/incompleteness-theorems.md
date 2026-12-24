@@ -2,6 +2,7 @@
 id: incompleteness-theorems
 type: result
 title: Gödel's Incompleteness Theorems
+level: core
 part_of:
 - logic-and-foundations
 requires:

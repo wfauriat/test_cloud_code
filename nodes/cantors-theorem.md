@@ -2,6 +2,7 @@
 id: cantors-theorem
 type: result
 title: Cantor's Theorem
+level: detail
 part_of:
 - logic-and-foundations
 requires:

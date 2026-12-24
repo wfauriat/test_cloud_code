@@ -2,6 +2,7 @@
 id: symmetry
 type: concept
 title: Symmetry
+level: core
 part_of:
 - abstract-algebra
 - geometry-and-topology

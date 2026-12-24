@@ -2,6 +2,7 @@
 id: spectral-theorem
 type: result
 title: Spectral Theorem
+level: standard
 part_of:
 - linear-algebra
 requires:

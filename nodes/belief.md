@@ -2,6 +2,7 @@
 id: belief
 type: concept
 title: Belief
+level: standard
 part_of:
 - analysis-of-knowledge
 ---

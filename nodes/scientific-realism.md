@@ -2,6 +2,7 @@
 id: scientific-realism
 type: position
 title: Scientific Realism
+level: core
 part_of:
 - philosophy-of-science
 - metaphysics

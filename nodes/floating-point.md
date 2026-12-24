@@ -2,6 +2,7 @@
 id: floating-point
 type: concept
 title: Floating-Point Arithmetic
+level: detail
 part_of:
 - computer-systems
 - modelling-and-simulation

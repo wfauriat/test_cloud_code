@@ -2,6 +2,7 @@
 id: operating-system
 type: concept
 title: Operating System
+level: standard
 part_of:
 - computer-systems
 requires:

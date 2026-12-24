@@ -2,6 +2,7 @@
 id: causal-identification
 type: problem
 title: From Association to Causation
+level: standard
 part_of:
 - causal-inference
 requires:

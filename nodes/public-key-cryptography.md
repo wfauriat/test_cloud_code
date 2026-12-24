@@ -2,6 +2,7 @@
 id: public-key-cryptography
 type: method
 title: Public-Key Cryptography
+level: standard
 part_of:
 - security
 requires:

@@ -2,6 +2,7 @@
 id: random-variable
 type: concept
 title: Random Variable
+level: core
 part_of:
 - probability-theory
 requires:

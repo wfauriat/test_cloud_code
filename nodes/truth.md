@@ -2,6 +2,7 @@
 id: truth
 type: concept
 title: Truth
+level: core
 part_of:
 - analysis-of-knowledge
 - metaphysics

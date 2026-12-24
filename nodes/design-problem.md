@@ -2,6 +2,7 @@
 id: design-problem
 type: problem
 title: Design under Constraints
+level: core
 part_of:
 - engineering-design
 requires:

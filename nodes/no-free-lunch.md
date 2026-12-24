@@ -2,6 +2,7 @@
 id: no-free-lunch
 type: result
 title: No Free Lunch Theorem
+level: detail
 part_of:
 - artificial-intelligence
 - statistical-learning

@@ -2,6 +2,7 @@
 id: central-limit-theorem
 type: result
 title: Central Limit Theorem
+level: core
 part_of:
 - probability-theory
 requires:

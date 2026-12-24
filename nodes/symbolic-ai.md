@@ -2,6 +2,7 @@
 id: symbolic-ai
 type: position
 title: Symbolic AI
+level: standard
 part_of:
 - artificial-intelligence
 requires:

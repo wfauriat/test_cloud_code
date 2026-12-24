@@ -2,6 +2,7 @@
 id: numpy
 type: tool
 title: NumPy
+level: detail
 part_of:
 - linear-algebra
 implements:

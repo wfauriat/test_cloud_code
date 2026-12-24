@@ -2,6 +2,7 @@
 id: proof
 type: concept
 title: Proof
+level: core
 part_of:
 - logic-and-foundations
 requires:

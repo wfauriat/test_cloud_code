@@ -2,6 +2,7 @@
 id: design-optimization
 type: method
 title: Design Optimization
+level: detail
 part_of:
 - engineering-design
 requires:

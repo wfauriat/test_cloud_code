@@ -2,6 +2,7 @@
 id: a-priori
 type: concept
 title: A Priori and A Posteriori
+level: standard
 part_of:
 - sources-of-knowledge
 requires:

@@ -2,6 +2,7 @@
 id: dynamical-system
 type: concept
 title: Dynamical System
+level: core
 part_of:
 - control-engineering
 - analysis

@@ -2,6 +2,7 @@
 id: foundationalism
 type: position
 title: Foundationalism
+level: standard
 part_of:
 - theory-of-justification
 requires:
