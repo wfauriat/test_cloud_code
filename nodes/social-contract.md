@@ -1,0 +1,23 @@
+---
+id: social-contract
+type: position
+title: Social Contract
+level: standard
+part_of:
+- political-philosophy
+requires:
+- to: strategic-interaction
+  strength: helpful
+  why: The state of nature is often modelled as a strategic interaction.
+addresses:
+- to: justice
+  why: It takes agreement as the test of just institutions.
+influenced:
+- to: justice-as-fairness
+  why: Rawls carried the theory of the social contract to a higher level of abstraction.
+- to: conatus
+  why: Hobbes had already explained human striving, and what we call good, without appeal to higher purposes.
+year: 1651
+---
+
+Political authority is justified because people would agree to it, to escape the disadvantages of having none. Hobbes, Locke and Rousseau disagree on what would be agreed.
