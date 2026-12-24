@@ -10,12 +10,11 @@ requires:
 - to: real-numbers
   strength: essential
   why: They are pairs of real numbers with a rule for multiplying.
-related_to:
+specializes:
 - to: rings-and-fields
-  label: example of
   why: They form a field that contains the real numbers.
+used_in:
 - to: polynomial
-  label: completes
   why: With them, a polynomial of degree $n$ has $n$ roots, counted with multiplicity.
 ---
 

@@ -11,9 +11,6 @@ requires:
   strength: helpful
   why: They can be built from sets, though they are learned long before.
 related_to:
-- to: incompleteness-theorems
-  label: subject of
-  why: Arithmetic of the natural numbers is the standard case in which some truths escape any given axiom system.
 - to: mathematical-existence
   label: central example for
   why: Whether numbers exist independently of us is asked first of all about these.

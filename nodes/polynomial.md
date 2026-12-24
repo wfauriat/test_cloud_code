@@ -10,12 +10,11 @@ requires:
 - to: function
   strength: helpful
   why: A polynomial defines a function.
-related_to:
+used_in:
 - to: approximation
-  label: basic instrument of
   why: Many approximations replace a function by a polynomial.
+specializes:
 - to: rings-and-fields
-  label: example of
   why: Polynomials with coefficients in a field form a ring.
 ---
 

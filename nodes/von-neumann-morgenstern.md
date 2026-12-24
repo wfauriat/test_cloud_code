@@ -15,9 +15,8 @@ requires:
 embodies:
 - to: axiomatic-method
   why: It derives a rule of choice from axioms on preference.
-related_to:
+supports:
 - to: expected-utility-theory
-  label: main support for
   why: It shifts the debate from the rule itself to whether its axioms are compelling.
 ---
 

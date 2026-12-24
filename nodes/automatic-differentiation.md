@@ -13,9 +13,8 @@ requires:
 - to: algorithm
   strength: essential
   why: It transforms one computation into another that yields derivatives.
-related_to:
+used_in:
 - to: design-optimization
-  label: enables
   why: Gradients of large simulations with respect to many design variables become affordable.
 ---
 

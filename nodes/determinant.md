@@ -9,9 +9,8 @@ requires:
 - to: matrix
   strength: essential
   why: It is computed from a square matrix.
-related_to:
+used_in:
 - to: linear-system
-  label: diagnoses
   why: A nonzero determinant means that the system has exactly one solution.
 ---
 

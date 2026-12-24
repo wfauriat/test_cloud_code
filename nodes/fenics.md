@@ -8,9 +8,7 @@ part_of:
 implements:
 - to: finite-element-method
   why: It assembles and solves finite element systems from a variational formulation.
-related_to:
 - to: differential-equation
-  label: solves
   why: It targets partial differential equations.
 ---
 

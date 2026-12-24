@@ -19,16 +19,14 @@ requires:
 specializes:
 - to: bayesian-inference
   why: For linear systems with Gaussian noise, it computes the exact posterior recursively.
+- to: gaussian-process
+  why: A linear system driven by Gaussian noise is a Gaussian process with a structure that allows fast updating.
 addresses:
 - to: finite-vantage-point
   why: It infers a hidden state from partial, noisy measurements.
 embodies:
 - to: feedback
   why: The prediction error corrects the next estimate.
-related_to:
-- to: gaussian-process
-  label: special case of
-  why: A linear system driven by Gaussian noise is a Gaussian process with a structure that allows fast updating.
 ---
 
 Track a hidden, changing state by alternating prediction from a model with correction from noisy measurements. Each source is weighted according to its uncertainty.

@@ -9,12 +9,10 @@ requires:
 - to: set
   strength: essential
   why: It finds the sizes of finite sets.
-related_to:
+used_in:
 - to: probability-space
-  label: basis of
   why: With equally likely outcomes, a probability is a ratio of two counts.
 - to: computational-complexity
-  label: explains
   why: The number of candidate solutions often grows exponentially with the size of the problem.
 ---
 

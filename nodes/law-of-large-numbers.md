@@ -12,9 +12,8 @@ requires:
 - to: limit
   strength: essential
   why: The statement is one of convergence.
-related_to:
+supports:
 - to: frequentism
-  label: motivates
   why: It connects probabilities with long-run frequencies, though it already presupposes probability and so cannot define it.
 analogous_to:
 - to: induction
@@ -22,6 +21,9 @@ analogous_to:
 addresses:
 - to: finite-vantage-point
   why: It shows when averages of growing samples settle on the true expectation.
+used_in:
+- to: coarse-graining
+  why: Averages over many roughly independent parts fluctuate very little.
 ---
 
 The average of many independent, identically distributed observations converges to their expectation, when that expectation is finite. It links theoretical averages to long-run observed ones.

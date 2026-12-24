@@ -16,9 +16,6 @@ embodies:
 - to: invariance
   why: It preserves the operations of the structure.
 related_to:
-- to: linear-map
-  label: generalises
-  why: Linear maps are the structure-preserving maps of vector spaces.
 - to: mathematical-model
   label: ideal of
   why: A good model preserves the relations that matter in the thing modelled.

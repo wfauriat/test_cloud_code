@@ -12,6 +12,8 @@ requires:
 specializes:
 - to: function
   why: It is a function that preserves addition and scaling.
+- to: homomorphism
+  why: Linear maps are the structure-preserving maps of vector spaces.
 embodies:
 - to: linearity
   why: Its defining equation is linearity itself.

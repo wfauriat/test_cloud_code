@@ -15,6 +15,9 @@ requires:
 addresses:
 - to: strategic-interaction
   why: It is the standard example of individual and collective interest diverging.
+used_in:
+- to: social-contract
+  why: Mutual restraint benefits everyone, yet without enforcement each is tempted to defect.
 ---
 
 A game in which each player does better by defecting whatever the other does, yet both would be better off cooperating. Repetition or enforcement can change the outcome.

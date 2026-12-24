@@ -12,9 +12,8 @@ requires:
 - to: algorithm
   strength: essential
   why: It is a family of algorithms.
-related_to:
+analogous_to:
 - to: dynamic-programming
-  label: same principle
   why: Shortest paths contain shortest sub-paths, which is the property dynamic programming relies on.
 ---
 

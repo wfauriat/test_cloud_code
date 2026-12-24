@@ -12,9 +12,8 @@ requires:
 - to: boolean-algebra
   strength: essential
   why: Its circuits compute Boolean functions.
-related_to:
+analogous_to:
 - to: turing-machine
-  label: practical counterpart of
   why: A universal Turing machine likewise reads a description of the machine to imitate, but has unlimited memory.
 ---
 

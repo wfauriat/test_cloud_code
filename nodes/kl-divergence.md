@@ -12,9 +12,8 @@ requires:
 - to: expectation
   strength: essential
   why: It is an expected log-ratio of probabilities.
-related_to:
+used_in:
 - to: loss-function
-  label: used as
   why: The cross-entropy loss used to train classifiers differs from it only by a term that does not depend on the model.
 ---
 

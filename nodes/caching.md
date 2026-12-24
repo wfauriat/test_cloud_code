@@ -12,9 +12,8 @@ requires:
 embodies:
 - to: trade-off
   why: It exchanges space and simplicity for speed.
-related_to:
+analogous_to:
 - to: dynamic-programming
-  label: shared trick
   why: Both store results to avoid computing or fetching them again.
 ---
 

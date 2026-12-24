@@ -18,6 +18,9 @@ addresses:
 embodies:
 - to: trade-off
   why: Reducing one source of error often raises the other.
+supports:
+- to: parsimony
+  why: The variance cost of flexible models gives a predictive reason to favour simplicity in some settings.
 ---
 
 Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture.

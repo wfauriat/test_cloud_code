@@ -9,10 +9,10 @@ requires:
 - to: vector-space
   strength: essential
   why: It is a set of vectors that generates the space.
-related_to:
+used_in:
 - to: matrix
-  label: makes possible
   why: A linear map becomes a matrix only once bases are chosen.
+related_to:
 - to: dimensionality-reduction
   label: gives meaning to
   why: Reducing dimension means describing data with fewer basis vectors.

@@ -12,10 +12,10 @@ requires:
 - to: random-variable
   strength: essential
   why: It is a probability distribution over states.
-related_to:
+used_in:
 - to: neural-network
-  label: borrowed by
   why: The softmax function that turns a network's outputs into probabilities has the same form.
+related_to:
 - to: entropy
   label: maximises
   why: Among distributions with the same average energy, it has the greatest entropy.

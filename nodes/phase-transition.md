@@ -16,6 +16,9 @@ requires:
 embodies:
 - to: emergence
   why: A sharp change appears although each particle follows smooth laws.
+supports:
+- to: emergentism
+  why: Collective behaviour near a transition is largely independent of microscopic details.
 ---
 
 An abrupt change in the state of matter at a precise condition, as when water freezes or a magnet loses its magnetism. Very different materials behave identically near certain transitions.

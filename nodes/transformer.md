@@ -13,9 +13,6 @@ requires:
   strength: essential
   why: Relevance is computed with inner products between vectors.
 related_to:
-- to: parallel-computing
-  label: well suited to
-  why: All positions can be processed at the same time during training.
 - to: emergence
   label: debated case of
   why: Whether large models gain abilities abruptly with scale, or only appear to because of how they are measured, is disputed.

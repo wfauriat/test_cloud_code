@@ -16,10 +16,6 @@ requires:
 - to: harmonic-oscillator
   strength: helpful
   why: Each point of a simple wave oscillates in this way.
-related_to:
-- to: fourier-analysis
-  label: decomposed by
-  why: Any wave can be described as a sum of pure frequencies.
 ---
 
 A disturbance that travels and carries energy without carrying matter along. Sound, light and ripples on water obey closely related equations.

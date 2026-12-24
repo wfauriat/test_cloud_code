@@ -15,9 +15,8 @@ addresses:
 embodies:
 - to: frequentism
   why: Its guarantee concerns long-run coverage.
-related_to:
+equivalent_to:
 - to: hypothesis-testing
-  label: dual of
   why: A confidence set can be formed from the parameter values that a family of tests does not reject.
 ---
 

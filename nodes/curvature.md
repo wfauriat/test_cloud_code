@@ -12,9 +12,8 @@ requires:
 - to: derivative
   strength: essential
   why: It is computed from second derivatives.
-related_to:
+used_in:
 - to: non-euclidean-geometry
-  label: distinguishes
   why: Zero, positive and negative constant curvature correspond to the classical geometries.
 ---
 

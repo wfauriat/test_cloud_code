@@ -9,9 +9,8 @@ requires:
 - to: integers
   strength: essential
   why: They are defined by divisibility among the integers.
-related_to:
+used_in:
 - to: one-way-function
-  label: source of
   why: Multiplying two large primes is easy, while no efficient classical method is known for recovering them from the product.
 ---
 

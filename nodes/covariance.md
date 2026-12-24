@@ -12,9 +12,8 @@ requires:
 - to: matrix
   strength: helpful
   why: With several variables they are arranged as a covariance matrix.
-related_to:
+specializes:
 - to: inner-product
-  label: instance of
   why: Covariance acts as an inner product on centred finite-variance variables, once those equal almost surely are identified.
 ---
 

@@ -21,13 +21,11 @@ embodies:
   why: The same signal is described in time or in frequency.
 - to: linearity
   why: It writes a function as a sum of simple parts.
-related_to:
-- to: eigenvalues
-  label: diagonalises
-  why: Oscillations are the eigenfunctions of operations that do not change over time.
-- to: diffusion
-  label: invented for
-  why: Fourier developed the method to solve the equation of heat conduction.
+used_in:
+- to: wave
+  why: Any wave can be described as a sum of pure frequencies.
+- to: uncertainty-principle
+  why: A signal cannot be narrow both in time and in frequency.
 ---
 
 Decompose a function into pure oscillations of different frequencies. Many problems about signals, heat or vibration become simple in this description.

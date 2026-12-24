@@ -12,9 +12,8 @@ requires:
 - to: mathematical-induction
   strength: helpful
   why: The existence of a factorisation is commonly proved by induction.
-related_to:
+analogous_to:
 - to: modularity
-  label: resembles
   why: A whole is described completely by independent basic parts.
 ---
 

@@ -14,7 +14,8 @@ The purpose is to **map** how fields are organised. Learning paths are derived f
 | `idea` | A guiding principle or way of thinking |
 | `position` | A stance that can be held and disputed |
 | `concept` | A defined object or notion |
-| `result` | A theorem or established finding |
+| `result` | A theorem, or a finding that has been proved, derived or observed |
+| `theory` | A body of principles or laws that is proposed, tested, and used to explain a range of facts |
 | `problem` | A question that methods or positions respond to |
 | `method` | A procedure |
 | `tool` | Software |
@@ -31,7 +32,7 @@ Every node except fields and questions has a `level`, assigned by judgement:
 
 A `core` or `standard` node cannot essentially require a `detail`. Each field that holds
 nodes should have at least one `core` node. How much depends on a node is measured
-separately, by `supports`.
+separately, by `dependents`.
 
 ## Edge types
 
@@ -43,11 +44,16 @@ Edges are written on the source node and read "source *type* target".
 | `requires` | Target is needed to understand the source; `strength` is `essential` or `helpful` | acyclic |
 | `specializes` | Source is a particular case of the target (including a problem that is one form of a core question) | acyclic |
 | `addresses` | Source responds to a problem or core question | target is a problem or question |
-| `implements` | Tool provides a method | tool → method |
+| `implements` | Tool computes or provides the target | source is a tool |
 | `embodies` | Source expresses an idea or position | target is an idea or position |
-| `challenges` | Source argues against the target | target is an idea or position |
+| `supports` | Source gives a reason to accept the target | target is an idea, position or theory |
+| `challenges` | Source gives a reason to doubt the target | target is an idea, position or theory |
+| `limits` | Source sets a bound on what the target can do or guarantee | |
+| `used_in` | Source is applied in the target, without being needed to understand it | not where the target already `requires` it |
+| `influenced` | Source led historically to the target | |
+| `equivalent_to` | The two amount to the same, under the conditions given in `why` | symmetric, recorded on one side only |
 | `analogous_to` | The two share a structure or pattern without one deriving from the other; `why` says what is shared | symmetric, recorded on one side only |
-| `related_to` | Anything else worth recording | needs a `label` |
+| `related_to` | Last resort, when no other type fits | needs a `label` |
 
 Every edge except `part_of` has a one-sentence `why`. If it cannot be written, drop the edge.
 
@@ -57,7 +63,7 @@ without measure theory, so that link is a `related_to` labelled "formal foundati
 ## Computed, never written by hand
 
 - `depth`: longest chain of essential prerequisites below a node
-- `supports`: number of nodes that essentially depend on it, directly or not
+- `dependents`: number of nodes that essentially depend on it, directly or not
 
 ## Granularity
 

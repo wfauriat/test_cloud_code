@@ -16,9 +16,8 @@ requires:
 addresses:
 - to: demarcation-problem
   why: It draws a line between meaningful scientific claims and the rest.
-related_to:
+specializes:
 - to: empiricism
-  label: radical form of
   why: It extends the empiricist demand from knowledge to meaning.
 ---
 

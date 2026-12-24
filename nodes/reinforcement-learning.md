@@ -22,9 +22,8 @@ addresses:
 embodies:
 - to: feedback
   why: Behaviour is adjusted according to its observed results.
-related_to:
+analogous_to:
 - to: optimal-control
-  label: learning counterpart of
   why: Both seek the best actions over time; here the dynamics need not be known in advance.
 ---
 

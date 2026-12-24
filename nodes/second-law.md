@@ -1,6 +1,6 @@
 ---
 id: second-law
-type: result
+type: theory
 title: Second Law of Thermodynamics
 level: core
 part_of:

@@ -15,9 +15,8 @@ requires:
 specializes:
 - to: acting-before-knowing
   why: Each machine must act without being sure of the state of the others.
-related_to:
+used_in:
 - to: redundancy
-  label: needed for
   why: Replicated copies are useful only if they can be kept in agreement.
 ---
 

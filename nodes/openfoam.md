@@ -9,9 +9,7 @@ part_of:
 implements:
 - to: computational-fluid-dynamics
   why: It provides solvers, turbulence models and mesh tools.
-related_to:
 - to: navier-stokes
-  label: solves
   why: Its solvers cover many incompressible and compressible forms of the equations.
 ---
 

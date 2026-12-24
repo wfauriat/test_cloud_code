@@ -15,9 +15,8 @@ requires:
 addresses:
 - to: program-correctness
   why: It covers all inputs, not only those tried.
-related_to:
+used_in:
 - to: verification-and-validation
-  label: covers only the first half of
   why: Proving that the specification is met does not show that it was the right specification.
 ---
 

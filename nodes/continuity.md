@@ -10,9 +10,8 @@ requires:
 - to: limit
   strength: essential
   why: The value at a point equals the limit there.
-related_to:
+analogous_to:
 - to: stability
-  label: kindred notion
   why: Both ask whether small causes have small effects; stability asks it over long times.
 ---
 

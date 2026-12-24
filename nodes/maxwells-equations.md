@@ -1,6 +1,6 @@
 ---
 id: maxwells-equations
-type: result
+type: theory
 title: Maxwell's Equations
 level: core
 part_of:
@@ -18,6 +18,9 @@ embodies:
 addresses:
 - to: what-are-laws
   why: They set the pattern for later theories based on fields.
+influenced:
+- to: special-relativity
+  why: These equations fix the speed of light without saying relative to what.
 ---
 
 Four equations describing how electric and magnetic fields arise from charges and currents and from each other. They predict waves travelling at the speed of light, which revealed what light is.

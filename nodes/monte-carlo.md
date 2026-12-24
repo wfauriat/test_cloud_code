@@ -22,6 +22,9 @@ addresses:
 embodies:
 - to: approximation
   why: A finite sample replaces an exact integral.
+specializes:
+- to: randomized-algorithm
+  why: Monte Carlo estimation is a randomised algorithm for numerical quantities.
 ---
 
 Estimate a quantity by random sampling: draw inputs, compute, and average. The error shrinks like $1/\sqrt{n}$ when the variance is finite, a rate that does not depend on the number of input variables.

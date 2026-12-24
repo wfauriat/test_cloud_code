@@ -20,8 +20,8 @@ related_to:
 - to: chaos
   label: high-dimensional relative of
   why: Small differences grow, so only statistical prediction is possible over long times.
+limits:
 - to: near-decomposability
-  label: resists
   why: Its scales interact continuously, with no clear gap at which to separate them.
 ---
 

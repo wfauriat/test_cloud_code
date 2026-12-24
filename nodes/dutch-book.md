@@ -12,9 +12,8 @@ requires:
 - to: belief
   strength: essential
   why: It takes betting rates as a measure of degrees of belief.
-related_to:
+supports:
 - to: bayesian-epistemology
-  label: argument for
   why: It supports the claim that rational degrees of belief obey probability.
 analogous_to:
 - to: von-neumann-morgenstern

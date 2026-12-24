@@ -18,12 +18,10 @@ requires:
 embodies:
 - to: approximation
   why: A finite sample stands in for the exact distribution.
-related_to:
+used_in:
 - to: bayesian-inference
-  label: makes practical
   why: It avoids computing the normalising constant of the posterior.
 - to: boltzmann-distribution
-  label: first used on
   why: The Metropolis algorithm was devised to sample the states of a physical system at a given temperature.
 specializes:
 - to: monte-carlo

@@ -82,9 +82,10 @@ for (const id in N) { out[id] = []; inn[id] = []; }
 for (const e of E) { out[e.from].push(e); inn[e.to].push(e); }
 
 // Node types: outline shape. Edge types: colour and dash.
-const NT = {field: ['Field', 'rectangle'], question: ['Core question', 'round-tag'], idea: ['Big idea', 'ellipse'], position: ['Position', 'hexagon'], concept: ['Concept', 'round-rectangle'], result: ['Result', 'cut-rectangle'], problem: ['Problem', 'tag'], method: ['Method', 'barrel'], tool: ['Tool', 'concave-hexagon']};
+const NT = {field: ['Field', 'rectangle'], question: ['Core question', 'round-tag'], idea: ['Big idea', 'ellipse'], position: ['Position', 'hexagon'], concept: ['Concept', 'round-rectangle'], result: ['Result', 'cut-rectangle'], theory: ['Theory', 'bottom-round-rectangle'], problem: ['Problem', 'tag'], method: ['Method', 'barrel'], tool: ['Tool', 'concave-hexagon']};
 const SHAPE = {rectangle: '1,1 19,1 19,13 1,13', 'round-tag': '1,1 14,1 19,7 14,13 1,13', hexagon: '5,1 15,1 19,7 15,13 5,13 1,7', 'cut-rectangle': '4,1 16,1 19,4 19,10 16,13 4,13 1,10 1,4', tag: '1,1 14,1 19,7 14,13 1,13', 'concave-hexagon': '1,1 19,1 16,7 19,13 1,13 4,7'};
-const ET = {requires: ['Requires', '--ink', 'solid'], part_of: ['Part of', '--none', 'solid'], specializes: ['Specializes', '--a', 'solid'], addresses: ['Addresses', '--green', 'solid'], embodies: ['Embodies', '--b', 'solid'], challenges: ['Challenges', '--red', 'dashed'], implements: ['Implements', '--pink', 'dashed'], analogous_to: ['Analogous to', '--maths', 'dotted'], related_to: ['Related to', '--none', 'dotted']};
+const ET = {requires: ['Requires', '--ink', 'solid'], part_of: ['Part of', '--none', 'solid'], specializes: ['Specializes', '--a', 'solid'], addresses: ['Addresses', '--green', 'solid'], embodies: ['Embodies', '--b', 'solid'], supports: ['Supports', '--green', 'dashed'], challenges: ['Challenges', '--red', 'dashed'], limits: ['Limits', '--red', 'dotted'], used_in: ['Used in', '--maths', 'solid'], influenced: ['Influenced', '--maths', 'dashed'], equivalent_to: ['Equivalent to', '--ink', 'dotted'], implements: ['Implements', '--pink', 'dashed'], analogous_to: ['Analogous to', '--maths', 'dotted'], related_to: ['Related to', '--none', 'dotted']};
+const SYM = ['analogous_to', 'equivalent_to']; // no direction
 const VIEWS = {prereq: 'Prerequisites', map: 'Unfold', near: 'Neighbourhood', all: 'Map of fields'};
 const LENS = {field: ['Fields', ['part_of']], question: ['Core questions', ['specializes', 'addresses', 'implements']], idea: ['Big ideas', ['embodies']]};
 // Which connections each view starts with.
@@ -190,7 +191,7 @@ function draw() {
     const folded = S.view === 'map' && !S.open.includes(id) ? kidEdges(id).length : 0, inner = map && n.type === 'field' ? S.level === 'domain' ? GRAPH.nodes.filter(m => m.type !== 'field' && home(m.id) === id).length : members(id).length : 0, z = size(n);
     return {data: {id, label: z.label + (folded ? `\n+${folded}` : inner ? `\n${inner} ${inner === 1 ? 'node' : 'nodes'}` : ''), w: Math.max(z.w, inner ? 84 : 0), h: z.h + (folded || inner ? 18 : 0), shape: NT[n.type][1], fill: mix(hue, bg, big ? .42 : .17), edge: css(hue), mx: /tag/.test(NT[n.type][1]) ? -10 : 0}, classes: n.level === 'core' ? 'core' : ''};
   });
-  const edges = es.map(e => { const rev = flip(e) || tree.has(e.id); return {data: {id: e.id, source: rev ? e.to : e.from, target: rev ? e.from : e.to, col: css(rgb(ET[e.type][1])), dash: ET[e.type][2], arrow: rev !== flip(e) || e.type === 'analogous_to' ? 'none' : 'triangle', tail: rev !== flip(e) ? 'triangle' : 'none', op: e.type === 'part_of' ? .5 : .75}, classes: e.skip ? 'skip' : e.strength === 'helpful' ? 'helpful' : ''}; });
+  const edges = es.map(e => { const rev = flip(e) || tree.has(e.id); return {data: {id: e.id, source: rev ? e.to : e.from, target: rev ? e.from : e.to, col: css(rgb(ET[e.type][1])), dash: ET[e.type][2], arrow: rev !== flip(e) || SYM.includes(e.type) ? 'none' : 'triangle', tail: rev !== flip(e) ? 'triangle' : 'none', op: e.type === 'part_of' ? .5 : .75}, classes: e.skip ? 'skip' : e.strength === 'helpful' ? 'helpful' : ''}; });
   const most = Math.max(1, ...bundles.map(b => b.es.length));
   bundles.forEach(b => edges.push({data: {id: b.p + '|' + b.q, source: b.p, target: b.q, n: b.es.length, col: css(rgb('--none')), dash: 'solid', arrow: 'none', tail: 'none', op: .3 + .4 * b.es.length / most, wide: S.inside && S.level === 'field' ? 1 + Math.min(b.es.length, 8) : 1 + 11 * b.es.length / most}, classes: 'bundle' + (S.level === 'domain' ? ' count' : '')}));
   if (cy) cy.destroy(); $('cy').textContent = '';
@@ -324,7 +325,7 @@ const link = id => `<button class="link" data-go="${esc(id)}">${esc(N[id].title)
 const chip = (v, t) => `<span class="chip"><i style="background:var(${v})"></i>${esc(t)}</span>`;
 const check = (k, v, label, on, svg = '') => `<label class="tog"><input type="checkbox" id="${k}-${v}" data-${k}="${v}"${on ? ' checked' : ''}>${svg}${esc(label)}</label>`;
 const pick = (id, v, none) => `<select id="${id}" aria-label="${id === 'sa' ? 'First' : 'Second'} node">${none ? '<option value="">nothing</option>' : ''}${GRAPH.nodes.filter(n => 'depth' in n).sort((x, y) => x.title.localeCompare(y.title)).map(n => `<option value="${esc(n.id)}"${n.id === v ? ' selected' : ''}>${esc(n.title)}</option>`).join('')}</select>`;
-const shapeSvg = t => { const s = NT[t][1]; return `<svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${s === 'ellipse' ? '<ellipse cx="10" cy="7" rx="9" ry="6"/>' : s === 'round-rectangle' ? '<rect x="1" y="1" width="18" height="12" rx="4"/>' : s === 'barrel' ? '<path d="M1 2Q10 0 19 2V12Q10 14 1 12Z"/>' : `<polygon points="${SHAPE[s]}"/>`}</svg>`; };
+const shapeSvg = t => { const s = NT[t][1]; return `<svg width="20" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${s === 'ellipse' ? '<ellipse cx="10" cy="7" rx="9" ry="6"/>' : s === 'round-rectangle' ? '<rect x="1" y="1" width="18" height="12" rx="4"/>' : s === 'bottom-round-rectangle' ? '<path d="M1 1H19V8Q19 13 14 13H6Q1 13 1 8Z"/>' : s === 'barrel' ? '<path d="M1 2Q10 0 19 2V12Q10 14 1 12Z"/>' : `<polygon points="${SHAPE[s]}"/>`}</svg>`; };
 function controls() {
   $('views').innerHTML = Object.entries(VIEWS).map(([k, t]) => act(t, 'view', k, S.view === k)).join('');
   if (S.view === 'prereq') {
@@ -343,12 +344,12 @@ function controls() {
 }
 // Text is escaped first; only *emphasis*, `code` and $formulas$ are rendered.
 const rich = s => s.split(/(\$[^$]+\$)/).map(p => /^\$.*\$$/.test(p) && window.katex ? katex.renderToString(p.slice(1, -1), {throwOnError: false}) : esc(p).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>')).join('');
-const GROUPS = [['Dig down: what it requires', 'out', 'requires'], ['Build up: what requires it', 'in', 'requires'], ['More general', 'out', 'specializes'], ['Particular cases', 'in', 'specializes'], ['Responds to', 'out', 'addresses'], ['Answers and approaches', 'in', 'addresses'], ['Ideas and positions behind it', 'out', 'embodies'], ['Where it shows up', 'in', 'embodies'], ['Argues against', 'out', 'challenges'], ['Challenged by', 'in', 'challenges'], ['Implements', 'out', 'implements'], ['Software', 'in', 'implements'], ['Analogous to', 'both', 'analogous_to'], ['Related', 'both', 'related_to'], ['Contains', 'in', 'part_of']];
+const GROUPS = [['Dig down: what it requires', 'out', 'requires'], ['Build up: what requires it', 'in', 'requires'], ['More general', 'out', 'specializes'], ['Particular cases', 'in', 'specializes'], ['Responds to', 'out', 'addresses'], ['Answers and approaches', 'in', 'addresses'], ['Ideas and positions behind it', 'out', 'embodies'], ['Where it shows up', 'in', 'embodies'], ['Supports', 'out', 'supports'], ['Supported by', 'in', 'supports'], ['Argues against', 'out', 'challenges'], ['Challenged by', 'in', 'challenges'], ['Sets a limit to', 'out', 'limits'], ['Limited by', 'in', 'limits'], ['Used in', 'out', 'used_in'], ['Makes use of', 'in', 'used_in'], ['Same as', 'both', 'equivalent_to'], ['Led to', 'out', 'influenced'], ['Came out of', 'in', 'influenced'], ['Implements', 'out', 'implements'], ['Software', 'in', 'implements'], ['Analogous to', 'both', 'analogous_to'], ['Related', 'both', 'related_to'], ['Contains', 'in', 'part_of']];
 const within = (id, f) => id === f || chain(id).includes(f);
 function pairSide() {
   const [a, b] = S.pair, es = E.filter(e => crossing(e) && ((within(e.from, a) && within(e.to, b)) || (within(e.from, b) && within(e.to, a))));
   $('side').innerHTML = `${act('Close this list', 'unpair')}<h2>${esc(N[a].title)} and ${esc(N[b].title)}</h2><div class="meta">${es.length} ${es.length === 1 ? 'link' : 'links'} of the types switched on below</div>` +
-    Object.keys(ET).map(t => { const l = es.filter(e => e.type === t); return l.length ? `<h3>${ET[t][0]}</h3><ul>${l.map(e => `<li>${link(e.from)} ${t === 'analogous_to' ? '↔' : '→'} ${link(e.to)}${e.why ? `<span>${rich(e.why)}</span>` : ''}</li>`).join('')}</ul>` : ''; }).join('');
+    Object.keys(ET).map(t => { const l = es.filter(e => e.type === t); return l.length ? `<h3>${ET[t][0]}</h3><ul>${l.map(e => `<li>${link(e.from)} ${SYM.includes(t) ? '↔' : '→'} ${link(e.to)}${e.why ? `<span>${rich(e.why)}</span>` : ''}</li>`).join('')}</ul>` : ''; }).join('');
   $('side').scrollTop = 0;
 }
 function ties(f) { // strongest links from a field to others at the same level
@@ -367,7 +368,7 @@ function side() {
   }).join('');
   const has = 'depth' in n;
   $('side').innerHTML = `<div class="crumbs">${c.map(link).join(' › ') || 'Entry point'}</div><h2>${esc(n.title)}</h2>
-  <div class="meta">${NT[n.type][0]}${n.level ? ', ' + LEVEL[n.level].toLowerCase() : ''}${has ? `, ${n.depth} ${n.depth === 1 ? 'step' : 'steps'} above the base, supports ${n.supports} ${n.supports === 1 ? 'node' : 'nodes'}` : ''}</div><p>${rich(n.summary)}</p>
+  <div class="meta">${NT[n.type][0]}${n.level ? ', ' + LEVEL[n.level].toLowerCase() : ''}${has ? `, ${n.depth} ${n.depth === 1 ? 'step' : 'steps'} above the base, ${n.dependents} ${n.dependents === 1 ? 'node builds' : 'nodes build'} on it` : ''}</div><p>${rich(n.summary)}</p>
   <div class="acts">${prev ? act('Back to ' + N[prev].title, 'back') : ''}${has ? act('Show prerequisites', 'only', n.id) + (n.id !== S.a ? act(`Compare with ${N[S.a].title}`, 'cmp', n.id) : '') : ''}${S.view !== 'near' ? act('Show neighbourhood', 'view', 'near') : ''}${S.view === 'map' && kidEdges(n.id).length ? act(S.open.includes(n.id) ? 'Fold' : 'Unfold', 'toggle', n.id) : ''}</div>
   ${n.key_nodes.length ? `<h3>Start with, in this order</h3><ol>${n.key_nodes.map(k => `<li>${link(k)}</li>`).join('')}</ol>` : ''}${n.type === 'field' ? ties(n.id) : ''}${list}`;
   $('side').scrollTop = 0;

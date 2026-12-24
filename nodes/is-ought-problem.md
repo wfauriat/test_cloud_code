@@ -12,9 +12,8 @@ requires:
 specializes:
 - to: what-ought-we-do
   why: It asks what could support any answer to that question.
-related_to:
+limits:
 - to: utility
-  label: marks the limit of
   why: Evidence can inform the consequences of a decision, but not by itself what is worth wanting.
 ---
 

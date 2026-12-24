@@ -12,9 +12,8 @@ requires:
 challenges:
 - to: expected-utility-theory
   why: It questions the theory as a description of behaviour and, for some, as a norm.
-related_to:
+limits:
 - to: von-neumann-morgenstern
-  label: violates an axiom of
   why: The common responses conflict with independence.
 ---
 

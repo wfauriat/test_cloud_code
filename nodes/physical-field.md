@@ -10,9 +10,8 @@ requires:
 - to: function
   strength: essential
   why: It is a function of position and time.
-related_to:
+embodies:
 - to: local-to-global
-  label: expresses
   why: What happens at a point depends only on its immediate surroundings.
 ---
 

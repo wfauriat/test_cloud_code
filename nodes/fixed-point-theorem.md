@@ -13,12 +13,10 @@ requires:
 - to: metric-space
   strength: helpful
   why: Banach's version is stated for complete metric spaces.
-related_to:
+used_in:
 - to: differential-equation
-  label: proves solutions of
   why: A standard proof that solutions exist and are unique uses Banach's theorem.
 - to: dynamical-system
-  label: describes rest in
   why: An equilibrium is a fixed point of the system's evolution.
 ---
 

@@ -13,9 +13,6 @@ requires:
   strength: helpful
   why: Current large models are mostly built on this architecture.
 related_to:
-- to: entropy
-  label: began with
-  why: Shannon estimated the entropy of English by predicting its next letter.
 - to: knowledge-or-luck
   label: raises anew
   why: It may state something true without anything that clearly counts as a justification.

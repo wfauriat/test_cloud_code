@@ -12,9 +12,8 @@ requires:
 addresses:
 - to: managing-complexity
   why: It keeps parallel work by many people coherent.
-related_to:
+used_in:
 - to: prototyping
-  label: makes safe
   why: Experiments cost little when any change can be undone.
 ---
 

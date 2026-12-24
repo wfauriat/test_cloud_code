@@ -15,9 +15,8 @@ requires:
 analogous_to:
 - to: dynamical-system
   why: Both consist of a state and a rule for its evolution; here the states and steps are discrete and driven by input.
-related_to:
+specializes:
 - to: turing-machine
-  label: weaker model than
   why: Adding an unlimited tape to a finite control gives a Turing machine.
 ---
 

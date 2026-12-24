@@ -15,9 +15,8 @@ requires:
 addresses:
 - to: what-can-be-computed
   why: It gives a definite meaning to "computable".
-related_to:
+influenced:
 - to: functionalism
-  label: inspired
   why: The idea that a mind is to the brain as a program is to a machine began with this model.
 ---
 

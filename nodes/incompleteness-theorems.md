@@ -15,16 +15,21 @@ requires:
 - to: truth
   strength: helpful
   why: Distinguishing true from provable is central to the usual interpretation.
-related_to:
+limits:
 - to: axiomatic-method
-  label: limits
   why: They show that no single such system can settle every arithmetical question.
-- to: undecidability
-  label: closely tied to
-  why: A complete, consistent and effectively axiomatised arithmetic would yield a procedure to decide halting, which cannot exist.
+- to: integers
+  why: Arithmetic of the natural numbers is the standard case in which some truths escape any given axiom system.
 addresses:
 - to: ultimate-grounds
   why: They limit how far a formal system can serve as a complete, self-certifying foundation.
+related_to:
+- to: undecidability
+  label: closely tied to
+  why: A complete, consistent and effectively axiomatised arithmetic would yield a procedure to decide halting, which cannot exist.
+challenges:
+- to: formalism
+  why: The theorems are widely taken to show that Hilbert's programme cannot succeed as first conceived.
 ---
 
 Any consistent, effectively axiomatised system able to express enough arithmetic contains statements it can neither prove nor refute. Such a system also cannot prove its own consistency. Truth and provability therefore come apart.

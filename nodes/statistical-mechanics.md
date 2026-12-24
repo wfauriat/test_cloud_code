@@ -1,6 +1,6 @@
 ---
 id: statistical-mechanics
-type: method
+type: theory
 title: Statistical Mechanics
 level: standard
 part_of:
@@ -24,6 +24,9 @@ addresses:
 embodies:
 - to: emergence
   why: Properties of matter arise that no particle has.
+supports:
+- to: reductionism
+  why: Temperature and pressure are explained by the motion of molecules.
 ---
 
 Derive the behaviour of matter in bulk from the probable behaviour of its many particles. Exact knowledge of each particle is neither possible nor needed.

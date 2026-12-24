@@ -17,8 +17,8 @@ related_to:
 - to: floating-point
   label: example
   why: Real numbers in a program behave as expected until rounding becomes visible.
+analogous_to:
 - to: approximation
-  label: shares its risk with
   why: Both work well until a neglected detail starts to matter.
 ---
 

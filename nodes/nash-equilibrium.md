@@ -18,9 +18,8 @@ requires:
 addresses:
 - to: strategic-interaction
   why: It is the central solution concept of game theory.
-related_to:
+equivalent_to:
 - to: minimax
-  label: coincides with
   why: In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones.
 ---
 

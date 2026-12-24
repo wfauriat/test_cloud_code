@@ -15,9 +15,8 @@ requires:
 addresses:
 - to: justice
   why: It derives principles from a fair choice situation.
-related_to:
+specializes:
 - to: social-contract
-  label: modern form of
   why: The agreement is hypothetical and made under conditions designed to be fair.
 challenges:
 - to: consequentialism

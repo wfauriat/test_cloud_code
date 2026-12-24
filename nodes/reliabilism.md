@@ -21,10 +21,6 @@ addresses:
 analogous_to:
 - to: frequentism
   why: Both judge a particular result by the long-run performance of the procedure that produced it.
-related_to:
-- to: reference-class-problem
-  label: faces a version of
-  why: A belief belongs to many process types, each with its own reliability.
 ---
 
 A belief is justified, or counts as knowledge, when it was produced by a process that tends to yield true beliefs. The believer need not be able to give reasons. A known difficulty is how to specify which process was used.

@@ -16,9 +16,8 @@ requires:
 addresses:
 - to: causal-identification
   why: It makes a simple comparison of groups causally meaningful.
-related_to:
+used_in:
 - to: hypothesis-testing
-  label: justifies
   why: Random assignment itself can supply the distribution needed for a test.
 analogous_to:
 - to: verification-and-validation

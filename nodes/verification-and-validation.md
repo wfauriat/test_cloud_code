@@ -18,10 +18,9 @@ addresses:
 analogous_to:
 - to: cross-validation
   why: Both judge a model against data that were not used to build it.
-related_to:
-- to: underdetermination
-  label: exposed to
-  why: Agreement with limited tests does not show that the model is right elsewhere.
+used_in:
+- to: computational-fluid-dynamics
+  why: Mesh and turbulence model must both be checked before results are trusted.
 ---
 
 Verification asks whether the equations are solved correctly; validation asks whether they are the right equations for the intended use. A simulation can pass the first and fail the second.

@@ -9,9 +9,8 @@ requires:
 - to: computational-complexity
   strength: essential
   why: It is a classification by computational cost.
-related_to:
+limits:
 - to: optimization
-  label: limits
   why: Many discrete optimization problems have NP-complete decision versions, so no fast exact method is known.
 ---
 

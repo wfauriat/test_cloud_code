@@ -12,12 +12,8 @@ requires:
 - to: conditional-probability
   strength: essential
   why: Transitions are conditional probabilities.
-related_to:
-- to: eigenvalues
-  label: analysed with
-  why: The long-run distribution is an eigenvector of the transition matrix with eigenvalue 1.
+analogous_to:
 - to: finite-automaton
-  label: random relative of
   why: Both move between states, one by chance and the other according to its input.
 ---
 

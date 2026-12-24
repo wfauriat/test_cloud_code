@@ -18,6 +18,9 @@ challenges:
 specializes:
 - to: finite-vantage-point
   why: 'It is the question in its most general philosophical form: why trust the observed as a guide to the unobserved?'
+supports:
+- to: skepticism
+  why: Hume's argument is a skeptical challenge confined to inductive inference.
 ---
 
 Hume's challenge: any argument that past regularities will continue seems either to assume what it must show or to fail to support it. Inductive practice then lacks a non-circular justification.

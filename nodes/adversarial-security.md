@@ -12,10 +12,10 @@ requires:
 specializes:
 - to: strategic-interaction
   why: Attacker and defender each respond to what the other may do.
-related_to:
+analogous_to:
 - to: failure-prevention
-  label: harder relative of
   why: Failures occur by chance, while attacks are chosen.
+related_to:
 - to: minimax
   label: calls for
   why: Designing against the worst case is natural when an opponent chooses the case.

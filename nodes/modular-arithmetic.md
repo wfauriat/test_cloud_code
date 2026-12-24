@@ -13,9 +13,8 @@ requires:
 - to: relation
   strength: helpful
   why: Having the same remainder is an equivalence relation.
-related_to:
+specializes:
 - to: rings-and-fields
-  label: example of
   why: Remainders modulo a number form a ring, and a field when that number is prime.
 ---
 

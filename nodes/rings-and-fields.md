@@ -9,12 +9,10 @@ requires:
 - to: group
   strength: essential
   why: Addition alone forms a commutative group.
-related_to:
+used_in:
 - to: vector-space
-  label: supplies the scalars of
   why: The scalars of a vector space come from a field.
 - to: error-correcting-code
-  label: used in
   why: Many codes compute over finite fields.
 ---
 

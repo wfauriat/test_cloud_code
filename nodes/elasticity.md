@@ -18,10 +18,12 @@ requires:
 embodies:
 - to: linearity
   why: Hooke's law is a proportionality.
-related_to:
+used_in:
 - to: safety-factor
-  label: basis for applying
   why: Calculated stresses are compared with the strength of the material.
+influenced:
+- to: finite-element-method
+  why: The method was developed largely to calculate how structures deform.
 ---
 
 How solids deform under load and spring back. For small deformations, stress is proportional to strain, which is the basis of most structural calculations.

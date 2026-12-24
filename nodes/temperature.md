@@ -13,8 +13,8 @@ related_to:
 - to: coarse-graining
   label: classic result of
   why: One number summarises the motion of countless molecules.
+embodies:
 - to: emergence
-  label: example of
   why: A single molecule has no temperature.
 ---
 

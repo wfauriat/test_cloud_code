@@ -16,10 +16,11 @@ requires:
 addresses:
 - to: failure-prevention
   why: It answers that some systems cannot be made safe enough by adding protections.
-related_to:
+limits:
 - to: redundancy
-  label: warns about
   why: Redundancy adds parts and interactions, and so adds complexity as well.
+- to: failure-prevention
+  why: Some failures arise from interactions that no one could reasonably have foreseen.
 ---
 
 Perrow's thesis that in systems both tightly coupled and interactively complex, serious accidents are to be expected, however careful the operators. Added safety devices may even create new unforeseen interactions.

@@ -18,10 +18,6 @@ requires:
 addresses:
 - to: adversarial-security
   why: It protects confidentiality and authenticity over open networks.
-related_to:
-- to: quantum-computing
-  label: threatened by
-  why: A large quantum computer could break the schemes most widely used today.
 ---
 
 Use a pair of keys: one published for encrypting, one kept secret for decrypting. Two people can then communicate privately without having shared a secret beforehand. It also makes digital signatures possible.

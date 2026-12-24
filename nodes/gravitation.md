@@ -1,6 +1,6 @@
 ---
 id: gravitation
-type: result
+type: theory
 title: Newton's Law of Gravitation
 level: standard
 part_of:

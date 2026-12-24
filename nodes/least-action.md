@@ -8,9 +8,7 @@ part_of:
 addresses:
 - to: what-are-laws
   why: It states many laws in one common form.
-related_to:
 - to: why-things-happen
-  label: unusual answer to
   why: It seems to refer to the end of the motion, yet it is equivalent to step-by-step equations.
 ---
 

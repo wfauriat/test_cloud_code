@@ -9,9 +9,8 @@ requires:
 - to: statistical-model
   strength: essential
   why: It is computed from the model's distributions.
-related_to:
+used_in:
 - to: evidence
-  label: quantifies
   why: Likelihood ratios are a common measure of how strongly data favour one hypothesis over another.
 ---
 

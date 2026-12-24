@@ -12,10 +12,6 @@ requires:
 - to: counting
   strength: helpful
   why: Boltzmann's formula counts arrangements.
-related_to:
-- to: second-law
-  label: central to
-  why: The law states how this quantity changes.
 ---
 
 A measure of how many microscopic arrangements correspond to the same large-scale state: $S=k\ln W$ when they are equally likely. High entropy means that the visible state says little about the details.

@@ -16,10 +16,6 @@ requires:
 embodies:
 - to: emergence
   why: Collective patterns are produced, not written into the model.
-related_to:
-- to: underdetermination
-  label: exposed to
-  why: Reproducing a pattern does not show that the assumed rules are the real ones.
 ---
 
 Simulate many individuals that follow simple rules, and observe what happens overall. It is suited to systems with no convenient equations, but many different rules may produce the same pattern.

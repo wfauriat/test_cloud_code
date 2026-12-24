@@ -14,9 +14,7 @@ embodies:
   why: Layers interact only through fixed interfaces.
 - to: abstraction
   why: Each layer hides how the one below delivers messages.
-related_to:
 - to: feedback
-  label: relies on
   why: TCP adjusts its sending rate according to signs of congestion.
 specializes:
 - to: layered-architecture

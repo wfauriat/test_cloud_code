@@ -18,10 +18,6 @@ addresses:
 challenges:
 - to: platonism
   why: It avoids having to explain contact with abstract objects.
-related_to:
-- to: incompleteness-theorems
-  label: set back by
-  why: The theorems are widely taken to show that Hilbert's programme cannot succeed as first conceived.
 ---
 
 Mathematics is the study of what follows from stated rules, without commitment to objects behind the symbols. Hilbert's related programme sought to prove such systems consistent by elementary means.

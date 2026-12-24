@@ -10,9 +10,8 @@ addresses:
   why: It answers with quantities that every process must respect.
 - to: tractability
   why: Comparing before and after avoids tracking everything in between.
-related_to:
+specializes:
 - to: invariance
-  label: special case of
   why: A conserved quantity is one that stays the same through time.
 ---
 

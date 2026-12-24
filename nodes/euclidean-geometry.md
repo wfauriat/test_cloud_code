@@ -12,12 +12,8 @@ requires:
 embodies:
 - to: axiomatic-method
   why: It is the original example of the method.
-related_to:
-- to: inner-product
-  label: made algebraic by
-  why: Lengths and angles can be computed with an inner product.
+supports:
 - to: rationalism
-  label: long cited by
   why: It seemed to be knowledge of the world obtained by reason alone.
 ---
 

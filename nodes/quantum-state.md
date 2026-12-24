@@ -16,9 +16,6 @@ requires:
   strength: helpful
   why: The components of the vector are complex numbers.
 related_to:
-- to: eigenvalues
-  label: measured through
-  why: The possible results of a measurement are eigenvalues of an operator.
 - to: meaning-of-uncertainty
   label: complicates
   why: These probabilities do not obviously reflect mere ignorance of hidden facts.

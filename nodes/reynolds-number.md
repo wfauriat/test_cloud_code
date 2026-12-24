@@ -12,9 +12,8 @@ requires:
 - to: dimensional-analysis
   strength: essential
   why: It is the main dimensionless group for viscous flow.
-related_to:
+used_in:
 - to: turbulence
-  label: signals
   why: Turbulence usually sets in above a threshold that depends on the geometry.
 ---
 

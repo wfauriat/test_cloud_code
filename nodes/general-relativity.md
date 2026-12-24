@@ -1,6 +1,6 @@
 ---
 id: general-relativity
-type: result
+type: theory
 title: General Relativity
 level: standard
 part_of:
@@ -18,10 +18,6 @@ requires:
 addresses:
 - to: what-are-laws
   why: It replaces a force with geometry.
-related_to:
-- to: non-euclidean-geometry
-  label: made real use of
-  why: Curved geometry had been developed by mathematicians decades earlier.
 ---
 
 Matter and energy curve space-time, and free bodies follow the straightest possible paths in it: this is what we call gravity. It explains Mercury's orbit, the bending of light and gravitational waves.

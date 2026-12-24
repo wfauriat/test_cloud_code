@@ -9,10 +9,10 @@ requires:
 - to: quantum-state
   strength: essential
   why: It is a property of joint states.
-related_to:
+limits:
 - to: near-decomposability
-  label: counterexample to
   why: The whole is fully described while its parts have no complete description of their own.
+related_to:
 - to: confounding
   label: cannot be explained by
   why: No ordinary common cause accounts for all the observed correlations.

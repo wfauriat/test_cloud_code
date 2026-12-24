@@ -8,9 +8,7 @@ part_of:
 implements:
 - to: database-index
   why: It stores tables and indexes as B-trees.
-related_to:
 - to: transaction
-  label: supports
   why: Its transactions are atomic even if the program or system crashes.
 ---
 

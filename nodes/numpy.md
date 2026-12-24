@@ -8,9 +8,7 @@ part_of:
 implements:
 - to: least-squares
   why: Through `numpy.linalg.lstsq`.
-related_to:
 - to: svd
-  label: computes
   why: Through `numpy.linalg.svd`.
 ---
 

@@ -15,9 +15,8 @@ embodies:
   why: It ignores the inside of objects altogether.
 - to: duality
   why: Reversing all the arrows turns each statement into a dual one.
-related_to:
+used_in:
 - to: type-system
-  label: used to describe
   why: Types and functions can be treated as objects and arrows.
 ---
 

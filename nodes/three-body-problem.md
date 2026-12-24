@@ -15,6 +15,9 @@ requires:
 specializes:
 - to: tractability
   why: It shows how quickly an exactly solvable problem ceases to be one.
+influenced:
+- to: chaos
+  why: Poincaré first glimpsed chaos while studying the motion of three gravitating bodies.
 ---
 
 Predict the motion of three masses attracting one another. Two bodies follow simple curves, but for three there is no general formula of practical use, and the motion is often chaotic.

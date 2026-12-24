@@ -13,9 +13,8 @@ requires:
 addresses:
 - to: managing-complexity
   why: It tells which part can be removed and which can only be organised.
-related_to:
+limits:
 - to: parsimony
-  label: cautions
   why: A solution cannot be made simpler than the problem demands without leaving something out.
 ---
 

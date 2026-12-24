@@ -1,6 +1,6 @@
 ---
 id: navier-stokes
-type: result
+type: theory
 title: Navier–Stokes Equations
 level: standard
 part_of:

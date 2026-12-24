@@ -17,9 +17,7 @@ specializes:
   why: It is the question asked of data.
 - to: finite-vantage-point
   why: 'What we observe is only part of what we need: never what would have happened otherwise.'
-related_to:
 - to: underdetermination
-  label: instance of
   why: Different causal structures can produce the same observed distribution.
 ---
 

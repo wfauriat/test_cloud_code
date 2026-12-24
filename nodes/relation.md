@@ -10,10 +10,6 @@ requires:
 - to: set
   strength: essential
   why: A relation is a set of ordered pairs.
-related_to:
-- to: function
-  label: generalises
-  why: A function is a relation that gives each input exactly one output.
 embodies:
 - to: abstraction
   why: An equivalence relation makes "the same for our purposes" precise.

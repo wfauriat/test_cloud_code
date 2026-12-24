@@ -18,12 +18,11 @@ requires:
 embodies:
 - to: least-action
   why: The equations follow from it.
-related_to:
+analogous_to:
 - to: optimal-control
-  label: shares mathematics with
   why: Both rest on the calculus of variations.
+equivalent_to:
 - to: newtons-laws
-  label: equivalent to
   why: For ordinary mechanical systems it predicts the same motion.
 ---
 

@@ -15,12 +15,10 @@ requires:
 embodies:
 - to: local-to-global
   why: It is defined by overlapping local maps, as in an atlas.
-related_to:
+used_in:
 - to: dimensionality-reduction
-  label: assumed by
   why: Many methods suppose that data lie near a manifold of low dimension.
 - to: general-relativity
-  label: setting of
   why: Space-time is modelled as a curved four-dimensional manifold.
 ---
 

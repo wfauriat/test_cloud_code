@@ -17,6 +17,9 @@ related_to:
 - to: instrumentalism
   label: often set aside by
   why: One can use the theory without asking what happens between measurements.
+challenges:
+- to: scientific-realism
+  why: Quantum theory predicts superbly, yet there is no agreement on what it says about reality.
 ---
 
 A state evolves smoothly into a superposition, yet every measurement gives one definite result. When and how does this happen, or does it only appear to?

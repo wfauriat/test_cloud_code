@@ -16,6 +16,8 @@ specializes:
 challenges:
 - to: frequentism
   why: Frequencies belong to groups, so the view does not directly give probabilities for single cases.
+- to: reliabilism
+  why: A belief belongs to many process types, each with its own reliability.
 ---
 
 A single case belongs to many groups, each with a different frequency: a patient is a smoker, a runner and a 60-year-old. Which group gives *the* probability for this case?

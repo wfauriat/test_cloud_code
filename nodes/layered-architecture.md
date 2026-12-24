@@ -21,9 +21,8 @@ embodies:
   why: It is a strict form of nested levels.
 - to: trade-off
   why: Clarity and independence are paid for in speed and in indirection.
-related_to:
+supports:
 - to: functionalism
-  label: suggests
   why: The same program can run on very different hardware, a common analogy for minds and brains.
 ---
 

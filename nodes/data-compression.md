@@ -9,10 +9,10 @@ requires:
 - to: entropy
   strength: essential
   why: Entropy gives the best achievable average length.
-related_to:
+analogous_to:
 - to: dimensionality-reduction
-  label: kindred problem
   why: Both look for a shorter representation that keeps what matters.
+related_to:
 - to: generalization
   label: linked to
   why: Finding a short description of data requires finding its regularities, which is also what learning needs.

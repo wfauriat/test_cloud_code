@@ -17,9 +17,8 @@ addresses:
 challenges:
 - to: expected-utility-theory
   why: It objects that maximising demands knowledge and computation that no real agent has.
-related_to:
+analogous_to:
 - to: tractability
-  label: same constraint
   why: Both begin from the fact that exact solutions are often out of reach.
 ---
 

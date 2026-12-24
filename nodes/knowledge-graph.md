@@ -16,10 +16,6 @@ requires:
 addresses:
 - to: knowledge-representation
   why: It expresses knowledge as a network of typed relations.
-related_to:
-- to: symbolic-ai
-  label: descends from
-  why: Semantic networks were an early form of explicit knowledge in AI.
 ---
 
 Knowledge stored as entities joined by typed relations. It is flexible and easy to walk through, but only as sound as its choice of types and the care taken over each link. What you are exploring is one.

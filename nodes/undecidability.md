@@ -22,6 +22,9 @@ related_to:
 analogous_to:
 - to: cantors-theorem
   why: 'Both rest on a diagonal argument: assume a complete list, then construct something that differs from every entry.'
+limits:
+- to: program-correctness
+  why: Non-trivial questions about what programs compute are undecidable in general.
 ---
 
 No algorithm can decide, for every program and input, whether the program will eventually stop. Many other questions about program behaviour are undecidable as a consequence.

@@ -16,9 +16,8 @@ requires:
 specializes:
 - to: what-are-laws
   why: It tests how general the second law is.
-related_to:
+limits:
 - to: stored-program-computer
-  label: sets a limit for
   why: Landauer's principle gives a minimum heat for erasing a bit.
 ---
 

@@ -15,9 +15,8 @@ requires:
 - to: rings-and-fields
   strength: helpful
   why: The modern proof studies extensions of fields.
-related_to:
+analogous_to:
 - to: undecidability
-  label: shares its form with
   why: Both prove that a method of a specified kind cannot exist.
 ---
 

@@ -12,10 +12,6 @@ requires:
 challenges:
 - to: empiricism
   why: It argues that experience alone cannot account for necessary truths.
-related_to:
-- to: proof
-  label: cites as example
-  why: Proof appears to give knowledge without observation.
 addresses:
 - to: ultimate-grounds
   why: It rests some knowledge on reason.

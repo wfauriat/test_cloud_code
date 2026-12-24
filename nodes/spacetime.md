@@ -11,9 +11,6 @@ requires:
   strength: essential
   why: The theory shows that space and time cannot be separated absolutely.
 related_to:
-- to: inner-product
-  label: measured with a relative of
-  why: The interval is given by a similar expression in which time enters with the opposite sign.
 - to: what-exists
   label: raises anew
   why: If there is no universal present, it is unclear whether past and future exist as the present does.

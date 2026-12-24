@@ -1,6 +1,6 @@
 ---
 id: schrodinger-equation
-type: result
+type: theory
 title: Schrödinger Equation
 level: standard
 part_of:

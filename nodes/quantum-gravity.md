@@ -16,10 +16,6 @@ requires:
 specializes:
 - to: what-are-laws
   why: It is the main gap in the known fundamental laws.
-related_to:
-- to: underdetermination
-  label: exposed to
-  why: With little decisive evidence, several approaches remain open.
 ---
 
 Find a theory that contains both general relativity and quantum physics. Each works extremely well in its own area, but they rest on conflicting assumptions, and experiments that could guide the way are very hard.

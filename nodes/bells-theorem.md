@@ -16,9 +16,8 @@ requires:
 addresses:
 - to: meaning-of-uncertainty
   why: It excludes one natural reading of quantum probabilities as ignorance.
-related_to:
+limits:
 - to: causation
-  label: puts pressure on
   why: It forces us to give up some usual assumption about how causes work.
 ---
 

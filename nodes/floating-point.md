@@ -13,12 +13,10 @@ requires:
 embodies:
 - to: approximation
   why: Nearly every operation involves rounding.
-related_to:
+limits:
 - to: numerical-simulation
-  label: limits the accuracy of
   why: Rounding errors add to those of the model and the discretisation.
 - to: linear-system
-  label: matters for
   why: Rounding errors can be greatly amplified when a system is ill-conditioned.
 ---
 
