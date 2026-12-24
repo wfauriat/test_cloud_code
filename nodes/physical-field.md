@@ -1,0 +1,19 @@
+---
+id: physical-field
+type: concept
+title: Field (Physical)
+level: core
+part_of:
+- electromagnetism
+- physics
+requires:
+- to: function
+  strength: essential
+  why: It is a function of position and time.
+related_to:
+- to: local-to-global
+  label: expresses
+  why: What happens at a point depends only on its immediate surroundings.
+---
+
+A quantity with a value at every point of space and time, such as temperature in a room or the magnetic field around a magnet. Fields replaced the idea of forces acting instantly at a distance.

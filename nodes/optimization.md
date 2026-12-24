@@ -20,6 +20,9 @@ related_to:
 - to: convexity
   label: made easy by
   why: When the problem is convex, any local minimum is a global one.
+analogous_to:
+- to: least-action
+  why: Both single out one possibility by comparing the value of a quantity over all of them, although nature is not thereby choosing.
 ---
 
 Find the input that makes a function as small or as large as possible, possibly under constraints. Many statistical methods amount to choosing an objective and then optimizing it.

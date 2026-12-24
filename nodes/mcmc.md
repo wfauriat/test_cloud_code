@@ -22,6 +22,9 @@ related_to:
 - to: bayesian-inference
   label: makes practical
   why: It avoids computing the normalising constant of the posterior.
+- to: boltzmann-distribution
+  label: first used on
+  why: The Metropolis algorithm was devised to sample the states of a physical system at a given temperature.
 specializes:
 - to: monte-carlo
   why: It is Monte Carlo in which the draws come from a Markov chain and are therefore dependent.

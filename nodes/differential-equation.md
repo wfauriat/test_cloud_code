@@ -6,6 +6,7 @@ level: core
 part_of:
 - analysis
 - modelling-and-simulation
+- classical-mechanics
 requires:
 - to: derivative
   strength: essential

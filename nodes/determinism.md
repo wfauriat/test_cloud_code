@@ -22,6 +22,9 @@ related_to:
 - to: chaos
   label: does not imply predictability
   why: A deterministic system can still be impossible to predict far ahead.
+- to: newtons-laws
+  label: inspired by
+  why: Laplace imagined an intelligence able to compute the whole future from the present state and these laws.
 ---
 
 The complete state of the world at one time, together with the laws, fixes everything that follows. Some interpretations of quantum mechanics reject this and others preserve it.

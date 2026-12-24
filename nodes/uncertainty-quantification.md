@@ -19,6 +19,9 @@ related_to:
 - to: parameter-estimation
   label: inverse direction
   why: Calibration infers uncertain inputs from outputs; propagation goes from inputs to outputs.
+- to: turbulence
+  label: important for
+  why: Simplified models of turbulence are a major source of uncertainty in flow simulations.
 ---
 
 Determine how uncertainty in inputs, parameters and the model itself carries over to predictions. It is common to separate variability that cannot be reduced (aleatory) from ignorance that can (epistemic).

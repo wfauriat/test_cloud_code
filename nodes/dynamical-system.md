@@ -6,6 +6,7 @@ level: core
 part_of:
 - control-engineering
 - analysis
+- classical-mechanics
 requires:
 - to: function
   strength: essential

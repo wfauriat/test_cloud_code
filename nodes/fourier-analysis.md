@@ -25,6 +25,9 @@ related_to:
 - to: eigenvalues
   label: diagonalises
   why: Oscillations are the eigenfunctions of operations that do not change over time.
+- to: diffusion
+  label: invented for
+  why: Fourier developed the method to solve the equation of heat conduction.
 ---
 
 Decompose a function into pure oscillations of different frequencies. Many problems about signals, heat or vibration become simple in this description.

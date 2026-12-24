@@ -16,6 +16,9 @@ related_to:
 - to: meaning-of-uncertainty
   label: quantifies
   why: It measures how much uncertainty a distribution contains, without deciding what probabilities mean.
+- to: thermodynamic-entropy
+  label: same formula as
+  why: Shannon's expression has the form found in statistical mechanics. How deep the connection goes is discussed, but the two are closely linked.
 ---
 
 The average uncertainty of a random variable, $H(X)=-\sum_x p(x)\log_2 p(x)$, in bits. It is largest when all outcomes are equally likely and zero when the outcome is certain.

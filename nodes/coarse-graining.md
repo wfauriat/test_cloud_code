@@ -25,6 +25,9 @@ related_to:
 - to: law-of-large-numbers
   label: often justified by
   why: Averages over many roughly independent parts fluctuate very little.
+- to: continuum
+  label: produces
+  why: Averaging over many molecules yields smooth density, velocity and temperature.
 analogous_to:
 - to: dimensionality-reduction
   why: Both keep a few variables that summarise many, and must decide which differences matter.

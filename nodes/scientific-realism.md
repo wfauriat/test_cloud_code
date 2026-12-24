@@ -21,6 +21,10 @@ addresses:
   why: It answers that our best theories are at least approximately true.
 - to: what-exists
   why: It answers that the unobservable entities of our best theories are, broadly, real.
+related_to:
+- to: measurement-problem
+  label: tested by
+  why: Quantum theory predicts superbly, yet there is no agreement on what it says about reality.
 ---
 
 Our best scientific theories are at least approximately true, including what they say about unobservable things. The main argument is that their success would otherwise be hard to explain.

@@ -93,7 +93,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A finite, unambiguous procedure that turns an input into an output step by step. The same function can be computed by many algorithms with very different costs.",
    "depth": 0,
-   "supports": 36
+   "supports": 37
   },
   {
    "id": "algorithms",
@@ -189,6 +189,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Replace an intractable object with a simpler one while controlling the error. Limits, derivatives, numerical methods and large-sample statistics all follow this pattern.",
    "depth": 0,
+   "supports": 0
+  },
+  {
+   "id": "arrow-of-time",
+   "type": "problem",
+   "title": "Arrow of Time",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "The basic laws work almost equally well in both directions of time, yet eggs break and never reassemble. The second law describes the asymmetry; explaining it seems to require that the universe began in a state of very low entropy.",
+   "depth": 3,
    "supports": 0
   },
   {
@@ -353,12 +363,42 @@ window.GRAPH = {
    "supports": 15
   },
   {
+   "id": "bells-theorem",
+   "type": "result",
+   "title": "Bell's Theorem",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "No theory in which results are fixed in advance by local properties can reproduce all the predictions of quantum physics. Experiments agree with quantum physics, given modest assumptions such as freely chosen settings.",
+   "depth": 5,
+   "supports": 0
+  },
+  {
    "id": "bias-variance-decomposition",
    "type": "result",
    "title": "Bias–Variance Decomposition",
    "level": "standard",
    "key_nodes": [],
    "summary": "Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "black-hole",
+   "type": "concept",
+   "title": "Black Hole",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "A region from which nothing, not even light, can escape. Predicted by general relativity and since observed, black holes are expected to have an entropy proportional to their surface area.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "boltzmann-distribution",
+   "type": "concept",
+   "title": "Boltzmann Distribution",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "In equilibrium at temperature $T$, a state of energy $E$ has a probability proportional to $e^{-E/kT}$. High-energy states are rare, and become less so as the temperature rises.",
    "depth": 6,
    "supports": 0
   },
@@ -554,6 +594,25 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "classical-mechanics",
+   "type": "field",
+   "title": "Classical Mechanics",
+   "level": null,
+   "key_nodes": [
+    "inertial-frame",
+    "newtons-laws",
+    "momentum",
+    "energy",
+    "gravitation",
+    "harmonic-oscillator",
+    "least-action",
+    "lagrangian-mechanics",
+    "noethers-theorem",
+    "three-body-problem"
+   ],
+   "summary": "How bodies move and why, at everyday scales and speeds. It is the oldest part of modern physics and the source of many of its methods."
+  },
+  {
    "id": "coarse-graining",
    "type": "method",
    "title": "Coarse-Graining",
@@ -637,6 +696,16 @@ window.GRAPH = {
    "supports": 5
   },
   {
+   "id": "computational-fluid-dynamics",
+   "type": "method",
+   "title": "Computational Fluid Dynamics",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "Solve the equations of flow numerically on a mesh. Since the smallest eddies can rarely be resolved, their effect is modelled, and the choice of that model matters.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
    "id": "computer-science",
    "type": "field",
    "title": "Computer Science",
@@ -690,7 +759,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The probability of $A$ given that $B$ occurred: $P(A\\mid B)=P(A\\cap B)/P(B)$ when $P(B)>0$. It describes how information changes probabilities, and it defines independence as the absence of change.",
    "depth": 2,
-   "supports": 24
+   "supports": 25
   },
   {
    "id": "confidence-interval",
@@ -733,6 +802,16 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "conservation",
+   "type": "idea",
+   "title": "Conservation",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "Some quantities, such as energy, momentum and electric charge, never change in total, whatever happens in an isolated system. One can then draw conclusions about a process without following its details.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "continuity",
    "type": "concept",
    "title": "Continuity",
@@ -741,6 +820,32 @@ window.GRAPH = {
    "summary": "Small changes in the input produce small changes in the output, with no jumps. It is what makes measured or approximate inputs usable at all.",
    "depth": 3,
    "supports": 4
+  },
+  {
+   "id": "continuum-physics",
+   "type": "field",
+   "title": "Fluids and Continuous Matter",
+   "level": null,
+   "key_nodes": [
+    "continuum",
+    "diffusion",
+    "elasticity",
+    "navier-stokes",
+    "turbulence",
+    "reynolds-number",
+    "computational-fluid-dynamics"
+   ],
+   "summary": "Matter treated as smooth and continuous: how fluids flow, solids deform and heat spreads. It is the part of physics engineers use most."
+  },
+  {
+   "id": "continuum",
+   "type": "concept",
+   "title": "Continuum Model",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "Treat matter as if it filled space smoothly, ignoring its molecules. The model holds when the scales of interest are much larger than the distance between molecular collisions.",
+   "depth": 3,
+   "supports": 5
   },
   {
    "id": "control-engineering",
@@ -776,6 +881,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set is convex if it contains the segment between any two of its points; a function is convex if its graph never rises above its chords. Convex problems have no misleading local minima.",
    "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "copenhagen-interpretation",
+   "type": "position",
+   "title": "Copenhagen Interpretation",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "A family of views linked to Bohr and Heisenberg: the theory predicts the results of measurements, and it makes no sense to ask what properties a system has apart from them.",
+   "depth": 7,
    "supports": 0
   },
   {
@@ -955,7 +1070,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The best linear approximation to a function near a point. In one dimension this is the slope; in several it is a linear map, represented by the Jacobian.",
    "depth": 3,
-   "supports": 20
+   "supports": 43
   },
   {
    "id": "design-optimization",
@@ -1005,7 +1120,27 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "An equation relating an unknown function to its derivatives. Most physical laws take this form: they say how things change, and solving the equation tells what happens.",
    "depth": 4,
-   "supports": 12
+   "supports": 31
+  },
+  {
+   "id": "diffusion",
+   "type": "concept",
+   "title": "Diffusion and Heat Conduction",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Differences even out: heat, ink or a smell spreads from where there is more to where there is less. On the small scale it results from countless random movements.",
+   "depth": 5,
+   "supports": 0
+  },
+  {
+   "id": "dimensional-analysis",
+   "type": "method",
+   "title": "Dimensional Analysis",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Use the units of the quantities involved to restrict how they can be related. It often gives the form of a law without solving any equation, and it allows a small model to stand for a large object.",
+   "depth": 0,
+   "supports": 1
   },
   {
    "id": "dimensionality-reduction",
@@ -1120,6 +1255,29 @@ window.GRAPH = {
    "supports": 3
   },
   {
+   "id": "elasticity",
+   "type": "concept",
+   "title": "Elasticity",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "How solids deform under load and spring back. For small deformations, stress is proportional to strain, which is the basis of most structural calculations.",
+   "depth": 5,
+   "supports": 0
+  },
+  {
+   "id": "electromagnetism",
+   "type": "field",
+   "title": "Electromagnetism and Waves",
+   "level": null,
+   "key_nodes": [
+    "physical-field",
+    "wave",
+    "interference",
+    "maxwells-equations"
+   ],
+   "summary": "Electricity, magnetism and light, described by fields that fill space and carry waves."
+  },
+  {
    "id": "emergence",
    "type": "idea",
    "title": "Emergence",
@@ -1148,6 +1306,16 @@ window.GRAPH = {
    "summary": "Substantive knowledge of the world comes from experience. Its classic difficulties are mathematics, which seems independent of experience, and induction, which goes beyond it.",
    "depth": 4,
    "supports": 0
+  },
+  {
+   "id": "energy",
+   "type": "concept",
+   "title": "Energy",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "A quantity that takes many forms, such as motion, height, heat or mass, and can be converted between them, but whose total in an isolated system never changes.",
+   "depth": 0,
+   "supports": 14
   },
   {
    "id": "engineering-design",
@@ -1183,6 +1351,16 @@ window.GRAPH = {
     "robustness"
    ],
    "summary": "The disciplined creation of things that must work in the real world, under limits of cost, time, safety and knowledge. It uses science wherever it can, but judges its models by whether they are adequate for a purpose, and it must often act before the science is complete."
+  },
+  {
+   "id": "entanglement",
+   "type": "concept",
+   "title": "Entanglement",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Two systems can share a state that is not made of separate states for each. Measurements on them are then correlated however far apart they are, though this cannot be used to send a message.",
+   "depth": 4,
+   "supports": 2
   },
   {
    "id": "entropy",
@@ -1293,7 +1471,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The probability-weighted average of a random variable. It is linear even when the variables are dependent, which accounts for much of its usefulness.",
    "depth": 4,
-   "supports": 36
+   "supports": 38
   },
   {
    "id": "expected-utility-theory",
@@ -1493,7 +1671,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A rule assigning to each element of one set exactly one element of another. Linear maps, random variables, estimators and predictive models are all functions.",
    "depth": 1,
-   "supports": 119
+   "supports": 151
   },
   {
    "id": "functionalism",
@@ -1534,6 +1712,16 @@ window.GRAPH = {
    "summary": "A probability distribution over functions such that the values at any finite set of points are jointly normal. It predicts between observations and says how uncertain each prediction is.",
    "depth": 7,
    "supports": 0
+  },
+  {
+   "id": "general-relativity",
+   "type": "result",
+   "title": "General Relativity",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Matter and energy curve space-time, and free bodies follow the straightest possible paths in it: this is what we call gravity. It explains Mercury's orbit, the bending of light and gravitational waves.",
+   "depth": 5,
+   "supports": 2
   },
   {
    "id": "generalization",
@@ -1610,6 +1798,16 @@ window.GRAPH = {
    "supports": 3
   },
   {
+   "id": "gravitation",
+   "type": "result",
+   "title": "Newton's Law of Gravitation",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Any two masses attract with a force proportional to their product and inversely proportional to the square of their distance. The same law governs falling objects and planets.",
+   "depth": 5,
+   "supports": 1
+  },
+  {
    "id": "group",
    "type": "concept",
    "title": "Group",
@@ -1617,7 +1815,17 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set with one operation that is associative, has a neutral element, and can always be undone. Whole numbers under addition and the rotations of an object are examples.",
    "depth": 2,
-   "supports": 3
+   "supports": 4
+  },
+  {
+   "id": "harmonic-oscillator",
+   "type": "concept",
+   "title": "Harmonic Oscillator",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "A system pulled back towards equilibrium in proportion to its displacement, like a mass on a spring. Almost anything near a stable equilibrium behaves this way for small disturbances.",
+   "depth": 5,
+   "supports": 0
   },
   {
    "id": "hash-table",
@@ -1700,6 +1908,16 @@ window.GRAPH = {
    "supports": 2
   },
   {
+   "id": "inertial-frame",
+   "type": "concept",
+   "title": "Inertial Frame",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "A point of view in which a body left alone moves in a straight line at constant speed. The laws of mechanics are the same in all such frames, so no experiment inside a smoothly moving ship reveals its motion.",
+   "depth": 0,
+   "supports": 5
+  },
+  {
    "id": "information-hiding",
    "type": "method",
    "title": "Information Hiding",
@@ -1772,7 +1990,17 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The accumulated total of a quantity over a region, defined as a limit of finite sums. The Lebesgue version extends the idea to any measure, which unifies sums and integrals.",
    "depth": 3,
-   "supports": 41
+   "supports": 43
+  },
+  {
+   "id": "interference",
+   "type": "concept",
+   "title": "Superposition and Interference",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Waves that meet add up, reinforcing each other in some places and cancelling in others. Young's double-slit experiment used this to show that light behaves as a wave.",
+   "depth": 6,
+   "supports": 0
   },
   {
    "id": "intervention",
@@ -1933,6 +2161,16 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "lagrangian-mechanics",
+   "type": "method",
+   "title": "Lagrangian and Hamiltonian Mechanics",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Describe a system by energies instead of forces, in whatever coordinates are convenient, and derive the equations of motion from the principle of least action. The Hamiltonian form leads directly to quantum theory.",
+   "depth": 5,
+   "supports": 1
+  },
+  {
    "id": "language-model",
    "type": "concept",
    "title": "Language Model",
@@ -1973,6 +2211,16 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "least-action",
+   "type": "idea",
+   "title": "Principle of Least Action",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Among all conceivable paths between two states, the one actually followed makes a quantity called the action stationary, often a minimum. Much of fundamental physics can be stated in this form.",
+   "depth": 0,
+   "supports": 0
+  },
+  {
    "id": "least-squares",
    "type": "method",
    "title": "Least Squares",
@@ -2000,7 +2248,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The value a sequence or function approaches as closely as desired. It replaces vague talk of the infinitely small with a precise statement about errors.",
    "depth": 2,
-   "supports": 64
+   "supports": 89
   },
   {
    "id": "linear-algebra",
@@ -2119,6 +2367,16 @@ window.GRAPH = {
    "supports": 1
   },
   {
+   "id": "many-worlds",
+   "type": "position",
+   "title": "Many-Worlds Interpretation",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "Everett's view that the state never collapses: every result occurs, each in its own branch of the universe. It keeps the equations simple, but must explain what probability then means.",
+   "depth": 7,
+   "supports": 0
+  },
+  {
    "id": "markov-chain",
    "type": "concept",
    "title": "Markov Chain",
@@ -2209,6 +2467,26 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "maxwells-demon",
+   "type": "problem",
+   "title": "Maxwell's Demon",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "Imagine a tiny being that sorts fast molecules from slow ones, apparently defeating the second law. The accepted resolution is that it must store information, and erasing that information costs entropy.",
+   "depth": 3,
+   "supports": 0
+  },
+  {
+   "id": "maxwells-equations",
+   "type": "result",
+   "title": "Maxwell's Equations",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "Four equations describing how electric and magnetic fields arise from charges and currents and from each other. They predict waves travelling at the speed of light, which revealed what light is.",
+   "depth": 5,
+   "supports": 0
+  },
+  {
    "id": "mcmc",
    "type": "method",
    "title": "Markov Chain Monte Carlo",
@@ -2245,6 +2523,16 @@ window.GRAPH = {
    "summary": "A consistent way of assigning size to sets, with the size of countably many disjoint pieces adding up. Length, area and probability are all measures.",
    "depth": 3,
    "supports": 0
+  },
+  {
+   "id": "measurement-problem",
+   "type": "problem",
+   "title": "Measurement Problem",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "A state evolves smoothly into a superposition, yet every measurement gives one definite result. When and how does this happen, or does it only appear to?",
+   "depth": 6,
+   "supports": 2
   },
   {
    "id": "metaphysics",
@@ -2328,6 +2616,16 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "momentum",
+   "type": "concept",
+   "title": "Momentum",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Mass times velocity. In the absence of external forces its total is conserved, which governs collisions and the thrust of rockets.",
+   "depth": 5,
+   "supports": 0
+  },
+  {
    "id": "monte-carlo",
    "type": "method",
    "title": "Monte Carlo Method",
@@ -2346,6 +2644,16 @@ window.GRAPH = {
    "summary": "A combination of strategies in which no one gains by changing their own alone. Every finite game has one if randomised strategies are allowed, but it need not be good for anyone.",
    "depth": 5,
    "supports": 1
+  },
+  {
+   "id": "navier-stokes",
+   "type": "result",
+   "title": "Navier–Stokes Equations",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Newton's second law applied to a viscous fluid. They describe flows from blood to weather, yet it is not known whether smooth solutions always exist in three dimensions.",
+   "depth": 5,
+   "supports": 3
   },
   {
    "id": "near-decomposability",
@@ -2388,6 +2696,16 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "newtons-laws",
+   "type": "result",
+   "title": "Newton's Laws of Motion",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "Bodies keep their velocity unless a force acts; force equals mass times acceleration, $F=ma$; and every action has an equal and opposite reaction. They fail only at very high speeds, in very strong gravity, or at very small scales.",
+   "depth": 4,
+   "supports": 9
+  },
+  {
    "id": "no-free-lunch",
    "type": "result",
    "title": "No Free Lunch Theorem",
@@ -2395,6 +2713,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Averaged over all possible problems, every learning algorithm does equally well on unseen cases. Success therefore depends on assumptions that match the problems actually met.",
    "depth": 5,
+   "supports": 0
+  },
+  {
+   "id": "noethers-theorem",
+   "type": "result",
+   "title": "Noether's Theorem",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Every continuous symmetry of the action corresponds to a conserved quantity. Laws that do not change over time give conservation of energy; laws that are the same everywhere give conservation of momentum.",
+   "depth": 6,
    "supports": 0
   },
   {
@@ -2477,6 +2805,14 @@ window.GRAPH = {
    "summary": "A function that is easy to compute but infeasible to reverse. Several candidates are in daily use, but no one has proved that such functions exist.",
    "depth": 3,
    "supports": 1
+  },
+  {
+   "id": "openfoam",
+   "type": "tool",
+   "title": "OpenFOAM",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "An open-source C++ toolbox for simulating fluid flow and related processes, mainly with the finite volume method."
   },
   {
    "id": "openmdao",
@@ -2585,6 +2921,16 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "phase-transition",
+   "type": "concept",
+   "title": "Phase Transition",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "An abrupt change in the state of matter at a precise condition, as when water freezes or a magnet loses its magnetism. Very different materials behave identically near certain transitions.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
    "id": "philosophy-of-language",
    "type": "field",
    "title": "Philosophy of Language",
@@ -2662,6 +3008,33 @@ window.GRAPH = {
     "aesthetics"
    ],
    "summary": "The examination of the most general questions about knowledge, reality, value and reasoning, by argument more than by experiment. Many sciences began within it. Here the parts closest to mathematics, statistics and science are developed; the others appear only in outline."
+  },
+  {
+   "id": "physical-field",
+   "type": "concept",
+   "title": "Field (Physical)",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "A quantity with a value at every point of space and time, such as temperature in a room or the magnetic field around a magnet. Fields replaced the idea of forces acting instantly at a distance.",
+   "depth": 2,
+   "supports": 10
+  },
+  {
+   "id": "physics",
+   "type": "field",
+   "title": "Physics",
+   "level": null,
+   "key_nodes": [
+    "classical-mechanics",
+    "thermal-physics",
+    "electromagnetism",
+    "relativity",
+    "quantum-physics",
+    "continuum-physics",
+    "conservation",
+    "dimensional-analysis"
+   ],
+   "summary": "The search for the basic laws of matter, energy, space and time. It combines mathematical theory with precise experiment, and it is the science from which the idea of a law of nature draws most of its strength."
   },
   {
    "id": "pid-control",
@@ -2774,7 +3147,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set of outcomes, a family of events, and a measure assigning each event a probability, with total 1. Kolmogorov's axioms fix how probabilities behave without saying what they mean.",
    "depth": 1,
-   "supports": 70
+   "supports": 82
   },
   {
    "id": "probability-theory",
@@ -2865,6 +3238,52 @@ window.GRAPH = {
    "summary": "An open-source Python library for building and training neural networks, with automatic differentiation and support for graphics processors."
   },
   {
+   "id": "quantum-computing",
+   "type": "method",
+   "title": "Quantum Computing",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "Compute with quantum states, arranging interference so that wrong answers cancel. Large gains are expected for some problems, such as factoring and simulating molecules, but not for all.",
+   "depth": 5,
+   "supports": 0
+  },
+  {
+   "id": "quantum-gravity",
+   "type": "problem",
+   "title": "Quantum Gravity",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "Find a theory that contains both general relativity and quantum physics. Each works extremely well in its own area, but they rest on conflicting assumptions, and experiments that could guide the way are very hard.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
+   "id": "quantum-physics",
+   "type": "field",
+   "title": "Quantum Physics",
+   "level": null,
+   "key_nodes": [
+    "quantum-state",
+    "uncertainty-principle",
+    "schrodinger-equation",
+    "entanglement",
+    "bells-theorem",
+    "measurement-problem",
+    "quantum-computing"
+   ],
+   "summary": "Matter and light at the smallest scales, where outcomes are predicted only as probabilities. Its predictions are extremely accurate, while its meaning is still debated."
+  },
+  {
+   "id": "quantum-state",
+   "type": "concept",
+   "title": "Quantum State",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "The full description of a quantum system: a vector in a complex space, from which the probabilities of all measurement results can be computed. States can be added, so a system can be in a superposition of alternatives.",
+   "depth": 3,
+   "supports": 9
+  },
+  {
    "id": "random-variable",
    "type": "concept",
    "title": "Random Variable",
@@ -2872,7 +3291,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A function assigning a number to each outcome of a random experiment. Its distribution records how probability is spread over its values.",
    "depth": 2,
-   "supports": 47
+   "supports": 49
   },
   {
    "id": "randomized-algorithm",
@@ -2930,7 +3349,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "depth": 1,
-   "supports": 68
+   "supports": 93
   },
   {
    "id": "recursion",
@@ -3033,6 +3452,20 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "relativity",
+   "type": "field",
+   "title": "Relativity and Gravitation",
+   "level": null,
+   "key_nodes": [
+    "special-relativity",
+    "spacetime",
+    "general-relativity",
+    "black-hole",
+    "quantum-gravity"
+   ],
+   "summary": "Space, time and gravity as described by Einstein: measured lengths and durations depend on motion, and gravity is the geometry of space-time."
+  },
+  {
    "id": "reliabilism",
    "type": "position",
    "title": "Reliabilism",
@@ -3086,6 +3519,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. Simple controls therefore cannot fully govern a complex system.",
    "depth": 7,
+   "supports": 0
+  },
+  {
+   "id": "reynolds-number",
+   "type": "concept",
+   "title": "Reynolds Number",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "A dimensionless ratio of inertia to viscosity in a flow. Low values mean smooth flow, high values usually turbulence. Flows of the same shape and Reynolds number behave alike, whatever their size.",
+   "depth": 6,
    "supports": 0
   },
   {
@@ -3169,6 +3612,16 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "schrodinger-equation",
+   "type": "result",
+   "title": "Schrödinger Equation",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "The law by which a quantum state changes over time when it is not being measured. The evolution is deterministic and linear; chance enters only with measurement.",
+   "depth": 5,
+   "supports": 3
+  },
+  {
    "id": "scientific-explanation",
    "type": "problem",
    "title": "Scientific Explanation",
@@ -3195,6 +3648,16 @@ window.GRAPH = {
    "level": "detail",
    "key_nodes": [],
    "summary": "A Python library offering many statistical learning methods behind one consistent fit/predict interface."
+  },
+  {
+   "id": "second-law",
+   "type": "result",
+   "title": "Second Law of Thermodynamics",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "In an isolated system entropy does not decrease, apart from tiny fluctuations. Heat flows from hot to cold, and no engine can turn heat completely into work in a repeating cycle.",
+   "depth": 2,
+   "supports": 2
   },
   {
    "id": "security",
@@ -3238,7 +3701,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A collection of objects determined entirely by its members. Most modern mathematics can be encoded in terms of sets, which makes them a common base language.",
    "depth": 0,
-   "supports": 163
+   "supports": 195
   },
   {
    "id": "simpsons-paradox",
@@ -3312,6 +3775,26 @@ window.GRAPH = {
     "skepticism"
    ],
    "summary": "Where knowledge comes from, chiefly reason and experience, and whether there is as much of it as we suppose."
+  },
+  {
+   "id": "spacetime",
+   "type": "concept",
+   "title": "Space-Time",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Space and time joined in one four-dimensional structure. Observers divide it differently into space and time, but agree on the interval between any two events.",
+   "depth": 2,
+   "supports": 3
+  },
+  {
+   "id": "special-relativity",
+   "type": "result",
+   "title": "Special Relativity",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "If the laws of physics and the speed of light are the same for every inertial observer, then time and length cannot be. Moving clocks run slow, simultaneity is relative, and mass is a form of energy, $E=mc^2$.",
+   "depth": 1,
+   "supports": 4
   },
   {
    "id": "spectral-theorem",
@@ -3396,6 +3879,16 @@ window.GRAPH = {
     "autoencoder"
    ],
    "summary": "Building models from data that are judged mainly by how well they predict or represent new cases, rather than by the truth of their parameters."
+  },
+  {
+   "id": "statistical-mechanics",
+   "type": "method",
+   "title": "Statistical Mechanics",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Derive the behaviour of matter in bulk from the probable behaviour of its many particles. Exact knowledge of each particle is neither possible nor needed.",
+   "depth": 5,
+   "supports": 1
   },
   {
    "id": "statistical-model",
@@ -3490,7 +3983,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A transformation that leaves an object looking the same. The symmetries of any object form a group. In physics, Noether's theorem links continuous symmetries to conservation laws.",
    "depth": 3,
-   "supports": 0
+   "supports": 1
   },
   {
    "id": "systems-and-complexity",
@@ -3526,6 +4019,16 @@ window.GRAPH = {
    "supports": 0
   },
   {
+   "id": "temperature",
+   "type": "concept",
+   "title": "Temperature",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "What a thermometer measures: bodies in contact end up sharing the same value, as heat flows from the hotter to the colder. In a gas it reflects the average kinetic energy of the molecules.",
+   "depth": 1,
+   "supports": 7
+  },
+  {
    "id": "theory-of-computation",
    "type": "field",
    "title": "Theory of Computation",
@@ -3556,6 +4059,43 @@ window.GRAPH = {
     "reliabilism"
    ],
    "summary": "What makes a belief reasonable, and how justification is passed from one belief to another."
+  },
+  {
+   "id": "thermal-physics",
+   "type": "field",
+   "title": "Thermodynamics and Statistical Physics",
+   "level": null,
+   "key_nodes": [
+    "temperature",
+    "energy",
+    "second-law",
+    "thermodynamic-entropy",
+    "statistical-mechanics",
+    "boltzmann-distribution",
+    "phase-transition",
+    "arrow-of-time"
+   ],
+   "summary": "The physics of heat, work and disorder, and its explanation by the behaviour of vast numbers of particles."
+  },
+  {
+   "id": "thermodynamic-entropy",
+   "type": "concept",
+   "title": "Thermodynamic Entropy",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "A measure of how many microscopic arrangements correspond to the same large-scale state: $S=k\\ln W$ when they are equally likely. High entropy means that the visible state says little about the details.",
+   "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "three-body-problem",
+   "type": "problem",
+   "title": "Three-Body Problem",
+   "level": "detail",
+   "key_nodes": [],
+   "summary": "Predict the motion of three masses attracting one another. Two bodies follow simple curves, but for three there is no general formula of practical use, and the motion is often chaotic.",
+   "depth": 6,
+   "supports": 0
   },
   {
    "id": "topological-space",
@@ -3624,6 +4164,16 @@ window.GRAPH = {
    "supports": 40
   },
   {
+   "id": "turbulence",
+   "type": "problem",
+   "title": "Turbulence",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Fast flows break into swirling motion over a wide range of scales, irregular in detail but regular in its statistics. The equations are known, yet predicting such flows efficiently remains an open problem.",
+   "depth": 6,
+   "supports": 0
+  },
+  {
    "id": "turing-machine",
    "type": "concept",
    "title": "Turing Machine",
@@ -3650,6 +4200,16 @@ window.GRAPH = {
    "level": null,
    "key_nodes": [],
    "summary": "Every claim leans on others. Mathematics meets this as the choice of axioms, epistemology as the search for basic beliefs or an alternative to them. Both must accept something without deriving it."
+  },
+  {
+   "id": "uncertainty-principle",
+   "type": "result",
+   "title": "Uncertainty Principle",
+   "level": "core",
+   "key_nodes": [],
+   "summary": "No state has both a sharply defined position and a sharply defined momentum: $\\Delta x\\,\\Delta p\\ge\\hbar/2$. This is a feature of quantum states, not a defect of instruments.",
+   "depth": 4,
+   "supports": 0
   },
   {
    "id": "uncertainty-quantification",
@@ -3679,6 +4239,16 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "The available evidence may be compatible with several incompatible theories. Relatedly, a failed prediction does not reveal which of the assumptions behind it is at fault.",
    "depth": 2,
+   "supports": 0
+  },
+  {
+   "id": "unification",
+   "type": "idea",
+   "title": "Unification",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "Show that phenomena thought to be separate follow from one set of principles. Falling apples and orbiting planets, or electricity and light, are the great examples.",
+   "depth": 0,
    "supports": 0
   },
   {
@@ -3729,7 +4299,7 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "A set whose elements can be added and scaled under consistent rules. Arrows, lists of numbers, polynomials and functions all qualify, so one theory covers them all.",
    "depth": 2,
-   "supports": 22
+   "supports": 42
   },
   {
    "id": "verification-and-validation",
@@ -3780,6 +4350,24 @@ window.GRAPH = {
    "summary": "If preferences over lotteries satisfy completeness, transitivity, continuity and independence, they can be represented by maximising the expectation of some utility function. That function is unique up to scale and origin.",
    "depth": 5,
    "supports": 0
+  },
+  {
+   "id": "wave",
+   "type": "concept",
+   "title": "Wave",
+   "level": "standard",
+   "key_nodes": [],
+   "summary": "A disturbance that travels and carries energy without carrying matter along. Sound, light and ripples on water obey closely related equations.",
+   "depth": 5,
+   "supports": 1
+  },
+  {
+   "id": "what-are-laws",
+   "type": "question",
+   "title": "What Are the Laws of Nature?",
+   "level": null,
+   "key_nodes": [],
+   "summary": "The world follows patterns of remarkable simplicity and precision. The question is what those patterns are, whether they can be brought under a few principles, and whether laws govern events or merely summarise them."
   },
   {
    "id": "what-can-be-computed",
@@ -4146,6 +4734,13 @@ window.GRAPH = {
    "why": "Some hold that mathematical objects must be accepted because our best science cannot do without them."
   },
   {
+   "from": "applicability-of-mathematics",
+   "type": "related_to",
+   "to": "quantum-state",
+   "label": "striking case",
+   "why": "Abstract spaces and complex numbers turned out to be just what quantum physics needed."
+  },
+  {
    "from": "approximation",
    "type": "part_of",
    "to": "analysis",
@@ -4156,6 +4751,45 @@ window.GRAPH = {
    "type": "addresses",
    "to": "tractability",
    "why": "It trades exactness for a simpler object with controlled error."
+  },
+  {
+   "from": "arrow-of-time",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": true
+  },
+  {
+   "from": "arrow-of-time",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
+  },
+  {
+   "from": "arrow-of-time",
+   "type": "requires",
+   "to": "second-law",
+   "strength": "essential",
+   "why": "The law singles out a direction of time."
+  },
+  {
+   "from": "arrow-of-time",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "helpful",
+   "why": "The puzzle arises because such laws are reversible."
+  },
+  {
+   "from": "arrow-of-time",
+   "type": "specializes",
+   "to": "what-are-laws",
+   "why": "It asks how one-way behaviour can come from two-way laws."
+  },
+  {
+   "from": "arrow-of-time",
+   "type": "related_to",
+   "to": "causation",
+   "label": "linked to",
+   "why": "That causes come before their effects may have the same origin."
   },
   {
    "from": "arrows-theorem",
@@ -4590,6 +5224,45 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "bells-theorem",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "bells-theorem",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "bells-theorem",
+   "type": "requires",
+   "to": "entanglement",
+   "strength": "essential",
+   "why": "It concerns correlations between entangled systems."
+  },
+  {
+   "from": "bells-theorem",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "The argument compares conditional probabilities of results."
+  },
+  {
+   "from": "bells-theorem",
+   "type": "addresses",
+   "to": "meaning-of-uncertainty",
+   "why": "It excludes one natural reading of quantum probabilities as ignorance."
+  },
+  {
+   "from": "bells-theorem",
+   "type": "related_to",
+   "to": "causation",
+   "label": "puts pressure on",
+   "why": "It forces us to give up some usual assumption about how causes work."
+  },
+  {
    "from": "bias-variance-decomposition",
    "type": "part_of",
    "to": "statistical-learning",
@@ -4620,6 +5293,60 @@ window.GRAPH = {
    "type": "embodies",
    "to": "trade-off",
    "why": "Reducing one source of error often raises the other."
+  },
+  {
+   "from": "black-hole",
+   "type": "part_of",
+   "to": "relativity",
+   "primary": true
+  },
+  {
+   "from": "black-hole",
+   "type": "requires",
+   "to": "general-relativity",
+   "strength": "essential",
+   "why": "It is a solution of Einstein's equations."
+  },
+  {
+   "from": "black-hole",
+   "type": "related_to",
+   "to": "thermodynamic-entropy",
+   "label": "unexpectedly has",
+   "why": "This result connects gravity, quantum theory and information."
+  },
+  {
+   "from": "boltzmann-distribution",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": true
+  },
+  {
+   "from": "boltzmann-distribution",
+   "type": "requires",
+   "to": "statistical-mechanics",
+   "strength": "essential",
+   "why": "It is the basic distribution of the theory."
+  },
+  {
+   "from": "boltzmann-distribution",
+   "type": "requires",
+   "to": "random-variable",
+   "strength": "essential",
+   "why": "It is a probability distribution over states."
+  },
+  {
+   "from": "boltzmann-distribution",
+   "type": "related_to",
+   "to": "neural-network",
+   "label": "borrowed by",
+   "why": "The softmax function that turns a network's outputs into probabilities has the same form."
+  },
+  {
+   "from": "boltzmann-distribution",
+   "type": "related_to",
+   "to": "entropy",
+   "label": "maximises",
+   "why": "Among distributions with the same average energy, it has the greatest entropy."
   },
   {
    "from": "boolean-algebra",
@@ -5008,6 +5735,13 @@ window.GRAPH = {
    "why": "It is the notion with which the question is usually answered."
   },
   {
+   "from": "causation",
+   "type": "related_to",
+   "to": "special-relativity",
+   "label": "constrained by",
+   "why": "Nothing that carries influence travels faster than light, so a cause must lie within reach of its effect."
+  },
+  {
    "from": "central-limit-theorem",
    "type": "part_of",
    "to": "probability-theory",
@@ -5108,6 +5842,13 @@ window.GRAPH = {
    "why": "Any error in measuring the present, however small, limits how far ahead one can see."
   },
   {
+   "from": "chaos",
+   "type": "related_to",
+   "to": "three-body-problem",
+   "label": "first glimpsed in",
+   "why": "Poincaré met it while studying the motion of three gravitating bodies."
+  },
+  {
    "from": "chinese-room",
    "type": "part_of",
    "to": "philosophy-of-mind",
@@ -5184,6 +5925,12 @@ window.GRAPH = {
    "why": "It answers that all reasonable models set the same limit."
   },
   {
+   "from": "classical-mechanics",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
+  },
+  {
    "from": "coarse-graining",
    "type": "part_of",
    "to": "systems-and-complexity",
@@ -5239,6 +5986,13 @@ window.GRAPH = {
    "to": "law-of-large-numbers",
    "label": "often justified by",
    "why": "Averages over many roughly independent parts fluctuate very little."
+  },
+  {
+   "from": "coarse-graining",
+   "type": "related_to",
+   "to": "continuum",
+   "label": "produces",
+   "why": "Averaging over many molecules yields smooth density, velocity and temperature."
   },
   {
    "from": "coherentism",
@@ -5417,6 +6171,51 @@ window.GRAPH = {
    "why": "Polynomial growth is the usual formal stand-in for tractable."
   },
   {
+   "from": "computational-fluid-dynamics",
+   "type": "part_of",
+   "to": "continuum-physics",
+   "primary": true
+  },
+  {
+   "from": "computational-fluid-dynamics",
+   "type": "part_of",
+   "to": "modelling-and-simulation",
+   "primary": false
+  },
+  {
+   "from": "computational-fluid-dynamics",
+   "type": "requires",
+   "to": "navier-stokes",
+   "strength": "essential",
+   "why": "These are the equations solved."
+  },
+  {
+   "from": "computational-fluid-dynamics",
+   "type": "specializes",
+   "to": "numerical-simulation",
+   "why": "It is numerical simulation applied to flows."
+  },
+  {
+   "from": "computational-fluid-dynamics",
+   "type": "addresses",
+   "to": "turbulence",
+   "why": "It gives usable, though approximate, predictions of turbulent flows."
+  },
+  {
+   "from": "computational-fluid-dynamics",
+   "type": "related_to",
+   "to": "verification-and-validation",
+   "label": "depends on",
+   "why": "Mesh and turbulence model must both be checked before results are trusted."
+  },
+  {
+   "from": "computational-fluid-dynamics",
+   "type": "related_to",
+   "to": "parallel-computing",
+   "label": "heavy user of",
+   "why": "Large flow simulations run on thousands of processors."
+  },
+  {
    "from": "computer-systems",
    "type": "part_of",
    "to": "computer-science",
@@ -5583,6 +6382,31 @@ window.GRAPH = {
    "why": "Both rank acts by their outcomes, but one concerns the good overall and the other an agent's own preferences."
   },
   {
+   "from": "conservation",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
+  },
+  {
+   "from": "conservation",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "It answers with quantities that every process must respect."
+  },
+  {
+   "from": "conservation",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "Comparing before and after avoids tracking everything in between."
+  },
+  {
+   "from": "conservation",
+   "type": "related_to",
+   "to": "invariance",
+   "label": "special case of",
+   "why": "A conserved quantity is one that stays the same through time."
+  },
+  {
    "from": "continuity",
    "type": "part_of",
    "to": "analysis",
@@ -5607,6 +6431,43 @@ window.GRAPH = {
    "to": "stability",
    "label": "kindred notion",
    "why": "Both ask whether small causes have small effects; stability asks it over long times."
+  },
+  {
+   "from": "continuum-physics",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
+  },
+  {
+   "from": "continuum-physics",
+   "type": "part_of",
+   "to": "engineering",
+   "primary": false
+  },
+  {
+   "from": "continuum",
+   "type": "part_of",
+   "to": "continuum-physics",
+   "primary": true
+  },
+  {
+   "from": "continuum",
+   "type": "requires",
+   "to": "physical-field",
+   "strength": "essential",
+   "why": "Density, velocity and stress become fields."
+  },
+  {
+   "from": "continuum",
+   "type": "embodies",
+   "to": "approximation",
+   "why": "A discrete reality is described as continuous."
+  },
+  {
+   "from": "continuum",
+   "type": "embodies",
+   "to": "conservation",
+   "why": "Its equations state the balance of mass, momentum and energy in every small volume."
   },
   {
    "from": "control-engineering",
@@ -5677,6 +6538,38 @@ window.GRAPH = {
    "to": "risk-aversion",
    "label": "mirror image",
    "why": "A risk-averse agent has a concave utility function, which is a convex one turned upside down."
+  },
+  {
+   "from": "copenhagen-interpretation",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "copenhagen-interpretation",
+   "type": "requires",
+   "to": "measurement-problem",
+   "strength": "essential",
+   "why": "It is a response to the problem."
+  },
+  {
+   "from": "copenhagen-interpretation",
+   "type": "addresses",
+   "to": "measurement-problem",
+   "why": "It answers that the state is a tool for predicting results."
+  },
+  {
+   "from": "copenhagen-interpretation",
+   "type": "challenges",
+   "to": "many-worlds",
+   "why": "It objects to unobservable worlds introduced to explain what we see."
+  },
+  {
+   "from": "copenhagen-interpretation",
+   "type": "related_to",
+   "to": "instrumentalism",
+   "label": "close to",
+   "why": "Both separate the use of a theory from claims about unobservable reality."
   },
   {
    "from": "counterfactual",
@@ -6191,6 +7084,13 @@ window.GRAPH = {
    "why": "A deterministic system can still be impossible to predict far ahead."
   },
   {
+   "from": "determinism",
+   "type": "related_to",
+   "to": "newtons-laws",
+   "label": "inspired by",
+   "why": "Laplace imagined an intelligence able to compute the whole future from the present state and these laws."
+  },
+  {
    "from": "differential-equation",
    "type": "part_of",
    "to": "analysis",
@@ -6200,6 +7100,12 @@ window.GRAPH = {
    "from": "differential-equation",
    "type": "part_of",
    "to": "modelling-and-simulation",
+   "primary": false
+  },
+  {
+   "from": "differential-equation",
+   "type": "part_of",
+   "to": "classical-mechanics",
    "primary": false
   },
   {
@@ -6215,6 +7121,84 @@ window.GRAPH = {
    "to": "integral",
    "strength": "helpful",
    "why": "Solving simple cases amounts to integration."
+  },
+  {
+   "from": "diffusion",
+   "type": "part_of",
+   "to": "continuum-physics",
+   "primary": true
+  },
+  {
+   "from": "diffusion",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": false
+  },
+  {
+   "from": "diffusion",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "It is described by the diffusion equation."
+  },
+  {
+   "from": "diffusion",
+   "type": "requires",
+   "to": "physical-field",
+   "strength": "essential",
+   "why": "What spreads is a temperature or concentration field."
+  },
+  {
+   "from": "diffusion",
+   "type": "related_to",
+   "to": "stochastic-process",
+   "label": "large-scale face of",
+   "why": "Brownian motion is the random movement of single particles behind it."
+  },
+  {
+   "from": "diffusion",
+   "type": "related_to",
+   "to": "second-law",
+   "label": "example of",
+   "why": "It runs in one direction only."
+  },
+  {
+   "from": "dimensional-analysis",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
+  },
+  {
+   "from": "dimensional-analysis",
+   "type": "part_of",
+   "to": "engineering-design",
+   "primary": false
+  },
+  {
+   "from": "dimensional-analysis",
+   "type": "requires",
+   "to": "function",
+   "strength": "helpful",
+   "why": "It restricts which functional relations are possible."
+  },
+  {
+   "from": "dimensional-analysis",
+   "type": "addresses",
+   "to": "tractability",
+   "why": "It reduces the number of variables before any calculation."
+  },
+  {
+   "from": "dimensional-analysis",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "A law cannot depend on the choice of units."
+  },
+  {
+   "from": "dimensional-analysis",
+   "type": "related_to",
+   "to": "dimensionality-reduction",
+   "label": "serves as",
+   "why": "Several variables are combined into fewer dimensionless ones."
   },
   {
    "from": "dimensionality-reduction",
@@ -6492,6 +7476,12 @@ window.GRAPH = {
   },
   {
    "from": "dynamical-system",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": false
+  },
+  {
+   "from": "dynamical-system",
    "type": "requires",
    "to": "function",
    "strength": "essential",
@@ -6543,6 +7533,52 @@ window.GRAPH = {
    "to": "stability",
    "label": "determines",
    "why": "The eigenvalues of a linear system decide whether its deviations grow or die out."
+  },
+  {
+   "from": "elasticity",
+   "type": "part_of",
+   "to": "continuum-physics",
+   "primary": true
+  },
+  {
+   "from": "elasticity",
+   "type": "requires",
+   "to": "continuum",
+   "strength": "essential",
+   "why": "The solid is treated as continuous."
+  },
+  {
+   "from": "elasticity",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "essential",
+   "why": "Internal forces must balance or accelerate the material."
+  },
+  {
+   "from": "elasticity",
+   "type": "requires",
+   "to": "matrix",
+   "strength": "helpful",
+   "why": "Stress and strain at a point are represented by symmetric matrices."
+  },
+  {
+   "from": "elasticity",
+   "type": "embodies",
+   "to": "linearity",
+   "why": "Hooke's law is a proportionality."
+  },
+  {
+   "from": "elasticity",
+   "type": "related_to",
+   "to": "safety-factor",
+   "label": "basis for applying",
+   "why": "Calculated stresses are compared with the strength of the material."
+  },
+  {
+   "from": "electromagnetism",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
   },
   {
    "from": "emergence",
@@ -6607,6 +7643,13 @@ window.GRAPH = {
    "why": "It objects that knowing the basic laws does not enable us to reconstruct what follows from them."
   },
   {
+   "from": "emergentism",
+   "type": "related_to",
+   "to": "phase-transition",
+   "label": "cites",
+   "why": "Collective behaviour near a transition is largely independent of microscopic details."
+  },
+  {
    "from": "empiricism",
    "type": "part_of",
    "to": "sources-of-knowledge",
@@ -6639,10 +7682,62 @@ window.GRAPH = {
    "why": "It denies that reason alone yields substantive knowledge of the world."
   },
   {
+   "from": "energy",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "energy",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": false
+  },
+  {
+   "from": "energy",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "helpful",
+   "why": "Kinetic and potential energy are first defined in mechanics."
+  },
+  {
+   "from": "energy",
+   "type": "embodies",
+   "to": "conservation",
+   "why": "Its conservation is among the best-tested principles of physics."
+  },
+  {
    "from": "engineering-design",
    "type": "part_of",
    "to": "engineering",
    "primary": true
+  },
+  {
+   "from": "entanglement",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "entanglement",
+   "type": "requires",
+   "to": "quantum-state",
+   "strength": "essential",
+   "why": "It is a property of joint states."
+  },
+  {
+   "from": "entanglement",
+   "type": "related_to",
+   "to": "near-decomposability",
+   "label": "counterexample to",
+   "why": "The whole is fully described while its parts have no complete description of their own."
+  },
+  {
+   "from": "entanglement",
+   "type": "related_to",
+   "to": "confounding",
+   "label": "cannot be explained by",
+   "why": "No ordinary common cause accounts for all the observed correlations."
   },
   {
    "from": "entropy",
@@ -6670,6 +7765,13 @@ window.GRAPH = {
    "to": "meaning-of-uncertainty",
    "label": "quantifies",
    "why": "It measures how much uncertainty a distribution contains, without deciding what probabilities mean."
+  },
+  {
+   "from": "entropy",
+   "type": "related_to",
+   "to": "thermodynamic-entropy",
+   "label": "same formula as",
+   "why": "Shannon's expression has the form found in statistical mechanics. How deep the connection goes is discussed, but the two are closely linked."
   },
   {
    "from": "epistemology",
@@ -7213,6 +8315,13 @@ window.GRAPH = {
    "why": "Large meshes are divided among many processors that exchange data at their boundaries."
   },
   {
+   "from": "finite-element-method",
+   "type": "related_to",
+   "to": "elasticity",
+   "label": "grew out of",
+   "why": "It was developed largely for the analysis of structures."
+  },
+  {
    "from": "fixed-point-theorem",
    "type": "part_of",
    "to": "analysis",
@@ -7447,6 +8556,13 @@ window.GRAPH = {
    "why": "Oscillations are the eigenfunctions of operations that do not change over time."
   },
   {
+   "from": "fourier-analysis",
+   "type": "related_to",
+   "to": "diffusion",
+   "label": "invented for",
+   "why": "Fourier developed the method to solve the equation of heat conduction."
+  },
+  {
    "from": "free-will",
    "type": "part_of",
    "to": "metaphysics",
@@ -7660,6 +8776,46 @@ window.GRAPH = {
    "why": "Conditioning on data yields predictions with uncertainty."
   },
   {
+   "from": "general-relativity",
+   "type": "part_of",
+   "to": "relativity",
+   "primary": true
+  },
+  {
+   "from": "general-relativity",
+   "type": "requires",
+   "to": "spacetime",
+   "strength": "essential",
+   "why": "Gravity is a property of its geometry."
+  },
+  {
+   "from": "general-relativity",
+   "type": "requires",
+   "to": "gravitation",
+   "strength": "helpful",
+   "why": "It includes Newton's law as an approximation for weak gravity."
+  },
+  {
+   "from": "general-relativity",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "Einstein's equations are partial differential equations."
+  },
+  {
+   "from": "general-relativity",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "It replaces a force with geometry."
+  },
+  {
+   "from": "general-relativity",
+   "type": "related_to",
+   "to": "non-euclidean-geometry",
+   "label": "made real use of",
+   "why": "Curved geometry had been developed by mathematicians decades earlier."
+  },
+  {
    "from": "generalization",
    "type": "part_of",
    "to": "statistical-learning",
@@ -7839,6 +8995,25 @@ window.GRAPH = {
    "why": "A directed graph on a set is the same information as a relation on it."
   },
   {
+   "from": "gravitation",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "gravitation",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "essential",
+   "why": "The law gives the force that enters the equations of motion."
+  },
+  {
+   "from": "gravitation",
+   "type": "embodies",
+   "to": "unification",
+   "why": "It joined the physics of the Earth and that of the heavens."
+  },
+  {
    "from": "group",
    "type": "part_of",
    "to": "abstract-algebra",
@@ -7869,6 +9044,39 @@ window.GRAPH = {
    "type": "embodies",
    "to": "abstraction",
    "why": "It keeps the pattern of composition and ignores what is being composed."
+  },
+  {
+   "from": "harmonic-oscillator",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "harmonic-oscillator",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "essential",
+   "why": "It follows from a force proportional to displacement."
+  },
+  {
+   "from": "harmonic-oscillator",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "Its motion is the solution of a simple differential equation."
+  },
+  {
+   "from": "harmonic-oscillator",
+   "type": "embodies",
+   "to": "linearity",
+   "why": "The restoring force is proportional to the displacement."
+  },
+  {
+   "from": "harmonic-oscillator",
+   "type": "related_to",
+   "to": "taylor-expansion",
+   "label": "general because of",
+   "why": "Near a minimum, a smooth potential is approximately a parabola."
   },
   {
    "from": "hash-table",
@@ -8137,6 +9345,31 @@ window.GRAPH = {
    "why": "It is usually introduced by contrast with deduction."
   },
   {
+   "from": "inertial-frame",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "inertial-frame",
+   "type": "part_of",
+   "to": "relativity",
+   "primary": false
+  },
+  {
+   "from": "inertial-frame",
+   "type": "requires",
+   "to": "vector-space",
+   "strength": "helpful",
+   "why": "Positions and velocities are described by vectors relative to a frame."
+  },
+  {
+   "from": "inertial-frame",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "It is the first principle of relativity, due to Galileo."
+  },
+  {
    "from": "information-hiding",
    "type": "part_of",
    "to": "software-engineering",
@@ -8315,6 +9548,31 @@ window.GRAPH = {
    "why": "It is a limit of sums over ever finer pieces."
   },
   {
+   "from": "interference",
+   "type": "part_of",
+   "to": "electromagnetism",
+   "primary": true
+  },
+  {
+   "from": "interference",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": false
+  },
+  {
+   "from": "interference",
+   "type": "requires",
+   "to": "wave",
+   "strength": "essential",
+   "why": "It is a property of waves."
+  },
+  {
+   "from": "interference",
+   "type": "embodies",
+   "to": "linearity",
+   "why": "The combined wave is the sum of the separate ones."
+  },
+  {
    "from": "intervention",
    "type": "part_of",
    "to": "causal-inference",
@@ -8434,6 +9692,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "tractability",
    "why": "What does not change can be used to simplify what does."
+  },
+  {
+   "from": "invariance",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "It answers that laws are what stays the same for all observers and circumstances."
   },
   {
    "from": "is-ought-problem",
@@ -8799,6 +10063,53 @@ window.GRAPH = {
    "why": "Repeated changes of framework make steady progress towards truth less obvious."
   },
   {
+   "from": "lagrangian-mechanics",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "lagrangian-mechanics",
+   "type": "requires",
+   "to": "energy",
+   "strength": "essential",
+   "why": "The Lagrangian of ordinary mechanics is kinetic minus potential energy."
+  },
+  {
+   "from": "lagrangian-mechanics",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "It yields differential equations of motion."
+  },
+  {
+   "from": "lagrangian-mechanics",
+   "type": "requires",
+   "to": "optimization",
+   "strength": "helpful",
+   "why": "The path makes a quantity stationary."
+  },
+  {
+   "from": "lagrangian-mechanics",
+   "type": "embodies",
+   "to": "least-action",
+   "why": "The equations follow from it."
+  },
+  {
+   "from": "lagrangian-mechanics",
+   "type": "related_to",
+   "to": "optimal-control",
+   "label": "shares mathematics with",
+   "why": "Both rest on the calculus of variations."
+  },
+  {
+   "from": "lagrangian-mechanics",
+   "type": "related_to",
+   "to": "newtons-laws",
+   "label": "equivalent to",
+   "why": "For ordinary mechanical systems it predicts the same motion."
+  },
+  {
    "from": "language-model",
    "type": "part_of",
    "to": "artificial-intelligence",
@@ -8972,6 +10283,25 @@ window.GRAPH = {
    "to": "approximation",
    "label": "shares its risk with",
    "why": "Both work well until a neglected detail starts to matter."
+  },
+  {
+   "from": "least-action",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "least-action",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "It states many laws in one common form."
+  },
+  {
+   "from": "least-action",
+   "type": "related_to",
+   "to": "why-things-happen",
+   "label": "unusual answer to",
+   "why": "It seems to refer to the end of the motion, yet it is equivalent to step-by-step equations."
   },
   {
    "from": "least-squares",
@@ -9283,6 +10613,45 @@ window.GRAPH = {
    "why": "Many methods suppose that data lie near a manifold of low dimension."
   },
   {
+   "from": "manifold",
+   "type": "related_to",
+   "to": "general-relativity",
+   "label": "setting of",
+   "why": "Space-time is modelled as a curved four-dimensional manifold."
+  },
+  {
+   "from": "many-worlds",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "many-worlds",
+   "type": "requires",
+   "to": "measurement-problem",
+   "strength": "essential",
+   "why": "It is a response to the problem."
+  },
+  {
+   "from": "many-worlds",
+   "type": "addresses",
+   "to": "measurement-problem",
+   "why": "It answers that the single result is only apparent."
+  },
+  {
+   "from": "many-worlds",
+   "type": "challenges",
+   "to": "copenhagen-interpretation",
+   "why": "It objects that measurement should not need special rules."
+  },
+  {
+   "from": "many-worlds",
+   "type": "related_to",
+   "to": "parsimony",
+   "label": "contested application of",
+   "why": "It has fewer laws but far more universe, so which kind of simplicity counts?"
+  },
+  {
    "from": "markov-chain",
    "type": "part_of",
    "to": "probability-theory",
@@ -9507,6 +10876,77 @@ window.GRAPH = {
    "why": "Maximising likelihood minimises the divergence from the observed distribution to the model."
   },
   {
+   "from": "maxwells-demon",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": true
+  },
+  {
+   "from": "maxwells-demon",
+   "type": "part_of",
+   "to": "information-theory",
+   "primary": false
+  },
+  {
+   "from": "maxwells-demon",
+   "type": "requires",
+   "to": "second-law",
+   "strength": "essential",
+   "why": "It is a challenge to the law."
+  },
+  {
+   "from": "maxwells-demon",
+   "type": "requires",
+   "to": "entropy",
+   "strength": "helpful",
+   "why": "The resolution counts the demon's information."
+  },
+  {
+   "from": "maxwells-demon",
+   "type": "specializes",
+   "to": "what-are-laws",
+   "why": "It tests how general the second law is."
+  },
+  {
+   "from": "maxwells-demon",
+   "type": "related_to",
+   "to": "stored-program-computer",
+   "label": "sets a limit for",
+   "why": "Landauer's principle gives a minimum heat for erasing a bit."
+  },
+  {
+   "from": "maxwells-equations",
+   "type": "part_of",
+   "to": "electromagnetism",
+   "primary": true
+  },
+  {
+   "from": "maxwells-equations",
+   "type": "requires",
+   "to": "physical-field",
+   "strength": "essential",
+   "why": "They govern the electric and magnetic fields."
+  },
+  {
+   "from": "maxwells-equations",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "They are partial differential equations."
+  },
+  {
+   "from": "maxwells-equations",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "They set the pattern for later theories based on fields."
+  },
+  {
+   "from": "maxwells-equations",
+   "type": "embodies",
+   "to": "unification",
+   "why": "Electricity, magnetism and light became one subject."
+  },
+  {
    "from": "mcmc",
    "type": "part_of",
    "to": "statistical-inference",
@@ -9553,6 +10993,13 @@ window.GRAPH = {
    "why": "It avoids computing the normalising constant of the posterior."
   },
   {
+   "from": "mcmc",
+   "type": "related_to",
+   "to": "boltzmann-distribution",
+   "label": "first used on",
+   "why": "The Metropolis algorithm was devised to sample the states of a physical system at a given temperature."
+  },
+  {
    "from": "meaning",
    "type": "part_of",
    "to": "philosophy-of-language",
@@ -9584,6 +11031,38 @@ window.GRAPH = {
    "to": "limit",
    "strength": "essential",
    "why": "Countable additivity involves infinite sums."
+  },
+  {
+   "from": "measurement-problem",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "measurement-problem",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "measurement-problem",
+   "type": "requires",
+   "to": "schrodinger-equation",
+   "strength": "essential",
+   "why": "Taken alone, this law never produces a single result."
+  },
+  {
+   "from": "measurement-problem",
+   "type": "specializes",
+   "to": "what-exists",
+   "why": "It asks what the quantum state represents."
+  },
+  {
+   "from": "measurement-problem",
+   "type": "related_to",
+   "to": "instrumentalism",
+   "label": "often set aside by",
+   "why": "One can use the theory without asking what happens between measurements."
   },
   {
    "from": "metaphysics",
@@ -9749,6 +11228,25 @@ window.GRAPH = {
    "why": "Both let a whole be handled through its parts; linearity does so exactly, modularity by design."
   },
   {
+   "from": "momentum",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "momentum",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "essential",
+   "why": "Force is the rate at which momentum changes."
+  },
+  {
+   "from": "momentum",
+   "type": "embodies",
+   "to": "conservation",
+   "why": "The total for an isolated system is constant."
+  },
+  {
    "from": "monte-carlo",
    "type": "part_of",
    "to": "modelling-and-simulation",
@@ -9832,6 +11330,39 @@ window.GRAPH = {
    "to": "minimax",
    "label": "coincides with",
    "why": "In finite two-player zero-sum games, equilibrium strategies are exactly the optimal minimax and maximin ones."
+  },
+  {
+   "from": "navier-stokes",
+   "type": "part_of",
+   "to": "continuum-physics",
+   "primary": true
+  },
+  {
+   "from": "navier-stokes",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "essential",
+   "why": "They express the balance of momentum in a fluid."
+  },
+  {
+   "from": "navier-stokes",
+   "type": "requires",
+   "to": "continuum",
+   "strength": "essential",
+   "why": "The fluid is treated as continuous."
+  },
+  {
+   "from": "navier-stokes",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "They are nonlinear partial differential equations."
+  },
+  {
+   "from": "navier-stokes",
+   "type": "embodies",
+   "to": "conservation",
+   "why": "They state the conservation of momentum, together with that of mass."
   },
   {
    "from": "near-decomposability",
@@ -9980,6 +11511,46 @@ window.GRAPH = {
    "why": "Treating the act as an intervention favours taking both boxes; conditioning on it favours one."
   },
   {
+   "from": "newtons-laws",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "newtons-laws",
+   "type": "requires",
+   "to": "derivative",
+   "strength": "essential",
+   "why": "Acceleration is the second derivative of position."
+  },
+  {
+   "from": "newtons-laws",
+   "type": "requires",
+   "to": "vector-space",
+   "strength": "essential",
+   "why": "Forces and accelerations are vectors."
+  },
+  {
+   "from": "newtons-laws",
+   "type": "requires",
+   "to": "inertial-frame",
+   "strength": "helpful",
+   "why": "They hold in this form only in inertial frames."
+  },
+  {
+   "from": "newtons-laws",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "They were long the model of what a law of nature is."
+  },
+  {
+   "from": "newtons-laws",
+   "type": "related_to",
+   "to": "dynamical-system",
+   "label": "defines",
+   "why": "Given the forces, positions and velocities at one moment determine the motion."
+  },
+  {
    "from": "no-free-lunch",
    "type": "part_of",
    "to": "artificial-intelligence",
@@ -10016,6 +11587,44 @@ window.GRAPH = {
    "type": "analogous_to",
    "to": "problem-of-induction",
    "why": "Both show that nothing follows about unseen cases without some assumption linking them to the seen ones."
+  },
+  {
+   "from": "noethers-theorem",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "noethers-theorem",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": false
+  },
+  {
+   "from": "noethers-theorem",
+   "type": "requires",
+   "to": "symmetry",
+   "strength": "essential",
+   "why": "It starts from a continuous symmetry."
+  },
+  {
+   "from": "noethers-theorem",
+   "type": "requires",
+   "to": "lagrangian-mechanics",
+   "strength": "essential",
+   "why": "The symmetry is one of the action."
+  },
+  {
+   "from": "noethers-theorem",
+   "type": "embodies",
+   "to": "conservation",
+   "why": "It explains where conserved quantities come from."
+  },
+  {
+   "from": "noethers-theorem",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "It derives constancy in time from invariance of the laws."
   },
   {
    "from": "non-euclidean-geometry",
@@ -10215,6 +11824,31 @@ window.GRAPH = {
    "why": "If one-way functions exist, then P is not equal to NP."
   },
   {
+   "from": "openfoam",
+   "type": "part_of",
+   "to": "continuum-physics",
+   "primary": true
+  },
+  {
+   "from": "openfoam",
+   "type": "part_of",
+   "to": "modelling-and-simulation",
+   "primary": false
+  },
+  {
+   "from": "openfoam",
+   "type": "implements",
+   "to": "computational-fluid-dynamics",
+   "why": "It provides solvers, turbulence models and mesh tools."
+  },
+  {
+   "from": "openfoam",
+   "type": "related_to",
+   "to": "navier-stokes",
+   "label": "solves",
+   "why": "Its solvers cover many incompressible and compressible forms of the equations."
+  },
+  {
    "from": "openmdao",
    "type": "part_of",
    "to": "engineering-design",
@@ -10352,6 +11986,12 @@ window.GRAPH = {
    "to": "function",
    "strength": "essential",
    "why": "The objective being optimized is a function."
+  },
+  {
+   "from": "optimization",
+   "type": "analogous_to",
+   "to": "least-action",
+   "why": "Both single out one possibility by comparing the value of a quantity over all of them, although nature is not thereby choosing."
   },
   {
    "from": "optimization",
@@ -10561,6 +12201,38 @@ window.GRAPH = {
    "why": "It only considers linear projections."
   },
   {
+   "from": "phase-transition",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": true
+  },
+  {
+   "from": "phase-transition",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "phase-transition",
+   "type": "requires",
+   "to": "temperature",
+   "strength": "essential",
+   "why": "Temperature is the usual control variable."
+  },
+  {
+   "from": "phase-transition",
+   "type": "requires",
+   "to": "statistical-mechanics",
+   "strength": "helpful",
+   "why": "Its explanation requires many interacting particles."
+  },
+  {
+   "from": "phase-transition",
+   "type": "embodies",
+   "to": "emergence",
+   "why": "A sharp change appears although each particle follows smooth laws."
+  },
+  {
    "from": "philosophy-of-language",
    "type": "part_of",
    "to": "philosophy",
@@ -10595,6 +12267,32 @@ window.GRAPH = {
    "type": "part_of",
    "to": "epistemology",
    "primary": false
+  },
+  {
+   "from": "physical-field",
+   "type": "part_of",
+   "to": "electromagnetism",
+   "primary": true
+  },
+  {
+   "from": "physical-field",
+   "type": "part_of",
+   "to": "physics",
+   "primary": false
+  },
+  {
+   "from": "physical-field",
+   "type": "requires",
+   "to": "function",
+   "strength": "essential",
+   "why": "It is a function of position and time."
+  },
+  {
+   "from": "physical-field",
+   "type": "related_to",
+   "to": "local-to-global",
+   "label": "expresses",
+   "why": "What happens at a point depends only on its immediate surroundings."
   },
   {
    "from": "pid-control",
@@ -11091,6 +12789,13 @@ window.GRAPH = {
    "why": "It protects confidentiality and authenticity over open networks."
   },
   {
+   "from": "public-key-cryptography",
+   "type": "related_to",
+   "to": "quantum-computing",
+   "label": "threatened by",
+   "why": "A large quantum computer could break the schemes most widely used today."
+  },
+  {
    "from": "pytorch",
    "type": "part_of",
    "to": "artificial-intelligence",
@@ -11113,6 +12818,131 @@ window.GRAPH = {
    "type": "implements",
    "to": "gradient-descent",
    "why": "Its `torch.optim` module provides stochastic gradient descent and variants."
+  },
+  {
+   "from": "quantum-computing",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "quantum-computing",
+   "type": "part_of",
+   "to": "theory-of-computation",
+   "primary": false
+  },
+  {
+   "from": "quantum-computing",
+   "type": "requires",
+   "to": "entanglement",
+   "strength": "essential",
+   "why": "It exploits joint states of many units."
+  },
+  {
+   "from": "quantum-computing",
+   "type": "requires",
+   "to": "algorithm",
+   "strength": "essential",
+   "why": "Useful results need specially designed algorithms."
+  },
+  {
+   "from": "quantum-computing",
+   "type": "requires",
+   "to": "interference",
+   "strength": "helpful",
+   "why": "Interference is what raises the probability of correct answers."
+  },
+  {
+   "from": "quantum-computing",
+   "type": "addresses",
+   "to": "what-can-be-computed",
+   "why": "It may change what is feasible, though not what is computable."
+  },
+  {
+   "from": "quantum-gravity",
+   "type": "part_of",
+   "to": "relativity",
+   "primary": true
+  },
+  {
+   "from": "quantum-gravity",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": false
+  },
+  {
+   "from": "quantum-gravity",
+   "type": "requires",
+   "to": "general-relativity",
+   "strength": "essential",
+   "why": "It is one of the two theories to be reconciled."
+  },
+  {
+   "from": "quantum-gravity",
+   "type": "requires",
+   "to": "quantum-state",
+   "strength": "essential",
+   "why": "It is a basic notion of the other."
+  },
+  {
+   "from": "quantum-gravity",
+   "type": "specializes",
+   "to": "what-are-laws",
+   "why": "It is the main gap in the known fundamental laws."
+  },
+  {
+   "from": "quantum-gravity",
+   "type": "related_to",
+   "to": "underdetermination",
+   "label": "exposed to",
+   "why": "With little decisive evidence, several approaches remain open."
+  },
+  {
+   "from": "quantum-physics",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
+  },
+  {
+   "from": "quantum-state",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "quantum-state",
+   "type": "requires",
+   "to": "vector-space",
+   "strength": "essential",
+   "why": "States are vectors, and superposition is their addition."
+  },
+  {
+   "from": "quantum-state",
+   "type": "requires",
+   "to": "probability-space",
+   "strength": "essential",
+   "why": "Its predictions are probabilities."
+  },
+  {
+   "from": "quantum-state",
+   "type": "requires",
+   "to": "complex-numbers",
+   "strength": "helpful",
+   "why": "The components of the vector are complex numbers."
+  },
+  {
+   "from": "quantum-state",
+   "type": "related_to",
+   "to": "eigenvalues",
+   "label": "measured through",
+   "why": "The possible results of a measurement are eigenvalues of an operator."
+  },
+  {
+   "from": "quantum-state",
+   "type": "related_to",
+   "to": "meaning-of-uncertainty",
+   "label": "complicates",
+   "why": "These probabilities do not obviously reflect mere ignorance of hidden facts."
   },
   {
    "from": "random-variable",
@@ -11317,6 +13147,13 @@ window.GRAPH = {
    "type": "challenges",
    "to": "emergentism",
    "why": "It holds that apparently new properties only reflect our limited ability to calculate."
+  },
+  {
+   "from": "reductionism",
+   "type": "related_to",
+   "to": "statistical-mechanics",
+   "label": "model success of",
+   "why": "Temperature and pressure are explained by the motion of molecules."
   },
   {
    "from": "redundancy",
@@ -11582,6 +13419,12 @@ window.GRAPH = {
    "why": "Queries do not depend on how the data are stored."
   },
   {
+   "from": "relativity",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
+  },
+  {
    "from": "reliabilism",
    "type": "part_of",
    "to": "analysis-of-knowledge",
@@ -11702,6 +13545,33 @@ window.GRAPH = {
    "to": "entropy",
    "label": "can be stated with",
    "why": "Variety can be measured in bits, which ties regulation to information."
+  },
+  {
+   "from": "reynolds-number",
+   "type": "part_of",
+   "to": "continuum-physics",
+   "primary": true
+  },
+  {
+   "from": "reynolds-number",
+   "type": "requires",
+   "to": "navier-stokes",
+   "strength": "essential",
+   "why": "It appears when the equations are written without units."
+  },
+  {
+   "from": "reynolds-number",
+   "type": "requires",
+   "to": "dimensional-analysis",
+   "strength": "essential",
+   "why": "It is the main dimensionless group for viscous flow."
+  },
+  {
+   "from": "reynolds-number",
+   "type": "related_to",
+   "to": "turbulence",
+   "label": "signals",
+   "why": "Turbulence usually sets in above a threshold that depends on the geometry."
   },
   {
    "from": "rings-and-fields",
@@ -11945,6 +13815,45 @@ window.GRAPH = {
    "why": "It is a standard case of a problem easy to check but apparently hard to solve in general."
   },
   {
+   "from": "schrodinger-equation",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "schrodinger-equation",
+   "type": "requires",
+   "to": "quantum-state",
+   "strength": "essential",
+   "why": "It governs the evolution of the state."
+  },
+  {
+   "from": "schrodinger-equation",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "It is a linear differential equation."
+  },
+  {
+   "from": "schrodinger-equation",
+   "type": "requires",
+   "to": "energy",
+   "strength": "essential",
+   "why": "The operator representing energy drives the evolution."
+  },
+  {
+   "from": "schrodinger-equation",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "It plays the part that Newton's second law has in mechanics."
+  },
+  {
+   "from": "schrodinger-equation",
+   "type": "embodies",
+   "to": "linearity",
+   "why": "A sum of solutions is again a solution."
+  },
+  {
    "from": "scientific-explanation",
    "type": "part_of",
    "to": "philosophy-of-science",
@@ -12029,6 +13938,13 @@ window.GRAPH = {
    "why": "It argues that predictive success would be surprising if theories were not roughly true."
   },
   {
+   "from": "scientific-realism",
+   "type": "related_to",
+   "to": "measurement-problem",
+   "label": "tested by",
+   "why": "Quantum theory predicts superbly, yet there is no agreement on what it says about reality."
+  },
+  {
    "from": "scikit-learn",
    "type": "part_of",
    "to": "statistical-learning",
@@ -12051,6 +13967,39 @@ window.GRAPH = {
    "type": "implements",
    "to": "cross-validation",
    "why": "Through `sklearn.model_selection`."
+  },
+  {
+   "from": "second-law",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": true
+  },
+  {
+   "from": "second-law",
+   "type": "requires",
+   "to": "energy",
+   "strength": "essential",
+   "why": "It limits which conversions of energy are possible."
+  },
+  {
+   "from": "second-law",
+   "type": "requires",
+   "to": "temperature",
+   "strength": "essential",
+   "why": "It fixes the direction of heat flow."
+  },
+  {
+   "from": "second-law",
+   "type": "requires",
+   "to": "thermodynamic-entropy",
+   "strength": "helpful",
+   "why": "Entropy gives the law its general form."
+  },
+  {
+   "from": "second-law",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "It is a law of tendency, resting on overwhelming probability instead of strict necessity."
   },
   {
    "from": "security",
@@ -12231,6 +14180,79 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "spacetime",
+   "type": "part_of",
+   "to": "relativity",
+   "primary": true
+  },
+  {
+   "from": "spacetime",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
+  },
+  {
+   "from": "spacetime",
+   "type": "requires",
+   "to": "special-relativity",
+   "strength": "essential",
+   "why": "The theory shows that space and time cannot be separated absolutely."
+  },
+  {
+   "from": "spacetime",
+   "type": "related_to",
+   "to": "inner-product",
+   "label": "measured with a relative of",
+   "why": "The interval is given by a similar expression in which time enters with the opposite sign."
+  },
+  {
+   "from": "spacetime",
+   "type": "related_to",
+   "to": "what-exists",
+   "label": "raises anew",
+   "why": "If there is no universal present, it is unclear whether past and future exist as the present does."
+  },
+  {
+   "from": "special-relativity",
+   "type": "part_of",
+   "to": "relativity",
+   "primary": true
+  },
+  {
+   "from": "special-relativity",
+   "type": "requires",
+   "to": "inertial-frame",
+   "strength": "essential",
+   "why": "It concerns observers in uniform motion."
+  },
+  {
+   "from": "special-relativity",
+   "type": "requires",
+   "to": "newtons-laws",
+   "strength": "helpful",
+   "why": "It corrects Newtonian mechanics at high speed."
+  },
+  {
+   "from": "special-relativity",
+   "type": "embodies",
+   "to": "invariance",
+   "why": "It is built on what all observers agree about."
+  },
+  {
+   "from": "special-relativity",
+   "type": "related_to",
+   "to": "maxwells-equations",
+   "label": "prompted by",
+   "why": "These equations fix the speed of light without saying relative to what."
+  },
+  {
+   "from": "special-relativity",
+   "type": "related_to",
+   "to": "kuhn-paradigms",
+   "label": "often cited by",
+   "why": "The change from Newton to Einstein is a standard example of a scientific revolution."
+  },
+  {
    "from": "spectral-theorem",
    "type": "part_of",
    "to": "linear-algebra",
@@ -12350,6 +14372,52 @@ window.GRAPH = {
    "type": "part_of",
    "to": "artificial-intelligence",
    "primary": false
+  },
+  {
+   "from": "statistical-mechanics",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": true
+  },
+  {
+   "from": "statistical-mechanics",
+   "type": "requires",
+   "to": "energy",
+   "strength": "essential",
+   "why": "States are weighted according to their energy."
+  },
+  {
+   "from": "statistical-mechanics",
+   "type": "requires",
+   "to": "expectation",
+   "strength": "essential",
+   "why": "Observed quantities are averages over microscopic states."
+  },
+  {
+   "from": "statistical-mechanics",
+   "type": "requires",
+   "to": "temperature",
+   "strength": "essential",
+   "why": "It explains thermal quantities."
+  },
+  {
+   "from": "statistical-mechanics",
+   "type": "requires",
+   "to": "law-of-large-numbers",
+   "strength": "helpful",
+   "why": "With so many particles, fluctuations around the average are negligible."
+  },
+  {
+   "from": "statistical-mechanics",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It replaces an impossible amount of detail with a few averages."
+  },
+  {
+   "from": "statistical-mechanics",
+   "type": "embodies",
+   "to": "emergence",
+   "why": "Properties of matter arise that no particle has."
   },
   {
    "from": "statistical-model",
@@ -12598,6 +14666,13 @@ window.GRAPH = {
    "why": "Symmetry is among the oldest proposed marks of beauty."
   },
   {
+   "from": "symmetry",
+   "type": "related_to",
+   "to": "noethers-theorem",
+   "label": "made physical by",
+   "why": "Each continuous symmetry of the laws of motion comes with a conserved quantity."
+  },
+  {
    "from": "systems-and-complexity",
    "type": "part_of",
    "to": "engineering",
@@ -12654,6 +14729,33 @@ window.GRAPH = {
    "why": "It extends information at one point to its surroundings."
   },
   {
+   "from": "temperature",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": true
+  },
+  {
+   "from": "temperature",
+   "type": "requires",
+   "to": "energy",
+   "strength": "essential",
+   "why": "Heat is energy in transfer, driven by a difference of temperature."
+  },
+  {
+   "from": "temperature",
+   "type": "related_to",
+   "to": "coarse-graining",
+   "label": "classic result of",
+   "why": "One number summarises the motion of countless molecules."
+  },
+  {
+   "from": "temperature",
+   "type": "related_to",
+   "to": "emergence",
+   "label": "example of",
+   "why": "A single molecule has no temperature."
+  },
+  {
    "from": "theory-of-computation",
    "type": "part_of",
    "to": "computer-science",
@@ -12670,6 +14772,65 @@ window.GRAPH = {
    "type": "part_of",
    "to": "epistemology",
    "primary": true
+  },
+  {
+   "from": "thermal-physics",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
+  },
+  {
+   "from": "thermodynamic-entropy",
+   "type": "part_of",
+   "to": "thermal-physics",
+   "primary": true
+  },
+  {
+   "from": "thermodynamic-entropy",
+   "type": "requires",
+   "to": "temperature",
+   "strength": "essential",
+   "why": "It was first defined through heat exchanged at a given temperature."
+  },
+  {
+   "from": "thermodynamic-entropy",
+   "type": "requires",
+   "to": "counting",
+   "strength": "helpful",
+   "why": "Boltzmann's formula counts arrangements."
+  },
+  {
+   "from": "thermodynamic-entropy",
+   "type": "related_to",
+   "to": "second-law",
+   "label": "central to",
+   "why": "The law states how this quantity changes."
+  },
+  {
+   "from": "three-body-problem",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": true
+  },
+  {
+   "from": "three-body-problem",
+   "type": "requires",
+   "to": "gravitation",
+   "strength": "essential",
+   "why": "The bodies attract according to this law."
+  },
+  {
+   "from": "three-body-problem",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "The motion solves a system of differential equations."
+  },
+  {
+   "from": "three-body-problem",
+   "type": "specializes",
+   "to": "tractability",
+   "why": "It shows how quickly an exactly solvable problem ceases to be one."
   },
   {
    "from": "topological-space",
@@ -12800,6 +14961,52 @@ window.GRAPH = {
    "primary": false
   },
   {
+   "from": "turbulence",
+   "type": "part_of",
+   "to": "continuum-physics",
+   "primary": true
+  },
+  {
+   "from": "turbulence",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "turbulence",
+   "type": "requires",
+   "to": "navier-stokes",
+   "strength": "essential",
+   "why": "Turbulent flows are thought to be solutions of these equations."
+  },
+  {
+   "from": "turbulence",
+   "type": "requires",
+   "to": "expectation",
+   "strength": "helpful",
+   "why": "It is usually described by averages."
+  },
+  {
+   "from": "turbulence",
+   "type": "specializes",
+   "to": "tractability",
+   "why": "Resolving every scale exceeds any computer for most practical flows."
+  },
+  {
+   "from": "turbulence",
+   "type": "related_to",
+   "to": "chaos",
+   "label": "high-dimensional relative of",
+   "why": "Small differences grow, so only statistical prediction is possible over long times."
+  },
+  {
+   "from": "turbulence",
+   "type": "related_to",
+   "to": "near-decomposability",
+   "label": "resists",
+   "why": "Its scales interact continuously, with no clear gap at which to separate them."
+  },
+  {
    "from": "turing-machine",
    "type": "part_of",
    "to": "theory-of-computation",
@@ -12859,6 +15066,40 @@ window.GRAPH = {
    "why": "It rules out whole classes of errors automatically."
   },
   {
+   "from": "uncertainty-principle",
+   "type": "part_of",
+   "to": "quantum-physics",
+   "primary": true
+  },
+  {
+   "from": "uncertainty-principle",
+   "type": "requires",
+   "to": "quantum-state",
+   "strength": "essential",
+   "why": "It is a statement about all possible states."
+  },
+  {
+   "from": "uncertainty-principle",
+   "type": "requires",
+   "to": "covariance",
+   "strength": "helpful",
+   "why": "The spreads in question are standard deviations."
+  },
+  {
+   "from": "uncertainty-principle",
+   "type": "related_to",
+   "to": "fourier-analysis",
+   "label": "instance of a fact in",
+   "why": "A signal cannot be narrow both in time and in frequency."
+  },
+  {
+   "from": "uncertainty-principle",
+   "type": "related_to",
+   "to": "determinism",
+   "label": "unsettles",
+   "why": "The exact starting conditions that classical prediction requires do not exist together."
+  },
+  {
    "from": "uncertainty-quantification",
    "type": "part_of",
    "to": "modelling-and-simulation",
@@ -12891,6 +15132,13 @@ window.GRAPH = {
    "to": "parameter-estimation",
    "label": "inverse direction",
    "why": "Calibration infers uncertain inputs from outputs; propagation goes from inputs to outputs."
+  },
+  {
+   "from": "uncertainty-quantification",
+   "type": "related_to",
+   "to": "turbulence",
+   "label": "important for",
+   "why": "Simplified models of turbulence are a major source of uncertainty in flow simulations."
   },
   {
    "from": "undecidability",
@@ -12968,6 +15216,38 @@ window.GRAPH = {
    "to": "truth-or-usefulness",
    "label": "sharpens",
    "why": "If evidence cannot single out one theory, it is harder to say that the chosen one is true."
+  },
+  {
+   "from": "unification",
+   "type": "part_of",
+   "to": "physics",
+   "primary": true
+  },
+  {
+   "from": "unification",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "unification",
+   "type": "addresses",
+   "to": "what-are-laws",
+   "why": "It answers that apparent variety rests on few laws."
+  },
+  {
+   "from": "unification",
+   "type": "related_to",
+   "to": "scientific-explanation",
+   "label": "one account of",
+   "why": "Some philosophers hold that to explain is to unify."
+  },
+  {
+   "from": "unification",
+   "type": "related_to",
+   "to": "parsimony",
+   "label": "pursued for",
+   "why": "Fewer independent principles are preferred, other things being equal."
   },
   {
    "from": "universal-approximation",
@@ -13273,6 +15553,46 @@ window.GRAPH = {
    "to": "expected-utility-theory",
    "label": "main support for",
    "why": "It shifts the debate from the rule itself to whether its axioms are compelling."
+  },
+  {
+   "from": "wave",
+   "type": "part_of",
+   "to": "electromagnetism",
+   "primary": true
+  },
+  {
+   "from": "wave",
+   "type": "part_of",
+   "to": "classical-mechanics",
+   "primary": false
+  },
+  {
+   "from": "wave",
+   "type": "requires",
+   "to": "physical-field",
+   "strength": "essential",
+   "why": "What travels is a disturbance of a field or medium."
+  },
+  {
+   "from": "wave",
+   "type": "requires",
+   "to": "differential-equation",
+   "strength": "essential",
+   "why": "Waves are solutions of a wave equation."
+  },
+  {
+   "from": "wave",
+   "type": "requires",
+   "to": "harmonic-oscillator",
+   "strength": "helpful",
+   "why": "Each point of a simple wave oscillates in this way."
+  },
+  {
+   "from": "wave",
+   "type": "related_to",
+   "to": "fourier-analysis",
+   "label": "decomposed by",
+   "why": "Any wave can be described as a sum of pure frequencies."
   },
   {
    "from": "z3",
