@@ -11,6 +11,8 @@ addresses:
   why: What does not change can be used to simplify what does.
 - to: what-are-laws
   why: It answers that laws are what stays the same for all observers and circumstances.
+- to: fixed-order-or-history
+  why: It answers that what matters is what stays the same.
 references:
 - title: Symmetry and Symmetry Breaking
   authors: Katherine Brading, Elena Castellani and Nicholas Teh, Stanford Encyclopedia of Philosophy

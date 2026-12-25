@@ -13,6 +13,8 @@ requires:
 addresses:
 - to: finite-vantage-point
   why: It answers that even seeing goes beyond what is given.
+- to: what-is-a-mind
+  why: It describes a mind as something that guesses at the causes of what it receives.
 analogous_to:
 - to: bayesian-inference
   why: Expectation and sensation are combined as a prior and a likelihood would be.

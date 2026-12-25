@@ -16,6 +16,8 @@ requires:
 specializes:
 - to: what-can-be-computed
   why: It asks whether thought is a form of computation.
+- to: what-is-a-mind
+  why: It asks whether something built, not born, could have one.
 related_to:
 - to: functionalism
   label: favoured by

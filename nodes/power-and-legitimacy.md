@@ -20,6 +20,9 @@ related_to:
 - to: social-construction
   label: rests on
   why: Offices and laws have force because people recognise them.
+addresses:
+- to: shaping-or-shaped
+  why: Institutions rule people, yet last only as long as people accept them.
 references:
 - title: Political Legitimacy
   authors: Fabienne Peter, Stanford Encyclopedia of Philosophy

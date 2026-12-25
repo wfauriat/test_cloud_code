@@ -208,7 +208,7 @@ function draw() {
     {selector: 'edge', style: {width: 1.5, 'line-color': 'data(col)', 'line-style': 'data(dash)', 'target-arrow-color': 'data(col)', 'source-arrow-color': 'data(col)', 'target-arrow-shape': 'data(arrow)', 'source-arrow-shape': 'data(tail)', 'arrow-scale': .9, 'curve-style': 'bezier', opacity: 'data(op)'}},
     {selector: '.helpful', style: {'line-style': 'dashed'}}, {selector: '.skip', style: {'line-style': 'dotted', width: 2}}, {selector: '.core', style: {'border-width': 3, 'font-weight': 700}},
     {selector: '.route', style: {'curve-style': 'round-segments', 'edge-distances': 'node-position', 'segment-radii': [14]}},
-    {selector: '.era', style: {'background-opacity': 0, 'border-width': 0, events: 'no', 'font-size': 15}},
+    {selector: '.era', style: {'background-opacity': 0, 'border-width': 0, events: 'no', 'font-size': 15}}, {selector: '.group', style: {'font-size': 16, 'font-weight': 600}},
     {selector: '.bundle', style: {width: 'data(wide)', 'curve-style': 'straight'}},
     {selector: '.bundle.hot[!off]', style: {label: 'data(n)'}}, {selector: '.count[off]', style: {'source-label': 'data(n)', 'source-text-offset': 'data(off)'}},
     {selector: '.count, .bundle.hot', style: { color: css(ink), 'font-size': 14, 'font-weight': 600, 'font-family': 'Geist, system-ui, sans-serif', 'text-background-color': css(bg), 'text-background-opacity': 1, 'text-background-padding': 3}},
@@ -292,18 +292,30 @@ function layered(els) {
   els.layout({name: 'dagre', rankDir: S.dir, nodeSep: S.dir === 'LR' ? 12 : 22, rankSep: S.dir === 'LR' ? 80 : 46, animate: false, fit: false}).run();
 }
 function unfoldLayout() { // open trees in layers; everything still folded in a grid beside or above them, whichever shows largest
-  const loose = cy.nodes().filter(n => !n.degree()), linked = cy.elements().not(loose), gap = 22;
+  cy.remove('.era');
+  const loose = cy.nodes().filter(n => !n.degree()), linked = cy.elements().not(loose), gap = 22, head = 34;
   let t = {x1: 0, y1: 0, w: 0, h: 0};
   if (linked.length) { layered(linked); t = linked.boundingBox(); }
   if (!loose.length) return;
-  const cw = Math.max(...loose.map(n => n.width())) + gap, ch = Math.max(...loose.map(n => n.height())) + gap, n = loose.length, space = linked.length ? 60 : 0;
+  const cw = Math.max(...loose.map(n => n.width())) + gap, ch = Math.max(...loose.map(n => n.height())) + 8, space = linked.length ? 60 : 0;
+  // core questions come in named groups, set side by side or one under another
+  const of = g => loose.filter(o => N[o.id()].group === g).toArray(), named = S.lens === 'question';
+  const blocks = named ? GRAPH.groups.map(g => ({g, own: of(g)})).filter(k => k.own.length) : [{own: loose.toArray()}], most = Math.max(...blocks.map(k => k.own.length));
   let best = null;
-  for (let cols = 1; cols <= n; cols++) for (const beside of [false, true]) {
-    const w = cols * cw, h = Math.ceil(n / cols) * ch, W = beside ? w + space + t.w : Math.max(w, t.w), H = beside ? Math.max(h, t.h) : h + space + t.h;
-    const need = Math.max(W / cy.width(), H / cy.height()); if (!best || need < best.need - 1e-6) best = {need, cols, beside, w, h};
+  for (let cols = 1; cols <= most; cols++) for (const row of [false, true]) for (const beside of [false, true]) {
+    const at = []; let w = 0, h = 0;
+    for (const k of blocks) {
+      const c = Math.min(cols, k.own.length), bw = c * cw, bh = Math.ceil(k.own.length / c) * ch + (named ? head : 0);
+      at.push({...k, c, x: row ? w : 0, y: row ? 0 : h}); if (row) { w += bw + gap; h = Math.max(h, bh); } else { w = Math.max(w, bw); h += bh + (named ? gap : 0); }
+    }
+    const W = beside ? w + space + t.w : Math.max(w, t.w), H = beside ? Math.max(h, t.h) : h + space + t.h;
+    const need = Math.max(W / cy.width(), H / cy.height()); if (!best || need < best.need - 1e-6) best = {need, beside, w, h, at};
   }
   const x = best.beside ? t.x1 - space - best.w : t.x1 + (t.w - best.w) / 2, y = best.beside ? t.y1 : t.y1 - space - best.h;
-  loose.forEach((o, i) => { o.position({x: x + (i % best.cols + .5) * cw, y: y + (Math.floor(i / best.cols) + .5) * ch}); });
+  best.at.forEach((k, j) => {
+    k.own.forEach((o, i) => { o.position({x: x + k.x + (i % k.c + .5) * cw, y: y + k.y + (named ? head : 0) + (Math.floor(i / k.c) + .5) * ch}); });
+    if (named) { ctx.font = '600 16px Geist, system-ui, sans-serif'; const w = ctx.measureText(k.g).width; cy.add({data: {id: 'group' + j, label: k.g, w, h: 24, shape: 'rectangle', fill: 'transparent', edge: 'transparent', mx: 0}, position: {x: x + k.x + gap / 2 + w / 2, y: y + k.y + head / 2}, classes: 'era group', selectable: false, grabbable: false}); }
+  });
 }
 function fieldLayout() { // force layout: links (hidden weak ones too) and a shared domain pull fields together
   const at = {maths: 0, stats: 1, eng: 2, dec: 3, epi: 4, cs: 5, phy: 6, soc: 3.5}, ids = cy.nodes().map(n => n.id()), n = ids.length, k = 1 / Math.sqrt(n), w = {};
@@ -441,7 +453,7 @@ function side() {
     return es.length ? `<h3>${t}</h3><ul>${es.map(e => `<li>${link(e.from === n.id ? e.to : e.from)}${e.why ? `<span>${e.label ? esc(e.label) + ': ' : e.strength === 'helpful' ? 'Helpful: ' : ''}${rich(e.why)}</span>` : ''}</li>`).join('')}</ul>` : '';
   }).join('');
   const has = 'depth' in n;
-  $('side').innerHTML = `<div class="crumbs">${c.map(link).join(' › ') || 'Entry point'}</div><h2>${esc(n.title)}</h2>
+  $('side').innerHTML = `<div class="crumbs">${c.map(link).join(' › ') || (n.group ? 'Core questions › ' + esc(n.group) : 'Entry point')}</div><h2>${esc(n.title)}</h2>
   <div class="meta">${NT[n.type][0]}${n.level ? ', ' + LEVEL[n.level].toLowerCase() : ''}${n.year ? `, about ${when(n)}` : ''}${has ? `, ${n.depth} ${n.depth === 1 ? 'step' : 'steps'} above the base, ${n.dependents} ${n.dependents === 1 ? 'node builds' : 'nodes build'} on it` : ''}</div><p>${rich(n.summary)}</p>
   <div class="acts">${prev ? act('Back to ' + N[prev].title, 'back') : ''}${has ? act('Show prerequisites', 'only', n.id) + (n.id !== S.a ? act(`Compare with ${N[S.a].title}`, 'cmp', n.id) : '') : ''}${S.view !== 'near' ? act('Show neighbourhood', 'view', 'near') : ''}${S.view === 'map' && kidEdges(n.id).length ? act(S.open.includes(n.id) ? 'Fold' : 'Unfold', 'toggle', n.id) : ''}</div>
   ${refs(n)}${n.key_nodes.length ? `<h3>Start with, in this order</h3><ol>${n.key_nodes.map(k => `<li>${link(k)}</li>`).join('')}</ol>` : ''}${n.type === 'field' ? ties(n.id) : ''}${list}`;

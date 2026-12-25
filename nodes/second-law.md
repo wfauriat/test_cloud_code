@@ -18,6 +18,8 @@ requires:
 addresses:
 - to: what-are-laws
   why: It is a law of tendency, resting on overwhelming probability instead of strict necessity.
+- to: fixed-order-or-history
+  why: 'It gives time a direction: what has spread out does not gather again by itself.'
 embodies:
 - to: stability
   why: Isolated systems tend to an equilibrium of maximum entropy.

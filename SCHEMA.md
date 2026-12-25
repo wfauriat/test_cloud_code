@@ -46,6 +46,21 @@ A `core` or `standard` node cannot essentially require a `detail`. Each field th
 nodes should have at least one `core` node. How much depends on a node is measured
 separately, by `dependents`.
 
+## Groups of core questions
+
+Every question has a `group`, which says what kind of question it is. The groups are shown in
+this order:
+
+| Group | Asks |
+|---|---|
+| `What there is` | What the world contains and is made of |
+| `How things come about` | Causes, order and change |
+| `How we know` | What can be known, and on what grounds |
+| `What to do and build` | Choosing, valuing and making |
+
+A core question should give its fields their shape: they would look different if it were answered
+another way, or never asked. A difficulty met mainly through techniques is a `problem`.
+
 ## Years
 
 `year` is the approximate date of the formulation that matters for the map's lineage, negative

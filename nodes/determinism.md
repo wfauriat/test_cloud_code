@@ -12,6 +12,8 @@ requires:
 addresses:
 - to: why-things-happen
   why: It answers that each state results entirely from earlier ones and the laws.
+- to: fixed-order-or-history
+  why: It answers that history only unrolls what was already settled.
 analogous_to:
 - to: dynamical-system
   why: A differential equation with unique solutions is a model of deterministic evolution.

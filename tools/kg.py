@@ -37,7 +37,9 @@ SYMMETRIC = ("analogous_to", "equivalent_to")  # recorded on one side only
 ACYCLIC = ("part_of", "requires", "specializes", "influenced")
 MAX_PER_FIELD = 12  # core and standard nodes in one field, to keep the map balanced
 LEVELS = ("core", "standard", "detail")  # most to least important
-META = {"id", "type", "title", "level", "year", "key_nodes", "references"}
+# core questions are shown in these groups, in this order
+GROUPS = ("What there is", "How things come about", "How we know", "What to do and build")
+META = {"id", "type", "title", "level", "group", "year", "key_nodes", "references"}
 REF_KEYS = {"title", "authors", "url", "covers", "checked", "confirmed"}
 
 
@@ -63,7 +65,7 @@ def load():
             errors.append(f"{nid}: unknown key '{key}'")
         nodes[nid] = {
             "id": nid, "type": meta["type"], "title": meta["title"],
-            "level": meta.get("level"), "year": meta.get("year"), "key_nodes": meta.get("key_nodes", []), "summary": parts[2].strip(),
+            "level": meta.get("level"), "group": meta.get("group"), "year": meta.get("year"), "key_nodes": meta.get("key_nodes", []), "summary": parts[2].strip(),
             "references": [{k: str(v) if k in ("checked", "confirmed") else v for k, v in r.items()}
                            if isinstance(r, dict) else r for r in meta.get("references") or []],
         }
@@ -130,6 +132,10 @@ def check(nodes, edges, errors):
         for k in n["key_nodes"]:
             if k not in nodes:
                 errors.append(f"{n['id']}: key node '{k}' does not exist")
+        if n["type"] == "question" and n["group"] not in GROUPS:
+            errors.append(f"{n['id']}: question needs a group, one of {', '.join(GROUPS)}")
+        if n["type"] != "question" and n["group"]:
+            errors.append(f"{n['id']}: only questions have a group")
         if n["type"] == "field" and not n["key_nodes"]:
             errors.append(f"{n['id']}: field without key_nodes")
     for (a, k, b), count in Counter((e["from"], e["type"], e["to"]) for e in edges).items():
@@ -257,10 +263,12 @@ def overview(nodes, edges):
     out += ["", "## Links between domains", "", "| From | To | Edges |", "|---|---|---|"]
     out += [f"| {link(a)} | {link(b)} | {c} |" for (a, b), c in bridges.most_common()]
     out += ["", "## Core questions", "", "Entry points that cut across fields."]
-    for q in (n for n in nodes.values() if n["type"] == "question"):
-        out += ["", f"### {link(q['id'])}", "", q["summary"], ""]
-        out += [f"- {link(e['from'])} (`{e['type']}`): {e['why']}"
-                for e in edges if e["to"] == q["id"]]
+    for g in GROUPS:
+        out += ["", f"### {g}"]
+        for q in (n for n in nodes.values() if n["group"] == g):
+            out += ["", f"#### {link(q['id'])}", "", q["summary"], ""]
+            out += [f"- {link(e['from'])} (`{e['type']}`): {e['why']}"
+                    for e in edges if e["to"] == q["id"]]
     out += ["", "## Contents by field", "",
             "Each node appears under its primary field with its outgoing edges, for review."]
 
@@ -313,7 +321,7 @@ def main(argv):
                 print(f"{e['from']} -{e['type']}-> {e['to']}  {e.get('why', '')}")
     else:
         if argv[0] == "build":
-            data = {"nodes": list(nodes.values()), "edges": edges}
+            data = {"groups": GROUPS, "nodes": list(nodes.values()), "edges": edges}
             # A script rather than JSON, so ui/index.html also works opened from disk.
             (ROOT / "ui" / "graph.js").write_text(
                 "window.GRAPH = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",

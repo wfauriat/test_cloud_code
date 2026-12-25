@@ -14,6 +14,8 @@ requires:
 specializes:
 - to: whole-and-parts
   why: It is the same question asked of society and its members.
+- to: shaping-or-shaped
+  why: It is the question asked of society and its members.
 related_to:
 - to: reductionism
   label: social counterpart of
@@ -21,9 +23,6 @@ related_to:
 - to: strategic-interaction
   label: modelled in part by
   why: Game theory shows how individual choices add up to results no one chose, but takes preferences as given.
-- to: shaping-or-shaped
-  label: parallel to
-  why: What is asked here of institutions is asked there of tools.
 influenced:
 - to: habitus
   why: Bourdieu set out to overcome the choice between the two sides.

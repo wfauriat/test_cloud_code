@@ -9,6 +9,8 @@ part_of:
 addresses:
 - to: shaping-or-shaped
   why: It answers that methods made to serve us have become the frame we live in.
+- to: fixed-order-or-history
+  why: It treats the modern world as the outcome of a particular path, not as the natural state of society.
 related_to:
 - to: autonomous-technique
   label: compare

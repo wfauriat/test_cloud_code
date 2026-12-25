@@ -27,6 +27,9 @@ related_to:
 - to: reacting-to-theories
   label: undermined by
   why: Once a score has consequences, people work on the score and it may stop meaning what it did.
+addresses:
+- to: knowing-human-affairs
+  why: It asks how far what matters in people can be turned into numbers.
 references:
 - title: Measurement in Science
   authors: Eran Tal, Stanford Encyclopedia of Philosophy

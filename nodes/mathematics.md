@@ -14,6 +14,7 @@ key_nodes:
 - axiomatic-method
 - abstraction
 - invariance
+- tractability
 ---
 
 The study of abstract structures and what follows from their definitions. Claims are settled by proof rather than observation, so results are certain relative to their axioms. Here it supplies the language in which probability, statistics and parts of epistemology are stated.

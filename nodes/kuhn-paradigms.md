@@ -17,6 +17,8 @@ challenges:
 addresses:
 - to: demarcation-problem
   why: It points to puzzle-solving within a shared framework as the mark of science.
+- to: fixed-order-or-history
+  why: It holds that science itself has a history, marked by breaks, and not only a steady approach to the truth.
 influenced:
 - to: social-construction-of-technology
   why: Social studies of science followed Kuhn, and were then extended to technology.

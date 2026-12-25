@@ -25,6 +25,9 @@ related_to:
 - to: getting-what-we-meant
   label: makes harder
   why: People who are judged by a stated target tend to meet the target, not its purpose.
+addresses:
+- to: knowing-human-affairs
+  why: 'It names a difference from nature: here what is studied responds to the theory.'
 references:
 - title: Natural Kinds
   authors: Alexander Bird and Emma Tobin, Stanford Encyclopedia of Philosophy
