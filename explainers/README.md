@@ -2,6 +2,8 @@
 
 One explainer for each question, for readers with no special background. Each takes about ten minutes, can be read on its own and in any order, and says at the top which fields it belongs to and which it crosses.
 
+All twenty are also gathered in [one PDF](twenty-big-questions-explained.pdf) (102 pages). It was made from these files on 25 December 2026 and is not rebuilt when they change.
+
 ## What there is
 
 1. [What Is There?](01-what-is-there.md)
