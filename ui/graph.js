@@ -1606,7 +1606,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 26
+   "dependents": 27
   },
   {
    "id": "decision-theory",
@@ -1838,6 +1838,33 @@ window.GRAPH = {
    "summary": "Represent high-dimensional data with fewer variables while keeping the structure that matters. Methods differ mainly in what they count as structure. PCA looks for the best flat summary; an autoencoder, a neural network trained to reproduce its input through a narrow layer, can also capture curved ones.",
    "references": [],
    "depth": 3,
+   "dependents": 0
+  },
+  {
+   "id": "discounting",
+   "type": "concept",
+   "title": "How Much Should the Future Count?",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Choices spread over time must compare benefits now with benefits later. The usual way is to shrink each by a fixed rate for every year of waiting. Over a century, a small change in that rate can reverse the conclusion, as in decisions about climate. Preferring sooner for oneself is one thing; many philosophers deny that people count for less because they live later.",
+   "references": [
+    {
+     "title": "Intergenerational Justice",
+     "authors": "Lukas Meyer, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/justice-intergenerational/",
+     "covers": "Covers the case against counting future people for less.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "A Note on Measurement of Utility",
+     "authors": "Paul A. Samuelson (1937)",
+     "url": "https://doi.org/10.2307/2967612",
+     "covers": "Introduced the fixed rate that became standard.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 5,
    "dependents": 0
   },
   {
@@ -2302,7 +2329,7 @@ window.GRAPH = {
    "summary": "A function of the data used to guess an unknown quantity. Because the data are random the estimator is too, so it can be assessed by its bias and variance.",
    "references": [],
    "depth": 5,
-   "dependents": 5
+   "dependents": 6
   },
   {
    "id": "ethics",
@@ -2431,7 +2458,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 36
+   "dependents": 37
   },
   {
    "id": "expected-utility-theory",
@@ -2758,7 +2785,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 143
+   "dependents": 145
   },
   {
    "id": "functionalism",
@@ -3091,7 +3118,7 @@ window.GRAPH = {
     }
    ],
    "depth": 7,
-   "dependents": 0
+   "dependents": 1
   },
   {
    "id": "incompleteness-theorems",
@@ -3284,7 +3311,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 40
+   "dependents": 41
   },
   {
    "id": "intentional-action",
@@ -3767,7 +3794,34 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 80
+   "dependents": 81
+  },
+  {
+   "id": "limited-attention",
+   "type": "result",
+   "title": "Limits of Attention and Memory",
+   "level": "standard",
+   "year": 1956,
+   "key_nodes": [],
+   "summary": "The mind can attend to little at once, and hold only a few items ready for use. Memory is no archive either: recalling something partly rebuilds it, and can change it. This is why we group things into larger units, rely on habit and shortcuts, and write things down. Where exactly the limit lies is still debated.",
+   "references": [
+    {
+     "title": "Attention",
+     "authors": "Christopher Mole, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/attention/",
+     "covers": "Covers theories of limited capacity, where they came from, and rival accounts.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Memory",
+     "authors": "Kourken Michaelian and John Sutton, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/memory/",
+     "covers": "Covers working memory, and remembering as reconstruction.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "linear-algebra",
@@ -4394,9 +4448,12 @@ window.GRAPH = {
     "psychology",
     "economics",
     "structure-and-agency",
+    "social-norms",
     "social-construction",
     "power-and-legitimacy",
+    "rationalisation",
     "habitus",
+    "social-inequality",
     "reacting-to-theories"
    ],
    "summary": "How people perceive, learn and decide, and how their actions combine into markets, institutions and customs. Only a few structuring ideas are given, chosen for their links with the rest of the map.",
@@ -4895,7 +4952,7 @@ window.GRAPH = {
    "summary": "Given data and a model with unknown parameters, find plausible values for them and say how uncertain they are.",
    "references": [],
    "depth": 4,
-   "dependents": 6
+   "dependents": 7
   },
   {
    "id": "pareto-optimality",
@@ -5271,7 +5328,7 @@ window.GRAPH = {
    "summary": "A ranking of outcomes or options by a decision maker. It is usually called rational when it is complete and transitive, conditions that real choices do not always meet.",
    "references": [],
    "depth": 3,
-   "dependents": 13
+   "dependents": 14
   },
   {
    "id": "prime-numbers",
@@ -5337,7 +5394,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 78
+   "dependents": 79
   },
   {
    "id": "probability-theory",
@@ -5484,8 +5541,10 @@ window.GRAPH = {
     "learning-by-reinforcement",
     "mind-as-computation",
     "perception-as-inference",
+    "limited-attention",
     "heuristics-and-biases",
-    "measuring-the-unobservable"
+    "measuring-the-unobservable",
+    "replication"
    ],
    "summary": "The scientific study of mind and behaviour. Covered here through the ideas that changed how the mind is conceived.",
    "references": []
@@ -5596,7 +5655,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 47
+   "dependents": 48
   },
   {
    "id": "randomized-algorithm",
@@ -5656,6 +5715,26 @@ window.GRAPH = {
    ],
    "summary": "How a single agent should choose, and how people actually do, given preferences and uncertainty.",
    "references": []
+  },
+  {
+   "id": "rationalisation",
+   "type": "idea",
+   "title": "Modernity as Rationalisation",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Weber's view of what makes the modern world modern: tradition and magic give way to calculation, impersonal rules and expert administration. This brings control and predictability, but the means can come to rule the ends, leaving people in what is often translated as an “iron cage”. Critics find the story too centred on Europe, and too much of one piece.",
+   "references": [
+    {
+     "title": "Max Weber",
+     "authors": "Sung Ho Kim, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/weber/",
+     "covers": "Covers calculation, impersonality, disenchantment and the \"iron cage\", with criticisms.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "rationalism",
@@ -5721,7 +5800,7 @@ window.GRAPH = {
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "references": [],
    "depth": 1,
-   "dependents": 84
+   "dependents": 85
   },
   {
    "id": "reasons-or-causes",
@@ -5879,7 +5958,7 @@ window.GRAPH = {
    "summary": "A specification of which elements stand in a certain connection, given as a set of pairs. Orders rank things, and equivalence relations group things that count as the same for some purpose.",
    "references": [],
    "depth": 1,
-   "dependents": 16
+   "dependents": 17
   },
   {
    "id": "relational-model",
@@ -5963,6 +6042,33 @@ window.GRAPH = {
    "references": [],
    "depth": 2,
    "dependents": 1
+  },
+  {
+   "id": "replication",
+   "type": "problem",
+   "title": "Can Published Findings Be Trusted?",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "A finding should appear again when the study is repeated. In 2015 a large project repeated 100 published psychology studies, and fewer than half gave the original result; other fields have similar troubles. Small studies, flexible analysis and a habit of publishing only successes are among the causes. A failed repetition is not proof of error either, since conditions are never quite the same.",
+   "references": [
+    {
+     "title": "Reproducibility of Scientific Results",
+     "authors": "Fiona Fidler and John Wilcox, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/scientific-reproducibility/",
+     "covers": "Covers the large replication projects, the causes proposed, and what replication can show.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Why Most Published Research Findings Are False",
+     "authors": "John P. A. Ioannidis (2005)",
+     "url": "https://doi.org/10.1371/journal.pmed.0020124",
+     "covers": "An influential and disputed argument from statistics.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 8,
+   "dependents": 0
   },
   {
    "id": "requirement",
@@ -6088,7 +6194,7 @@ window.GRAPH = {
    "summary": "The distribution a statistic would have over repeated samples from the same process. Standard errors are its standard deviations. When it cannot be derived, the bootstrap approximates it by resampling the data.",
    "references": [],
    "depth": 6,
-   "dependents": 2
+   "dependents": 3
   },
   {
    "id": "schrodinger-equation",
@@ -6223,7 +6329,8 @@ window.GRAPH = {
    "key_nodes": [
     "markov-decision-process",
     "dynamic-programming",
-    "exploration-exploitation"
+    "exploration-exploitation",
+    "discounting"
    ],
    "summary": "Choices made over time, where each one changes the situation and the information available for the next.",
    "references": []
@@ -6253,7 +6360,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 183
+   "dependents": 185
   },
   {
    "id": "shaping-or-shaped",
@@ -6356,6 +6463,31 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "social-inequality",
+   "type": "problem",
+   "title": "Inequality and Its Reproduction",
+   "level": "standard",
+   "year": 1867,
+   "key_nodes": [],
+   "summary": "Why do advantages pass from one generation to the next, even where the rules are the same for all? Marx looked to ownership of the means of production, and the opposed interests of classes. Bourdieu added that manners, tastes and connections are inherited too, and are taken for merit. How much each explains, and how much inequality is unjust, are separate questions.",
+   "references": [
+    {
+     "title": "Karl Marx",
+     "authors": "Jonathan Wolff and David Leopold, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/marx/",
+     "covers": "Covers class, ownership and ideology.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "La reproduction",
+     "authors": "Pierre Bourdieu and Jean-Claude Passeron (1970)",
+     "covers": "Argues that schools pass on inherited advantage as merit."
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "social-knowledge",
    "type": "idea",
    "title": "Knowledge Is a Shared Achievement",
@@ -6380,6 +6512,26 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
+   "dependents": 0
+  },
+  {
+   "id": "social-norms",
+   "type": "concept",
+   "title": "Social Norms",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Unwritten rules about what one does, kept up because each person expects others to follow them and to disapprove of those who do not. Norms can solve problems that self-interest alone cannot, such as keeping a common resource. They can also persist when nearly everyone would be better off without them.",
+   "references": [
+    {
+     "title": "Social Norms",
+     "authors": "Cristina Bicchieri, Ryan Muldoon and Alessandro Sontuoso, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/social-norms/",
+     "covers": "Covers sociological and game-theoretic accounts, and why bad norms last.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 0,
    "dependents": 0
   },
   {
@@ -6550,6 +6702,7 @@ window.GRAPH = {
     "selection-bias",
     "confidence-interval",
     "hypothesis-testing",
+    "replication",
     "bayesian-inference"
    ],
    "summary": "Drawing conclusions about an unknown process from a sample, together with a statement of how uncertain those conclusions are.",
@@ -6618,7 +6771,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 13
+   "dependents": 14
   },
   {
    "id": "statistics",
@@ -7308,7 +7461,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 7
+   "dependents": 8
   },
   {
    "id": "value-free-inquiry",
@@ -10388,6 +10541,56 @@ window.GRAPH = {
    "why": "It makes high-dimensional data workable by discarding what matters least."
   },
   {
+   "from": "discounting",
+   "type": "part_of",
+   "to": "sequential-decisions",
+   "primary": true
+  },
+  {
+   "from": "discounting",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "discounting",
+   "type": "part_of",
+   "to": "economics",
+   "primary": false
+  },
+  {
+   "from": "discounting",
+   "type": "requires",
+   "to": "utility",
+   "strength": "essential",
+   "why": "What is discounted is the utility of later outcomes."
+  },
+  {
+   "from": "discounting",
+   "type": "addresses",
+   "to": "competing-aims",
+   "why": "The aims in conflict belong to now and later, or to us and those who come after."
+  },
+  {
+   "from": "discounting",
+   "type": "addresses",
+   "to": "what-ought-we-do",
+   "why": "It decides how much we owe to people who do not yet exist."
+  },
+  {
+   "from": "discounting",
+   "type": "used_in",
+   "to": "markov-decision-process",
+   "why": "A discount factor sets how far ahead a plan looks, and keeps endless sums finite."
+  },
+  {
+   "from": "discounting",
+   "type": "related_to",
+   "to": "justice",
+   "label": "raises across generations",
+   "why": "Those who bear the later consequences have no voice in the choice."
+  },
+  {
    "from": "discrete-mathematics",
    "type": "part_of",
    "to": "mathematics",
@@ -11030,6 +11233,12 @@ window.GRAPH = {
    "type": "influenced",
    "to": "mind-as-computation",
    "why": "Psychologists of the 1950s borrowed from information theory to measure what the mind can handle."
+  },
+  {
+   "from": "entropy",
+   "type": "influenced",
+   "to": "limited-attention",
+   "why": "Psychologists of the 1950s borrowed from communication engineers the idea of a channel with a limited capacity."
   },
   {
    "from": "entropy",
@@ -12451,6 +12660,13 @@ window.GRAPH = {
   },
   {
    "from": "heuristics-and-biases",
+   "type": "requires",
+   "to": "limited-attention",
+   "strength": "helpful",
+   "why": "Shortcuts save an attention that is scarce."
+  },
+  {
+   "from": "heuristics-and-biases",
    "type": "challenges",
    "to": "expected-utility-theory",
    "why": "The departures from the theory are systematic, not random."
@@ -13839,6 +14055,44 @@ window.GRAPH = {
    "type": "influenced",
    "to": "set",
    "why": "Cantor came to sets of points through problems in analysis, about trigonometric series."
+  },
+  {
+   "from": "limited-attention",
+   "type": "part_of",
+   "to": "psychology",
+   "primary": true
+  },
+  {
+   "from": "limited-attention",
+   "type": "addresses",
+   "to": "managing-complexity",
+   "why": "It says why complexity must be managed at all: little fits in the mind at one time."
+  },
+  {
+   "from": "limited-attention",
+   "type": "supports",
+   "to": "abstraction",
+   "why": "Hiding detail leaves less to hold in mind."
+  },
+  {
+   "from": "limited-attention",
+   "type": "supports",
+   "to": "bounded-rationality",
+   "why": "It shows one concrete limit within which people must reason."
+  },
+  {
+   "from": "limited-attention",
+   "type": "related_to",
+   "to": "hierarchy",
+   "label": "eased by",
+   "why": "Grouping items into units, and units into larger ones, is how people stretch the limit."
+  },
+  {
+   "from": "limited-attention",
+   "type": "related_to",
+   "to": "exteriorisation",
+   "label": "eased by",
+   "why": "Writing and tools keep outside the mind what it cannot hold."
   },
   {
    "from": "linear-algebra",
@@ -16876,6 +17130,45 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "rationalisation",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
+  },
+  {
+   "from": "rationalisation",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": false
+  },
+  {
+   "from": "rationalisation",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It answers that methods made to serve us have become the frame we live in."
+  },
+  {
+   "from": "rationalisation",
+   "type": "related_to",
+   "to": "autonomous-technique",
+   "label": "compare",
+   "why": "Both describe the efficient means escaping the ends it served."
+  },
+  {
+   "from": "rationalisation",
+   "type": "related_to",
+   "to": "power-and-legitimacy",
+   "label": "explains the rise of one kind of",
+   "why": "Trust in legal rules is the form of authority proper to this world."
+  },
+  {
+   "from": "rationalisation",
+   "type": "related_to",
+   "to": "competing-aims",
+   "label": "sharpens",
+   "why": "For Weber, reason can compare means, but cannot choose among ultimate values."
+  },
+  {
    "from": "rationalism",
    "type": "part_of",
    "to": "analysis-of-knowledge",
@@ -17411,6 +17704,58 @@ window.GRAPH = {
    "to": "requirement",
    "strength": "essential",
    "why": "Performing the function means meeting stated requirements."
+  },
+  {
+   "from": "replication",
+   "type": "part_of",
+   "to": "statistical-inference",
+   "primary": true
+  },
+  {
+   "from": "replication",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "replication",
+   "type": "part_of",
+   "to": "psychology",
+   "primary": false
+  },
+  {
+   "from": "replication",
+   "type": "requires",
+   "to": "hypothesis-testing",
+   "strength": "essential",
+   "why": "Much of the trouble comes from how such tests are used."
+  },
+  {
+   "from": "replication",
+   "type": "requires",
+   "to": "selection-bias",
+   "strength": "helpful",
+   "why": "If only successes are published, the record is a slanted sample."
+  },
+  {
+   "from": "replication",
+   "type": "specializes",
+   "to": "knowledge-or-luck",
+   "why": "It asks whether a result was more than chance."
+  },
+  {
+   "from": "replication",
+   "type": "related_to",
+   "to": "social-knowledge",
+   "label": "tests",
+   "why": "What gets published and rewarded shapes what the community takes as known."
+  },
+  {
+   "from": "replication",
+   "type": "related_to",
+   "to": "reacting-to-theories",
+   "label": "partly caused by",
+   "why": "When careers depend on significant results, significance is what gets produced."
   },
   {
    "from": "requirement",
@@ -18065,6 +18410,58 @@ window.GRAPH = {
    "why": "Hobbes had already explained human striving, and what we call good, without appeal to higher purposes."
   },
   {
+   "from": "social-inequality",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
+  },
+  {
+   "from": "social-inequality",
+   "type": "part_of",
+   "to": "economics",
+   "primary": false
+  },
+  {
+   "from": "social-inequality",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": false
+  },
+  {
+   "from": "social-inequality",
+   "type": "requires",
+   "to": "structure-and-agency",
+   "strength": "helpful",
+   "why": "It asks how far individual effort can depart from inherited position."
+  },
+  {
+   "from": "social-inequality",
+   "type": "influenced",
+   "to": "habitus",
+   "why": "Bourdieu extended Marx's idea of capital to culture and connections."
+  },
+  {
+   "from": "social-inequality",
+   "type": "related_to",
+   "to": "justice",
+   "label": "raises",
+   "why": "What explains a distribution does not settle whether it is fair."
+  },
+  {
+   "from": "social-inequality",
+   "type": "related_to",
+   "to": "power-and-legitimacy",
+   "label": "sustained through",
+   "why": "Advantage lasts more easily when it passes for merit."
+  },
+  {
+   "from": "social-inequality",
+   "type": "related_to",
+   "to": "feedback",
+   "label": "driven by",
+   "why": "Advantage helps to gain further advantage."
+  },
+  {
    "from": "social-knowledge",
    "type": "part_of",
    "to": "theory-of-justification",
@@ -18108,6 +18505,51 @@ window.GRAPH = {
    "to": "market-coordination",
    "label": "compare",
    "why": "Both ask how a group can make use of knowledge that no single member holds."
+  },
+  {
+   "from": "social-norms",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
+  },
+  {
+   "from": "social-norms",
+   "type": "part_of",
+   "to": "collective-choice",
+   "primary": false
+  },
+  {
+   "from": "social-norms",
+   "type": "requires",
+   "to": "strategic-interaction",
+   "strength": "helpful",
+   "why": "Whether to follow a norm depends on what others are expected to do."
+  },
+  {
+   "from": "social-norms",
+   "type": "addresses",
+   "to": "structure-and-agency",
+   "why": "It shows a rule that exists only in what people expect of one another, yet binds each of them."
+  },
+  {
+   "from": "social-norms",
+   "type": "used_in",
+   "to": "prisoners-dilemma",
+   "why": "Where a norm punishes defection, cooperation can become the sensible choice."
+  },
+  {
+   "from": "social-norms",
+   "type": "related_to",
+   "to": "nash-equilibrium",
+   "label": "often modelled as",
+   "why": "No one gains by breaking a norm alone, if the others keep it."
+  },
+  {
+   "from": "social-norms",
+   "type": "related_to",
+   "to": "is-ought-problem",
+   "label": "subject to",
+   "why": "That something is commonly done does not make it right."
   },
   {
    "from": "software-engineering",

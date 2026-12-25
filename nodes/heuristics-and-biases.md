@@ -10,6 +10,9 @@ requires:
 - to: bounded-rationality
   strength: helpful
   why: Shortcuts are what limited minds use.
+- to: limited-attention
+  strength: helpful
+  why: Shortcuts save an attention that is scarce.
 challenges:
 - to: expected-utility-theory
   why: The departures from the theory are systematic, not random.

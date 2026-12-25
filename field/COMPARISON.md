@@ -8,6 +8,9 @@ This note compares the map (420 nodes, 346 of them topics, the rest fields and q
 > the wording on equilibrium keeps the likeness between physics and economics but limits it.
 > Recommendations 5 to 8 then followed, with lineage for economics and cybernetics, making 422 nodes.
 > That lineage needed one node the comparison did not propose, `cybernetics`, to join ideas already in the map.
+> A later check of the reports' 291 essential index rows led to six more, making 428 nodes: limits of
+> attention and memory, discounting, replication, social norms, inequality, and rationalisation. Two of
+> these (limited attention, modernity) were among items this note advised against or left out.
 
 ## 1. In brief
 

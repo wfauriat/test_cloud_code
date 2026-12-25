@@ -14,6 +14,7 @@ key_nodes:
 - selection-bias
 - confidence-interval
 - hypothesis-testing
+- replication
 - bayesian-inference
 ---
 

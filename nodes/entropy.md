@@ -24,6 +24,8 @@ influenced:
   why: Shannon estimated the entropy of English by predicting its next letter.
 - to: mind-as-computation
   why: Psychologists of the 1950s borrowed from information theory to measure what the mind can handle.
+- to: limited-attention
+  why: Psychologists of the 1950s borrowed from communication engineers the idea of a channel with a limited capacity.
 used_in:
 - to: requisite-variety
   why: Variety can be measured in bits, which ties regulation to information.

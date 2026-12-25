@@ -6,9 +6,12 @@ key_nodes:
 - psychology
 - economics
 - structure-and-agency
+- social-norms
 - social-construction
 - power-and-legitimacy
+- rationalisation
 - habitus
+- social-inequality
 - reacting-to-theories
 ---
 
