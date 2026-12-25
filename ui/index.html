@@ -207,7 +207,7 @@ function draw() {
     {selector: 'node', style: {label: 'data(label)', shape: 'data(shape)', width: 'data(w)', height: 'data(h)', 'background-color': 'data(fill)', 'border-color': 'data(edge)', 'border-width': 1.5, color: css(ink), 'font-size': 14, 'font-weight': 500, 'font-family': 'Geist, system-ui, sans-serif', 'line-height': 1.25, 'text-wrap': 'wrap', 'text-max-width': 400, 'text-margin-x': 'data(mx)', 'text-valign': 'center', 'text-halign': 'center'}},
     {selector: 'edge', style: {width: 1.5, 'line-color': 'data(col)', 'line-style': 'data(dash)', 'target-arrow-color': 'data(col)', 'source-arrow-color': 'data(col)', 'target-arrow-shape': 'data(arrow)', 'source-arrow-shape': 'data(tail)', 'arrow-scale': .9, 'curve-style': 'bezier', opacity: 'data(op)'}},
     {selector: '.helpful', style: {'line-style': 'dashed'}}, {selector: '.skip', style: {'line-style': 'dotted', width: 2}}, {selector: '.core', style: {'border-width': 3, 'font-weight': 700}},
-    {selector: '.bend', style: {'curve-style': 'unbundled-bezier', 'control-point-distances': [45], 'control-point-weights': [.5]}},
+    {selector: '.route', style: {'curve-style': 'round-segments', 'edge-distances': 'node-position', 'segment-radii': [14]}},
     {selector: '.era', style: {'background-opacity': 0, 'border-width': 0, events: 'no', 'font-size': 15}},
     {selector: '.bundle', style: {width: 'data(wide)', 'curve-style': 'straight'}},
     {selector: '.bundle.hot[!off]', style: {label: 'data(n)'}}, {selector: '.count[off]', style: {'source-label': 'data(n)', 'source-text-offset': 'data(off)'}},
@@ -240,7 +240,10 @@ function timeLayout() { // rows by period, split further where one idea led to a
   for (let i = 0; i < ids.length; i++) links.forEach(e => { if (era(e.from) === era(e.to)) sub[e.to] = Math.max(sub[e.to], sub[e.from] + 1); });
   const start = []; let at = 0; ERAS.forEach((_, k) => { start[k] = at; const s = ids.filter(id => era(id) === k).map(id => sub[id]); if (s.length) at += Math.max(...s) + 1; });
   const rows = Array.from({length: at}, () => []), row = {}; ids.forEach(id => { row[id] = start[era(id)] + sub[id]; rows[row[id]].push(id); });
-  const x = {}, W = id => cy.$id(id).width() + 18, near = id => links.filter(e => e.from === id || e.to === id).map(e => x[e.from === id ? e.to : e.from]), mean = v => v.reduce((a, b) => a + b, 0) / v.length;
+  // a link that skips rows holds a narrow slot in each row it crosses, so that no box is placed on its path
+  const chains = links.map((e, i) => { const mid = []; for (let k = row[e.from] + 1; k < row[e.to]; k++) { const s = `~${i}:${k}`; row[s] = k; rows[k].push(s); mid.push(s); } return {e, mid}; });
+  const steps = chains.flatMap(({e, mid}) => { const c = [e.from, ...mid, e.to]; return c.slice(1).map((to, i) => ({from: c[i], to})); });
+  const x = {}, slot = id => id[0] === '~', W = id => slot(id) ? 16 : cy.$id(id).width() + 18, near = id => steps.filter(e => e.from === id || e.to === id).map(e => x[e.from === id ? e.to : e.from]), mean = v => v.reduce((a, b) => a + b, 0) / v.length;
   const pack = c => { let p = -c.reduce((t, id) => t + W(id), 0) / 2; c.forEach(id => { x[id] = p + W(id) / 2; p += W(id); }); };
   rows.forEach(pack);
   for (let i = 0; i < 40; i++) (i % 2 ? [...rows].reverse() : rows).forEach(c => { // order each row by its neighbours, to limit crossings
@@ -248,9 +251,17 @@ function timeLayout() { // rows by period, split further where one idea led to a
   const apart = c => { for (let j = 1; j < c.length; j++) { const gap = (W(c[j]) + W(c[j - 1])) / 2 - (x[c[j]] - x[c[j - 1]]); if (gap > 0) { x[c[j]] += gap / 2; x[c[j - 1]] -= gap / 2; } } };
   for (let i = 0; i < 60; i++) rows.forEach(c => { c.forEach(id => { const v = near(id); if (v.length) x[id] += .3 * (mean(v) - x[id]); }); for (let k = 0; k < 8; k++) apart(c); }); // drift towards neighbours
   for (const c of rows) for (let j = 1; j < c.length; j++) x[c[j]] = Math.max(x[c[j]], x[c[j - 1]] + (W(c[j]) + W(c[j - 1])) / 2);
-  const y = []; let p = 0; rows.forEach((c, k) => { const h = Math.max(...c.map(id => cy.$id(id).height())); y[k] = p + h / 2; p += h + 34; });
+  const y = [], tall = []; let p = 0; rows.forEach((c, k) => { const h = tall[k] = Math.max(...c.filter(id => !slot(id)).map(id => cy.$id(id).height())); y[k] = p + h / 2; p += h + 34; });
   ids.forEach(id => cy.$id(id).position({x: x[id], y: y[row[id]]}));
-  cy.edges().forEach(e => { if (Math.abs(row[e.source().id()] - row[e.target().id()]) > 1) e.addClass('bend'); }); // keeps long links from hiding behind boxes
+  const edge = (id, d) => ({x: x[id], y: y[row[id]] + d * (tall[row[id]] / 2 + 4)}); // just above (-1) or below (1) a row
+  const clips = (p, q, k, own) => rows[k].some(id => id !== own && !slot(id) && Array.from({length: 41}, (_, i) => i / 40).some(t => Math.abs(p.x + (q.x - p.x) * t - x[id]) < cy.$id(id).width() / 2 && Math.abs(p.y + (q.y - p.y) * t - y[k]) < cy.$id(id).height() / 2));
+  chains.forEach(({e, mid}) => { // route the link through its slots, straight down past each row
+    const A = {x: x[e.from], y: y[row[e.from]]}, B = {x: x[e.to], y: y[row[e.to]]}, pts = mid.flatMap(s => [edge(s, -1), edge(s, 1)]);
+    if (clips(A, pts[0] || B, row[e.from], e.from)) pts.unshift(edge(e.from, 1)); // too flat: leave or arrive vertically
+    if (clips(pts[pts.length - 1] || A, B, row[e.to], e.to)) pts.push(edge(e.to, -1));
+    if (!pts.length) return;
+    const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy);
+    cy.$id(e.id).addClass('route').style({'segment-weights': pts.map(q => ((q.x - A.x) * dx + (q.y - A.y) * dy) / len ** 2), 'segment-distances': pts.map(q => ((q.y - A.y) * dx - (q.x - A.x) * dy) / len)}); });
   const left = Math.min(...ids.map(id => x[id] - W(id) / 2)) - 70;
   ERAS.forEach(([, t], k) => { const own = ids.filter(id => era(id) === k).map(id => y[row[id]]); if (own.length) cy.add({data: {id: 'era' + k, label: t, w: 110, h: 24, shape: 'rectangle', fill: 'transparent', edge: 'transparent', mx: 0}, position: {x: left, y: (Math.min(...own) + Math.max(...own)) / 2}, classes: 'era', selectable: false, grabbable: false}); });
 }
