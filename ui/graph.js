@@ -358,6 +358,34 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "atoms-and-bonds",
+   "type": "concept",
+   "title": "Atoms and the Chemical Bond",
+   "level": "core",
+   "group": null,
+   "year": 1916,
+   "key_nodes": [],
+   "summary": "Everyday matter is made of about a hundred kinds of atoms, held together by the electrons they share or exchange. What a substance is like depends less on which atoms it contains than on how they are joined: pencil lead and diamond are both pure carbon. A few parts and rules of combination thus yield millions of different substances.",
+   "references": [
+    {
+     "title": "Philosophy of Chemistry",
+     "authors": "Michael Weisberg, Paul Needham and Robin Hendry, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/chemistry/",
+     "covers": "Covers elements, atomism, the bond since Lewis, and reduction to physics.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Chemical bond",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chemical_bond",
+     "covers": "Covers the kinds of bond.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "autonomous-technique",
    "type": "position",
    "title": "Autonomous Technology",
@@ -618,6 +646,25 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "biology",
+   "type": "field",
+   "title": "Life",
+   "level": null,
+   "group": null,
+   "year": null,
+   "key_nodes": [
+    "cell",
+    "heredity",
+    "self-maintenance",
+    "evolution",
+    "common-descent",
+    "ecosystem",
+    "origin-of-life"
+   ],
+   "summary": "The study of living things: what they are made of, how they keep going, reproduce and depend on one another, and how they came to be as they are.",
+   "references": []
+  },
+  {
    "id": "black-hole",
    "type": "concept",
    "title": "Black Hole",
@@ -808,6 +855,34 @@ window.GRAPH = {
    "dependents": 11
   },
   {
+   "id": "cell",
+   "type": "theory",
+   "title": "Cell Theory",
+   "level": "core",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "Every living thing is made of one or more cells, and every cell comes from an earlier cell. A cell has a boundary that separates it from its surroundings, and inside it the machinery to feed, repair and copy itself. The most varied creatures are thus built from one kind of unit, much as substances are built from atoms.",
+   "references": [
+    {
+     "title": "Cell theory",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cell_theory",
+     "covers": "Covers the three tenets and how they were reached in the nineteenth century.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Essential Cell Biology",
+     "authors": "Bruce Alberts and others",
+     "url": "https://openlibrary.org/works/OL7938487W",
+     "covers": "A standard introduction to the subject.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 2
+  },
+  {
    "id": "central-limit-theorem",
    "type": "result",
    "title": "Central Limit Theorem",
@@ -972,6 +1047,27 @@ window.GRAPH = {
    ],
    "summary": "Choice involving several agents: how they act in response to one another, and how their preferences can be combined.",
    "references": []
+  },
+  {
+   "id": "common-descent",
+   "type": "theory",
+   "title": "Common Descent",
+   "level": "standard",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "All known living things appear to be related: go back far enough, and any two share an ancestor. Species are therefore branches of one tree, not fixed types. The evidence includes a genetic code that is nearly the same everywhere, and similarities with no use except as traces of a shared past. Among microbes, genes also pass sideways, so that parts of the tree look more like a net.",
+   "references": [
+    {
+     "title": "Common descent",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Common_descent",
+     "covers": "Covers the evidence, the last universal common ancestor, and gene exchange.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "compatibilism",
@@ -1751,6 +1847,41 @@ window.GRAPH = {
    "dependents": 14
   },
   {
+   "id": "deep-time",
+   "type": "idea",
+   "title": "Deep Time",
+   "level": "core",
+   "group": null,
+   "year": 1788,
+   "key_nodes": [],
+   "summary": "The Earth is about four and a half billion years old, and written history is a thin layer at the very end. Hutton and Lyell saw that slow processes still at work, such as erosion and sediment, are enough to raise and level mountains if given time. Small causes acting for long can do what seemed to need catastrophes, although some catastrophes did occur. If Earth's past were one day, writing would appear in the last tenth of a second.",
+   "references": [
+    {
+     "title": "Deep time",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Deep_time",
+     "covers": "Covers Hutton, Playfair, Lyell and the age of the Earth.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Charles Lyell",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Charles_Lyell",
+     "covers": "Covers the appeal to present processes, and his influence on Darwin.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Time's Arrow, Time's Cycle",
+     "authors": "Stephen Jay Gould",
+     "url": "https://openlibrary.org/works/OL473548W",
+     "covers": "An essay on how geologists came to think about time.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "demarcation-problem",
    "type": "problem",
    "title": "Demarcation Problem",
@@ -2115,6 +2246,41 @@ window.GRAPH = {
    ],
    "summary": "The study of how people choose when means are limited, and of what results when many do so together. Covered here through its ways of reasoning, not its account of the economy.",
    "references": []
+  },
+  {
+   "id": "ecosystem",
+   "type": "concept",
+   "title": "Ecosystem",
+   "level": "standard",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "Living things together with the air, water and soil they depend on, seen as one system. Energy flows through it, from sunlight to plants to those who eat them; matter goes round, as decay returns it to the soil. Remove one species and the effects can reach others that never met it. Whether an ecosystem is a real unit, or a convenient way of drawing a boundary, is disputed.",
+   "references": [
+    {
+     "title": "Ecology",
+     "authors": "Alkistis Elliott-Graves, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/ecology/",
+     "covers": "Covers what an ecosystem is, and whether it is a real unit.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Ecosystem",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ecosystem",
+     "covers": "Covers energy flow, decomposition and nutrient cycles.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Fundamentals of Ecology",
+     "authors": "Eugene P. Odum",
+     "url": "https://openlibrary.org/works/OL3334843W",
+     "covers": "A classic textbook built around the idea.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "eigenvalues",
@@ -2550,7 +2716,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 27
+   "dependents": 28
   },
   {
    "id": "evolution",
@@ -2568,6 +2734,41 @@ window.GRAPH = {
      "url": "https://plato.stanford.edu/entries/natural-selection/",
      "covers": "Covers variation, inheritance and the struggle for existence, and debates about what selection is.",
      "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
+   "id": "expanding-universe",
+   "type": "theory",
+   "title": "The Expanding Universe",
+   "level": "standard",
+   "group": null,
+   "year": 1929,
+   "key_nodes": [],
+   "summary": "On large scales, galaxies are moving apart, and the farther they are, the faster. Followed backwards, this leads to a hot and dense state some 14 billion years ago, from which matter, stars and galaxies formed as it cooled. The universe as a whole therefore has a history. What came before, or whether the word \"before\" makes sense here, is not known.",
+   "references": [
+    {
+     "title": "Philosophy of Cosmology",
+     "authors": "Christopher Smeenk and George Ellis, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/cosmology/",
+     "covers": "Covers the standard model, its age for the universe, and the difficulty of having only one.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Expansion of the universe",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Expansion_of_the_universe",
+     "covers": "Covers the evidence and common misunderstandings.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "The First Three Minutes",
+     "authors": "Steven Weinberg",
+     "url": "https://openlibrary.org/works/OL3398958W",
+     "covers": "A classic account for general readers.",
+     "confirmed": "2026-12-25"
     }
    ],
    "depth": 0,
@@ -3103,6 +3304,41 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "grammar",
+   "type": "concept",
+   "title": "Grammar",
+   "level": "core",
+   "group": null,
+   "year": 1957,
+   "key_nodes": [],
+   "summary": "A limited set of rules that yields an unlimited number of sentences. It is why we can say and understand what no one has said before. Chomsky pointed out that a sentence can be well formed and yet senseless, as in \"Colorless green ideas sleep furiously\", so that form can be studied apart from meaning. Whether children are born with part of this knowledge, or learn it all from what they hear, is still disputed.",
+   "references": [
+    {
+     "title": "Syntactic Structures",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Syntactic_Structures",
+     "covers": "Covers the 1957 book, its rules that generate sentences, and its influence.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Philosophy of Linguistics",
+     "authors": "Barbara C. Scholz, Francis Jeffry Pelletier, Geoffrey K. Pullum and Ryan Nefdt, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/linguistics/",
+     "covers": "Covers infinite languages and the dispute over innate knowledge.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Syntactic Structures",
+     "authors": "Noam Chomsky",
+     "url": "https://openlibrary.org/works/OL71733W",
+     "covers": "The book that made the case.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 1,
+   "dependents": 0
+  },
+  {
    "id": "graph-search",
    "type": "method",
    "title": "Graph Search and Shortest Paths",
@@ -3219,6 +3455,41 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "heredity",
+   "type": "idea",
+   "title": "Heredity as Copied Information",
+   "level": "core",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "Offspring resemble their parents because a text is copied and handed on. Mendel found that traits are inherited through separate units that do not blend. In DNA, the order of four chemical letters is copied from cell to cell and guides the making of proteins. How far words such as \"information\" and \"program\" should be taken literally is disputed: genes act only within a cell and its surroundings, and do not contain a picture of the body.",
+   "references": [
+    {
+     "title": "Biological Information",
+     "authors": "Marc Artiga, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/information-biological/",
+     "covers": "Covers the genetic code, and whether talk of information in biology is literal or a metaphor.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Mendelian inheritance",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mendelian_inheritance",
+     "covers": "Covers the inheritance of separate units, and its exceptions.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "The Selfish Gene",
+     "authors": "Richard Dawkins",
+     "url": "https://openlibrary.org/works/OL1966488W",
+     "covers": "A widely read and debated account of evolution from the point of view of genes.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 1,
+   "dependents": 1
+  },
+  {
    "id": "heuristic",
    "type": "method",
    "title": "Heuristics and Approximation Algorithms",
@@ -3279,6 +3550,20 @@ window.GRAPH = {
    ],
    "depth": 0,
    "dependents": 0
+  },
+  {
+   "id": "history",
+   "type": "field",
+   "title": "History",
+   "level": null,
+   "group": null,
+   "year": null,
+   "key_nodes": [
+    "reading-traces",
+    "narrative-explanation"
+   ],
+   "summary": "How the human past is known and explained. Covered here through its ways of reasoning, not through what happened.",
+   "references": []
   },
   {
    "id": "homomorphism",
@@ -3891,6 +4176,57 @@ window.GRAPH = {
    "references": [],
    "depth": 5,
    "dependents": 1
+  },
+  {
+   "id": "language-and-signs",
+   "type": "field",
+   "title": "Language and Signs",
+   "level": null,
+   "group": null,
+   "year": null,
+   "key_nodes": [
+    "language-as-system",
+    "grammar",
+    "speech-acts",
+    "writing"
+   ],
+   "summary": "How sounds and marks can carry meaning, how a few words make endless sentences, and what changes once speech is written down.",
+   "references": []
+  },
+  {
+   "id": "language-as-system",
+   "type": "idea",
+   "title": "Language as a System of Signs",
+   "level": "core",
+   "group": null,
+   "year": 1916,
+   "key_nodes": [],
+   "summary": "Nothing about the sound \"tree\" resembles a tree: another community says \"arbre\". For Saussure, a sign joins a sound and a concept by convention, and gets its value from its differences from other signs, as a chess piece does from its place in the game. No speaker can change the system alone, yet it exists only in its speakers. Critics find that this leaves out how people actually use and change a language.",
+   "references": [
+    {
+     "title": "Course in General Linguistics",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Course_in_General_Linguistics",
+     "covers": "Covers the sign, its arbitrariness, and value through difference.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Philosophy of Linguistics",
+     "authors": "Barbara C. Scholz, Francis Jeffry Pelletier, Geoffrey K. Pullum and Ryan Nefdt, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/linguistics/",
+     "covers": "Covers rival views of what linguistics studies, from Saussure to Chomsky.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Course in General Linguistics",
+     "authors": "Ferdinand de Saussure",
+     "url": "https://openlibrary.org/works/OL2139804W",
+     "covers": "The founding text, put together by his students.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   },
   {
    "id": "language-model",
@@ -4526,6 +4862,36 @@ window.GRAPH = {
    "dependents": 10
   },
   {
+   "id": "matter-and-deep-time",
+   "type": "field",
+   "title": "Matter and Deep Time",
+   "level": null,
+   "group": null,
+   "year": null,
+   "key_nodes": [
+    "atoms-and-bonds",
+    "periodic-table",
+    "deep-time",
+    "expanding-universe"
+   ],
+   "summary": "How a few kinds of atoms make up all substances, and how the Earth and the universe came to have a very long past. It covers in outline what chemistry, geology and cosmology contribute.",
+   "references": []
+  },
+  {
+   "id": "matter-earth-life",
+   "type": "field",
+   "title": "Matter, Earth and Life",
+   "level": null,
+   "group": null,
+   "year": null,
+   "key_nodes": [
+    "matter-and-deep-time",
+    "biology"
+   ],
+   "summary": "What the world is made of between the laws of physics and the minds that study them: substances, a planet with a past, and living things. Only a few structuring ideas are given, chosen for their links with the rest of the map.",
+   "references": []
+  },
+  {
    "id": "maximum-likelihood",
    "type": "method",
    "title": "Maximum Likelihood",
@@ -4629,7 +4995,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 1
+   "dependents": 2
   },
   {
    "id": "measure",
@@ -4733,6 +5099,8 @@ window.GRAPH = {
    "key_nodes": [
     "psychology",
     "economics",
+    "language-and-signs",
+    "history",
     "structure-and-agency",
     "social-norms",
     "social-construction",
@@ -4871,6 +5239,27 @@ window.GRAPH = {
    "summary": "Estimate a quantity by random sampling: draw inputs, compute, and average. The error shrinks like $1/\\sqrt{n}$ when the variance is finite, a rate that does not depend on the number of input variables.",
    "references": [],
    "depth": 6,
+   "dependents": 0
+  },
+  {
+   "id": "narrative-explanation",
+   "type": "problem",
+   "title": "Can a Story Explain?",
+   "level": "standard",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "Historians usually explain an event by telling how it came about. Is that an explanation, or only a description in order? Hempel held that it is the sketch of one, with general laws left unstated. Others reply that to follow a sequence of choices and accidents, any of which might have gone differently, is a way of understanding in its own right. The danger is that a good story makes what happened look inevitable.",
+   "references": [
+    {
+     "title": "Philosophy of History and Historiography",
+     "authors": "Jouni-Matti Kuukkanen, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/history/",
+     "covers": "Covers Hempel on laws, narrativism, and how historians explain.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 1,
    "dependents": 0
   },
   {
@@ -5244,6 +5633,34 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "origin-of-life",
+   "type": "problem",
+   "title": "The Origin of Life",
+   "level": "standard",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "Every cell comes from an earlier cell, so how did the first one arise? Copying needs elaborate machinery, and that machinery is itself made by copying. Some look for molecules that could do both jobs, such as RNA; others think that self-sustaining chemistry came first. Many steps have been reproduced in part, but no full path from chemistry to life is known.",
+   "references": [
+    {
+     "title": "Abiogenesis",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abiogenesis",
+     "covers": "Covers the main hypotheses, including RNA first and metabolism first.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Life",
+     "authors": "Carlos Mariscal, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/life/",
+     "covers": "Covers why working back from present life and forward from chemistry leave a wide gap.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 2,
+   "dependents": 0
+  },
+  {
    "id": "p-versus-np",
    "type": "problem",
    "title": "P versus NP",
@@ -5337,6 +5754,41 @@ window.GRAPH = {
      "url": "https://plato.stanford.edu/entries/hermann-helmholtz/",
      "covers": "Covers Helmholtz's unconscious inferences, not the Bayesian models.",
      "checked": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
+   "id": "periodic-table",
+   "type": "result",
+   "title": "The Periodic Table",
+   "level": "standard",
+   "group": null,
+   "year": 1869,
+   "key_nodes": [],
+   "summary": "Arrange the elements in order, and their properties come round again at intervals. Mendeleev trusted the pattern enough to leave gaps for unknown elements and to predict what they would be like; gallium was soon found and fitted. The reason came later: the pattern follows the way electrons are arranged in atoms. It shows how a good classification can run ahead of its explanation.",
+   "references": [
+    {
+     "title": "Philosophy of Chemistry",
+     "authors": "Michael Weisberg, Paul Needham and Robin Hendry, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/chemistry/",
+     "covers": "Covers Mendeleev's table and his prediction of gallium.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Periodic table",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Periodic_table",
+     "covers": "Covers the structure of the table and its explanation by electrons.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "The Periodic Table",
+     "authors": "Eric R. Scerri",
+     "url": "https://openlibrary.org/works/OL17817511W",
+     "covers": "A history of the table and its meaning.",
+     "confirmed": "2026-12-25"
     }
    ],
    "depth": 0,
@@ -6164,6 +6616,41 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "reading-traces",
+   "type": "method",
+   "title": "Reading Traces",
+   "level": "core",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "The past cannot be observed, but it leaves things behind: documents, ruins, layers of rock, sequences in genes. One asks who or what made a trace, when and why, what may have distorted it, and whether independent traces agree. A letter may lie about its subject and still reveal its author. What survives is a small and slanted part of what there was, so silence proves little.",
+   "references": [
+    {
+     "title": "Source criticism",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Source_criticism",
+     "covers": "Covers nearness to events, independence and bias of sources.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Historical method",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Historical_method",
+     "covers": "Covers how sources are weighed when they agree or disagree.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "The Historian's Craft",
+     "authors": "Marc Bloch",
+     "url": "https://openlibrary.org/works/OL1184062W",
+     "covers": "A classic reflection on evidence by a working historian.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 2,
+   "dependents": 0
+  },
+  {
    "id": "real-numbers",
    "type": "concept",
    "title": "Real Numbers",
@@ -6223,7 +6710,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 0
+   "dependents": 1
   },
   {
    "id": "reductionism",
@@ -6618,7 +7105,7 @@ window.GRAPH = {
    "summary": "What does it take to explain a phenomenon and not merely predict it? Proposals include deriving it from laws, unifying it with others, and identifying its causes.",
    "references": [],
    "depth": 0,
-   "dependents": 2
+   "dependents": 3
   },
   {
    "id": "scientific-realism",
@@ -6710,6 +7197,34 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
+   "dependents": 0
+  },
+  {
+   "id": "self-maintenance",
+   "type": "idea",
+   "title": "Self-Maintenance",
+   "level": "core",
+   "group": null,
+   "year": 1926,
+   "key_nodes": [],
+   "summary": "A living thing stays the same by constantly changing its material. It takes in food and energy, rebuilds its parts, and holds conditions such as temperature within narrow limits, which Cannon named homeostasis. It is less like a stone, which lasts by doing nothing, than like a flame or a whirlpool, except that it makes the very boundary and parts that keep it going.",
+   "references": [
+    {
+     "title": "Homeostasis",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Homeostasis",
+     "covers": "Covers Bernard, Cannon, and regulation by negative feedback.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Life",
+     "authors": "Carlos Mariscal, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/life/",
+     "covers": "Covers metabolic and evolutionary accounts of life, among others.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 0,
    "dependents": 0
   },
   {
@@ -7044,6 +7559,27 @@ window.GRAPH = {
    "references": [],
    "depth": 5,
    "dependents": 2
+  },
+  {
+   "id": "speech-acts",
+   "type": "idea",
+   "title": "Saying as Doing",
+   "level": "standard",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "To speak is often to act. \"I promise\", \"you are dismissed\" or \"I name this ship\" do not describe something: said by the right person in the right setting, they bring it about. Austin concluded that we should ask of an utterance not only whether it is true, but what is being done with it. We also regularly mean more than we say, and count on others to work it out.",
+   "references": [
+    {
+     "title": "Speech Acts",
+     "authors": "Mitchell Green, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/speech-acts/",
+     "covers": "Covers Austin, when saying makes it so, and meaning more than one says.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 2,
+   "dependents": 0
   },
   {
    "id": "spinoza-monism",
@@ -7711,7 +8247,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 45
+   "dependents": 47
   },
   {
    "id": "turbulence",
@@ -8122,6 +8658,17 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "what-is-life",
+   "type": "question",
+   "title": "What Is Life?",
+   "level": null,
+   "group": "What there is",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Living things are made of the same atoms as stones, yet they keep themselves going, repair themselves, and make more of their kind. The question is what sets them apart: a special substance, a way of being organised, a history of evolution, or no sharp line at all. The answer decides where life begins, whether a virus or a machine could count, and what to look for on other worlds.",
+   "references": []
+  },
+  {
    "id": "what-ought-we-do",
    "type": "question",
    "title": "What Ought We to Do?",
@@ -8153,6 +8700,34 @@ window.GRAPH = {
    "key_nodes": [],
    "summary": "We observe that events go together, but we want to know which ones bring others about. The answer matters for explaining the past, predicting the effect of an action, and assigning responsibility.",
    "references": []
+  },
+  {
+   "id": "writing",
+   "type": "concept",
+   "title": "Writing",
+   "level": "standard",
+   "group": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "Marks that record speech, invented independently in several parts of the world, first about five thousand years ago. It lets words outlast the speaker and travel without them, so that lists, laws, accounts and arguments can be stored, compared and corrected. It also takes words out of the situation that made them clear. Much of what is called knowledge depends on it, yet most languages have been spoken without it.",
+   "references": [
+    {
+     "title": "History of writing",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History_of_writing",
+     "covers": "Covers its separate inventions and first uses.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Orality and Literacy",
+     "authors": "Walter J. Ong",
+     "url": "https://openlibrary.org/works/OL3798223W",
+     "covers": "An influential, and contested, account of how writing changes thought.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
   }
  ],
  "edges": [
@@ -8622,6 +9197,45 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "atoms-and-bonds",
+   "type": "part_of",
+   "to": "matter-and-deep-time",
+   "primary": true
+  },
+  {
+   "from": "atoms-and-bonds",
+   "type": "requires",
+   "to": "quantum-state",
+   "strength": "helpful",
+   "why": "Why electrons bind atoms at all is explained by quantum physics."
+  },
+  {
+   "from": "atoms-and-bonds",
+   "type": "addresses",
+   "to": "what-exists",
+   "why": "It answers what ordinary things are made of."
+  },
+  {
+   "from": "atoms-and-bonds",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "Joined atoms have properties that they do not have apart: salt is made of a metal and a poisonous gas."
+  },
+  {
+   "from": "atoms-and-bonds",
+   "type": "related_to",
+   "to": "scientific-realism",
+   "label": "decided in favour of",
+   "why": "Around 1900 some still held atoms to be a useful fiction; independent measurements that agreed changed their minds."
+  },
+  {
+   "from": "atoms-and-bonds",
+   "type": "related_to",
+   "to": "reductionism",
+   "label": "test case for",
+   "why": "Quantum physics accounts for bonds in principle, but chemists still need concepts of their own."
+  },
+  {
    "from": "autonomous-technique",
    "type": "part_of",
    "to": "philosophy-of-technics",
@@ -8990,6 +9604,12 @@ window.GRAPH = {
    "type": "supports",
    "to": "parsimony",
    "why": "The variance cost of flexible models gives a predictive reason to favour simplicity in some settings."
+  },
+  {
+   "from": "biology",
+   "type": "part_of",
+   "to": "matter-earth-life",
+   "primary": true
   },
   {
    "from": "black-hole",
@@ -9364,6 +9984,43 @@ window.GRAPH = {
    "why": "It is the notion with which the question is usually answered."
   },
   {
+   "from": "cell",
+   "type": "part_of",
+   "to": "biology",
+   "primary": true
+  },
+  {
+   "from": "cell",
+   "type": "addresses",
+   "to": "what-is-life",
+   "why": "It names the smallest thing generally agreed to be alive."
+  },
+  {
+   "from": "cell",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "A body is made of units that are themselves alive, and that together do what none can do alone."
+  },
+  {
+   "from": "cell",
+   "type": "embodies",
+   "to": "modularity",
+   "why": "A membrane keeps the inner workings apart and controls what passes."
+  },
+  {
+   "from": "cell",
+   "type": "embodies",
+   "to": "unification",
+   "why": "It brought plants and animals under one account of how they are built."
+  },
+  {
+   "from": "cell",
+   "type": "related_to",
+   "to": "hierarchy",
+   "label": "bottom level of",
+   "why": "Cells form tissues, organs and organisms, each level with its own vocabulary."
+  },
+  {
    "from": "central-limit-theorem",
    "type": "part_of",
    "to": "probability-theory",
@@ -9650,6 +10307,45 @@ window.GRAPH = {
    "type": "part_of",
    "to": "decision-theory",
    "primary": true
+  },
+  {
+   "from": "common-descent",
+   "type": "part_of",
+   "to": "biology",
+   "primary": true
+  },
+  {
+   "from": "common-descent",
+   "type": "requires",
+   "to": "evolution",
+   "strength": "helpful",
+   "why": "It explains how descendants of one ancestor could come to differ so much."
+  },
+  {
+   "from": "common-descent",
+   "type": "requires",
+   "to": "heredity",
+   "strength": "helpful",
+   "why": "Shared sequences are the strongest sign of kinship."
+  },
+  {
+   "from": "common-descent",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It answers that a species is a lineage with a beginning, not a timeless type."
+  },
+  {
+   "from": "common-descent",
+   "type": "embodies",
+   "to": "unification",
+   "why": "The whole variety of life becomes one family history."
+  },
+  {
+   "from": "common-descent",
+   "type": "related_to",
+   "to": "reading-traces",
+   "label": "established by",
+   "why": "Useless resemblances point to a shared origin, as shared copying errors do in manuscripts."
   },
   {
    "from": "compatibilism",
@@ -10719,6 +11415,51 @@ window.GRAPH = {
    "why": "Validity is defined as the preservation of truth from premises to conclusion."
   },
   {
+   "from": "deep-time",
+   "type": "part_of",
+   "to": "matter-and-deep-time",
+   "primary": true
+  },
+  {
+   "from": "deep-time",
+   "type": "part_of",
+   "to": "history",
+   "primary": false
+  },
+  {
+   "from": "deep-time",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It gave the Earth itself a history, far longer than that of people."
+  },
+  {
+   "from": "deep-time",
+   "type": "influenced",
+   "to": "evolution",
+   "why": "Darwin drew on Lyell's geology, which offered the time that small changes need."
+  },
+  {
+   "from": "deep-time",
+   "type": "related_to",
+   "to": "invariance",
+   "label": "relies on",
+   "why": "Reading rocks assumes that nature worked in the past as it does now."
+  },
+  {
+   "from": "deep-time",
+   "type": "related_to",
+   "to": "reading-traces",
+   "label": "established by",
+   "why": "Layers of rock are read as a record of the order in which they formed."
+  },
+  {
+   "from": "deep-time",
+   "type": "related_to",
+   "to": "emergence",
+   "label": "allows",
+   "why": "Changes too slow to notice add up to new landscapes and new species."
+  },
+  {
    "from": "demarcation-problem",
    "type": "part_of",
    "to": "philosophy-of-science",
@@ -11384,6 +12125,58 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "ecosystem",
+   "type": "part_of",
+   "to": "biology",
+   "primary": true
+  },
+  {
+   "from": "ecosystem",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "ecosystem",
+   "type": "requires",
+   "to": "energy",
+   "strength": "helpful",
+   "why": "It is described by tracing where energy enters and goes."
+  },
+  {
+   "from": "ecosystem",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "It asks whether a web of species is a thing in itself or only the sum of its members."
+  },
+  {
+   "from": "ecosystem",
+   "type": "addresses",
+   "to": "order-without-design",
+   "why": "Its members fit together, although each only pursues its own living."
+  },
+  {
+   "from": "ecosystem",
+   "type": "related_to",
+   "to": "nonlinearity",
+   "label": "can show",
+   "why": "A lake may stay clear for years and then turn murky within a season."
+  },
+  {
+   "from": "ecosystem",
+   "type": "related_to",
+   "to": "market-failure",
+   "label": "overlooked in",
+   "why": "Damage to it usually falls on people who had no part in the decision."
+  },
+  {
+   "from": "ecosystem",
+   "type": "related_to",
+   "to": "graph",
+   "label": "described by",
+   "why": "Who eats whom can be drawn as a network."
+  },
+  {
    "from": "eigenvalues",
    "type": "part_of",
    "to": "linear-algebra",
@@ -11974,14 +12767,27 @@ window.GRAPH = {
   {
    "from": "evolution",
    "type": "part_of",
-   "to": "systems-and-complexity",
+   "to": "biology",
    "primary": true
+  },
+  {
+   "from": "evolution",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
   },
   {
    "from": "evolution",
    "type": "part_of",
    "to": "philosophy-of-science",
    "primary": false
+  },
+  {
+   "from": "evolution",
+   "type": "requires",
+   "to": "heredity",
+   "strength": "helpful",
+   "why": "Selection adds up only if what worked is passed on."
   },
   {
    "from": "evolution",
@@ -12000,6 +12806,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "fixed-order-or-history",
    "why": "It makes living things the products of a particular past, not cases of a timeless plan."
+  },
+  {
+   "from": "evolution",
+   "type": "addresses",
+   "to": "what-is-life",
+   "why": "It answers that living things are those that can evolve."
   },
   {
    "from": "evolution",
@@ -12040,6 +12852,45 @@ window.GRAPH = {
    "to": "strategic-interaction",
    "label": "can replace deliberation in",
    "why": "Evolutionary game theory lets successful strategies spread by reproduction or imitation, with no need for players who reason."
+  },
+  {
+   "from": "expanding-universe",
+   "type": "part_of",
+   "to": "matter-and-deep-time",
+   "primary": true
+  },
+  {
+   "from": "expanding-universe",
+   "type": "part_of",
+   "to": "relativity",
+   "primary": false
+  },
+  {
+   "from": "expanding-universe",
+   "type": "requires",
+   "to": "general-relativity",
+   "strength": "helpful",
+   "why": "Its equations describe how space as a whole can expand."
+  },
+  {
+   "from": "expanding-universe",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It answers that even the universe was once quite different."
+  },
+  {
+   "from": "expanding-universe",
+   "type": "related_to",
+   "to": "arrow-of-time",
+   "label": "leaves open",
+   "why": "Why the early state was so orderly is not explained by the expansion itself."
+  },
+  {
+   "from": "expanding-universe",
+   "type": "related_to",
+   "to": "finite-vantage-point",
+   "label": "extreme case of",
+   "why": "There is one universe, seen from one place, and it cannot be run again."
   },
   {
    "from": "expectation",
@@ -12964,6 +13815,53 @@ window.GRAPH = {
    "why": "Each step trusts a local linear approximation."
   },
   {
+   "from": "grammar",
+   "type": "part_of",
+   "to": "language-and-signs",
+   "primary": true
+  },
+  {
+   "from": "grammar",
+   "type": "requires",
+   "to": "recursion",
+   "strength": "essential",
+   "why": "Phrases may contain phrases of the same kind, without limit."
+  },
+  {
+   "from": "grammar",
+   "type": "used_in",
+   "to": "compiler",
+   "why": "The structure of a program is recognised by means of a formal grammar."
+  },
+  {
+   "from": "grammar",
+   "type": "related_to",
+   "to": "finite-automaton",
+   "label": "goes beyond",
+   "why": "Chomsky argued that such machines cannot capture sentences nested within sentences."
+  },
+  {
+   "from": "grammar",
+   "type": "related_to",
+   "to": "mind-as-computation",
+   "label": "helped launch",
+   "why": "Rules in the head that produce sentences were a leading example of thought as processing."
+  },
+  {
+   "from": "grammar",
+   "type": "related_to",
+   "to": "empiricism",
+   "label": "used against",
+   "why": "If children know more than they could have heard, not all knowledge comes from experience."
+  },
+  {
+   "from": "grammar",
+   "type": "related_to",
+   "to": "language-model",
+   "label": "questioned by",
+   "why": "Such models acquire much of grammar from examples, though from far more text than any child hears."
+  },
+  {
    "from": "graph-search",
    "type": "part_of",
    "to": "algorithms",
@@ -13149,6 +14047,52 @@ window.GRAPH = {
    "why": "It describes motion near a stable equilibrium."
   },
   {
+   "from": "heredity",
+   "type": "part_of",
+   "to": "biology",
+   "primary": true
+  },
+  {
+   "from": "heredity",
+   "type": "requires",
+   "to": "cell",
+   "strength": "essential",
+   "why": "The text is kept, copied and used inside cells."
+  },
+  {
+   "from": "heredity",
+   "type": "addresses",
+   "to": "what-is-life",
+   "why": "It answers that living things are those that hand on a record of how to make them."
+  },
+  {
+   "from": "heredity",
+   "type": "analogous_to",
+   "to": "stored-program-computer",
+   "why": "In both, one string of symbols is acted on as instructions and also copied as plain data."
+  },
+  {
+   "from": "heredity",
+   "type": "related_to",
+   "to": "error-correcting-code",
+   "label": "needs something like",
+   "why": "Copying is proofread and repaired, though rare errors remain and supply variation."
+  },
+  {
+   "from": "heredity",
+   "type": "related_to",
+   "to": "entropy",
+   "label": "sometimes measured with",
+   "why": "A sequence of letters can be described in bits, which says nothing about what it does."
+  },
+  {
+   "from": "heredity",
+   "type": "related_to",
+   "to": "reductionism",
+   "label": "test case for",
+   "why": "Whether traits can be explained by genes alone is a standing dispute."
+  },
+  {
    "from": "heuristic",
    "type": "part_of",
    "to": "algorithms",
@@ -13256,6 +14200,12 @@ window.GRAPH = {
    "to": "modularity",
    "label": "adds depth to",
    "why": "Modularity places parts side by side; hierarchy places parts within parts."
+  },
+  {
+   "from": "history",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
   },
   {
    "from": "homomorphism",
@@ -14292,6 +15242,52 @@ window.GRAPH = {
    "why": "Both rest on the calculus of variations."
   },
   {
+   "from": "language-and-signs",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
+  },
+  {
+   "from": "language-as-system",
+   "type": "part_of",
+   "to": "language-and-signs",
+   "primary": true
+  },
+  {
+   "from": "language-as-system",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "It shows something made by speakers that no speaker chose."
+  },
+  {
+   "from": "language-as-system",
+   "type": "related_to",
+   "to": "structure-and-agency",
+   "label": "clear case of",
+   "why": "Each speaker inherits the language and, by speaking, keeps it in being."
+  },
+  {
+   "from": "language-as-system",
+   "type": "related_to",
+   "to": "meaning",
+   "label": "bears on",
+   "why": "It places meaning partly in the relations between signs, not only in their relation to things."
+  },
+  {
+   "from": "language-as-system",
+   "type": "related_to",
+   "to": "social-norms",
+   "label": "kept up like",
+   "why": "A word means what it does because each expects the others to use it so."
+  },
+  {
+   "from": "language-as-system",
+   "type": "related_to",
+   "to": "language-model",
+   "label": "recalled by",
+   "why": "Such models also place each word by its relations to others, with no direct contact with things."
+  },
+  {
    "from": "language-model",
    "type": "part_of",
    "to": "artificial-intelligence",
@@ -15256,6 +16252,12 @@ window.GRAPH = {
    "why": "A graph can be stored as an adjacency matrix, whose eigenvalues reveal aspects of its structure."
   },
   {
+   "from": "matter-and-deep-time",
+   "type": "part_of",
+   "to": "matter-earth-life",
+   "primary": true
+  },
+  {
    "from": "maximum-likelihood",
    "type": "part_of",
    "to": "statistical-inference",
@@ -15809,6 +16811,52 @@ window.GRAPH = {
    "type": "embodies",
    "to": "approximation",
    "why": "A finite sample replaces an exact integral."
+  },
+  {
+   "from": "narrative-explanation",
+   "type": "part_of",
+   "to": "history",
+   "primary": true
+  },
+  {
+   "from": "narrative-explanation",
+   "type": "requires",
+   "to": "scientific-explanation",
+   "strength": "essential",
+   "why": "It asks whether the account drawn from the sciences covers history too."
+  },
+  {
+   "from": "narrative-explanation",
+   "type": "specializes",
+   "to": "knowing-human-affairs",
+   "why": "It asks whether knowing the past needs laws, or something else."
+  },
+  {
+   "from": "narrative-explanation",
+   "type": "specializes",
+   "to": "fixed-order-or-history",
+   "why": "It asks whether the order of events can itself be the explanation."
+  },
+  {
+   "from": "narrative-explanation",
+   "type": "related_to",
+   "to": "counterfactual",
+   "label": "tested by",
+   "why": "To say that an event mattered is to say that without it things would have gone otherwise."
+  },
+  {
+   "from": "narrative-explanation",
+   "type": "related_to",
+   "to": "reasons-or-causes",
+   "label": "meets",
+   "why": "Stories about people explain by reasons as well as by causes."
+  },
+  {
+   "from": "narrative-explanation",
+   "type": "related_to",
+   "to": "evolution",
+   "label": "also arises for",
+   "why": "Why a species has the form it has is partly a matter of what happened to its ancestors."
   },
   {
    "from": "nash-equilibrium",
@@ -16559,6 +17607,52 @@ window.GRAPH = {
    "why": "Choosing the best act becomes optimization once every act has a single score."
   },
   {
+   "from": "origin-of-life",
+   "type": "part_of",
+   "to": "biology",
+   "primary": true
+  },
+  {
+   "from": "origin-of-life",
+   "type": "requires",
+   "to": "cell",
+   "strength": "essential",
+   "why": "What must be explained is how there came to be a first one."
+  },
+  {
+   "from": "origin-of-life",
+   "type": "requires",
+   "to": "heredity",
+   "strength": "essential",
+   "why": "The hardest part is how copying began."
+  },
+  {
+   "from": "origin-of-life",
+   "type": "requires",
+   "to": "atoms-and-bonds",
+   "strength": "helpful",
+   "why": "The answer has to start from ordinary chemistry."
+  },
+  {
+   "from": "origin-of-life",
+   "type": "specializes",
+   "to": "what-is-life",
+   "why": "It asks how the line between the living and the rest was first crossed."
+  },
+  {
+   "from": "origin-of-life",
+   "type": "specializes",
+   "to": "order-without-design",
+   "why": "Selection cannot explain the first thing able to be selected."
+  },
+  {
+   "from": "origin-of-life",
+   "type": "related_to",
+   "to": "evolution",
+   "label": "sets a limit to",
+   "why": "Selection needs something that already copies itself."
+  },
+  {
    "from": "p-versus-np",
    "type": "part_of",
    "to": "theory-of-computation",
@@ -16791,6 +17885,51 @@ window.GRAPH = {
    "to": "kalman-filter",
    "label": "resembles",
    "why": "Both correct a prediction with noisy measurements."
+  },
+  {
+   "from": "periodic-table",
+   "type": "part_of",
+   "to": "matter-and-deep-time",
+   "primary": true
+  },
+  {
+   "from": "periodic-table",
+   "type": "requires",
+   "to": "atoms-and-bonds",
+   "strength": "helpful",
+   "why": "Elements in the same column form bonds in similar ways."
+  },
+  {
+   "from": "periodic-table",
+   "type": "embodies",
+   "to": "unification",
+   "why": "Dozens of separate substances become places in one scheme."
+  },
+  {
+   "from": "periodic-table",
+   "type": "supports",
+   "to": "scientific-realism",
+   "why": "A scheme that foretells unknown elements seems to have caught something real."
+  },
+  {
+   "from": "periodic-table",
+   "type": "influenced",
+   "to": "atoms-and-bonds",
+   "why": "Its regular columns called for an account of how electrons are arranged in atoms, which theories of the bond then drew on."
+  },
+  {
+   "from": "periodic-table",
+   "type": "related_to",
+   "to": "scientific-explanation",
+   "label": "raises",
+   "why": "It predicted well for decades before anyone could say why it held."
+  },
+  {
+   "from": "periodic-table",
+   "type": "related_to",
+   "to": "knowledge-representation",
+   "label": "example of",
+   "why": "Choosing the right order made visible what a mere list had hidden."
   },
   {
    "from": "phase-transition",
@@ -17887,6 +19026,58 @@ window.GRAPH = {
    "why": "People who are judged by a stated target tend to meet the target, not its purpose."
   },
   {
+   "from": "reading-traces",
+   "type": "part_of",
+   "to": "history",
+   "primary": true
+  },
+  {
+   "from": "reading-traces",
+   "type": "part_of",
+   "to": "matter-and-deep-time",
+   "primary": false
+  },
+  {
+   "from": "reading-traces",
+   "type": "requires",
+   "to": "evidence",
+   "strength": "essential",
+   "why": "A trace becomes evidence only for a question put to it."
+  },
+  {
+   "from": "reading-traces",
+   "type": "requires",
+   "to": "selection-bias",
+   "strength": "helpful",
+   "why": "What was kept is rarely typical of what there was."
+  },
+  {
+   "from": "reading-traces",
+   "type": "addresses",
+   "to": "finite-vantage-point",
+   "why": "It draws conclusions about what no one now alive can see."
+  },
+  {
+   "from": "reading-traces",
+   "type": "addresses",
+   "to": "knowing-human-affairs",
+   "why": "It gives the study of people a discipline of evidence without experiments."
+  },
+  {
+   "from": "reading-traces",
+   "type": "related_to",
+   "to": "underdetermination",
+   "label": "subject to",
+   "why": "Several pasts may fit the same remains."
+  },
+  {
+   "from": "reading-traces",
+   "type": "related_to",
+   "to": "causation",
+   "label": "reasons against",
+   "why": "It goes back from effects to causes, where prediction goes forward."
+  },
+  {
    "from": "real-numbers",
    "type": "part_of",
    "to": "analysis",
@@ -18845,6 +20036,58 @@ window.GRAPH = {
    "why": "Both create misleading associations: one through a shared cause, the other through who gets observed."
   },
   {
+   "from": "self-maintenance",
+   "type": "part_of",
+   "to": "biology",
+   "primary": true
+  },
+  {
+   "from": "self-maintenance",
+   "type": "requires",
+   "to": "energy",
+   "strength": "helpful",
+   "why": "Keeping going has to be paid for with a steady supply of it."
+  },
+  {
+   "from": "self-maintenance",
+   "type": "addresses",
+   "to": "what-is-life",
+   "why": "It answers that to live is to keep producing oneself."
+  },
+  {
+   "from": "self-maintenance",
+   "type": "embodies",
+   "to": "feedback",
+   "why": "Departures from a normal state are sensed and counteracted."
+  },
+  {
+   "from": "self-maintenance",
+   "type": "influenced",
+   "to": "cybernetics",
+   "why": "Cannon's work on how the body steadies itself reached the movement through his colleague Rosenblueth, who worked with Wiener."
+  },
+  {
+   "from": "self-maintenance",
+   "type": "related_to",
+   "to": "second-law",
+   "label": "compatible with",
+   "why": "An organism keeps its order by passing disorder to its surroundings, so the total still increases."
+  },
+  {
+   "from": "self-maintenance",
+   "type": "related_to",
+   "to": "conatus",
+   "label": "recalls",
+   "why": "Spinoza held that each thing strives to go on being what it is."
+  },
+  {
+   "from": "self-maintenance",
+   "type": "related_to",
+   "to": "stability",
+   "label": "differs from",
+   "why": "It is a balance held by continuous activity, not a state of rest."
+  },
+  {
    "from": "self-organisation",
    "type": "part_of",
    "to": "systems-and-complexity",
@@ -19375,6 +20618,52 @@ window.GRAPH = {
    "to": "matrix",
    "strength": "essential",
    "why": "The finite-dimensional statement concerns symmetric matrices."
+  },
+  {
+   "from": "speech-acts",
+   "type": "part_of",
+   "to": "language-and-signs",
+   "primary": true
+  },
+  {
+   "from": "speech-acts",
+   "type": "part_of",
+   "to": "philosophy-of-language",
+   "primary": false
+  },
+  {
+   "from": "speech-acts",
+   "type": "requires",
+   "to": "meaning",
+   "strength": "essential",
+   "why": "It separates what words mean from what is done by saying them."
+  },
+  {
+   "from": "speech-acts",
+   "type": "addresses",
+   "to": "getting-what-we-meant",
+   "why": "It shows how much of what we mean is left for the hearer to supply."
+  },
+  {
+   "from": "speech-acts",
+   "type": "related_to",
+   "to": "intentional-action",
+   "label": "kind of",
+   "why": "A promise is something one does, under the description of promising."
+  },
+  {
+   "from": "speech-acts",
+   "type": "related_to",
+   "to": "social-construction",
+   "label": "one means of",
+   "why": "Marriages, laws and offices are brought into being largely by words."
+  },
+  {
+   "from": "speech-acts",
+   "type": "related_to",
+   "to": "chinese-room",
+   "label": "bears on",
+   "why": "If to mean something is to do something, following rules for signs may not be enough."
   },
   {
    "from": "spinoza-monism",
@@ -20939,6 +22228,57 @@ window.GRAPH = {
    "to": "bounded-rationality",
    "label": "differs from",
    "why": "The failure here is not one of knowledge or calculation."
+  },
+  {
+   "from": "writing",
+   "type": "part_of",
+   "to": "language-and-signs",
+   "primary": true
+  },
+  {
+   "from": "writing",
+   "type": "part_of",
+   "to": "philosophy-of-technics",
+   "primary": false
+  },
+  {
+   "from": "writing",
+   "type": "requires",
+   "to": "language-as-system",
+   "strength": "helpful",
+   "why": "It is a second set of signs, laid over those of speech."
+  },
+  {
+   "from": "writing",
+   "type": "addresses",
+   "to": "shaping-or-shaped",
+   "why": "Made to keep accounts, it changed what could be thought and governed."
+  },
+  {
+   "from": "writing",
+   "type": "embodies",
+   "to": "exteriorisation",
+   "why": "Memory is placed outside the body, where others can use it."
+  },
+  {
+   "from": "writing",
+   "type": "used_in",
+   "to": "reading-traces",
+   "why": "Written sources are the historian's main evidence, and tell more about those who could write."
+  },
+  {
+   "from": "writing",
+   "type": "related_to",
+   "to": "limited-attention",
+   "label": "relieves",
+   "why": "What is on paper no longer has to be held in mind."
+  },
+  {
+   "from": "writing",
+   "type": "related_to",
+   "to": "social-knowledge",
+   "label": "makes possible",
+   "why": "People who never meet can add to and criticise the same body of work."
   }
  ]
 };

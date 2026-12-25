@@ -7,6 +7,7 @@ An independent review of the map's core questions. I first wrote my own list of 
 > "What is there?", which is also a question's title. The question on fixed order or history was then added
 > too, which makes 20. Complexity is grouped with what to do and build, since it kept its wording. Not
 > done, by choice: the two merges and the other rewordings.
+> Later the same day the map gained entries on life, and with them the question "What Is Life?", which makes 21.
 
 ## 1. In brief
 

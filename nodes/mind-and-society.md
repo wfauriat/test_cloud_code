@@ -5,6 +5,8 @@ title: Mind and Society
 key_nodes:
 - psychology
 - economics
+- language-and-signs
+- history
 - structure-and-agency
 - social-norms
 - social-construction

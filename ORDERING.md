@@ -43,7 +43,7 @@ The one exception is instructive: logic needs the notion of *truth*, which is fi
    library shelf cannot allow this.
 2. **Links count as much as places.** 44% of the links between topics cross a domain boundary, and
    every one of them says why it is there.
-3. **Questions cut across subjects.** Twenty core questions, such as "concluding from a finite
+3. **Questions cut across subjects.** Twenty-one core questions, such as "concluding from a finite
    vantage point", group ideas that other orders keep apart: the problem of induction,
    generalisation in statistics, underdetermination in science.
 4. **Order of understanding and order of discovery are kept apart.** Limits are needed to understand
@@ -54,9 +54,11 @@ The one exception is instructive: logic needs the notion of *truth*, which is fi
 ## What it leaves out
 
 Beside the *Propaedia*, the map covers much of "the branches of knowledge" and parts of matter,
-technology and society. It has almost nothing on the Earth, the living world (evolution is a single
-idea), history, religion, literature or the arts. That is a choice, not a claim about their worth: the aim is to
-grasp the core ideas, concepts and problems of how we know, reason, model and act.
+technology and society. Matter, the Earth, living things, language and history are present through a
+few structuring ideas each, added on 25 December 2026. It has almost nothing on health and medicine, law,
+religion, literature or the arts, and little on thought outside the West or before 1600. That is partly
+choice and partly where the map started; it is not a claim about their worth. The aim is to grasp the core
+ideas, concepts and problems of how we know, reason, model and act.
 
 Psychology and economics are present only through a few ideas that connect with the rest. The zeros
 in the last row above partly reflect this: economics as practised uses a great deal of mathematics.
@@ -79,4 +81,4 @@ Diderot and d'Alembert. The judgements on what each order is good or weak at, an
 library and specialist schemes, come from general knowledge and were not checked.
 
 Figures are for the map of 24 December 2026 (420 nodes), except the number of core questions, and will
-drift as it changes.
+drift as it changes. The domain added since, matter, Earth and life, is not in the table.
