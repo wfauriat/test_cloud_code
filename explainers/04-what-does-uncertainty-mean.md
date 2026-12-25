@@ -1,6 +1,6 @@
 # What Does Uncertainty Mean?
 
-**Fields at the heart of it:** probability, statistics, philosophy
+**Fields at the heart of it:** probability, statistics, philosophy\
 **Fields it crosses:** physics, information theory, engineering, medicine, weather forecasting
 
 ---

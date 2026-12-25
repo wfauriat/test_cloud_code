@@ -1,6 +1,6 @@
 # What Is a Mind, and What Can Have One?
 
-**Fields at the heart of it:** philosophy of mind, psychology, neuroscience
+**Fields at the heart of it:** philosophy of mind, psychology, neuroscience\
 **Fields it crosses:** artificial intelligence, computing, linguistics, biology, ethics and law
 
 ---

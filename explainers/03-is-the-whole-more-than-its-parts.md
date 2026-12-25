@@ -1,6 +1,6 @@
 # Is the Whole More than Its Parts?
 
-**Fields at the heart of it:** physics, philosophy of science, the study of complex systems
+**Fields at the heart of it:** physics, philosophy of science, the study of complex systems\
 **Fields it crosses:** biology, sociology, economics, psychology, engineering
 
 ---

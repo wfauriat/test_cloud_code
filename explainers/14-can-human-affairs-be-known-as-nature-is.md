@@ -1,6 +1,6 @@
 # Can Human Affairs Be Known as Nature Is?
 
-**Fields at the heart of it:** philosophy of the social sciences, sociology, history
+**Fields at the heart of it:** philosophy of the social sciences, sociology, history\
 **Fields it crosses:** psychology, economics, anthropology, statistics, law
 
 ---

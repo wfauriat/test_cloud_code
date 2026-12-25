@@ -1,6 +1,6 @@
 # How Do We Get What We Actually Meant?
 
-**Fields at the heart of it:** engineering, computing, artificial intelligence, economics
+**Fields at the heart of it:** engineering, computing, artificial intelligence, economics\
 **Fields it crosses:** law, management, public policy, linguistics, ethics
 
 ---

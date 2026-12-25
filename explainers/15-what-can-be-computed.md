@@ -2,7 +2,7 @@
 
 *Are there problems that no machine will ever solve?*
 
-**Fields at the heart of it:** computer science, logic, mathematics
+**Fields at the heart of it:** computer science, logic, mathematics\
 **Fields it crosses:** philosophy of mind, cryptography, physics, operations research
 
 ---
@@ -53,8 +53,8 @@ Turing proved that ORACLE cannot exist. The proof is short enough to follow.
 
 Suppose that ORACLE exists. Then I can use it to write a mischievous program, CONTRARY:
 
-> CONTRARY asks ORACLE: "What will CONTRARY do?"
-> If the answer is "will stop", CONTRARY runs for ever.
+> CONTRARY asks ORACLE: "What will CONTRARY do?"\
+> If the answer is "will stop", CONTRARY runs for ever.\
 > If the answer is "will run for ever", CONTRARY stops.
 
 What does ORACLE say about CONTRARY? If it says "will stop", it is wrong. If it says "will run for ever", it is also wrong. So ORACLE is wrong about at least one program, whoever wrote it and however clever they were. *There is no such program.*

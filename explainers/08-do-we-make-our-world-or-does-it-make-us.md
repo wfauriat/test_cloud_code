@@ -1,6 +1,6 @@
 # Do We Make Our World, or Does It Make Us?
 
-**Fields at the heart of it:** sociology, philosophy of technology
+**Fields at the heart of it:** sociology, philosophy of technology\
 **Fields it crosses:** history, anthropology, political science, engineering and design, psychology, artificial intelligence
 
 ---

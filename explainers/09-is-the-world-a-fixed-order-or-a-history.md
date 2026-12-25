@@ -1,6 +1,6 @@
 # Is the World a Fixed Order or a History?
 
-**Fields at the heart of it:** physics, evolutionary biology, history
+**Fields at the heart of it:** physics, evolutionary biology, history\
 **Fields it crosses:** cosmology, geology, philosophy of science, sociology, economics
 
 ---

@@ -1,6 +1,6 @@
 # What Is There?
 
-**Fields at the heart of it:** philosophy (metaphysics), physics, mathematics
+**Fields at the heart of it:** philosophy (metaphysics), physics, mathematics\
 **Fields it crosses:** sociology, law, computing, engineering
 
 ---

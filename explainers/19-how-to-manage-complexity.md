@@ -1,6 +1,6 @@
 # How to Manage Complexity?
 
-**Fields at the heart of it:** computing, engineering, systems science
+**Fields at the heart of it:** computing, engineering, systems science\
 **Fields it crosses:** physics, mathematics, biology, psychology, economics, management
 
 ---

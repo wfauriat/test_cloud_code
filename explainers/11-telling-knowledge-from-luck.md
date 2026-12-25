@@ -2,7 +2,7 @@
 
 *When does being right count as knowing?*
 
-**Fields at the heart of it:** philosophy (epistemology), statistics
+**Fields at the heart of it:** philosophy (epistemology), statistics\
 **Fields it crosses:** psychology, medicine, law, finance, artificial intelligence, the organisation of science
 
 ---

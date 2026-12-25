@@ -1,6 +1,6 @@
 # How Can Order Arise without a Designer?
 
-**Fields at the heart of it:** biology, economics, the study of complex systems
+**Fields at the heart of it:** biology, economics, the study of complex systems\
 **Fields it crosses:** sociology, political philosophy, physics, computing
 
 ---

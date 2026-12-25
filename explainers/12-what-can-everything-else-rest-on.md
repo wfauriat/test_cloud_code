@@ -2,7 +2,7 @@
 
 *Is there a first floor to knowledge?*
 
-**Fields at the heart of it:** philosophy (epistemology), mathematics, logic
+**Fields at the heart of it:** philosophy (epistemology), mathematics, logic\
 **Fields it crosses:** computing, law, theology, psychology
 
 ---

@@ -2,7 +2,7 @@
 
 *How can we know about the whole when we only ever see a part?*
 
-**Fields at the heart of it:** statistics, philosophy
+**Fields at the heart of it:** statistics, philosophy\
 **Fields it crosses:** all the empirical sciences, machine learning, psychology, medicine, opinion polling
 
 ---

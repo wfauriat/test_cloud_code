@@ -1,6 +1,6 @@
 # What to Do When Aims Conflict?
 
-**Fields at the heart of it:** economics, decision theory, political philosophy
+**Fields at the heart of it:** economics, decision theory, political philosophy\
 **Fields it crosses:** engineering, computing, game theory, ethics, sociology
 
 ---

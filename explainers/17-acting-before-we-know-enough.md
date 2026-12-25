@@ -2,7 +2,7 @@
 
 *What makes a decision a good one, when we cannot know how it will turn out?*
 
-**Fields at the heart of it:** decision theory, engineering
+**Fields at the heart of it:** decision theory, engineering\
 **Fields it crosses:** statistics, economics, medicine, artificial intelligence, public policy, psychology
 
 ---

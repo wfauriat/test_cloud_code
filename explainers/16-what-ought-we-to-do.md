@@ -1,6 +1,6 @@
 # What Ought We to Do?
 
-**Fields at the heart of it:** ethics, political philosophy
+**Fields at the heart of it:** ethics, political philosophy\
 **Fields it crosses:** law, economics, medicine, psychology, artificial intelligence
 
 ---
@@ -23,7 +23,7 @@ First, a difficulty that concerns every theory. David Hume observed in the eight
 
 Try it yourself:
 
-> Eating meat causes suffering to animals.
+> Eating meat causes suffering to animals.\
 > *Therefore* one ought not to eat meat.
 
 Something is missing between the lines: "One ought not to cause suffering (without a good reason)." With this extra line the argument works. But the new line is not a fact. It is already a *value*.

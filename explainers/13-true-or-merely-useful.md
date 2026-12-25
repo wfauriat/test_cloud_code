@@ -2,7 +2,7 @@
 
 *If a theory works, does it matter whether it is true?*
 
-**Fields at the heart of it:** philosophy of science, physics, engineering
+**Fields at the heart of it:** philosophy of science, physics, engineering\
 **Fields it crosses:** statistics, machine learning, economics, medicine, mathematics
 
 ---

@@ -1,6 +1,6 @@
 # What Makes Things Happen?
 
-**Fields at the heart of it:** philosophy, statistics, medicine and the social sciences
+**Fields at the heart of it:** philosophy, statistics, medicine and the social sciences\
 **Fields it crosses:** physics, biology, engineering, law, history
 
 ---

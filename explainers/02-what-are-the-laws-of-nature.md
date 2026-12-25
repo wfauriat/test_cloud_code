@@ -1,6 +1,6 @@
 # What Are the Laws of Nature?
 
-**Fields at the heart of it:** physics
+**Fields at the heart of it:** physics\
 **Fields it crosses:** mathematics, philosophy, chemistry, engineering, cosmology
 
 ---
