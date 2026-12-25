@@ -15,6 +15,9 @@ related_to:
 - to: machine-intelligence
   label: test for
   why: Whether a machine acts, or only behaves, is part of the question whether it thinks.
+addresses:
+- to: knowing-human-affairs
+  why: To say what someone is doing already takes their reasons into account.
 references:
 - title: Action
   authors: Juan S. Piñeros Glasscock and Sergio Tenenbaum, Stanford Encyclopedia of Philosophy

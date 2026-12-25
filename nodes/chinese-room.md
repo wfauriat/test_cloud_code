@@ -19,6 +19,9 @@ related_to:
 - to: meaning
   label: turns on
   why: It asks whether handling symbols correctly is enough for them to mean something.
+addresses:
+- to: what-is-a-mind
+  why: It answers that behaving as if one understood is not enough.
 ---
 
 Searle imagines someone who follows rules to answer questions in Chinese without understanding a word. He concludes that running a program is not enough for understanding. Critics reply that the whole system might understand.

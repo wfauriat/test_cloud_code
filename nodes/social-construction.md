@@ -13,6 +13,10 @@ requires:
 addresses:
 - to: what-exists
   why: It answers that some things exist only as long as people go on treating them as existing.
+- to: knowing-human-affairs
+  why: It holds that many of the categories studied are made by the people they describe.
+- to: shaping-or-shaped
+  why: It answers that people make their social world, then meet it as a fact.
 challenges:
 - to: scientific-realism
   why: Strong versions hold that scientific facts too owe their content to social causes; many philosophers reject this.

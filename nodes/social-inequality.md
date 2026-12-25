@@ -24,6 +24,9 @@ related_to:
 influenced:
 - to: habitus
   why: Bourdieu extended Marx's idea of capital to culture and connections.
+addresses:
+- to: shaping-or-shaped
+  why: It shows how far inherited conditions decide what a person can become.
 year: 1867
 references:
 - title: Karl Marx

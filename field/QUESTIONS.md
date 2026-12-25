@@ -2,6 +2,12 @@
 
 An independent review of the map's core questions. I first wrote my own list of 20 questions without opening the repository, then compared the two. Figures describe the map as it stood on 25 December 2026 (430 nodes, 18 questions).
 
+> **Status, 25 December 2026.** Done: the questions on mind and on human affairs; the question on tools
+> widened to society; tractability demoted to a problem; four groups, with "What there is" in place of
+> "What is there?", which is also a question's title. That makes 19 questions. Complexity is grouped with
+> what to do and build, since it kept its wording. Not done, by choice: the two merges, the question on
+> fixed order or history, and the other rewordings.
+
 ## 1. In brief
 
 1. **The list is sound on how we know, reason and choose. It is weak on what the sciences are about.** Eleven of the 18 concern knowing, simplifying, choosing or building. None is about mind, society, history or life as such.

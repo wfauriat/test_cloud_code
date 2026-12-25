@@ -15,6 +15,8 @@ requires:
 specializes:
 - to: why-things-happen
   why: It is the question asked of what people do.
+- to: knowing-human-affairs
+  why: If reasons are not causes, acts must be understood in another way than events.
 related_to:
 - to: scientific-explanation
   label: tests the reach of

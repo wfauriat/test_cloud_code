@@ -6,8 +6,8 @@ level: core
 part_of:
 - philosophy-of-mind
 specializes:
-- to: what-exists
-  why: It asks whether minds are something over and above the physical.
+- to: what-is-a-mind
+  why: It asks how a mind is related to a body.
 references:
 - title: Dualism
   authors: Howard Robinson and Ralph Weir, Stanford Encyclopedia of Philosophy

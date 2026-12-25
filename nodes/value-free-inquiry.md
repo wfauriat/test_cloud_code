@@ -23,6 +23,9 @@ related_to:
 - to: economics
   label: disputed in
   why: Calling an outcome efficient already chooses what is to count.
+specializes:
+- to: knowing-human-affairs
+  why: The doubt is sharpest when people study people, and care about the result.
 references:
 - title: Scientific Objectivity
   authors: Julian Reiss and Jan Sprenger, Stanford Encyclopedia of Philosophy
