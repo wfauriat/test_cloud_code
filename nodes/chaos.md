@@ -20,6 +20,9 @@ related_to:
 - to: finite-vantage-point
   label: sharpens
   why: Any error in measuring the present, however small, limits how far ahead one can see.
+embodies:
+- to: nonlinearity
+  why: A linear system described by a few variables cannot behave this way.
 year: 1963
 ---
 

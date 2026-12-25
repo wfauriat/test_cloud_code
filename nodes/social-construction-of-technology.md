@@ -17,6 +17,9 @@ challenges:
   why: It objects that things could have developed otherwise.
 - to: technological-neutrality
   why: It objects that a design can favour certain interests however it is used.
+specializes:
+- to: social-construction
+  why: It applies the idea to machines and techniques.
 year: 1984
 references:
 - title: Philosophy of Technology

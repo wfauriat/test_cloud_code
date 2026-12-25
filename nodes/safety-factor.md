@@ -2,7 +2,7 @@
 id: safety-factor
 type: method
 title: Safety Factor
-level: detail
+level: standard
 part_of:
 - engineering-design
 - reliability-engineering

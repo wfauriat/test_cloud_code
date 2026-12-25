@@ -2,7 +2,7 @@
 id: eigenvalues
 type: concept
 title: Eigenvalues and Eigenvectors
-level: core
+level: standard
 part_of:
 - linear-algebra
 requires:

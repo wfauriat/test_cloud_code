@@ -25,4 +25,4 @@ references:
   checked: '2026-12-24'
 ---
 
-An equilibrium is a state that lasts when nothing disturbs it; it is stable if small disturbances die out. The same idea describes a pendulum at rest, a gas at uniform temperature, and a situation in which no one gains by acting differently.
+An equilibrium is a state that lasts when nothing disturbs it; it is stable if small disturbances die out. A pendulum hanging at rest and a gas at uniform temperature are both. In economics and games, equilibrium means that no one gains by acting differently: the likeness is real, but this alone does not show that people would reach such a state, or return to it once disturbed.

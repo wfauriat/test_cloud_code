@@ -11,6 +11,7 @@ key_nodes:
 - foundationalism
 - coherentism
 - reliabilism
+- social-knowledge
 ---
 
 What makes a belief reasonable, and how justification is passed from one belief to another.

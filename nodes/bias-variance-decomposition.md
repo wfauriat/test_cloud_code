@@ -23,4 +23,4 @@ supports:
   why: The variance cost of flexible models gives a predictive reason to favour simplicity in some settings.
 ---
 
-Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture.
+Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture. Regularisation uses this deliberately: it pulls estimates towards simpler values, accepting a little bias for a large cut in variance.

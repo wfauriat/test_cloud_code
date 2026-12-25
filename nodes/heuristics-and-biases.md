@@ -10,6 +10,9 @@ requires:
 - to: bounded-rationality
   strength: helpful
   why: Shortcuts are what limited minds use.
+- to: limited-attention
+  strength: helpful
+  why: Shortcuts save an attention that is scarce.
 challenges:
 - to: expected-utility-theory
   why: The departures from the theory are systematic, not random.
@@ -17,6 +20,9 @@ related_to:
 - to: heuristic
   label: human counterpart of
   why: Both give up the best answer for a quick one.
+- to: bayes-theorem
+  label: includes neglect of
+  why: People often judge by the evidence at hand and ignore how common a thing was to begin with, which the theorem says to include.
 year: 1974
 references:
 - title: Bounded Rationality

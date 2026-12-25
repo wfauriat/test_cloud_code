@@ -26,10 +26,10 @@ limits:
   why: Different models can fit the same data equally well.
 - to: verification-and-validation
   why: Agreement with limited tests does not show that the model is right elsewhere.
-- to: causal-discovery
-  why: Several graphs can imply exactly the same independences.
 - to: agent-based-model
   why: Reproducing a pattern does not show that the assumed rules are the real ones.
+- to: causal-graph
+  why: Several graphs can imply exactly the same independences, so data alone may not single one out.
 references:
 - title: Underdetermination of Scientific Theory
   authors: Kyle Stanford, Stanford Encyclopedia of Philosophy

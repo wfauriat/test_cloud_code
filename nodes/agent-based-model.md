@@ -16,6 +16,9 @@ requires:
 embodies:
 - to: emergence
   why: Collective patterns are produced, not written into the model.
+addresses:
+- to: order-without-design
+  why: It tests whether simple rules for individuals are enough to produce the pattern.
 ---
 
 Simulate many individuals that follow simple rules, and observe what happens overall. It is suited to systems with no convenient equations, but many different rules may produce the same pattern.

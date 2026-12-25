@@ -7,9 +7,9 @@ part_of:
 key_nodes:
 - dynamical-system
 - feedback
+- cybernetics
 - control-problem
 - stability
-- pid-control
 - kalman-filter
 - optimal-control
 ---

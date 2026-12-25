@@ -16,6 +16,8 @@ requires:
 specializes:
 - to: what-ought-we-do
   why: It requires saying which values a system should serve.
+- to: getting-what-we-meant
+  why: It is the question asked of machines capable enough to exploit any gap in what we said.
 related_to:
 - to: requirement
   label: extreme case of
@@ -26,6 +28,9 @@ related_to:
 - to: shaping-or-shaped
   label: makes urgent
   why: A capable system may come to steer the aims it was meant to serve.
+- to: program-correctness
+  label: harder form of
+  why: Both ask whether a system does what was meant, but here the intention is much harder to write down.
 ---
 
 Make a capable system pursue what we actually want. Stated objectives are usually incomplete, and a strong optimiser can satisfy the letter of an objective while defeating its purpose.

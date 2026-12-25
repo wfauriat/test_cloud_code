@@ -23,4 +23,4 @@ references:
   checked: '2026-12-24'
 ---
 
-Choose inputs so that a system follows a desired behaviour despite disturbances and an imperfect model.
+Choose inputs so that a system follows a desired behaviour despite disturbances and an imperfect model. The commonest answer, PID control, corrects according to the present error, its accumulation over time and its rate of change.

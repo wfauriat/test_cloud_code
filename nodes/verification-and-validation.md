@@ -15,6 +15,8 @@ requires:
 addresses:
 - to: truth-or-usefulness
   why: It replaces "is the model true?" with "is it accurate enough for this purpose?"
+- to: getting-what-we-meant
+  why: Validation asks whether the right thing was built, not only whether it was built as specified.
 analogous_to:
 - to: cross-validation
   why: Both judge a model against data that were not used to build it.

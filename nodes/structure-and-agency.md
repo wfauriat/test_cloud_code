@@ -27,6 +27,8 @@ related_to:
 influenced:
 - to: habitus
   why: Bourdieu set out to overcome the choice between the two sides.
+- to: social-construction
+  why: Berger and Luckmann set out to join Durkheim, for whom society is a fact, with Weber, for whom it is made of meaningful acts.
 year: 1922
 references:
 - title: Methodological Individualism

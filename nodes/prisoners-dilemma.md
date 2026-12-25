@@ -15,6 +15,8 @@ requires:
 addresses:
 - to: strategic-interaction
   why: It is the standard example of individual and collective interest diverging.
+- to: whole-and-parts
+  why: Each choice is sensible, yet together they give a result that no one wants.
 used_in:
 - to: social-contract
   why: Mutual restraint benefits everyone, yet without enforcement each is tempted to defect.

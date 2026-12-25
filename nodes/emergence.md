@@ -13,6 +13,8 @@ related_to:
 addresses:
 - to: whole-and-parts
   why: It names the cases in which the whole surprises us.
+- to: order-without-design
+  why: 'It names what is to be explained: a pattern at the level of the whole that no part aims at.'
 references:
 - title: Emergent Properties
   authors: Timothy O’Connor, Stanford Encyclopedia of Philosophy

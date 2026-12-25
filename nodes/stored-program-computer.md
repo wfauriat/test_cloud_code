@@ -29,4 +29,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-A machine that keeps its instructions in the same memory as its data, so that changing the program changes what the machine does. Nearly all computers descend from this design.
+A machine that keeps its instructions in the same memory as its data, so that changing the program changes what the machine does. Nearly all computers descend from this design. Since memory is slower than the processor, copies of data likely to be needed again are kept close by, which is called caching.

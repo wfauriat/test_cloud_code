@@ -37,4 +37,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Popper's view that theories can never be verified, only exposed to tests they might fail. Surviving such tests corroborates a theory without proving it. A claim is scientific if some possible observation could refute it.
+Popper's view that theories can never be verified, only exposed to tests they might fail. Surviving such tests corroborates a theory without proving it, and only if the test was risky: it must have been likely to fail had the theory been false. A claim is scientific if some possible observation could refute it.

@@ -5,6 +5,9 @@ title: Requirements and Constraints
 level: standard
 part_of:
 - engineering-design
+addresses:
+- to: getting-what-we-meant
+  why: Writing down what must be achieved is the first attempt at an answer.
 references:
 - title: 'Session 2: requirements definition'
   authors: Fundamentals of Systems Engineering, Fall 2015, MIT OpenCourseWare
