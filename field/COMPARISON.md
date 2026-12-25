@@ -2,6 +2,13 @@
 
 This note compares the map (420 nodes, 346 of them topics, the rest fields and questions) with the twelve reports in this directory. The reports' authors had not seen the map, so differences between the two carry information.
 
+> **Status, 25 December 2026.** The figures and node names below describe the map *before* any change
+> (420 nodes). Since then recommendations 1 to 4 and 9 to 12 have been carried out, leaving 416 nodes.
+> Some details differ after checking sources: the dispute over the two entropies is stated as open, and
+> the wording on equilibrium keeps the likeness between physics and economics but limits it.
+> Not done: recommendations 5 to 8 (social construction, power and legitimacy, knowledge as a social
+> achievement, Kant, measuring the unobservable), and lineage for economics and cybernetics.
+
 ## 1. In brief
 
 1. **The map has most of what the reports call essential, except about people and society.** Of the 84 items in the "keep only seven" lists, I find 50 exactly, 25 in part and 9 not at all. Economics, psychology and sociology supply 21 of the 84 items, but 7 of the 9 absences and only 6 of the 50 exact matches.

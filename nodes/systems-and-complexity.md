@@ -17,6 +17,7 @@ key_nodes:
 - emergence
 - dynamical-system
 - stability
+- nonlinearity
 - chaos
 - coarse-graining
 - evolution

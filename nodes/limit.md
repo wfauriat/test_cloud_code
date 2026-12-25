@@ -15,6 +15,9 @@ requires:
 embodies:
 - to: approximation
   why: Its definition states that the error can be made arbitrarily small.
+influenced:
+- to: set
+  why: Cantor came to sets of points through problems in analysis, about trigonometric series.
 year: 1821
 references:
 - title: Continuity and Infinitesimals

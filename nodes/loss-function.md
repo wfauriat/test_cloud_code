@@ -16,6 +16,10 @@ equivalent_to:
 used_in:
 - to: regression
   why: 'The choice of loss decides the target: squared loss leads to the conditional mean, absolute loss to the conditional median.'
+related_to:
+- to: evidence
+  label: sets the bar for
+  why: How much evidence is enough to act on depends on what a mistake would cost.
 references:
 - title: Class 2
   authors: Statistical Learning Theory and Applications, Spring 2006, MIT OpenCourseWare

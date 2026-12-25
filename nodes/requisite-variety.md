@@ -18,4 +18,4 @@ addresses:
   why: One must either increase the variety of responses or reduce the variety to be faced.
 ---
 
-Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. Simple controls therefore cannot fully govern a complex system.
+Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. A simple control can therefore govern a complex system only if much of the variety is filtered out before it arrives.

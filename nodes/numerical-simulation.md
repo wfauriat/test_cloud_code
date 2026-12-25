@@ -37,4 +37,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Solve a model's equations approximately by computer, to observe behaviour that cannot be derived by hand or tested cheaply. It answers questions about the model, and about reality only as far as the model holds.
+Solve a model's equations approximately by computer, to observe behaviour that cannot be derived by hand or tested cheaply. It answers questions about the model, and about reality only as far as the model holds. When each run is costly, a cheap approximation fitted to a few runs, called a surrogate model, can stand in for it.

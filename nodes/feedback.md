@@ -21,4 +21,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-Use the observed result of an action to adjust the next one. It can correct for errors that were never predicted, but delayed or excessive correction can destabilise a system.
+Use the observed result of an action to adjust the next one. It can correct for errors that were never predicted, but delayed or excessive correction can destabilise a system. Feedback can also amplify: a small change then feeds its own growth, as in a bank run or a microphone that howls.

@@ -16,9 +16,9 @@ related_to:
 - to: meaning-of-uncertainty
   label: quantifies
   why: It measures how much uncertainty a distribution contains, without deciding what probabilities mean.
-analogous_to:
 - to: thermodynamic-entropy
-  why: Shannon's expression has the form found in statistical mechanics. How deep the connection goes is discussed, but the two are closely linked.
+  label: shares its formula with
+  why: Statistical mechanics uses Shannon's expression, up to a constant, for a distribution over microscopic states. Whether the two therefore measure the same thing is still argued over.
 influenced:
 - to: language-model
   why: Shannon estimated the entropy of English by predicting its next letter.

@@ -156,7 +156,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 33
+   "dependents": 31
   },
   {
    "id": "algorithms",
@@ -302,7 +302,7 @@ window.GRAPH = {
    "id": "arrows-theorem",
    "type": "result",
    "title": "Arrow's Impossibility Theorem",
-   "level": "detail",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "With three or more options, no rule for combining rankings can meet a short list of reasonable-looking conditions at once, one of which is that no single person dictates the result.",
@@ -330,18 +330,6 @@ window.GRAPH = {
    ],
    "summary": "Building systems that perform tasks thought to require intelligence. It has moved between explicit reasoning with symbols and learning from data, and often combines them.",
    "references": []
-  },
-  {
-   "id": "autoencoder",
-   "type": "method",
-   "title": "Autoencoder",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A neural network trained to reproduce its input through a constrained internal representation, which then serves as a learned encoding. Nonlinear layers let it capture curved structure.",
-   "references": [],
-   "depth": 6,
-   "dependents": 0
   },
   {
    "id": "autonomous-technique",
@@ -586,7 +574,7 @@ window.GRAPH = {
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture.",
+   "summary": "Expected squared prediction error splits into squared bias, variance and irreducible noise. More flexible models often lower bias while raising variance, although very large models can depart from the simple U-shaped picture. Regularisation uses this deliberately: it pulls estimates towards simpler values, accepting a little bias for a large cut in variance.",
    "references": [],
    "depth": 6,
    "dependents": 0
@@ -625,7 +613,7 @@ window.GRAPH = {
    "summary": "The algebra of true and false under AND, OR and NOT. The same rules describe propositions, sets and switching circuits, which is why logic can be built into hardware.",
    "references": [],
    "depth": 0,
-   "dependents": 3
+   "dependents": 2
   },
   {
    "id": "bounded-rationality",
@@ -637,18 +625,6 @@ window.GRAPH = {
    "summary": "Real agents have limited time, information and computing power, so rationality should be judged within those limits. Simon's notion of satisficing, accepting an option that is good enough, is the classic example.",
    "references": [],
    "depth": 6,
-   "dependents": 0
-  },
-  {
-   "id": "caching",
-   "type": "method",
-   "title": "Caching",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Keep copies of data likely to be needed again in a place that is faster to reach. It works because programs tend to reuse recent data. The difficulty is knowing when a copy is out of date.",
-   "references": [],
-   "depth": 2,
    "dependents": 0
   },
   {
@@ -688,25 +664,13 @@ window.GRAPH = {
    "dependents": 0
   },
   {
-   "id": "causal-discovery",
-   "type": "method",
-   "title": "Causal Discovery",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Search for causal graphs compatible with the independences found in data. In general this yields a class of equivalent graphs, not a single one, and it depends on strong assumptions.",
-   "references": [],
-   "depth": 4,
-   "dependents": 0
-  },
-  {
    "id": "causal-graph",
    "type": "concept",
    "title": "Causal Graph",
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others. It also shows which variables to adjust for, and which not.",
+   "summary": "A diagram with variables as nodes and direct causal influences as arrows, without cycles. It makes assumptions explicit and implies which variables should be independent given others. It also shows which variables to adjust for, and which not. Some methods search for graphs that fit the independences found in data, but they usually return several.",
    "references": [
     {
      "title": "Causal Models",
@@ -724,7 +688,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 1
+   "dependents": 0
   },
   {
    "id": "causal-identification",
@@ -762,8 +726,7 @@ window.GRAPH = {
     "potential-outcomes",
     "causal-graph",
     "randomized-experiment",
-    "instrumental-variables",
-    "causal-discovery"
+    "instrumental-variables"
    ],
    "summary": "Learning what causes what, and by how much. Data alone show associations; going further needs either an experiment or explicit assumptions about how the data came about.",
    "references": []
@@ -793,7 +756,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 13
+   "dependents": 11
   },
   {
    "id": "central-limit-theorem",
@@ -1081,7 +1044,6 @@ window.GRAPH = {
    "key_nodes": [
     "stored-program-computer",
     "floating-point",
-    "caching",
     "operating-system",
     "concurrency",
     "parallel-computing",
@@ -1146,10 +1108,10 @@ window.GRAPH = {
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "Coordinate activities that overlap in time and share data. Results can depend on tiny differences in timing, so errors may appear rarely and be hard to reproduce.",
+   "summary": "Coordinate activities that overlap in time and share data. Results can depend on tiny differences in timing, so errors may appear rarely and be hard to reproduce. One remedy is the transaction: a group of operations that takes effect entirely or not at all.",
    "references": [],
    "depth": 1,
-   "dependents": 3
+   "dependents": 2
   },
   {
    "id": "conditional-probability",
@@ -1376,7 +1338,6 @@ window.GRAPH = {
     "feedback",
     "control-problem",
     "stability",
-    "pid-control",
     "kalman-filter",
     "optimal-control"
    ],
@@ -1390,7 +1351,7 @@ window.GRAPH = {
    "level": "core",
    "year": null,
    "key_nodes": [],
-   "summary": "Choose inputs so that a system follows a desired behaviour despite disturbances and an imperfect model.",
+   "summary": "Choose inputs so that a system follows a desired behaviour despite disturbances and an imperfect model. The commonest answer, PID control, corrects according to the present error, its accumulation over time and its rate of change.",
    "references": [
     {
      "title": "Lecture 1",
@@ -1401,7 +1362,7 @@ window.GRAPH = {
     }
    ],
    "depth": 6,
-   "dependents": 3
+   "dependents": 2
   },
   {
    "id": "convexity",
@@ -1531,7 +1492,6 @@ window.GRAPH = {
    "year": null,
    "key_nodes": [
     "relational-model",
-    "transaction",
     "knowledge-representation",
     "knowledge-graph"
    ],
@@ -1634,7 +1594,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 15
+   "dependents": 14
   },
   {
    "id": "demarcation-problem",
@@ -1700,7 +1660,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 39
+   "dependents": 36
   },
   {
    "id": "design-optimization",
@@ -1786,7 +1746,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 28
+   "dependents": 26
   },
   {
    "id": "diffusion",
@@ -1819,7 +1779,7 @@ window.GRAPH = {
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "Represent high-dimensional data with fewer variables while keeping the structure that matters. Methods differ mainly in what they count as structure.",
+   "summary": "Represent high-dimensional data with fewer variables while keeping the structure that matters. Methods differ mainly in what they count as structure. PCA looks for the best flat summary; an autoencoder, a neural network trained to reproduce its input through a narrow layer, can also capture curved ones.",
    "references": [],
    "depth": 3,
    "dependents": 0
@@ -1937,7 +1897,7 @@ window.GRAPH = {
     }
    ],
    "depth": 5,
-   "dependents": 6
+   "dependents": 5
   },
   {
    "id": "economics",
@@ -1959,7 +1919,7 @@ window.GRAPH = {
    "id": "eigenvalues",
    "type": "concept",
    "title": "Eigenvalues and Eigenvectors",
-   "level": "core",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "Directions that a linear map only stretches: $Av=\\lambda v$ with $v\\neq 0$. They reveal how the map acts when repeated or decomposed.",
@@ -2368,7 +2328,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 23
+   "dependents": 24
   },
   {
    "id": "evolution",
@@ -2377,7 +2337,7 @@ window.GRAPH = {
    "level": "core",
    "year": 1859,
    "key_nodes": [],
-   "summary": "Where things vary, pass on their variations, and differ in how well they survive and reproduce, what works spreads. Blind variation and selection can thus produce organs that look designed, with no designer. Darwin found the pattern in living things; it has since been applied, with more or less success, to ideas, techniques and algorithms.",
+   "summary": "Where things vary, pass on their variations, and differ in how well they survive and reproduce, what works tends to spread. Blind variation and selection can thus produce organs that look designed, with no designer. Darwin found the pattern in living things; it has since been applied, with more or less success, to ideas, techniques and algorithms.",
    "references": [
     {
      "title": "Natural Selection",
@@ -2415,7 +2375,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 37
+   "dependents": 36
   },
   {
    "id": "expected-utility-theory",
@@ -2483,7 +2443,7 @@ window.GRAPH = {
    "level": "core",
    "year": null,
    "key_nodes": [],
-   "summary": "Keep a system from causing harm or ceasing to work. The two differ: accidents can arise from interactions between parts even though none of them has failed. Absence of past failures is limited evidence of safety.",
+   "summary": "Keep a system from causing harm or ceasing to work. The two differ: accidents can arise from interactions between parts even though none of them has failed. Absence of past failures is limited evidence of safety. Past failures are among the best evidence there is, whether one works back from an accident to the conditions that allowed it, or forward through the combinations of causes that could bring one about.",
    "references": [
     {
      "title": "Accident models, STAMP, systems theory",
@@ -2501,7 +2461,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 2
+   "dependents": 1
   },
   {
    "id": "falsificationism",
@@ -2510,7 +2470,7 @@ window.GRAPH = {
    "level": "core",
    "year": 1934,
    "key_nodes": [],
-   "summary": "Popper's view that theories can never be verified, only exposed to tests they might fail. Surviving such tests corroborates a theory without proving it. A claim is scientific if some possible observation could refute it.",
+   "summary": "Popper's view that theories can never be verified, only exposed to tests they might fail. Surviving such tests corroborates a theory without proving it, and only if the test was risky: it must have been likely to fail had the theory been false. A claim is scientific if some possible observation could refute it.",
    "references": [
     {
      "title": "Karl Popper",
@@ -2531,25 +2491,13 @@ window.GRAPH = {
    "dependents": 0
   },
   {
-   "id": "fault-tree-analysis",
-   "type": "method",
-   "title": "Fault Tree Analysis",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Start from an unwanted event and work back through the combinations of causes that could produce it, linked by AND and OR gates. With probabilities for the basic events, the top event's probability can be computed.",
-   "references": [],
-   "depth": 3,
-   "dependents": 0
-  },
-  {
    "id": "feedback",
    "type": "idea",
    "title": "Feedback",
    "level": "core",
    "year": null,
    "key_nodes": [],
-   "summary": "Use the observed result of an action to adjust the next one. It can correct for errors that were never predicted, but delayed or excessive correction can destabilise a system.",
+   "summary": "Use the observed result of an action to adjust the next one. It can correct for errors that were never predicted, but delayed or excessive correction can destabilise a system. Feedback can also amplify: a small change then feeds its own growth, as in a bank run or a microphone that howls.",
    "references": [
     {
      "title": "Lecture 1",
@@ -2754,7 +2702,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 146
+   "dependents": 143
   },
   {
    "id": "functionalism",
@@ -2879,7 +2827,7 @@ window.GRAPH = {
    "summary": "Repeatedly step in the direction in which the objective decreases fastest. It is simple and scales well, but on non-convex problems it need not reach a global minimum.",
    "references": [],
    "depth": 4,
-   "dependents": 1
+   "dependents": 0
   },
   {
    "id": "graph-search",
@@ -2900,7 +2848,7 @@ window.GRAPH = {
    "level": "core",
    "year": null,
    "key_nodes": [],
-   "summary": "A set of nodes joined by edges, with or without direction. It describes anything made of things and relations between them: roads, networks, dependencies, or this knowledge graph.",
+   "summary": "A set of nodes joined by edges, with or without direction. It describes anything made of things and relations between them: roads, networks, dependencies, or this knowledge graph. How the connections are arranged matters in itself: a few highly connected nodes can carry a disease, a rumour or a failure to all the rest.",
    "references": [
     {
      "title": "Chapter 5: graph theory",
@@ -3272,7 +3220,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 42
+   "dependents": 40
   },
   {
    "id": "intentional-action",
@@ -3380,11 +3328,19 @@ window.GRAPH = {
    "id": "is-ought-problem",
    "type": "problem",
    "title": "Is–Ought Problem",
-   "level": "standard",
+   "level": "core",
    "year": null,
    "key_nodes": [],
-   "summary": "Hume's observation that statements about what ought to be do not follow from statements about what is. A purely factual argument for a value seems to need a value among its premises.",
-   "references": [],
+   "summary": "Hume's observation, on the usual reading, that statements about what ought to be do not follow from statements about what is. A purely factual argument for a value seems to need a value among its premises.",
+   "references": [
+    {
+     "title": "Hume’s Moral Philosophy",
+     "authors": "Rachel Cohon, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/hume-moral/",
+     "covers": "Covers the passage on is and ought, and rival readings of it.",
+     "checked": "2026-12-25"
+    }
+   ],
    "depth": 2,
    "dependents": 0
   },
@@ -3673,7 +3629,7 @@ window.GRAPH = {
    "level": "standard",
    "year": 1911,
    "key_nodes": [],
-   "summary": "Behaviour followed by reward becomes more frequent. For behaviourists such as Thorndike and Skinner this explained most of what people and animals do, with no need to appeal to inner states. Its limits, notably over language, helped to bring the mind back into psychology.",
+   "summary": "Behaviour followed by reward becomes more frequent. For behaviourists such as Thorndike and Skinner this explained most of what people and animals do, with no need to appeal to inner states. Its limits, notably over language, helped to bring the mind back into psychology. Later work added that surprise matters: a reward that was fully expected teaches little.",
    "references": [
     {
      "title": "Behaviorism",
@@ -3747,7 +3703,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 83
+   "dependents": 80
   },
   {
    "id": "linear-algebra",
@@ -3787,7 +3743,7 @@ window.GRAPH = {
     }
    ],
    "depth": 3,
-   "dependents": 13
+   "dependents": 12
   },
   {
    "id": "linear-system",
@@ -3826,7 +3782,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 0
+   "dependents": 1
   },
   {
    "id": "local-to-global",
@@ -4119,7 +4075,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 8
+   "dependents": 7
   },
   {
    "id": "mathematics",
@@ -4168,7 +4124,7 @@ window.GRAPH = {
     }
    ],
    "depth": 4,
-   "dependents": 11
+   "dependents": 10
   },
   {
    "id": "maximum-likelihood",
@@ -4340,7 +4296,8 @@ window.GRAPH = {
     "psychology",
     "economics",
     "structure-and-agency",
-    "habitus"
+    "habitus",
+    "reacting-to-theories"
    ],
    "summary": "How people perceive, learn and decide, and how their actions combine into markets, institutions and customs. Only a few structuring ideas are given, chosen for their links with the rest of the map.",
    "references": []
@@ -4417,8 +4374,7 @@ window.GRAPH = {
     "finite-element-method",
     "verification-and-validation",
     "uncertainty-quantification",
-    "monte-carlo",
-    "surrogate-model"
+    "monte-carlo"
    ],
    "summary": "Building mathematical and computational stand-ins for physical systems, and establishing how far they can be trusted.",
    "references": []
@@ -4540,7 +4496,7 @@ window.GRAPH = {
     }
    ],
    "depth": 5,
-   "dependents": 4
+   "dependents": 3
   },
   {
    "id": "newcombs-problem",
@@ -4626,6 +4582,26 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "nonlinearity",
+   "type": "idea",
+   "title": "Nonlinearity and Thresholds",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "When effects are not proportional to causes, a small push may do nothing, or everything. Change can build up unseen until a threshold is crossed and the system tips into another state, sometimes with no easy way back. Trends then mislead, since the past gives little sign of the jump.",
+   "references": [
+    {
+     "title": "Chaos",
+     "authors": "Robert Bishop, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/chaos/",
+     "covers": "Covers what makes a system nonlinear. It does not discuss thresholds in general.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 1,
+   "dependents": 0
+  },
+  {
    "id": "normal-accidents",
    "type": "position",
    "title": "Normal Accidents",
@@ -4682,7 +4658,7 @@ window.GRAPH = {
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "Solve a model's equations approximately by computer, to observe behaviour that cannot be derived by hand or tested cheaply. It answers questions about the model, and about reality only as far as the model holds.",
+   "summary": "Solve a model's equations approximately by computer, to observe behaviour that cannot be derived by hand or tested cheaply. It answers questions about the model, and about reality only as far as the model holds. When each run is costly, a cheap approximation fitted to a few runs, called a surrogate model, can stand in for it.",
    "references": [
     {
      "title": "Computer Simulations in Science",
@@ -4700,7 +4676,7 @@ window.GRAPH = {
     }
    ],
    "depth": 5,
-   "dependents": 2
+   "dependents": 1
   },
   {
    "id": "one-way-function",
@@ -4783,7 +4759,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 8
+   "dependents": 7
   },
   {
    "id": "p-versus-np",
@@ -4971,7 +4947,8 @@ window.GRAPH = {
     "reductionism",
     "emergentism",
     "scientific-realism",
-    "instrumentalism"
+    "instrumentalism",
+    "value-free-inquiry"
    ],
    "summary": "Epistemology applied to science: how evidence supports theories, what distinguishes science from other pursuits, and whether successful theories should be believed true. It also reaches into metaphysics, when it asks what theories commit us to.",
    "references": []
@@ -5061,18 +5038,6 @@ window.GRAPH = {
    ],
    "summary": "The search for the basic laws of matter, energy, space and time. It combines mathematical theory with precise experiment, and it is the science from which the idea of a law of nature draws most of its strength.",
    "references": []
-  },
-  {
-   "id": "pid-control",
-   "type": "method",
-   "title": "PID Control",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Correct a system according to its present error, the accumulated past error and the current rate of change of the error. It is widely used in industry because it needs little knowledge of the system.",
-   "references": [],
-   "depth": 7,
-   "dependents": 0
   },
   {
    "id": "platonism",
@@ -5245,7 +5210,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 80
+   "dependents": 78
   },
   {
    "id": "probability-theory",
@@ -5503,7 +5468,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 48
+   "dependents": 47
   },
   {
    "id": "randomized-algorithm",
@@ -5592,6 +5557,33 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "reacting-to-theories",
+   "type": "idea",
+   "title": "People React to Rules and Theories",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "People change their behaviour in response to the rules, measures and theories applied to them. A belief that a bank will fail can make it fail, a target can be met in ways that defeat its purpose, and, as Lucas argued, a pattern in past data may vanish once policy relies on it. Atoms do not do this.",
+   "references": [
+    {
+     "title": "Natural Kinds",
+     "authors": "Alexander Bird and Emma Tobin, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/natural-kinds/",
+     "covers": "Covers beliefs that make themselves true, and kinds of people who change when classified.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Econometric Policy Evaluation: A Critique",
+     "authors": "Robert E. Lucas (1976)",
+     "url": "https://doi.org/10.1016/s0167-2231(76)80003-6",
+     "covers": "The original argument that patterns shift when policy changes.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "real-numbers",
    "type": "concept",
    "title": "Real Numbers",
@@ -5601,7 +5593,7 @@ window.GRAPH = {
    "summary": "The complete ordered field: a number line without gaps. Completeness guarantees that limits which ought to exist actually do.",
    "references": [],
    "depth": 1,
-   "dependents": 87
+   "dependents": 84
   },
   {
    "id": "reasons-or-causes",
@@ -5723,7 +5715,7 @@ window.GRAPH = {
     }
    ],
    "depth": 5,
-   "dependents": 2
+   "dependents": 1
   },
   {
    "id": "regularity-theory",
@@ -5827,9 +5819,7 @@ window.GRAPH = {
     "reliability",
     "risk",
     "safety-factor",
-    "redundancy",
-    "fault-tree-analysis",
-    "root-cause-analysis"
+    "redundancy"
    ],
    "summary": "Understanding how systems fail, how likely this is, and how to prevent or survive it.",
    "references": []
@@ -5844,7 +5834,7 @@ window.GRAPH = {
    "summary": "The probability that a system performs its function, under stated conditions, for a stated time.",
    "references": [],
    "depth": 2,
-   "dependents": 2
+   "dependents": 1
   },
   {
    "id": "requirement",
@@ -5871,7 +5861,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 15
+   "dependents": 13
   },
   {
    "id": "requisite-variety",
@@ -5880,7 +5870,7 @@ window.GRAPH = {
    "level": "detail",
    "year": null,
    "key_nodes": [],
-   "summary": "Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. Simple controls therefore cannot fully govern a complex system.",
+   "summary": "Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. A simple control can therefore govern a complex system only if much of the variety is filtered out before it arrives.",
    "references": [],
    "depth": 7,
    "dependents": 0
@@ -5949,22 +5939,10 @@ window.GRAPH = {
    "dependents": 0
   },
   {
-   "id": "root-cause-analysis",
-   "type": "method",
-   "title": "Root Cause Analysis",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "After a failure, work back from the event to the conditions that allowed it, so that correcting them prevents a recurrence. The idea of one single root cause can mislead when several conditions combined.",
-   "references": [],
-   "depth": 2,
-   "dependents": 0
-  },
-  {
    "id": "safety-factor",
    "type": "method",
    "title": "Safety Factor",
-   "level": "detail",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "Design for a load larger than the one expected, by a fixed ratio. It is simple and proven in practice, but it covers uncertainty without saying how much uncertainty there is.",
@@ -6077,6 +6055,26 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "selection-bias",
+   "type": "concept",
+   "title": "Selection Bias",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "How cases came to be observed can matter more than how many there are. If being seen depends on what is studied, as when only the firms that survived are examined, the data mislead, and collecting more of them in the same way does not help. The first question to ask of data is how they arose.",
+   "references": [
+    {
+     "title": "Causality",
+     "authors": "Judea Pearl",
+     "url": "https://openlibrary.org/works/OL4624596W",
+     "covers": "A standard book on cause and data.",
+     "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 3,
+   "dependents": 0
+  },
+  {
    "id": "self-organisation",
    "type": "concept",
    "title": "Self-Organisation",
@@ -6127,7 +6125,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 187
+   "dependents": 183
   },
   {
    "id": "shaping-or-shaped",
@@ -6158,7 +6156,7 @@ window.GRAPH = {
    "level": "standard",
    "year": null,
    "key_nodes": [],
-   "summary": "We know far less than we think, perhaps nothing about the external world, since our evidence would be the same if we were systematically deceived. It serves more often as a challenge to be met than as a view to be held.",
+   "summary": "We know far less than we think, perhaps nothing about the external world, since our evidence would be the same if we were systematically deceived. It serves more often as a challenge to be met than as a view to be held. A common reply, fallibilism, gives up certainty but not knowledge: one can know something on grounds that do not guarantee it.",
    "references": [],
    "depth": 4,
    "dependents": 0
@@ -6326,7 +6324,7 @@ window.GRAPH = {
    "level": "core",
    "year": null,
    "key_nodes": [],
-   "summary": "An equilibrium is a state that lasts when nothing disturbs it; it is stable if small disturbances die out. The same idea describes a pendulum at rest, a gas at uniform temperature, and a situation in which no one gains by acting differently.",
+   "summary": "An equilibrium is a state that lasts when nothing disturbs it; it is stable if small disturbances die out. A pendulum hanging at rest and a gas at uniform temperature are both. In economics and games, equilibrium means that no one gains by acting differently: the likeness is real, but this alone does not show that people would reach such a state, or return to it once disturbed.",
    "references": [
     {
      "title": "Chaos",
@@ -6367,6 +6365,7 @@ window.GRAPH = {
     "likelihood",
     "maximum-likelihood",
     "sampling-distribution",
+    "selection-bias",
     "confidence-interval",
     "hypothesis-testing",
     "bayesian-inference"
@@ -6387,8 +6386,7 @@ window.GRAPH = {
     "bias-variance-decomposition",
     "cross-validation",
     "dimensionality-reduction",
-    "pca",
-    "autoencoder"
+    "pca"
    ],
    "summary": "Building models from data that are judged mainly by how well they predict or represent new cases, rather than by the truth of their parameters.",
    "references": []
@@ -6476,7 +6474,7 @@ window.GRAPH = {
    "level": "core",
    "year": 1945,
    "key_nodes": [],
-   "summary": "A machine that keeps its instructions in the same memory as its data, so that changing the program changes what the machine does. Nearly all computers descend from this design.",
+   "summary": "A machine that keeps its instructions in the same memory as its data, so that changing the program changes what the machine does. Nearly all computers descend from this design. Since memory is slower than the processor, copies of data likely to be needed again are kept close by, which is called caching.",
    "references": [
     {
      "title": "The Modern History of Computing",
@@ -6494,7 +6492,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 2
+   "dependents": 1
   },
   {
    "id": "strategic-interaction",
@@ -6556,18 +6554,6 @@ window.GRAPH = {
    ],
    "depth": 0,
    "dependents": 1
-  },
-  {
-   "id": "surrogate-model",
-   "type": "method",
-   "title": "Surrogate Model",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "Fit a cheap approximation to an expensive simulation from a limited number of runs, then use it in place of the original. Gaussian processes and polynomial expansions are common choices.",
-   "references": [],
-   "depth": 6,
-   "dependents": 0
   },
   {
    "id": "svd",
@@ -6637,6 +6623,7 @@ window.GRAPH = {
     "emergence",
     "dynamical-system",
     "stability",
+    "nonlinearity",
     "chaos",
     "coarse-graining",
     "evolution"
@@ -6887,18 +6874,6 @@ window.GRAPH = {
    "dependents": 0
   },
   {
-   "id": "transaction",
-   "type": "concept",
-   "title": "Transaction",
-   "level": "detail",
-   "year": null,
-   "key_nodes": [],
-   "summary": "A group of operations that takes effect entirely or not at all, even if the system crashes halfway or others are working on the same data.",
-   "references": [],
-   "depth": 2,
-   "dependents": 0
-  },
-  {
    "id": "transformer",
    "type": "method",
    "title": "Transformer",
@@ -6966,7 +6941,7 @@ window.GRAPH = {
    "level": "core",
    "year": 1936,
    "key_nodes": [],
-   "summary": "An idealised computer: a finite set of rules reading and writing symbols on an unlimited tape. Despite its simplicity, no known realistic model of computation can compute more functions.",
+   "summary": "An idealised computer: a finite set of rules reading and writing symbols on an unlimited tape. Despite its simplicity, no known realistic model of computation can compute more functions. One such machine, called universal, can imitate any other when given its description: this is why a single computer can run every program.",
    "references": [
     {
      "title": "Turing Machines",
@@ -7153,10 +7128,30 @@ window.GRAPH = {
    "dependents": 7
   },
   {
+   "id": "value-free-inquiry",
+   "type": "problem",
+   "title": "Can Inquiry Be Free of Values?",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Values plainly guide which questions are studied and how results are used. Do they also enter into judging what is true? Many hold that they should not. Rudner replied that accepting a hypothesis means deciding how much evidence is enough, which depends on how bad a mistake would be.",
+   "references": [
+    {
+     "title": "Scientific Objectivity",
+     "authors": "Julian Reiss and Jan Sprenger, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/scientific-objectivity/",
+     "covers": "Covers the value-free ideal, the stages at which values may enter, and the argument from the cost of error.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 2,
+   "dependents": 0
+  },
+  {
    "id": "value-of-information",
    "type": "concept",
    "title": "Value of Information",
-   "level": "detail",
+   "level": "standard",
    "year": null,
    "key_nodes": [],
    "summary": "How much better one expects to do by learning something before choosing. Information that could not change the decision has no value for that decision, however interesting it is.",
@@ -7189,7 +7184,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 38
+   "dependents": 37
   },
   {
    "id": "verification-and-validation",
@@ -7592,6 +7587,13 @@ window.GRAPH = {
    "why": "A capable system may come to steer the aims it was meant to serve."
   },
   {
+   "from": "alignment-problem",
+   "type": "related_to",
+   "to": "program-correctness",
+   "label": "harder form of",
+   "why": "Both ask whether a system does what was meant, but here the intention is much harder to write down."
+  },
+  {
    "from": "allais-paradox",
    "type": "part_of",
    "to": "rational-choice",
@@ -7762,56 +7764,16 @@ window.GRAPH = {
    "why": "It derives an impossibility from stated conditions."
   },
   {
+   "from": "arrows-theorem",
+   "type": "limits",
+   "to": "trade-off",
+   "why": "Combining the rankings given by several criteria resembles combining those of several voters, so it can meet a similar obstacle."
+  },
+  {
    "from": "artificial-intelligence",
    "type": "part_of",
    "to": "computer-science",
    "primary": true
-  },
-  {
-   "from": "autoencoder",
-   "type": "part_of",
-   "to": "statistical-learning",
-   "primary": true
-  },
-  {
-   "from": "autoencoder",
-   "type": "part_of",
-   "to": "artificial-intelligence",
-   "primary": false
-  },
-  {
-   "from": "autoencoder",
-   "type": "requires",
-   "to": "gradient-descent",
-   "strength": "essential",
-   "why": "It is trained by gradient-based optimization."
-  },
-  {
-   "from": "autoencoder",
-   "type": "requires",
-   "to": "function",
-   "strength": "essential",
-   "why": "Encoder and decoder are parametrised functions that are composed."
-  },
-  {
-   "from": "autoencoder",
-   "type": "requires",
-   "to": "pca",
-   "strength": "helpful",
-   "why": "PCA is the linear reference case that makes the idea intuitive."
-  },
-  {
-   "from": "autoencoder",
-   "type": "requires",
-   "to": "neural-network",
-   "strength": "essential",
-   "why": "It is a neural network trained to reproduce its input."
-  },
-  {
-   "from": "autoencoder",
-   "type": "addresses",
-   "to": "dimensionality-reduction",
-   "why": "A narrow internal layer forces a compact representation."
   },
   {
    "from": "autonomous-technique",
@@ -8339,31 +8301,6 @@ window.GRAPH = {
    "why": "Both begin from the fact that exact solutions are often out of reach."
   },
   {
-   "from": "caching",
-   "type": "part_of",
-   "to": "computer-systems",
-   "primary": true
-  },
-  {
-   "from": "caching",
-   "type": "requires",
-   "to": "stored-program-computer",
-   "strength": "essential",
-   "why": "It bridges the gap in speed between processor and memory."
-  },
-  {
-   "from": "caching",
-   "type": "embodies",
-   "to": "trade-off",
-   "why": "It exchanges space and simplicity for speed."
-  },
-  {
-   "from": "caching",
-   "type": "analogous_to",
-   "to": "dynamic-programming",
-   "why": "Both store results to avoid computing or fetching them again."
-  },
-  {
    "from": "cantors-theorem",
    "type": "part_of",
    "to": "logic-and-foundations",
@@ -8471,32 +8408,6 @@ window.GRAPH = {
    "type": "used_in",
    "to": "type-system",
    "why": "Types and functions can be treated as objects and arrows."
-  },
-  {
-   "from": "causal-discovery",
-   "type": "part_of",
-   "to": "causal-inference",
-   "primary": true
-  },
-  {
-   "from": "causal-discovery",
-   "type": "requires",
-   "to": "causal-graph",
-   "strength": "essential",
-   "why": "Its output is one or more causal graphs."
-  },
-  {
-   "from": "causal-discovery",
-   "type": "requires",
-   "to": "hypothesis-testing",
-   "strength": "helpful",
-   "why": "Many algorithms rely on tests of conditional independence."
-  },
-  {
-   "from": "causal-discovery",
-   "type": "addresses",
-   "to": "causal-identification",
-   "why": "It narrows down which causal structures the data allow."
   },
   {
    "from": "causal-graph",
@@ -8691,6 +8602,12 @@ window.GRAPH = {
    "to": "stability",
    "strength": "helpful",
    "why": "Nearby trajectories separate instead of staying together."
+  },
+  {
+   "from": "chaos",
+   "type": "embodies",
+   "to": "nonlinearity",
+   "why": "A linear system described by a few variables cannot behave this way."
   },
   {
    "from": "chaos",
@@ -9568,8 +9485,8 @@ window.GRAPH = {
   {
    "from": "counterfactual",
    "type": "used_in",
-   "to": "root-cause-analysis",
-   "why": "The analysis asks whether the failure would have happened without a given condition."
+   "to": "failure-prevention",
+   "why": "After an accident, one asks whether it would have happened without a given condition."
   },
   {
    "from": "counting",
@@ -10831,16 +10748,17 @@ window.GRAPH = {
   },
   {
    "from": "entropy",
-   "type": "analogous_to",
-   "to": "thermodynamic-entropy",
-   "why": "Shannon's expression has the form found in statistical mechanics. How deep the connection goes is discussed, but the two are closely linked."
-  },
-  {
-   "from": "entropy",
    "type": "related_to",
    "to": "meaning-of-uncertainty",
    "label": "quantifies",
    "why": "It measures how much uncertainty a distribution contains, without deciding what probabilities mean."
+  },
+  {
+   "from": "entropy",
+   "type": "related_to",
+   "to": "thermodynamic-entropy",
+   "label": "shares its formula with",
+   "why": "Statistical mechanics uses Shannon's expression, up to a constant, for a distribution over microscopic states. Whether the two therefore measure the same thing is still argued over."
   },
   {
    "from": "epistemology",
@@ -11083,6 +11001,13 @@ window.GRAPH = {
    "why": "Leroi-Gourhan saw tools as the pursuit of evolution by other means."
   },
   {
+   "from": "evolution",
+   "type": "related_to",
+   "to": "strategic-interaction",
+   "label": "can replace deliberation in",
+   "why": "Evolutionary game theory lets successful strategies spread by reproduction or imitation, with no need for players who reason."
+  },
+  {
    "from": "expectation",
    "type": "part_of",
    "to": "probability-theory",
@@ -11238,6 +11163,12 @@ window.GRAPH = {
   },
   {
    "from": "failure-prevention",
+   "type": "embodies",
+   "to": "feedback",
+   "why": "What is learned from a failure changes the next design."
+  },
+  {
+   "from": "failure-prevention",
    "type": "related_to",
    "to": "problem-of-induction",
    "label": "practical case",
@@ -11286,51 +11217,6 @@ window.GRAPH = {
    "type": "influenced",
    "to": "kuhn-paradigms",
    "why": "Kuhn used the history of science to argue against Popper's picture of it."
-  },
-  {
-   "from": "fault-tree-analysis",
-   "type": "part_of",
-   "to": "reliability-engineering",
-   "primary": true
-  },
-  {
-   "from": "fault-tree-analysis",
-   "type": "requires",
-   "to": "reliability",
-   "strength": "essential",
-   "why": "It evaluates how component failures lead to system failure."
-  },
-  {
-   "from": "fault-tree-analysis",
-   "type": "requires",
-   "to": "deduction",
-   "strength": "essential",
-   "why": "Gates express logical relations between events."
-  },
-  {
-   "from": "fault-tree-analysis",
-   "type": "requires",
-   "to": "boolean-algebra",
-   "strength": "helpful",
-   "why": "A fault tree is a Boolean expression of its basic events."
-  },
-  {
-   "from": "fault-tree-analysis",
-   "type": "addresses",
-   "to": "failure-prevention",
-   "why": "It reveals critical combinations and single points of failure."
-  },
-  {
-   "from": "fault-tree-analysis",
-   "type": "embodies",
-   "to": "modularity",
-   "why": "A system failure is broken down into simpler events."
-  },
-  {
-   "from": "fault-tree-analysis",
-   "type": "analogous_to",
-   "to": "causal-graph",
-   "why": "Both represent how causes combine to produce an effect; a fault tree does so with logical gates and a single end event."
   },
   {
    "from": "feedback",
@@ -11899,6 +11785,12 @@ window.GRAPH = {
    "why": "Conditioning on data yields predictions with uncertainty."
   },
   {
+   "from": "gaussian-process",
+   "type": "used_in",
+   "to": "numerical-simulation",
+   "why": "It is a common stand-in for costly simulations, because it also reports its own uncertainty."
+  },
+  {
    "from": "general-relativity",
    "type": "part_of",
    "to": "relativity",
@@ -12278,6 +12170,13 @@ window.GRAPH = {
    "to": "heuristic",
    "label": "human counterpart of",
    "why": "Both give up the best answer for a quick one."
+  },
+  {
+   "from": "heuristics-and-biases",
+   "type": "related_to",
+   "to": "bayes-theorem",
+   "label": "includes neglect of",
+   "why": "People often judge by the evidence at hand and ignore how common a thing was to begin with, which the theorem says to include."
   },
   {
    "from": "hierarchy",
@@ -13246,6 +13145,13 @@ window.GRAPH = {
    "why": "Social studies of science followed Kuhn, and were then extended to technology."
   },
   {
+   "from": "kuhn-paradigms",
+   "type": "related_to",
+   "to": "structure-and-agency",
+   "label": "scientific case of",
+   "why": "The framework a community shares shapes what its members ask, and lasts only while they work within it."
+  },
+  {
    "from": "lagrangian-mechanics",
    "type": "part_of",
    "to": "classical-mechanics",
@@ -13632,6 +13538,12 @@ window.GRAPH = {
    "why": "Its definition states that the error can be made arbitrarily small."
   },
   {
+   "from": "limit",
+   "type": "influenced",
+   "to": "set",
+   "why": "Cantor came to sets of points through problems in analysis, about trigonometric series."
+  },
+  {
    "from": "linear-algebra",
    "type": "part_of",
    "to": "mathematics",
@@ -13777,6 +13689,13 @@ window.GRAPH = {
    "type": "equivalent_to",
    "to": "utility",
    "why": "Minimising expected loss and maximising expected utility are the same rule."
+  },
+  {
+   "from": "loss-function",
+   "type": "related_to",
+   "to": "evidence",
+   "label": "sets the bar for",
+   "why": "How much evidence is enough to act on depends on what a mistake would cost."
   },
   {
    "from": "machine-intelligence",
@@ -13957,6 +13876,13 @@ window.GRAPH = {
    "to": "stability",
    "label": "assumes",
    "why": "Economists describe its result as an equilibrium, though reaching it is not guaranteed."
+  },
+  {
+   "from": "market-coordination",
+   "type": "related_to",
+   "to": "structure-and-agency",
+   "label": "one mechanism for",
+   "why": "It shows how separate choices can add up to a pattern that no one intended."
   },
   {
    "from": "market-failure",
@@ -14860,6 +14786,12 @@ window.GRAPH = {
   },
   {
    "from": "neural-network",
+   "type": "used_in",
+   "to": "dimensionality-reduction",
+   "why": "An autoencoder squeezes data through a narrow layer and learns to rebuild it."
+  },
+  {
+   "from": "neural-network",
    "type": "influenced",
    "to": "connectionism",
    "why": "Early mathematical models of neurons grew into a general view of intelligence."
@@ -15075,6 +15007,32 @@ window.GRAPH = {
    "to": "underdetermination",
    "label": "illustrates",
    "why": "Poincaré argued that observations alone do not force one geometry, since the physics can be adjusted instead."
+  },
+  {
+   "from": "nonlinearity",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": true
+  },
+  {
+   "from": "nonlinearity",
+   "type": "requires",
+   "to": "linearity",
+   "strength": "essential",
+   "why": "It is defined by what it lacks: effects no longer simply add up."
+  },
+  {
+   "from": "nonlinearity",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "Where effects do not add, studying parts one by one is not enough."
+  },
+  {
+   "from": "nonlinearity",
+   "type": "related_to",
+   "to": "feedback",
+   "label": "often driven by",
+   "why": "Change that reinforces itself is a common way to be carried past a threshold."
   },
   {
    "from": "normal-accidents",
@@ -15569,12 +15527,6 @@ window.GRAPH = {
    "why": "It only considers linear projections."
   },
   {
-   "from": "pca",
-   "type": "equivalent_to",
-   "to": "autoencoder",
-   "why": "With linear layers and squared error, an optimal autoencoder spans the same subspace as PCA, though not necessarily along the same axes."
-  },
-  {
    "from": "perception-as-inference",
    "type": "part_of",
    "to": "psychology",
@@ -15643,6 +15595,12 @@ window.GRAPH = {
    "type": "embodies",
    "to": "emergence",
    "why": "A sharp change appears although each particle follows smooth laws."
+  },
+  {
+   "from": "phase-transition",
+   "type": "embodies",
+   "to": "nonlinearity",
+   "why": "Steady cooling changes little until, at a precise point, water becomes ice."
   },
   {
    "from": "phase-transition",
@@ -15734,52 +15692,6 @@ window.GRAPH = {
    "type": "influenced",
    "to": "maxwells-equations",
    "why": "Maxwell put Faraday's picture of fields into mathematical form."
-  },
-  {
-   "from": "pid-control",
-   "type": "part_of",
-   "to": "control-engineering",
-   "primary": true
-  },
-  {
-   "from": "pid-control",
-   "type": "requires",
-   "to": "control-problem",
-   "strength": "essential",
-   "why": "It is a solution to a control problem."
-  },
-  {
-   "from": "pid-control",
-   "type": "requires",
-   "to": "derivative",
-   "strength": "essential",
-   "why": "One term uses the rate of change of the error."
-  },
-  {
-   "from": "pid-control",
-   "type": "requires",
-   "to": "integral",
-   "strength": "essential",
-   "why": "One term uses the accumulated error."
-  },
-  {
-   "from": "pid-control",
-   "type": "requires",
-   "to": "harmonic-oscillator",
-   "strength": "helpful",
-   "why": "A controlled system often responds like a damped oscillator, overshooting before it settles."
-  },
-  {
-   "from": "pid-control",
-   "type": "addresses",
-   "to": "control-problem",
-   "why": "It drives the error towards zero."
-  },
-  {
-   "from": "pid-control",
-   "type": "embodies",
-   "to": "feedback",
-   "why": "It acts on the measured error."
   },
   {
    "from": "platonism",
@@ -16061,6 +15973,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "strategic-interaction",
    "why": "It is the standard example of individual and collective interest diverging."
+  },
+  {
+   "from": "prisoners-dilemma",
+   "type": "addresses",
+   "to": "whole-and-parts",
+   "why": "Each choice is sensible, yet together they give a result that no one wants."
   },
   {
    "from": "prisoners-dilemma",
@@ -16567,6 +16485,50 @@ window.GRAPH = {
    "type": "influenced",
    "to": "spinoza-monism",
    "why": "Spinoza took Descartes's idea of substance and drew from it a conclusion Descartes had avoided."
+  },
+  {
+   "from": "reacting-to-theories",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
+  },
+  {
+   "from": "reacting-to-theories",
+   "type": "part_of",
+   "to": "economics",
+   "primary": false
+  },
+  {
+   "from": "reacting-to-theories",
+   "type": "embodies",
+   "to": "feedback",
+   "why": "The description acts back on what it describes."
+  },
+  {
+   "from": "reacting-to-theories",
+   "type": "limits",
+   "to": "intervention",
+   "why": "Acting on a pattern can change the behaviour that produced it."
+  },
+  {
+   "from": "reacting-to-theories",
+   "type": "analogous_to",
+   "to": "alignment-problem",
+   "why": "In both, a stated target is met in ways that miss its purpose."
+  },
+  {
+   "from": "reacting-to-theories",
+   "type": "related_to",
+   "to": "structure-and-agency",
+   "label": "links both sides of",
+   "why": "Rules shape people, whose responses in turn change what the rules do."
+  },
+  {
+   "from": "reacting-to-theories",
+   "type": "related_to",
+   "to": "strategic-interaction",
+   "label": "reason for",
+   "why": "Whoever sets a rule must expect others to answer it."
   },
   {
    "from": "real-numbers",
@@ -17167,38 +17129,6 @@ window.GRAPH = {
    "why": "Robustness is often bought with nominal performance or cost."
   },
   {
-   "from": "root-cause-analysis",
-   "type": "part_of",
-   "to": "reliability-engineering",
-   "primary": true
-  },
-  {
-   "from": "root-cause-analysis",
-   "type": "requires",
-   "to": "causation",
-   "strength": "essential",
-   "why": "It traces the causes of an observed failure."
-  },
-  {
-   "from": "root-cause-analysis",
-   "type": "requires",
-   "to": "failure-prevention",
-   "strength": "essential",
-   "why": "Its purpose is to prevent the failure from recurring."
-  },
-  {
-   "from": "root-cause-analysis",
-   "type": "addresses",
-   "to": "failure-prevention",
-   "why": "It turns a past failure into corrective action."
-  },
-  {
-   "from": "root-cause-analysis",
-   "type": "embodies",
-   "to": "feedback",
-   "why": "What is learned from a failure changes the system."
-  },
-  {
    "from": "safety-factor",
    "type": "part_of",
    "to": "engineering-design",
@@ -17442,6 +17372,51 @@ window.GRAPH = {
    "type": "part_of",
    "to": "computer-science",
    "primary": true
+  },
+  {
+   "from": "selection-bias",
+   "type": "part_of",
+   "to": "statistical-inference",
+   "primary": true
+  },
+  {
+   "from": "selection-bias",
+   "type": "part_of",
+   "to": "causal-inference",
+   "primary": false
+  },
+  {
+   "from": "selection-bias",
+   "type": "requires",
+   "to": "conditional-probability",
+   "strength": "essential",
+   "why": "What is observed is conditional on having been selected."
+  },
+  {
+   "from": "selection-bias",
+   "type": "addresses",
+   "to": "finite-vantage-point",
+   "why": "It names one way in which a limited view is also a slanted one."
+  },
+  {
+   "from": "selection-bias",
+   "type": "limits",
+   "to": "law-of-large-numbers",
+   "why": "A larger sample settles on the wrong value if the way of sampling is slanted."
+  },
+  {
+   "from": "selection-bias",
+   "type": "related_to",
+   "to": "randomized-experiment",
+   "label": "only partly removed by",
+   "why": "Assigning by chance balances the groups compared, but not who agreed to take part."
+  },
+  {
+   "from": "selection-bias",
+   "type": "related_to",
+   "to": "confounding",
+   "label": "distinct from",
+   "why": "Both create misleading associations: one through a shared cause, the other through who gets observed."
   },
   {
    "from": "self-organisation",
@@ -18084,57 +18059,6 @@ window.GRAPH = {
    "why": "What is asked here of institutions is asked there of tools."
   },
   {
-   "from": "surrogate-model",
-   "type": "part_of",
-   "to": "modelling-and-simulation",
-   "primary": true
-  },
-  {
-   "from": "surrogate-model",
-   "type": "part_of",
-   "to": "statistical-learning",
-   "primary": false
-  },
-  {
-   "from": "surrogate-model",
-   "type": "requires",
-   "to": "numerical-simulation",
-   "strength": "essential",
-   "why": "It imitates an expensive simulation."
-  },
-  {
-   "from": "surrogate-model",
-   "type": "requires",
-   "to": "regression",
-   "strength": "essential",
-   "why": "It is fitted to the inputs and outputs of simulation runs."
-  },
-  {
-   "from": "surrogate-model",
-   "type": "requires",
-   "to": "gaussian-process",
-   "strength": "helpful",
-   "why": "Gaussian processes are a common choice, because they also report their own uncertainty."
-  },
-  {
-   "from": "surrogate-model",
-   "type": "addresses",
-   "to": "uncertainty-quantification",
-   "why": "It makes the many evaluations required affordable."
-  },
-  {
-   "from": "surrogate-model",
-   "type": "addresses",
-   "to": "generalization",
-   "why": "It must predict reliably at inputs that were never simulated."
-  },
-  {
-   "from": "surrogate-model",
-   "type": "embodies",
-   "to": "approximation",
-   "why": "It is an approximation of what is already an approximate model."
-  },
-  {
    "from": "svd",
    "type": "part_of",
    "to": "linear-algebra",
@@ -18548,31 +18472,6 @@ window.GRAPH = {
    "why": "It reframes conflict as a question of how much of one thing to give up for another."
   },
   {
-   "from": "transaction",
-   "type": "part_of",
-   "to": "data-management",
-   "primary": true
-  },
-  {
-   "from": "transaction",
-   "type": "requires",
-   "to": "concurrency",
-   "strength": "essential",
-   "why": "It protects against interference between simultaneous operations."
-  },
-  {
-   "from": "transaction",
-   "type": "addresses",
-   "to": "concurrency",
-   "why": "It lets each user reason as if working alone."
-  },
-  {
-   "from": "transaction",
-   "type": "embodies",
-   "to": "robustness",
-   "why": "A failure leaves the data in a consistent state."
-  },
-  {
    "from": "transformer",
    "type": "part_of",
    "to": "artificial-intelligence",
@@ -18902,14 +18801,14 @@ window.GRAPH = {
   {
    "from": "underdetermination",
    "type": "limits",
-   "to": "causal-discovery",
-   "why": "Several graphs can imply exactly the same independences."
+   "to": "agent-based-model",
+   "why": "Reproducing a pattern does not show that the assumed rules are the real ones."
   },
   {
    "from": "underdetermination",
    "type": "limits",
-   "to": "agent-based-model",
-   "why": "Reproducing a pattern does not show that the assumed rules are the real ones."
+   "to": "causal-graph",
+   "why": "Several graphs can imply exactly the same independences, so data alone may not single one out."
   },
   {
    "from": "underdetermination",
@@ -19015,6 +18914,52 @@ window.GRAPH = {
    "why": "It puts different aims on a single scale, if one accepts that they are commensurable."
   },
   {
+   "from": "value-free-inquiry",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": true
+  },
+  {
+   "from": "value-free-inquiry",
+   "type": "part_of",
+   "to": "ethics",
+   "primary": false
+  },
+  {
+   "from": "value-free-inquiry",
+   "type": "requires",
+   "to": "evidence",
+   "strength": "essential",
+   "why": "The question is whether evidence alone can settle what to accept."
+  },
+  {
+   "from": "value-free-inquiry",
+   "type": "requires",
+   "to": "is-ought-problem",
+   "strength": "helpful",
+   "why": "The ideal rests on keeping facts and values apart."
+  },
+  {
+   "from": "value-free-inquiry",
+   "type": "analogous_to",
+   "to": "technological-neutrality",
+   "why": "One asks of knowledge what the other asks of tools: do values lie only in the use?"
+  },
+  {
+   "from": "value-free-inquiry",
+   "type": "related_to",
+   "to": "loss-function",
+   "label": "made explicit by",
+   "why": "Statistical decisions state the cost of each error openly."
+  },
+  {
+   "from": "value-free-inquiry",
+   "type": "related_to",
+   "to": "economics",
+   "label": "disputed in",
+   "why": "Calling an outcome efficient already chooses what is to count."
+  },
+  {
    "from": "value-of-information",
    "type": "part_of",
    "to": "statistical-decision-theory",
@@ -19045,6 +18990,13 @@ window.GRAPH = {
    "type": "used_in",
    "to": "exploration-exploitation",
    "why": "Exploring is worthwhile when what is learned can improve later choices."
+  },
+  {
+   "from": "value-of-information",
+   "type": "related_to",
+   "to": "entropy",
+   "label": "differs from",
+   "why": "Bits measure how much is learned, not whether it could change a decision."
   },
   {
    "from": "vector-space",

@@ -7,7 +7,6 @@ part_of:
 key_nodes:
 - stored-program-computer
 - floating-point
-- caching
 - operating-system
 - concurrency
 - parallel-computing

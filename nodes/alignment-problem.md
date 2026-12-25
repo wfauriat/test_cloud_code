@@ -26,6 +26,9 @@ related_to:
 - to: shaping-or-shaped
   label: makes urgent
   why: A capable system may come to steer the aims it was meant to serve.
+- to: program-correctness
+  label: harder form of
+  why: Both ask whether a system does what was meant, but here the intention is much harder to write down.
 ---
 
 Make a capable system pursue what we actually want. Stated objectives are usually incomplete, and a strong optimiser can satisfy the letter of an objective while defeating its purpose.

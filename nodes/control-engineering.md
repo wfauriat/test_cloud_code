@@ -9,7 +9,6 @@ key_nodes:
 - feedback
 - control-problem
 - stability
-- pid-control
 - kalman-filter
 - optimal-control
 ---

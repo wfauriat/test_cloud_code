@@ -45,4 +45,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-An idealised computer: a finite set of rules reading and writing symbols on an unlimited tape. Despite its simplicity, no known realistic model of computation can compute more functions.
+An idealised computer: a finite set of rules reading and writing symbols on an unlimited tape. Despite its simplicity, no known realistic model of computation can compute more functions. One such machine, called universal, can imitate any other when given its description: this is why a single computer can run every program.

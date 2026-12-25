@@ -16,6 +16,8 @@ requires:
 embodies:
 - to: emergence
   why: A sharp change appears although each particle follows smooth laws.
+- to: nonlinearity
+  why: Steady cooling changes little until, at a precise point, water becomes ice.
 supports:
 - to: emergentism
   why: Collective behaviour near a transition is largely independent of microscopic details.

@@ -21,6 +21,9 @@ related_to:
 - to: stability
   label: assumes
   why: Economists describe its result as an equilibrium, though reaching it is not guaranteed.
+- to: structure-and-agency
+  label: one mechanism for
+  why: It shows how separate choices can add up to a pattern that no one intended.
 references:
 - title: Adam Smith’s Moral and Political Philosophy
   authors: Samuel Fleischacker, Stanford Encyclopedia of Philosophy

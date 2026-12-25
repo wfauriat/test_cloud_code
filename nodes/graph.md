@@ -29,4 +29,4 @@ references:
   confirmed: '2026-12-24'
 ---
 
-A set of nodes joined by edges, with or without direction. It describes anything made of things and relations between them: roads, networks, dependencies, or this knowledge graph.
+A set of nodes joined by edges, with or without direction. It describes anything made of things and relations between them: roads, networks, dependencies, or this knowledge graph. How the connections are arranged matters in itself: a few highly connected nodes can carry a disease, a rumour or a failure to all the rest.

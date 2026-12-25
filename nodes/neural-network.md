@@ -19,6 +19,9 @@ addresses:
 influenced:
 - to: connectionism
   why: Early mathematical models of neurons grew into a general view of intelligence.
+used_in:
+- to: dimensionality-reduction
+  why: An autoencoder squeezes data through a narrow layer and learns to rebuild it.
 year: 1943
 references:
 - title: Connectionism

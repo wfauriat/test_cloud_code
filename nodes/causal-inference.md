@@ -16,7 +16,6 @@ key_nodes:
 - causal-graph
 - randomized-experiment
 - instrumental-variables
-- causal-discovery
 ---
 
 Learning what causes what, and by how much. Data alone show associations; going further needs either an experiment or explicit assumptions about how the data came about.

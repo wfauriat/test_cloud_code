@@ -11,6 +11,7 @@ key_nodes:
 - likelihood
 - maximum-likelihood
 - sampling-distribution
+- selection-bias
 - confidence-interval
 - hypothesis-testing
 - bayesian-inference

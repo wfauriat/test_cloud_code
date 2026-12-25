@@ -20,6 +20,10 @@ addresses:
 influenced:
 - to: social-construction-of-technology
   why: Social studies of science followed Kuhn, and were then extended to technology.
+related_to:
+- to: structure-and-agency
+  label: scientific case of
+  why: The framework a community shares shapes what its members ask, and lasts only while they work within it.
 year: 1962
 ---
 

@@ -12,7 +12,6 @@ key_nodes:
 - verification-and-validation
 - uncertainty-quantification
 - monte-carlo
-- surrogate-model
 ---
 
 Building mathematical and computational stand-ins for physical systems, and establishing how far they can be trusted.

@@ -19,6 +19,7 @@ key_nodes:
 - emergentism
 - scientific-realism
 - instrumentalism
+- value-free-inquiry
 ---
 
 Epistemology applied to science: how evidence supports theories, what distinguishes science from other pursuits, and whether successful theories should be believed true. It also reaches into metaphysics, when it asks what theories commit us to.

@@ -27,4 +27,4 @@ references:
   checked: '2026-12-24'
 ---
 
-Behaviour followed by reward becomes more frequent. For behaviourists such as Thorndike and Skinner this explained most of what people and animals do, with no need to appeal to inner states. Its limits, notably over language, helped to bring the mind back into psychology.
+Behaviour followed by reward becomes more frequent. For behaviourists such as Thorndike and Skinner this explained most of what people and animals do, with no need to appeal to inner states. Its limits, notably over language, helped to bring the mind back into psychology. Later work added that surprise matters: a reward that was fully expected teaches little.
