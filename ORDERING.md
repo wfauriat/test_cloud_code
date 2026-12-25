@@ -43,7 +43,7 @@ The one exception is instructive: logic needs the notion of *truth*, which is fi
    library shelf cannot allow this.
 2. **Links count as much as places.** 44% of the links between topics cross a domain boundary, and
    every one of them says why it is there.
-3. **Questions cut across subjects.** Sixteen core questions, such as "concluding from a finite
+3. **Questions cut across subjects.** Eighteen core questions, such as "concluding from a finite
    vantage point", group ideas that other orders keep apart: the problem of induction,
    generalisation in statistics, underdetermination in science.
 4. **Order of understanding and order of discovery are kept apart.** Limits are needed to understand
@@ -78,4 +78,5 @@ for the order of the sciences. Confirmed through web searches only: Adler's circ
 Diderot and d'Alembert. The judgements on what each order is good or weak at, and the remarks on
 library and specialist schemes, come from general knowledge and were not checked.
 
-Figures are for the map of 24 December 2026 (420 nodes) and will drift as it changes.
+Figures are for the map of 24 December 2026 (420 nodes), except the number of core questions, and will
+drift as it changes.

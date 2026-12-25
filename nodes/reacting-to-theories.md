@@ -22,6 +22,9 @@ related_to:
 - to: strategic-interaction
   label: reason for
   why: Whoever sets a rule must expect others to answer it.
+- to: getting-what-we-meant
+  label: makes harder
+  why: People who are judged by a stated target tend to meet the target, not its purpose.
 references:
 - title: Natural Kinds
   authors: Alexander Bird and Emma Tobin, Stanford Encyclopedia of Philosophy

@@ -16,6 +16,8 @@ requires:
 specializes:
 - to: what-ought-we-do
   why: It requires saying which values a system should serve.
+- to: getting-what-we-meant
+  why: It is the question asked of machines capable enough to exploit any gap in what we said.
 related_to:
 - to: requirement
   label: extreme case of

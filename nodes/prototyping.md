@@ -12,6 +12,8 @@ requires:
 addresses:
 - to: design-problem
   why: It reveals flaws and missing requirements early.
+- to: getting-what-we-meant
+  why: Showing people something unfinished reveals what they had not thought to say.
 embodies:
 - to: feedback
   why: Each test result shapes the next version.

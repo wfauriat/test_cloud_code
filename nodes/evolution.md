@@ -9,6 +9,8 @@ part_of:
 addresses:
 - to: why-things-happen
   why: It explains apparent purpose by past selection instead of intention.
+- to: order-without-design
+  why: Variation, inheritance and selection can fit living things to their surroundings with no one choosing.
 related_to:
 - to: emergence
   label: produces

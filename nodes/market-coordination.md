@@ -8,6 +8,8 @@ part_of:
 addresses:
 - to: managing-complexity
   why: 'It answers without a designer: let local decisions respond to shared signals.'
+- to: order-without-design
+  why: Prices let people adjust to one another without a common plan.
 embodies:
 - to: emergence
   why: The overall allocation is no one's intention.

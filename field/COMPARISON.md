@@ -11,6 +11,8 @@ This note compares the map (420 nodes, 346 of them topics, the rest fields and q
 > A later check of the reports' 291 essential index rows led to six more, making 428 nodes: limits of
 > attention and memory, discounting, replication, social norms, inequality, and rationalisation. Two of
 > these (limited attention, modernity) were among items this note advised against or left out.
+> Comparing the reports' main questions with the map's core questions then added two, on order without a
+> designer and on getting what we meant: 430 nodes and 18 core questions.
 
 ## 1. In brief
 

@@ -13,6 +13,8 @@ requires:
 addresses:
 - to: structure-and-agency
   why: It shows a rule that exists only in what people expect of one another, yet binds each of them.
+- to: order-without-design
+  why: Shared expectations can keep up cooperation without anyone in charge.
 used_in:
 - to: prisoners-dilemma
   why: Where a norm punishes defection, cooperation can become the sensible choice.

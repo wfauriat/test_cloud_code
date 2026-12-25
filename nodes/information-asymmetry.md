@@ -20,6 +20,9 @@ related_to:
 - to: value-of-information
   label: makes costly
   why: What would help one side to decide is held by the other.
+specializes:
+- to: getting-what-we-meant
+  why: It is the question asked of people who act for us, and whose effort or knowledge we cannot see.
 year: 1970
 references:
 - title: Information asymmetry

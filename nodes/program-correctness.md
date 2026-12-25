@@ -15,6 +15,8 @@ requires:
 specializes:
 - to: managing-complexity
   why: Errors come mostly from interactions no one had in mind.
+- to: getting-what-we-meant
+  why: It is the question asked of programs, where the specification itself may be wrong.
 references:
 - title: The Philosophy of Computer Science
   authors: Nicola Angius, Giuseppe Primiero and Raymond Turner, Stanford Encyclopedia of Philosophy

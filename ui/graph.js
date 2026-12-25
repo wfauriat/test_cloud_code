@@ -2901,6 +2901,16 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "getting-what-we-meant",
+   "type": "question",
+   "title": "How Do We Get What We Actually Meant?",
+   "level": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "What we ask for is rarely all that we want. A program can meet its specification and still be useless; an employee, a law or a learning machine can satisfy the letter and miss the point. The question is how to state an aim, and check on it, when whoever carries it out will follow what was said and not what was meant.",
+   "references": []
+  },
+  {
    "id": "gradient-descent",
    "type": "method",
    "title": "Gradient Descent",
@@ -4917,6 +4927,16 @@ window.GRAPH = {
    ],
    "depth": 2,
    "dependents": 7
+  },
+  {
+   "id": "order-without-design",
+   "type": "question",
+   "title": "How Can Order Arise without a Designer?",
+   "level": null,
+   "year": null,
+   "key_nodes": [],
+   "summary": "Living things look made for a purpose, cities are fed though no one plans it, and people mostly cooperate without being forced. In each case an order exists that no one drew up. The question is what kinds of process can produce this, when they work, and when a plan is needed after all.",
+   "references": []
   },
   {
    "id": "p-versus-np",
@@ -7827,6 +7847,12 @@ window.GRAPH = {
   },
   {
    "from": "agent-based-model",
+   "type": "addresses",
+   "to": "order-without-design",
+   "why": "It tests whether simple rules for individuals are enough to produce the pattern."
+  },
+  {
+   "from": "agent-based-model",
    "type": "embodies",
    "to": "emergence",
    "why": "Collective patterns are produced, not written into the model."
@@ -7900,6 +7926,12 @@ window.GRAPH = {
    "type": "specializes",
    "to": "what-ought-we-do",
    "why": "It requires saying which values a system should serve."
+  },
+  {
+   "from": "alignment-problem",
+   "type": "specializes",
+   "to": "getting-what-we-meant",
+   "why": "It is the question asked of machines capable enough to exploit any gap in what we said."
   },
   {
    "from": "alignment-problem",
@@ -10970,6 +11002,12 @@ window.GRAPH = {
   },
   {
    "from": "emergence",
+   "type": "addresses",
+   "to": "order-without-design",
+   "why": "It names what is to be explained: a pattern at the level of the whole that no part aims at."
+  },
+  {
+   "from": "emergence",
    "type": "related_to",
    "to": "near-decomposability",
    "label": "flourishes without",
@@ -11460,6 +11498,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "why-things-happen",
    "why": "It explains apparent purpose by past selection instead of intention."
+  },
+  {
+   "from": "evolution",
+   "type": "addresses",
+   "to": "order-without-design",
+   "why": "Variation, inheritance and selection can fit living things to their surroundings with no one choosing."
   },
   {
    "from": "evolution",
@@ -12903,6 +12947,12 @@ window.GRAPH = {
    "to": "strategic-interaction",
    "strength": "essential",
    "why": "Each side acts on what it expects of the other."
+  },
+  {
+   "from": "information-asymmetry",
+   "type": "specializes",
+   "to": "getting-what-we-meant",
+   "why": "It is the question asked of people who act for us, and whose effort or knowledge we cannot see."
   },
   {
    "from": "information-asymmetry",
@@ -14406,6 +14456,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "managing-complexity",
    "why": "It answers without a designer: let local decisions respond to shared signals."
+  },
+  {
+   "from": "market-coordination",
+   "type": "addresses",
+   "to": "order-without-design",
+   "why": "Prices let people adjust to one another without a common plan."
   },
   {
    "from": "market-coordination",
@@ -16789,6 +16845,12 @@ window.GRAPH = {
    "why": "Errors come mostly from interactions no one had in mind."
   },
   {
+   "from": "program-correctness",
+   "type": "specializes",
+   "to": "getting-what-we-meant",
+   "why": "It is the question asked of programs, where the specification itself may be wrong."
+  },
+  {
    "from": "programming-language",
    "type": "part_of",
    "to": "software-engineering",
@@ -16871,6 +16933,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "design-problem",
    "why": "It reveals flaws and missing requirements early."
+  },
+  {
+   "from": "prototyping",
+   "type": "addresses",
+   "to": "getting-what-we-meant",
+   "why": "Showing people something unfinished reveals what they had not thought to say."
   },
   {
    "from": "prototyping",
@@ -17254,6 +17322,13 @@ window.GRAPH = {
    "to": "strategic-interaction",
    "label": "reason for",
    "why": "Whoever sets a rule must expect others to answer it."
+  },
+  {
+   "from": "reacting-to-theories",
+   "type": "related_to",
+   "to": "getting-what-we-meant",
+   "label": "makes harder",
+   "why": "People who are judged by a stated target tend to meet the target, not its purpose."
   },
   {
    "from": "real-numbers",
@@ -17764,6 +17839,12 @@ window.GRAPH = {
    "primary": true
   },
   {
+   "from": "requirement",
+   "type": "addresses",
+   "to": "getting-what-we-meant",
+   "why": "Writing down what must be achieved is the first attempt at an answer."
+  },
+  {
    "from": "requisite-variety",
    "type": "part_of",
    "to": "systems-and-complexity",
@@ -18210,6 +18291,12 @@ window.GRAPH = {
   },
   {
    "from": "self-organisation",
+   "type": "addresses",
+   "to": "order-without-design",
+   "why": "Local interactions can settle into a pattern that no part contains."
+  },
+  {
+   "from": "self-organisation",
    "type": "embodies",
    "to": "emergence",
    "why": "The overall pattern is not present in any of the units."
@@ -18399,6 +18486,12 @@ window.GRAPH = {
   },
   {
    "from": "social-contract",
+   "type": "addresses",
+   "to": "order-without-design",
+   "why": "It gives the contrasting answer for society: order is something people would agree to set up."
+  },
+  {
+   "from": "social-contract",
    "type": "influenced",
    "to": "justice-as-fairness",
    "why": "Rawls carried the theory of the social contract to a higher level of abstraction."
@@ -18530,6 +18623,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "structure-and-agency",
    "why": "It shows a rule that exists only in what people expect of one another, yet binds each of them."
+  },
+  {
+   "from": "social-norms",
+   "type": "addresses",
+   "to": "order-without-design",
+   "why": "Shared expectations can keep up cooperation without anyone in charge."
   },
   {
    "from": "social-norms",
@@ -20030,6 +20129,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "truth-or-usefulness",
    "why": "It replaces \"is the model true?\" with \"is it accurate enough for this purpose?\""
+  },
+  {
+   "from": "verification-and-validation",
+   "type": "addresses",
+   "to": "getting-what-we-meant",
+   "why": "Validation asks whether the right thing was built, not only whether it was built as specified."
   },
   {
    "from": "verification-and-validation",
