@@ -20,6 +20,8 @@ addresses:
 influenced:
 - to: social-construction-of-technology
   why: Social studies of science followed Kuhn, and were then extended to technology.
+- to: social-knowledge
+  why: After Kuhn, the social side of science returned to the centre of philosophy.
 related_to:
 - to: structure-and-agency
   label: scientific case of

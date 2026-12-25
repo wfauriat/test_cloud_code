@@ -6,8 +6,9 @@ This note compares the map (420 nodes, 346 of them topics, the rest fields and q
 > (420 nodes). Since then recommendations 1 to 4 and 9 to 12 have been carried out, leaving 416 nodes.
 > Some details differ after checking sources: the dispute over the two entropies is stated as open, and
 > the wording on equilibrium keeps the likeness between physics and economics but limits it.
-> Not done: recommendations 5 to 8 (social construction, power and legitimacy, knowledge as a social
-> achievement, Kant, measuring the unobservable), and lineage for economics and cybernetics.
+> Recommendations 6 and 7 (knowledge as a social achievement, Kant) followed, making 418 nodes.
+> Not done: recommendations 5 and 8 (social construction, power and legitimacy, measuring the
+> unobservable), and lineage for economics and cybernetics.
 
 ## 1. In brief
 

@@ -20,6 +20,8 @@ influenced:
   why: Locke argued against the innate ideas that rationalists such as Descartes defended.
 - to: spinoza-monism
   why: Spinoza took Descartes's idea of substance and drew from it a conclusion Descartes had avoided.
+- to: conditions-of-experience
+  why: Kant was trained in this tradition, and set out to test how far reason alone can go.
 year: 1637
 references:
 - title: Rationalism vs. Empiricism

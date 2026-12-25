@@ -24,6 +24,8 @@ supports:
 influenced:
 - to: falsificationism
   why: Popper accepted Hume's argument, and proposed that science does not need induction.
+- to: conditions-of-experience
+  why: Kant wrote that remembering Hume had interrupted his "dogmatic slumber".
 year: 1739
 references:
 - title: The Problem of Induction

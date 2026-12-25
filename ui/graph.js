@@ -10,7 +10,7 @@ window.GRAPH = {
    "summary": "A claim is known a priori if its justification does not depend on experience, and a posteriori if it does. The distinction concerns how something is justified, not how it was first learned.",
    "references": [],
    "depth": 3,
-   "dependents": 0
+   "dependents": 1
   },
   {
    "id": "abstract-algebra",
@@ -216,6 +216,7 @@ window.GRAPH = {
     "rationalism",
     "empiricism",
     "a-priori",
+    "conditions-of-experience",
     "skepticism",
     "know-how",
     "reliabilism"
@@ -553,7 +554,7 @@ window.GRAPH = {
    "summary": "The attitude of taking something to be the case. It may be treated as all-or-nothing or as coming in degrees, and the choice shapes later theory.",
    "references": [],
    "depth": 0,
-   "dependents": 16
+   "dependents": 18
   },
   {
    "id": "bells-theorem",
@@ -1139,6 +1140,33 @@ window.GRAPH = {
    ],
    "depth": 2,
    "dependents": 23
+  },
+  {
+   "id": "conditions-of-experience",
+   "type": "position",
+   "title": "Conditions of Experience",
+   "level": "standard",
+   "year": 1781,
+   "key_nodes": [],
+   "summary": "Kant's answer to both rationalists and empiricists: the mind does not only receive the world, it supplies the forms in which anything can be experienced at all, such as space, time and cause. We can therefore know some things before experience, but only about the world as it appears to us, not as it is in itself.",
+   "references": [
+    {
+     "title": "Immanuel Kant",
+     "authors": "Michael Rohlf, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/kant/",
+     "covers": "Covers the \"Copernican revolution\", what the mind contributes to experience, and the disputed readings of appearances and things in themselves.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Kant and Hume on Causality",
+     "authors": "Graciela De Pierris and Michael Friedman, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/kant-hume-causality/",
+     "covers": "Covers Kant's debt to Hume.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 4,
+   "dependents": 0
   },
   {
    "id": "confidence-interval",
@@ -2328,7 +2356,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 24
+   "dependents": 26
   },
   {
    "id": "evolution",
@@ -3408,7 +3436,7 @@ window.GRAPH = {
     }
    ],
    "depth": 2,
-   "dependents": 14
+   "dependents": 16
   },
   {
    "id": "kalman-filter",
@@ -6201,6 +6229,33 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "social-knowledge",
+   "type": "idea",
+   "title": "Knowledge Is a Shared Achievement",
+   "level": "standard",
+   "year": 1990,
+   "key_nodes": [],
+   "summary": "Most of what anyone knows was learned from others, and few could check it alone. Trust, expertise and division of labour are therefore part of knowing, not a second best. On one influential view, science owes its reliability less to unbiased individuals than to a community organised to criticise its members.",
+   "references": [
+    {
+     "title": "Social Epistemology",
+     "authors": "Cailin O'Connor, Sanford Goldberg and Alvin Goldman, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/epistemology-social/",
+     "covers": "Covers testimony, disagreement, and how groups of inquirers divide their work.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "The Social Dimensions of Scientific Knowledge",
+     "authors": "Helen Longino, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/scientific-knowledge-social/",
+     "covers": "Covers the role of community and criticism in science, after Kuhn. Its author is a leading defender of the view.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 3,
+   "dependents": 0
+  },
+  {
    "id": "software-engineering",
    "type": "field",
    "title": "Programming and Software Engineering",
@@ -6768,7 +6823,8 @@ window.GRAPH = {
     "regress-problem",
     "foundationalism",
     "coherentism",
-    "reliabilism"
+    "reliabilism",
+    "social-knowledge"
    ],
    "summary": "What makes a belief reasonable, and how justification is passed from one belief to another.",
    "references": []
@@ -6920,7 +6976,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 42
+   "dependents": 44
   },
   {
    "id": "turbulence",
@@ -9103,6 +9159,57 @@ window.GRAPH = {
    "to": "probability-space",
    "strength": "essential",
    "why": "It is a ratio of probabilities of events."
+  },
+  {
+   "from": "conditions-of-experience",
+   "type": "part_of",
+   "to": "analysis-of-knowledge",
+   "primary": true
+  },
+  {
+   "from": "conditions-of-experience",
+   "type": "part_of",
+   "to": "metaphysics",
+   "primary": false
+  },
+  {
+   "from": "conditions-of-experience",
+   "type": "requires",
+   "to": "a-priori",
+   "strength": "essential",
+   "why": "It asks how knowledge that does not rest on experience can still be about the world."
+  },
+  {
+   "from": "conditions-of-experience",
+   "type": "requires",
+   "to": "empiricism",
+   "strength": "helpful",
+   "why": "It grants that knowledge begins with experience, but not that it all comes from there."
+  },
+  {
+   "from": "conditions-of-experience",
+   "type": "requires",
+   "to": "rationalism",
+   "strength": "helpful",
+   "why": "It limits what reason can know to objects of possible experience."
+  },
+  {
+   "from": "conditions-of-experience",
+   "type": "addresses",
+   "to": "ultimate-grounds",
+   "why": "It answers that some principles need no further ground, because without them there would be no experience to ground."
+  },
+  {
+   "from": "conditions-of-experience",
+   "type": "addresses",
+   "to": "problem-of-induction",
+   "why": "It replies that cause is not learned from repeated experience, but is part of what makes experience orderly."
+  },
+  {
+   "from": "conditions-of-experience",
+   "type": "analogous_to",
+   "to": "perception-as-inference",
+   "why": "Both hold that the mind adds something to what the senses deliver."
   },
   {
    "from": "confidence-interval",
@@ -13146,6 +13253,12 @@ window.GRAPH = {
   },
   {
    "from": "kuhn-paradigms",
+   "type": "influenced",
+   "to": "social-knowledge",
+   "why": "After Kuhn, the social side of science returned to the centre of philosophy."
+  },
+  {
+   "from": "kuhn-paradigms",
    "type": "related_to",
    "to": "structure-and-agency",
    "label": "scientific case of",
@@ -16083,6 +16196,12 @@ window.GRAPH = {
    "why": "Popper accepted Hume's argument, and proposed that science does not need induction."
   },
   {
+   "from": "problem-of-induction",
+   "type": "influenced",
+   "to": "conditions-of-experience",
+   "why": "Kant wrote that remembering Hume had interrupted his \"dogmatic slumber\"."
+  },
+  {
    "from": "program-correctness",
    "type": "part_of",
    "to": "software-engineering",
@@ -16485,6 +16604,12 @@ window.GRAPH = {
    "type": "influenced",
    "to": "spinoza-monism",
    "why": "Spinoza took Descartes's idea of substance and drew from it a conclusion Descartes had avoided."
+  },
+  {
+   "from": "rationalism",
+   "type": "influenced",
+   "to": "conditions-of-experience",
+   "why": "Kant was trained in this tradition, and set out to test how far reason alone can go."
   },
   {
    "from": "reacting-to-theories",
@@ -17581,6 +17706,51 @@ window.GRAPH = {
    "type": "influenced",
    "to": "conatus",
    "why": "Hobbes had already explained human striving, and what we call good, without appeal to higher purposes."
+  },
+  {
+   "from": "social-knowledge",
+   "type": "part_of",
+   "to": "theory-of-justification",
+   "primary": true
+  },
+  {
+   "from": "social-knowledge",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "social-knowledge",
+   "type": "requires",
+   "to": "justification",
+   "strength": "essential",
+   "why": "It asks whether the word of others can justify a belief."
+  },
+  {
+   "from": "social-knowledge",
+   "type": "addresses",
+   "to": "finite-vantage-point",
+   "why": "Many limited viewpoints can correct one another."
+  },
+  {
+   "from": "social-knowledge",
+   "type": "addresses",
+   "to": "knowledge-or-luck",
+   "why": "It looks for what makes trust in others more than a gamble."
+  },
+  {
+   "from": "social-knowledge",
+   "type": "related_to",
+   "to": "value-free-inquiry",
+   "label": "one answer to",
+   "why": "Open criticism can expose values that no single inquirer notices in their own work."
+  },
+  {
+   "from": "social-knowledge",
+   "type": "related_to",
+   "to": "market-coordination",
+   "label": "compare",
+   "why": "Both ask how a group can make use of knowledge that no single member holds."
   },
   {
    "from": "software-engineering",
