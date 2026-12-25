@@ -16,6 +16,8 @@ requires:
 specializes:
 - to: what-are-laws
   why: It asks how one-way behaviour can come from two-way laws.
+- to: fixed-order-or-history
+  why: It is the question asked of physics, whose basic laws hardly tell past from future.
 related_to:
 - to: causation
   label: linked to

@@ -2785,6 +2785,17 @@ window.GRAPH = {
    "references": []
   },
   {
+   "id": "fixed-order-or-history",
+   "type": "question",
+   "title": "Is the World a Fixed Order or a History?",
+   "level": null,
+   "group": "How things come about",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Some sciences look for what never changes: laws that hold everywhere and always, for which one moment is as good as another. Others find a world that cannot be run again: heat spreads, species appear and vanish, societies leave their past behind. The question is whether change is only the surface of a timeless order, or whether what happened, and in what order, is part of the explanation.",
+   "references": []
+  },
+  {
    "id": "fixed-point-theorem",
    "type": "result",
    "title": "Fixed-Point Theorems",
@@ -8549,6 +8560,12 @@ window.GRAPH = {
   },
   {
    "from": "arrow-of-time",
+   "type": "specializes",
+   "to": "fixed-order-or-history",
+   "why": "It is the question asked of physics, whose basic laws hardly tell past from future."
+  },
+  {
+   "from": "arrow-of-time",
    "type": "related_to",
    "to": "causation",
    "label": "linked to",
@@ -10880,6 +10897,12 @@ window.GRAPH = {
   },
   {
    "from": "determinism",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It answers that history only unrolls what was already settled."
+  },
+  {
+   "from": "determinism",
    "type": "analogous_to",
    "to": "dynamical-system",
    "why": "A differential equation with unique solutions is a model of deterministic evolution."
@@ -11971,6 +11994,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "order-without-design",
    "why": "Variation, inheritance and selection can fit living things to their surroundings with no one choosing."
+  },
+  {
+   "from": "evolution",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It makes living things the products of a particular past, not cases of a timeless plan."
   },
   {
    "from": "evolution",
@@ -13778,6 +13807,12 @@ window.GRAPH = {
    "why": "It answers that laws are what stays the same for all observers and circumstances."
   },
   {
+   "from": "invariance",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It answers that what matters is what stays the same."
+  },
+  {
    "from": "is-ought-problem",
    "type": "part_of",
    "to": "ethics",
@@ -14161,6 +14196,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "demarcation-problem",
    "why": "It points to puzzle-solving within a shared framework as the mark of science."
+  },
+  {
+   "from": "kuhn-paradigms",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It holds that science itself has a history, marked by breaks, and not only a steady approach to the truth."
   },
   {
    "from": "kuhn-paradigms",
@@ -17720,6 +17761,12 @@ window.GRAPH = {
   },
   {
    "from": "rationalisation",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It treats the modern world as the outcome of a particular path, not as the natural state of society."
+  },
+  {
+   "from": "rationalisation",
    "type": "related_to",
    "to": "autonomous-technique",
    "label": "compare",
@@ -18730,6 +18777,12 @@ window.GRAPH = {
   },
   {
    "from": "second-law",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It gives time a direction: what has spread out does not gather again by itself."
+  },
+  {
+   "from": "second-law",
    "type": "embodies",
    "to": "stability",
    "why": "Isolated systems tend to an equilibrium of maximum entropy."
@@ -19238,6 +19291,12 @@ window.GRAPH = {
    "to": "special-relativity",
    "strength": "essential",
    "why": "The theory shows that space and time cannot be separated absolutely."
+  },
+  {
+   "from": "spacetime",
+   "type": "addresses",
+   "to": "fixed-order-or-history",
+   "why": "It suggests to some that all times exist alike, so that nothing really passes."
   },
   {
    "from": "spacetime",

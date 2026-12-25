@@ -43,7 +43,7 @@ The one exception is instructive: logic needs the notion of *truth*, which is fi
    library shelf cannot allow this.
 2. **Links count as much as places.** 44% of the links between topics cross a domain boundary, and
    every one of them says why it is there.
-3. **Questions cut across subjects.** Nineteen core questions, such as "concluding from a finite
+3. **Questions cut across subjects.** Twenty core questions, such as "concluding from a finite
    vantage point", group ideas that other orders keep apart: the problem of induction,
    generalisation in statistics, underdetermination in science.
 4. **Order of understanding and order of discovery are kept apart.** Limits are needed to understand

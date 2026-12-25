@@ -4,9 +4,9 @@ An independent review of the map's core questions. I first wrote my own list of 
 
 > **Status, 25 December 2026.** Done: the questions on mind and on human affairs; the question on tools
 > widened to society; tractability demoted to a problem; four groups, with "What there is" in place of
-> "What is there?", which is also a question's title. That makes 19 questions. Complexity is grouped with
-> what to do and build, since it kept its wording. Not done, by choice: the two merges, the question on
-> fixed order or history, and the other rewordings.
+> "What is there?", which is also a question's title. The question on fixed order or history was then added
+> too, which makes 20. Complexity is grouped with what to do and build, since it kept its wording. Not
+> done, by choice: the two merges and the other rewordings.
 
 ## 1. In brief
 

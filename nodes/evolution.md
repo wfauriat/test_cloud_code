@@ -11,6 +11,8 @@ addresses:
   why: It explains apparent purpose by past selection instead of intention.
 - to: order-without-design
   why: Variation, inheritance and selection can fit living things to their surroundings with no one choosing.
+- to: fixed-order-or-history
+  why: It makes living things the products of a particular past, not cases of a timeless plan.
 related_to:
 - to: emergence
   label: produces
