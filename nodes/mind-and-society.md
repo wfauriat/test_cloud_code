@@ -6,6 +6,8 @@ key_nodes:
 - psychology
 - economics
 - structure-and-agency
+- social-construction
+- power-and-legitimacy
 - habitus
 - reacting-to-theories
 ---

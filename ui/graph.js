@@ -1364,6 +1364,7 @@ window.GRAPH = {
    "key_nodes": [
     "dynamical-system",
     "feedback",
+    "cybernetics",
     "control-problem",
     "stability",
     "kalman-filter",
@@ -1498,6 +1499,33 @@ window.GRAPH = {
    "summary": "How far a space departs from flatness. Gauss showed that a surface's curvature can be measured from within it, with no reference to an outside space.",
    "references": [],
    "depth": 6,
+   "dependents": 0
+  },
+  {
+   "id": "cybernetics",
+   "type": "theory",
+   "title": "Cybernetics",
+   "level": "standard",
+   "year": 1948,
+   "key_nodes": [],
+   "summary": "The study of control and communication in animals and machines alike, named by Wiener in 1948. Its central claim is that aiming at a goal can be explained by feedback, with no need for a mysterious purpose. As a movement it dissolved into control engineering, computing, artificial intelligence and systems thinking, which still share its vocabulary.",
+   "references": [
+    {
+     "title": "Cybernetics",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cybernetics",
+     "covers": "Covers its origins in the 1940s, the Macy conferences, and how it split into separate fields.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Cybernetics: Or Control and Communication in the Animal and the Machine",
+     "authors": "Norbert Wiener (1948)",
+     "url": "https://openlibrary.org/works/OL4307531W",
+     "covers": "The founding book.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 1,
    "dependents": 0
   },
   {
@@ -2356,7 +2384,7 @@ window.GRAPH = {
     }
    ],
    "depth": 1,
-   "dependents": 26
+   "dependents": 27
   },
   {
    "id": "evolution",
@@ -2523,7 +2551,7 @@ window.GRAPH = {
    "type": "idea",
    "title": "Feedback",
    "level": "core",
-   "year": null,
+   "year": 1868,
    "key_nodes": [],
    "summary": "Use the observed result of an action to adjust the next one. It can correct for errors that were never predicted, but delayed or excessive correction can destabilise a system. Feedback can also amplify: a small change then feeds its own growth, as in a bank run or a microphone that howls.",
    "references": [
@@ -2543,7 +2571,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 0
+   "dependents": 1
   },
   {
    "id": "finite-automaton",
@@ -3136,10 +3164,18 @@ window.GRAPH = {
    "type": "problem",
    "title": "Hidden Information",
    "level": "standard",
-   "year": null,
+   "year": 1970,
    "key_nodes": [],
    "summary": "One side of a relation knows more than the other: a seller about a used car, an employee about their own effort. How can one get good results from someone whose knowledge or actions one cannot see?",
-   "references": [],
+   "references": [
+    {
+     "title": "Information asymmetry",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Information_asymmetry",
+     "covers": "Covers Akerlof's used-car market and what followed from it.",
+     "checked": "2026-12-25"
+    }
+   ],
    "depth": 4,
    "dependents": 0
   },
@@ -3938,7 +3974,7 @@ window.GRAPH = {
    "type": "idea",
    "title": "Thinking at the Margin",
    "level": "standard",
-   "year": null,
+   "year": 1871,
    "key_nodes": [],
    "summary": "Decide by the effect of a little more or a little less, not by totals or averages. It explains why water, though vital, is cheap where it is plentiful: what counts is the value of the next glass.",
    "references": [
@@ -3948,6 +3984,13 @@ window.GRAPH = {
      "url": "https://plato.stanford.edu/entries/economics/",
      "covers": "Covers the marginalist revolution and marginal utility.",
      "checked": "2026-12-24"
+    },
+    {
+     "title": "Marginalism",
+     "authors": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Marginalism",
+     "covers": "Covers the paradox of water and diamonds, and who resolved it.",
+     "checked": "2026-12-25"
     }
    ],
    "depth": 0,
@@ -3958,7 +4001,7 @@ window.GRAPH = {
    "type": "idea",
    "title": "Coordination by Prices",
    "level": "core",
-   "year": null,
+   "year": 1776,
    "key_nodes": [],
    "summary": "Many people pursuing their own aims can produce an order that none of them planned. Adam Smith's \"invisible hand\" is the classic image. Hayek added that prices gather knowledge scattered among many people, which no planner could collect.",
    "references": [
@@ -4287,6 +4330,33 @@ window.GRAPH = {
    "dependents": 2
   },
   {
+   "id": "measuring-the-unobservable",
+   "type": "problem",
+   "title": "Measuring What Cannot Be Observed",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Intelligence, anxiety or trust cannot be seen, only inferred from answers and behaviour. How can one tell that a score measures what its name claims? One checks that different measures of the same thing agree, and that they relate to others as theory predicts. Whether there is one real thing behind the score remains a further question.",
+   "references": [
+    {
+     "title": "Measurement in Science",
+     "authors": "Eran Tal, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/measurement-science/",
+     "covers": "Covers models of hidden attributes, the validation of tests, and whether such attributes exist.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Construct validity in psychological tests",
+     "authors": "Lee J. Cronbach and Paul E. Meehl (1955)",
+     "url": "https://doi.org/10.1037/h0040957",
+     "covers": "The paper that set out how such measures may be validated.",
+     "confirmed": "2026-12-25"
+    }
+   ],
+   "depth": 2,
+   "dependents": 0
+  },
+  {
    "id": "metaphysics",
    "type": "field",
    "title": "Metaphysics",
@@ -4324,6 +4394,8 @@ window.GRAPH = {
     "psychology",
     "economics",
     "structure-and-agency",
+    "social-construction",
+    "power-and-legitimacy",
     "habitus",
     "reacting-to-theories"
    ],
@@ -5119,6 +5191,33 @@ window.GRAPH = {
    "dependents": 0
   },
   {
+   "id": "power-and-legitimacy",
+   "type": "problem",
+   "title": "Power and Legitimacy",
+   "level": "standard",
+   "year": null,
+   "key_nodes": [],
+   "summary": "Why do people obey? Force alone is costly, so lasting power needs people to accept it as rightful. Weber found three grounds for that belief: tradition, the personal pull of a leader, and trust in legal rules. Whether a power is believed legitimate and whether it deserves to be are different questions.",
+   "references": [
+    {
+     "title": "Political Legitimacy",
+     "authors": "Fabienne Peter, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/legitimacy/",
+     "covers": "Covers Weber's descriptive account, its critics, and what would make power rightful.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "Max Weber",
+     "authors": "Sung Ho Kim, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/weber/",
+     "covers": "Covers the three types of legitimate domination.",
+     "checked": "2026-12-25"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
    "id": "precautionary-principle",
    "type": "position",
    "title": "Precautionary Principle",
@@ -5385,7 +5484,8 @@ window.GRAPH = {
     "learning-by-reinforcement",
     "mind-as-computation",
     "perception-as-inference",
-    "heuristics-and-biases"
+    "heuristics-and-biases",
+    "measuring-the-unobservable"
    ],
    "summary": "The scientific study of mind and behaviour. Covered here through the ideas that changed how the mind is conceived.",
    "references": []
@@ -5896,7 +5996,7 @@ window.GRAPH = {
    "type": "result",
    "title": "Law of Requisite Variety",
    "level": "detail",
-   "year": null,
+   "year": 1956,
    "key_nodes": [],
    "summary": "Ashby's principle that a regulator needs at least as many distinct responses as there are disturbances to be distinguished. In his words, only variety can destroy variety. A simple control can therefore govern a complex system only if much of the variety is filtered out before it arrives.",
    "references": [],
@@ -6211,6 +6311,33 @@ window.GRAPH = {
      "url": "https://openlibrary.org/works/OL16979573W",
      "covers": "The main text on this idea.",
      "confirmed": "2026-12-24"
+    }
+   ],
+   "depth": 0,
+   "dependents": 0
+  },
+  {
+   "id": "social-construction",
+   "type": "idea",
+   "title": "Social Construction",
+   "level": "standard",
+   "year": 1966,
+   "key_nodes": [],
+   "summary": "Some things exist, or are as they are, only because people together treat them so: money, borders, job titles. They are real in their effects, yet could have been otherwise. How far this extends, to categories such as gender or illness and to scientific facts, is disputed. To call a category constructed does not show that nothing real answers to it.",
+   "references": [
+    {
+     "title": "Naturalistic Approaches to Social Construction",
+     "authors": "Ron Mallon, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/social-construction-naturalistic/",
+     "covers": "Covers what is meant by construction, what is said to be constructed, and moderate and radical versions.",
+     "checked": "2026-12-25"
+    },
+    {
+     "title": "The Social Construction of Reality",
+     "authors": "Peter L. Berger and Thomas Luckmann (1966)",
+     "url": "https://openlibrary.org/works/OL2652737W",
+     "covers": "The book that made the phrase familiar.",
+     "confirmed": "2026-12-25"
     }
    ],
    "depth": 0,
@@ -6976,7 +7103,7 @@ window.GRAPH = {
     }
    ],
    "depth": 0,
-   "dependents": 44
+   "dependents": 45
   },
   {
    "id": "turbulence",
@@ -9775,6 +9902,57 @@ window.GRAPH = {
    "why": "Gravity is described as the curvature of space-time."
   },
   {
+   "from": "cybernetics",
+   "type": "part_of",
+   "to": "control-engineering",
+   "primary": true
+  },
+  {
+   "from": "cybernetics",
+   "type": "part_of",
+   "to": "systems-and-complexity",
+   "primary": false
+  },
+  {
+   "from": "cybernetics",
+   "type": "requires",
+   "to": "feedback",
+   "strength": "essential",
+   "why": "It is the mechanism the whole subject is built on."
+  },
+  {
+   "from": "cybernetics",
+   "type": "addresses",
+   "to": "why-things-happen",
+   "why": "It explains goal-directed behaviour by present signals, not by a future end."
+  },
+  {
+   "from": "cybernetics",
+   "type": "influenced",
+   "to": "requisite-variety",
+   "why": "Ashby, who belonged to the movement, stated the law in his introduction to the subject."
+  },
+  {
+   "from": "cybernetics",
+   "type": "influenced",
+   "to": "symbolic-ai",
+   "why": "Artificial intelligence was founded in 1956 as a field apart from cybernetics, and for a time left its neural networks aside."
+  },
+  {
+   "from": "cybernetics",
+   "type": "related_to",
+   "to": "entropy",
+   "label": "grew up alongside",
+   "why": "Wiener and Shannon treated messages statistically at the same moment, one for control and the other for communication."
+  },
+  {
+   "from": "cybernetics",
+   "type": "related_to",
+   "to": "self-organisation",
+   "label": "studied",
+   "why": "How order can arise unplanned was among its early subjects."
+  },
+  {
    "from": "data-compression",
    "type": "part_of",
    "to": "information-theory",
@@ -11336,6 +11514,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "acting-before-knowing",
    "why": "It replaces the need to predict everything with the ability to correct."
+  },
+  {
+   "from": "feedback",
+   "type": "influenced",
+   "to": "cybernetics",
+   "why": "Wiener chose the name partly to honour Maxwell's 1868 paper on governors, the devices that regulate an engine's speed."
   },
   {
    "from": "finite-automaton",
@@ -13939,6 +14123,12 @@ window.GRAPH = {
   },
   {
    "from": "marginal-reasoning",
+   "type": "influenced",
+   "to": "structure-and-agency",
+   "why": "The dispute over method that followed Menger's economics helped to shape Weber's insistence on starting from individual action."
+  },
+  {
+   "from": "marginal-reasoning",
    "type": "related_to",
    "to": "optimization",
    "label": "condition for",
@@ -13968,6 +14158,18 @@ window.GRAPH = {
    "type": "embodies",
    "to": "emergence",
    "why": "The overall allocation is no one's intention."
+  },
+  {
+   "from": "market-coordination",
+   "type": "influenced",
+   "to": "marginal-reasoning",
+   "why": "Smith had asked why water is cheap and diamonds dear; the marginalists of the 1870s gave the answer."
+  },
+  {
+   "from": "market-coordination",
+   "type": "influenced",
+   "to": "information-asymmetry",
+   "why": "Akerlof asked what becomes of an ordinary market when sellers know more than buyers."
   },
   {
    "from": "market-coordination",
@@ -14457,6 +14659,65 @@ window.GRAPH = {
    "why": "One can use the theory without asking what happens between measurements."
   },
   {
+   "from": "measuring-the-unobservable",
+   "type": "part_of",
+   "to": "psychology",
+   "primary": true
+  },
+  {
+   "from": "measuring-the-unobservable",
+   "type": "part_of",
+   "to": "statistical-inference",
+   "primary": false
+  },
+  {
+   "from": "measuring-the-unobservable",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "measuring-the-unobservable",
+   "type": "requires",
+   "to": "evidence",
+   "strength": "essential",
+   "why": "A score is evidence for something that is not itself observed."
+  },
+  {
+   "from": "measuring-the-unobservable",
+   "type": "requires",
+   "to": "covariance",
+   "strength": "helpful",
+   "why": "Agreement between measures is judged by how they vary together."
+  },
+  {
+   "from": "measuring-the-unobservable",
+   "type": "specializes",
+   "to": "finite-vantage-point",
+   "why": "What matters can be reached only through its outward signs."
+  },
+  {
+   "from": "measuring-the-unobservable",
+   "type": "related_to",
+   "to": "scientific-realism",
+   "label": "raises the question of",
+   "why": "Both ask whether success with a hidden quantity shows that it exists."
+  },
+  {
+   "from": "measuring-the-unobservable",
+   "type": "related_to",
+   "to": "statistical-model",
+   "label": "handled with",
+   "why": "The hidden quantity is treated as a variable that explains the pattern of answers."
+  },
+  {
+   "from": "measuring-the-unobservable",
+   "type": "related_to",
+   "to": "reacting-to-theories",
+   "label": "undermined by",
+   "why": "Once a score has consequences, people work on the score and it may stop meaning what it did."
+  },
+  {
    "from": "metaphysics",
    "type": "part_of",
    "to": "philosophy",
@@ -14908,6 +15169,12 @@ window.GRAPH = {
    "type": "influenced",
    "to": "connectionism",
    "why": "Early mathematical models of neurons grew into a general view of intelligence."
+  },
+  {
+   "from": "neural-network",
+   "type": "influenced",
+   "to": "cybernetics",
+   "why": "The 1943 paper by McCulloch and Pitts was one of its founding texts, and McCulloch chaired its main meetings."
   },
   {
    "from": "newcombs-problem",
@@ -15907,6 +16174,46 @@ window.GRAPH = {
    "type": "addresses",
    "to": "causal-identification",
    "why": "It states precisely what is to be estimated and what must be assumed."
+  },
+  {
+   "from": "power-and-legitimacy",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
+  },
+  {
+   "from": "power-and-legitimacy",
+   "type": "part_of",
+   "to": "political-philosophy",
+   "primary": false
+  },
+  {
+   "from": "power-and-legitimacy",
+   "type": "requires",
+   "to": "structure-and-agency",
+   "strength": "helpful",
+   "why": "Power is held by persons, but mostly through institutions."
+  },
+  {
+   "from": "power-and-legitimacy",
+   "type": "related_to",
+   "to": "is-ought-problem",
+   "label": "illustrates",
+   "why": "That a power is accepted does not show that it ought to be."
+  },
+  {
+   "from": "power-and-legitimacy",
+   "type": "related_to",
+   "to": "habitus",
+   "label": "sustained by",
+   "why": "Bourdieu held that arrangements people have grown up with come to seem natural, and so need little force."
+  },
+  {
+   "from": "power-and-legitimacy",
+   "type": "related_to",
+   "to": "social-construction",
+   "label": "rests on",
+   "why": "Offices and laws have force because people recognise them."
   },
   {
    "from": "precautionary-principle",
@@ -17653,6 +17960,12 @@ window.GRAPH = {
   },
   {
    "from": "social-construction-of-technology",
+   "type": "specializes",
+   "to": "social-construction",
+   "why": "It applies the idea to machines and techniques."
+  },
+  {
+   "from": "social-construction-of-technology",
    "type": "addresses",
    "to": "shaping-or-shaped",
    "why": "It answers that society shapes technology, through choices that later look inevitable."
@@ -17677,6 +17990,44 @@ window.GRAPH = {
    "why": "As evidence may fit several theories, a technical problem may admit several workable designs."
   },
   {
+   "from": "social-construction",
+   "type": "part_of",
+   "to": "mind-and-society",
+   "primary": true
+  },
+  {
+   "from": "social-construction",
+   "type": "part_of",
+   "to": "philosophy-of-science",
+   "primary": false
+  },
+  {
+   "from": "social-construction",
+   "type": "requires",
+   "to": "structure-and-agency",
+   "strength": "helpful",
+   "why": "It says how acts repeated by many come to face each of them as a fact."
+  },
+  {
+   "from": "social-construction",
+   "type": "addresses",
+   "to": "what-exists",
+   "why": "It answers that some things exist only as long as people go on treating them as existing."
+  },
+  {
+   "from": "social-construction",
+   "type": "challenges",
+   "to": "scientific-realism",
+   "why": "Strong versions hold that scientific facts too owe their content to social causes; many philosophers reject this."
+  },
+  {
+   "from": "social-construction",
+   "type": "related_to",
+   "to": "reacting-to-theories",
+   "label": "works partly through",
+   "why": "People classified in a certain way may come to fit, or to resist, the description."
+  },
+  {
    "from": "social-contract",
    "type": "part_of",
    "to": "political-philosophy",
@@ -17694,6 +18045,12 @@ window.GRAPH = {
    "type": "addresses",
    "to": "justice",
    "why": "It takes agreement as the test of just institutions."
+  },
+  {
+   "from": "social-contract",
+   "type": "addresses",
+   "to": "power-and-legitimacy",
+   "why": "It answers that power is rightful if those subject to it would agree to it."
   },
   {
    "from": "social-contract",
@@ -18206,6 +18563,12 @@ window.GRAPH = {
    "type": "influenced",
    "to": "habitus",
    "why": "Bourdieu set out to overcome the choice between the two sides."
+  },
+  {
+   "from": "structure-and-agency",
+   "type": "influenced",
+   "to": "social-construction",
+   "why": "Berger and Luckmann set out to join Durkheim, for whom society is a fact, with Weber, for whom it is made of meaningful acts."
   },
   {
    "from": "structure-and-agency",

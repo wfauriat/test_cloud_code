@@ -8,6 +8,10 @@ part_of:
 addresses:
 - to: acting-before-knowing
   why: It replaces the need to predict everything with the ability to correct.
+influenced:
+- to: cybernetics
+  why: Wiener chose the name partly to honour Maxwell's 1868 paper on governors, the devices that regulate an engine's speed.
+year: 1868
 references:
 - title: Lecture 1
   authors: Feedback Control Systems, Fall 2010, MIT OpenCourseWare

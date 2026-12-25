@@ -12,6 +12,8 @@ requires:
 addresses:
 - to: justice
   why: It takes agreement as the test of just institutions.
+- to: power-and-legitimacy
+  why: It answers that power is rightful if those subject to it would agree to it.
 influenced:
 - to: justice-as-fairness
   why: Rawls carried the theory of the social contract to a higher level of abstraction.

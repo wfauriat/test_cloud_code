@@ -24,6 +24,12 @@ related_to:
 - to: structure-and-agency
   label: one mechanism for
   why: It shows how separate choices can add up to a pattern that no one intended.
+influenced:
+- to: marginal-reasoning
+  why: Smith had asked why water is cheap and diamonds dear; the marginalists of the 1870s gave the answer.
+- to: information-asymmetry
+  why: Akerlof asked what becomes of an ordinary market when sellers know more than buyers.
+year: 1776
 references:
 - title: Adam Smith’s Moral and Political Philosophy
   authors: Samuel Fleischacker, Stanford Encyclopedia of Philosophy

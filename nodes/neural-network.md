@@ -19,6 +19,8 @@ addresses:
 influenced:
 - to: connectionism
   why: Early mathematical models of neurons grew into a general view of intelligence.
+- to: cybernetics
+  why: The 1943 paper by McCulloch and Pitts was one of its founding texts, and McCulloch chaired its main meetings.
 used_in:
 - to: dimensionality-reduction
   why: An autoencoder squeezes data through a narrow layer and learns to rebuild it.
